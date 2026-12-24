@@ -94,6 +94,9 @@ for i,(x,g,c) in enumerate(B):
     if i in sp:SPB[sp[i]]=[round(c.x,1),round(c.y,1)]
 print('clădiri',len(out),{t:sum(o[0]==t for o in out) for t in range(8)},SPB)
 bU=[b[1] for b in B];bt=STRtree(bU)
+apron=unary_union([b[1].buffer(4.5,join_style='mitre') for b,o in zip(B,out) if o[3] or o[0]==5])
+shops=unary_union([b[1].buffer(7,join_style='mitre') for b,o in zip(B,out) if o[4]=='primaria'])
+pedA=pedA.union(apron).union(shops)
 # ---------- sol, fără suprapuneri (fiecare strat scade straturile de deasupra)
 LU=rd('land_use');parks=[];forest=[];pitch=[];farm=[];cem=[]
 for x in LU:

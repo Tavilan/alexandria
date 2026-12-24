@@ -2,9 +2,9 @@ import os
 from PIL import Image
 import numpy as np
 from bake import one
-L=["asphalt_02","concrete_pavers","floor_pavement","Grass004","grass_ground","PaintedPlaster017","concrete_slab_wall","red_brick_03","clay_roof_tiles_03","box_profile_metal_sheet","bitumen","gravel_floor","rough_concrete","green_metal_rust","forest_floor","asphalt_04","large_square_pattern_01","roof_09"]
+L=["asphalt_02","concrete_pavers","floor_pavement","Grass004","grass_ground","PaintedPlaster017","concrete_slab_wall","red_brick_03","clay_roof_tiles_03","box_profile_metal_sheet","bitumen","gravel_floor","rough_concrete","green_metal_rust","forest_leaves_03","asphalt_04","large_square_pattern_01","roof_09","pavement_02"]
 # normalizare: straturile care se colorează din cod devin aproape albe
-TINT={"PaintedPlaster017":.86,"concrete_slab_wall":.62,"box_profile_metal_sheet":.55,"green_metal_rust":.6,"rough_concrete":.7}
+TINT={"pavement_02":.78,"PaintedPlaster017":.86,"concrete_slab_wall":.62,"box_profile_metal_sheet":.55,"green_metal_rust":.6,"rough_concrete":.7}
 O='/home/user/alexandria/tex';os.makedirs(O,exist_ok=True)
 for i,n in enumerate(L):
     _,o=one(n);S=(1024,1024)
