@@ -36,12 +36,12 @@ export function materialOras(tex,csm,bare=false){
   m.onBeforeCompile=function(s,r){f.call(this,s,r);cuCeata(s);
     Object.assign(s.uniforms,{tD:{value:tex.d},tN:{value:tex.n},uTimp:U.uTimp,uNoapte:U.uNoapte,uUd:U.uUd,uAmbient:U.uAmbient});
     s.vertexShader=s.vertexShader.replace('#include <common>',`#include <common>
-attribute vec2 aUv;attribute float aL;attribute vec3 aC;attribute vec4 aF;varying vec2 vU;varying vec3 vC;varying vec4 vF;varying float vL;varying vec3 vW;varying vec3 vNW;`)
+attribute vec2 aUv;attribute float aL;attribute vec3 aC;attribute vec4 aF;varying vec2 vU;varying vec3 vC;varying vec4 vF;varying float vL;varying vec3 vW;varying vec3 vNW;flat varying float vS;`)
      .replace('#include <begin_vertex>',`#include <begin_vertex>
-vU=aUv;vC=aC;vF=aF;vL=aL;vW=(modelMatrix*vec4(position,1.)).xyz;vNW=normal;`);
+vU=aUv;vC=aC;vF=aF;vL=aL;vW=(modelMatrix*vec4(position,1.)).xyz;vNW=normal;vS=aF.w;`);
     s.fragmentShader=s.fragmentShader.replace('#include <lights_physical_fragment>','#include <lights_physical_fragment>\nif(vL>2.5&&vL<4.5||abs(vL-14.)<.5){material.specularColor*=.15;}').replace('#include <common>',`#include <common>
 precision highp sampler2DArray;uniform sampler2DArray tD,tN;uniform float uTimp,uNoapte,uUd;uniform vec3 uAmbient;
-varying vec2 vU;varying vec3 vC;varying vec4 vF;varying float vL;varying vec3 vW;varying vec3 vNW;
+varying vec2 vU;varying vec3 vC;varying vec4 vF;varying float vL;varying vec3 vW;varying vec3 vNW;flat varying float vS;
 const float SC[19]=float[19](${SCALE.map(v=>v.toFixed(2)).join(',')});${NOISE}
 vec3 gN;float gR;vec3 gE;float gM;
 // cameră văzută prin geam: rază într-o cutie
@@ -78,16 +78,16 @@ void oras(inout vec3 alb){
     }else if(L==1||L==2||L==16){float um=uUd*smoothstep(.35,.75,fbm(vW.xz*.12+4.));alb*=mix(1.,.62,um);rg=mix(rg,.32,um*.8);
       alb*=.9+.2*vn(vW.xz*1.3);}
     else if(L==4){float ie=smoothstep(.42,.62,fbm(vW.xz*.16));alb=mix(alb,texture(tD,vec3(vU/2.4,3.)).rgb*vec3(.95,.95,.8),ie);}
-    else if(L==3){alb*=mix(vec3(1.0,.88,.55),vec3(.62,.8,.5),fbm(vW.xz*.09));}
+    else if(L==3){alb*=mix(vec3(.95,.86,.60),vec3(.62,.74,.50),fbm(vW.xz*.09))*(.7+.5*vn(vW.xz*2.1));}
   }else if(tip<.5||abs(N.y)>.3){alb*=.84+.32*mac;}
   if(abs(N.y)<.3){ // pereți: praf jos, prelingeri sus
-    float y=vU.y;float st=fbm(vec2(vU.x*1.6+vF.w*37.,y*.16));alb*=mix(vec3(.72,.67,.6),vec3(1),smoothstep(.0,1.1,y+st*.7-.25));
+    float y=vU.y;float st=fbm(vec2(vU.x*1.6+vS*37.,y*.16));alb*=mix(vec3(.72,.67,.6),vec3(1),smoothstep(.0,1.1,y+st*.7-.25));
     alb*=1.-.26*smoothstep(.5,.85,st)*(L==7?.4:1.);
   }
   gN=N;
   if(tip>8.5&&tip<9.5){float k=step(.5,fract(vU.x*.8));float uz=smoothstep(.35,.62,fbm(vU*vec2(3.,5.)+vW.xz));alb=mix(mix(vec3(.78,.76,.72),vec3(.55,.09,.07),k),alb*.8,uz*.75);}
   else if(tip>.5&&abs(N.y)<.3){
-    float W=vF.z,seed=vF.w;float fl=floor(vF.y+.5);vec2 p=vU;vec3 Vt=vec3(dot(V,T),dot(V,B),max(.03,dot(V,N)));vec2 par=-Vt.xy/Vt.z;
+    float W=vF.z,seed=vS;float fl=floor(vF.y+.5);vec2 p=vU;vec3 Vt=vec3(dot(V,T),dot(V,B),max(.03,dot(V,N)));vec2 par=-Vt.xy/Vt.z;
     float bay=3.1,fh=2.85,y0=1.05,ww=1.45,wh=1.4,sill=.85,arc=0.,ad=.16;
     if(tip<1.5){bay=2.9;fh=2.9;y0=.45;ww=1.15;wh=1.35;sill=.8;}          // 1 casă
     else if(tip<2.5){}                                                      // 2 bloc
