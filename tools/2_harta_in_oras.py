@@ -61,7 +61,7 @@ for i,b in enumerate(B): # scoate dublurile suprapuse între surse
 B=keep
 centru=[s[2] for s in seg if s[1] in('Strada Libertății','Strada Dunării')];cU=unary_union(centru)
 name=lambda x:(x['names'] or {}).get('primary') or ''
-SPEC=[('catedrala',(85,-196)),('primaria',(-148,121)),('prefectura',(-120,-54)),('gara',(-332,-544)),('casa_marin',(4,-102)),('casa_cultura',(1,28)),('piata',(411,-323)),('sf_apostoli',(-159,304)),('tineri',(215,-222)),('lipscani',(223,-133)),('muzeu',(-210,169))]
+SPEC=[('catedrala',(85,-196)),('primaria',(-148,121)),('prefectura',(-120,-54)),('gara',(-332,-544)),('casa_marin',(4,-102)),('finante',(-43,-80)),('casa_cultura',(1,28)),('piata',(411,-323)),('sf_apostoli',(-159,304)),('tineri',(215,-222)),('lipscani',(223,-133)),('muzeu',(-210,169))]
 out=[];sp={}
 def near(p):return min(range(len(B)),key=lambda i:B[i][2].distance(Point(p)))
 for n,p in SPEC:sp[near(p)]=n

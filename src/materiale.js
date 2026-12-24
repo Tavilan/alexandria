@@ -8,7 +8,7 @@ export async function incarcaStraturi(size,progress){
   const N=SCALE.length,D=new Uint8Array(size*size*4*N),M=new Uint8Array(size*size*4*N);
   const cv=document.createElement('canvas');cv.width=cv.height=size;const cx=cv.getContext('2d',{willReadFrequently:true});
   const get=async f=>createImageBitmap(await (await fetch(f)).blob(),{colorSpaceConversion:'none'});
-  const im=await Promise.all([...Array(N*2)].map(async(_,i)=>{const b=await get(`tex/${i<N?'d':'n'}${String(i%N).padStart(2,'0')}.jpg`);progress?.();return b}));
+  const im=await Promise.all([...Array(N*2)].map(async(_,i)=>{const b=await get(`tex/${size<=512?'m/':''}${i<N?'d':'n'}${String(i%N).padStart(2,'0')}.jpg`);progress?.();return b}));
   im.forEach((b,i)=>{cx.drawImage(b,0,0,size,size);b.close();(i<N?D:M).set(cx.getImageData(0,0,size,size).data,(i%N)*size*size*4)});
   const mk=(d,srgb)=>{const t=new THREE.DataArrayTexture(d,size,size,N);t.format=THREE.RGBAFormat;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.generateMipmaps=true;t.anisotropy=8;if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.needsUpdate=true;return t};
   return{d:mk(D,true),n:mk(M,false)};
@@ -96,6 +96,7 @@ void oras(inout vec3 alb){
     else if(tip<5.5){bay=4.5;fh=4.;y0=1.6;ww=3.6;wh=1.1;sill=1.2;}          // 5 hală
     else if(tip<6.5){bay=.78;fh=1.35;y0=.0;ww=.7;wh=1.3;sill=.02;ad=.05;}   // 6 balcon închis cu termopan
     else if(tip<7.5){bay=2.7;fh=4.2;y0=1.1;ww=1.1;wh=2.2;sill=1.;arc=1.;ad=.28;} // 7 arc (gară, biserici, case vechi)
+    else if(tip>9.5){bay=1.85;fh=3.4;y0=1.45;ww=1.5;wh=1.62;sill=.95;ad=.14;} // 10 primăria: benzi și montanți turcoaz
     else {bay=1.6;fh=3.5;y0=.6;ww=1.3;wh=2.5;sill=.5;ad=.45;}               // 8 ritm vertical (prefectura)
     float nb=max(1.,floor((W-(tip>5.5&&tip<6.5?.05:.5))/bay+.35));float bw=W/nb;if(tip>2.5&&tip<3.5||tip>5.5&&tip<6.5)ww=bw-(tip<3.5?.35:.07);
     float ci=floor(p.x/bw),fi=floor((p.y-y0)/fh);vec2 c=vec2((ci+.5)*bw,y0+fi*fh+sill+wh*.5);
@@ -117,11 +118,12 @@ void oras(inout vec3 alb){
           float fr=.055;vec2 a=abs(g);float npan=tip>2.5&&tip<3.5?2.:(tip>5.5&&tip<6.5?1.:(ww>1.3?2.:1.));
           float m=abs(fract((g.x+hf.x)/ww*npan+.5)-.5)*ww/npan;float cad=min(-gi,m);if(npan<1.5)cad=-gi;
           if(tip>6.5&&tip<7.5||tip>3.5&&tip<4.5)cad=min(cad,abs(g.y-hf.y*.35));
-          bool lemn=fract(id*5.3)<.38&&tip<2.5;vec3 fc=lemn?vec3(.33,.2,.11):(fract(seed*13.)<.3?vec3(.25,.14,.08):vec3(.86));if(tip>2.5&&tip<3.5||tip>7.5)fc=vec3(.12,.12,.13);
+          bool lemn=fract(id*5.3)<.38&&tip<2.5;vec3 fc=lemn?vec3(.33,.2,.11):(fract(seed*13.)<.3?vec3(.25,.14,.08):vec3(.86));if(tip>2.5&&tip<3.5||tip>7.5)fc=tip>9.5?vec3(.30,.62,.57):vec3(.12,.12,.13);
           float w=smoothstep(fr+.004,fr-.004,cad);
           vec3 dr=vec3(par,1.);dr=normalize(dr);float lum;vec3 inr=camera(g,dr,vec2(-bw*.5,-hf.y-sill*.95),vec2(bw*.5,hf.y+.45),id*97.,lum);
           float per=fract(id*17.7);bool shop=tip>2.5&&tip<3.5;
-          if(!shop&&per<.72){vec2 cg=g+par*.12;float open=per<.3?.0:.25+.5*fract(id*31.);float x=abs(cg.x)/hf.x;
+          if(tip>9.5){vec2 cg=g+par*.12;if(per<.8&&cg.y>hf.y*(per*2.4-1.))inr=mix(vec3(.62,.07,.08),vec3(.82,.8,.76),step(.5,fract(cg.x*4.6)))*(.78+.22*step(.12,fract(cg.x*9.2)));}
+          else if(!shop&&per<.72){vec2 cg=g+par*.12;float open=per<.3?.0:.25+.5*fract(id*31.);float x=abs(cg.x)/hf.x;
             if(x>open){float pl=.8+.2*sin(cg.x*46.+sin(cg.y*3.)*1.5);inr=mix(vec3(.75,.73,.68),vec3(.8,.7,.55),fract(id*11.))*pl*.75;}
             else if(per<.5)inr=mix(inr,vec3(.8),.35);}
           else if(!shop&&per>.9&&tip<2.5){inr=vec3(.55,.52,.47)*(.8+.2*step(.2,fract(g.y*18.)));w=max(w,0.);}

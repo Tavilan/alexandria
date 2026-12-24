@@ -4,7 +4,7 @@ const P=new URLSearchParams(location.search),TEST=P.has('test');const mobil=matc
 const CAL={inalt:{tex:1024,vedere:900,copaciAproape:60,copaciMediu:260,copaciDeparte:3500,distAproape:45,distMediu:130,umbra:2048,casc:3,maxFar:240,pr:1.6,ao:'Medium',bloom:1,smaa:1,pietoni:26,trafic:18,iarba:14000,iarbaR:30},
  mediu:{tex:512,vedere:620,copaciAproape:24,copaciMediu:150,copaciDeparte:2200,distAproape:24,distMediu:90,umbra:1536,casc:2,maxFar:130,pr:1.15,ao:'Performance',bloom:1,smaa:1,pietoni:14,trafic:12,iarba:4500,iarbaR:17},
  mic:{tex:512,vedere:430,copaciAproape:10,copaciMediu:80,copaciDeparte:1300,distAproape:14,distMediu:60,umbra:1024,casc:2,maxFar:80,pr:1,ao:null,bloom:0,smaa:0,pietoni:8,trafic:8,iarba:1500,iarbaR:10}};
-const nivel=P.get('grafica')||(mobil?'mic':'inalt');const Q=CAL[nivel]||CAL.inalt;document.body.dataset.grafica=nivel;
+if(mobil)document.body.classList.add('mobil');const nivel=P.get('grafica')||(mobil?'mic':'inalt');const Q=CAL[nivel]||CAL.inalt;document.body.dataset.grafica=nivel;
 const bar=$('#bara i'),txt=$('#stare');let pas=0;const TOT=98;const prog=t=>{pas++;bar.style.width=Math.min(100,pas/TOT*100)+'%';if(t)txt.textContent=t};
 async function start(){
   const r=new THREE.WebGLRenderer({canvas:$('#joc'),antialias:false,powerPreference:'high-performance',preserveDrawingBuffer:TEST,stencil:false});r.shadowMap.enabled=true;r.shadowMap.type=mobil?THREE.PCFShadowMap:THREE.PCFSoftShadowMap;r.info.autoReset=false;
@@ -21,7 +21,7 @@ async function start(){
   const J={r,scene,cam,csm,oras,cer,nat,str,oameni,loader,U,THREE,Q,sunet:new Sunet(),ui:new UI(),mat};window.J=J;
   // înălțimea solului: trotuarele sunt cu 13 cm mai sus
   const inel=(r,x,y)=>{let c=false,a=0,b=0,px,py,fx,fy;for(let i=0;i<=r.length;i+=2){if(i<r.length){a+=r[i];b+=r[i+1]}else{a=fx;b=fy}if(i){if((b>y)!==(py>y)&&x<(px-a)*(y-b)/(py-b)+a)c=!c}else{fx=a;fy=b}px=a;py=b}return c};
-  J.sol=(x,z)=>{{const u=-(x+160)*.68+(z+103.8)*.73,v=(x+160)*.73+(z+103.8)*.68;if(Math.abs(v)<5&&u>-.3&&u<4.7)return Math.max(.13,Math.min(.8,.8-(u-3.1)*.42))}const T=D.t[Math.floor(x/200)+','+Math.floor(-z/200)];if(!T)return.03;for(const [n,h] of[['walk',.13],['ped',.13],['park',.1],['road',0]])for(const p of T[n]||[])if(inel(p[0],x*10,-z*10)&&!p.slice(1).some(q=>inel(q,x*10,-z*10)))return h;return.04};
+  J.sol=(x,z)=>{{const u=-(x+164.2)*.66+(z+107.5)*.75,v=(x+164.2)*.75+(z+107.5)*.66;if(Math.abs(v)<5&&u>-.3&&u<4.7)return Math.max(.13,Math.min(.8,.8-(u-3.1)*.42))}const T=D.t[Math.floor(x/200)+','+Math.floor(-z/200)];if(!T)return.03;for(const [n,h] of[['walk',.13],['ped',.13],['park',.1],['road',0]])for(const p of T[n]||[])if(inel(p[0],x*10,-z*10)&&!p.slice(1).some(q=>inel(q,x*10,-z*10)))return h;return.04};
   // drum pe străzile reale (Dijkstra)
   const V=D.n.map(()=>[]);D.e.forEach((e,i)=>{if(e[2]>9)return;const p=str.linie(i);let l=0;for(let k=1;k<p.length;k++)l+=Math.hypot(p[k][0]-p[k-1][0],p[k][1]-p[k-1][1]);l*=e[2]>=7?1.6:e[2]<3?.85:1;V[e[0]].push([e[1],l,i,0]);V[e[1]].push([e[0],l,i,1])});J.V=V;
   const apr=(x,z)=>{let b=0,d=1e18;D.n.forEach((n,i)=>{if(!V[i].length)return;const q=(n[0]/10-x)**2+(-n[1]/10-z)**2;if(q<d){d=q;b=i}});return b};
@@ -45,10 +45,10 @@ async function start(){
   const dir=new THREE.Vector3();const cadru=(dt)=>{U.uTimp.value+=dt;j.pas(dt);cam.updateMatrixWorld();cam.getWorldDirection(dir);const l=Math.hypot(dir.x,dir.z)||1;const cx=cam.position.x,cz=cam.position.z;oras.actualizeaza(cx,cz,Q.vedere,5);nat.actualizeaza(cx,cz,dir.x/l,dir.z/l);str.actualizeaza(cx,cz,dir.x/l,dir.z/l);iarba.actualizeaza(cx,cz,dir.x/l,dir.z/l);oameni.pas(dt,j.x,j.z);traficPas(dt,j.x,j.z,j);J.punTrafic();if(J.pornit)joc.pas(dt);const f=post.g.uniforms.fl;f.value*=Math.exp(-dt*7);csm.update();umbre();r.info.reset();post.deseneaza(cer.o)};J.cadru=cadru;
   prog('Mai avem un ghișeu');oras.ux=null;while(oras.actualizeaza(j.x,j.z,Q.vedere,30))await new Promise(q=>setTimeout(q));j.cadru=null;
   // cadrul de titlu: catedrala în lumina dimineții
-  const ti=LOCTITLU;j.cadru=[new THREE.Vector3(...ti[0]),new THREE.Vector3(...ti[1])];j.cp.copy(j.cadru[0]);j.ct.copy(j.cadru[1]);cadru(.016);
+  const ti=innerWidth<innerHeight?[LOCTITLU[0],[64,17,187]]:LOCTITLU;j.cadru=[new THREE.Vector3(...ti[0]),new THREE.Vector3(...ti[1])];j.cp.copy(j.cadru[0]);j.ct.copy(j.cadru[1]);cadru(.016);
   let ul=performance.now(),ac=0,n=0,rau=0,bine=0;const bucla=t=>{requestAnimationFrame(bucla);const dt=Math.min(.05,(t-ul)/1000);const real=t-ul;ul=t;if(J.stop)return;if(!J.pornit){const w=t*.00006;j.cadru[0].set(ti[0][0]+Math.sin(w)*3,ti[0][1],ti[0][2]+Math.cos(w)*2)}cadru(dt);
     // rezoluție dinamică: ține 55+ cadre fără să taie din efecte
-    if(document.visibilityState==='visible'&&real<250){ac+=real;if(++n>=50){const m=ac/n;ac=n=0;if(m>20.5&&pr>.7){if(++rau>1){pr=Math.max(.7,pr*.88);rau=0;bine=0;mar()}}else{rau=0;if(m<14.5&&pr<Math.min(devicePixelRatio||1,Q.pr)){if(++bine>6){pr=Math.min(Q.pr,devicePixelRatio,pr*1.08);bine=0;mar()}}}}}};if(!TEST)requestAnimationFrame(bucla);
+    if(document.visibilityState==='visible'&&real<250){ac+=real;if(++n>=50){const m=ac/n;ac=n=0;if(m>26&&pr<=.72&&!J.slab){J.slab=1;Q.vedere*=.6;Q.distAproape*=.5;Q.distMediu*=.6;if(post.ao)post.ao.configuration.aoSamples=4;oras.ux=null;nat.schimbat=true}else if(m>20.5&&pr>.7){if(++rau>1){pr=Math.max(.7,pr*.88);rau=0;bine=0;mar()}}else{rau=0;if(m<14.5&&pr<Math.min(devicePixelRatio||1,Q.pr)){if(++bine>6){pr=Math.min(Q.pr,devicePixelRatio,pr*1.08);bine=0;mar()}}}}}};if(!TEST)requestAnimationFrame(bucla);
   bar.style.width='100%';document.body.classList.add('gata');txt.textContent='';const go=$('#start');go.disabled=false;
   go.onclick=async()=>{if(J.pornit)return;J.pornit=true;J.sunet.start();J.ui.voce=true;try{speechSynthesis.getVoices()}catch{}document.body.classList.add('joaca');j.cadru=null;j.taie=1;joc.t0=performance.now();await joc.porneste();if(mobil)document.documentElement.requestFullscreen?.().catch(()=>{})};
   $('#ore').onchange=async e=>{await cer.pune(e.target.value);str.sch=1};for(const n of['zi','apus','noapte'])cer.pregateste(n);

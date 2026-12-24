@@ -1,9 +1,10 @@
 // Reperele orașului, modelate după fotografii reale.
 import * as THREE from 'three';import {S} from './materiale.js';import {Zidar,turla,cruce,patruApe,CUL} from './oras.js';
+import {primaria,prefectura,finante} from './centru.js';
 const V3=THREE.Vector3;
 const ALB=[.97,.93,.82],ALBA=[.46,.55,.66],PIA=[.88,.84,.76];
 // cadru local: a = în lungul axei, h = sus, b = lateral (dreapta, privind în lungul axei)
-class Cadru{constructor(z,x,zz,ang){Object.assign(this,{z,x,zz,ang});this.C=Math.cos(ang);this.s=Math.sin(ang)}
+export class Cadru{constructor(z,x,zz,ang){Object.assign(this,{z,x,zz,ang});this.C=Math.cos(ang);this.s=Math.sin(ang)}
   P(a,h,b){return new V3(this.x+a*this.C+b*this.s,h,this.zz-a*this.s+b*this.C)}
   cut(a,h,b,ha,hh,hb,L,c,o){const p=this.P(a,h,b);this.z.cutie(p.x,p.y,p.z,this.ang,ha,hh,hb,L,c,o)}
   strung(a,b,pr,n,L,c,o={}){const p=this.P(a,0,b);this.z.strung(p.x,p.z,pr,n,L,c,{...o,a0:(o.a0||0)+this.ang})}
@@ -48,13 +49,6 @@ function gara(z,det){const k=new Cadru(z,-332,543.6,.85);// clădire de cărămi
 function casaMarin(z){const k=new Cadru(z,3.8,102.3,-.82);const c=[.80,.80,.80];k.cut(0,.5,0,8.2,.5,8,S.PIATRA,[.6,.58,.55]);k.cut(0,3,0,8,2.3,7.8,S.TENCUIALA,c,{f:[7,1,0,.55],farasus:1});const p=k.P(0,0,0);patruApe(z,{cx:p.x,cz:p.z,hx:8,hz:7.8,ang:k.ang},5.4,4.4,S.TIGLA2,[.6,.5,.48],1);
   k.fatada(arce(5.4,5.1,3,1.35,3.1,{y0:.9}),-8.7,.4,S.TENCUIALA,c);k.strung(-7.6,0,[[3.3,5.2],[3.2,5.6],[1.4,8.2],[.2,10.6],[0,10.9]],20,S.TIGLA2,[.62,.5,.48]);k.strung(-7.6,0,[[.16,10.7],[.2,11.1],[.05,11.7]],8,S.VOPSEA,[.7,.7,.7]);for(let i=0;i<3;i++)k.cut(-9.4-i*.35,.35-i*.12,0,.3,.35-i*.12,2.2,S.PIATRA,PIA)}
 function sfApostoli(z){const k=new Cadru(z,-158.5,-303.8,.47);const c=[1.0,.86,.56];k.cut(0,5.4,0,11,5,5.4,S.TENCUIALA,c,{f:[7,1,0,.3],farasus:1});k.cut(0,10.5,0,11.4,.2,5.8,S.TENCUIALA,ALB);const p=k.P(0,0,0);patruApe(z,{cx:p.x,cz:p.z,hx:11,hz:5.4,ang:k.ang},10.7,2.4,S.TABLA,[1.1,1.15,1.2],.4);for(const [a,b,r,h] of[[9,3.6,1.5,4.4],[9,-3.6,1.5,4.4],[0,0,2.7,5.5],[-8,0,1.4,3]]){const q=k.P(a,0,b);turla(z,q.x,q.z,11,r,h,c,{cap:[.75,.78,.8],ang:k.ang+1.57})}k.fatada(arce(6,8.5,1,2.6,4.2),11,.7,S.TENCUIALA,c)}
-function prefectura(z,det){const T=[.86,.84,.79];const k=new Cadru(z,-120,54.2,-.757);
-  k.cut(0,.5,0,14.6,.5,14,S.PIATRA,[.6,.58,.55]);k.cut(0,10,0,14,9.6,13.6,S.PIATRA,T,{f:[8,5,0,.62]});for(let i=0;i<9;i++)for(const s of[-1,1])k.cut(-13+i*3.25,9.4,s*13.95,.28,9,.4,S.PIATRA,[.95,.93,.88]);for(let i=0;i<9;i++)for(const s of[-1,1])k.cut(s*14.3,9.4,-12.8+i*3.2,.4,9,.28,S.PIATRA,[.95,.93,.88]);
-  k.cut(0,19.2,0,14.9,.5,14.5,S.PIATRA,T);k.cut(0,20.4,0,14.2,.8,13.8,S.PIATRA,T);// turnul în trepte
-  k.cut(-9,16,-9,4.2,16,4.2,S.PIATRA,T,{f:[8,8,0,.6]});k.cut(-9,33.5,-9,3.4,1.5,3.4,S.PIATRA,T);k.cut(-5.5,13,-11,2.4,13,4.4,S.PIATRA,[.8,.78,.73]);k.cut(15.4,4.1,0,2.4,.25,6,S.PIATRA,T,{jos:1});for(const b of[-5,-1.7,1.7,5])k.cut(17.2,2.1,b,.3,2,.3,S.PIATRA,T)}
 export function monument(z){const k=new Cadru(z,-108,8,-.757);{const p=k.P(0,0,0),r=[];for(let i=0;i<8;i++){const a=i/8*6.283+.39;r.push([p.x+13*Math.cos(a),p.z-13*Math.sin(a)])}z.plan([r],.19,S.MOZAIC,[1.08,1.02,.96]);for(let i=0;i<8;i++){const a=r[i],b=r[(i+1)%8];z.perete(a[0],a[1],b[0],b[1],0,.19,S.BETON,[1,1,1],[9,0,0,0])}}k.cut(0,.2,0,3.4,.2,3.4,S.PIATRA,PIA);k.cut(0,.55,0,2.6,.2,2.6,S.PIATRA,PIA);k.cut(0,1.3,0,1.7,.65,1.7,S.PIATRA,PIA);k.strung(0,0,[[1.6,1.9],[1.25,2.6],[1.05,5.1],[1.35,5.4],[1.35,5.75],[0,5.75]],4,S.PIATRA,[.98,.95,.88],{a0:Math.PI/4,fatetat:1});k.cut(-1.12,3.6,0,.07,.5,.6,S.VOPSEA,[.22,.2,.15])}
-export function primarie(z,det){ // intrarea: scară, copertină, steaguri, ceas
-  const k=new Cadru(z,-160,-103.8,Math.atan2(-.75,-.66));for(let i=0;i<5;i++)k.cut(3.3-i*.35,.08+i*.07,0,.4,.08+i*.07,5,S.PIATRA,PIA);k.cut(1.3,.4,0,1.5,.4,5,S.PIATRA,PIA);k.cut(1.9,4.4,0,2.1,.2,4.6,S.PIATRA,[.8,.78,.74],{jos:1});for(const b of[-4,4])k.cut(3.5,2.3,b,.22,2.1,.22,S.PIATRA,PIA);k.cut(.12,2.1,0,.1,1.5,1.6,S.VOPSEA,[.32,.18,.1])}
-export const STRADA_SPEC=1;
-export const SPECIALE={catedrala,gara,casa_marin:casaMarin,sf_apostoli:sfApostoli,prefectura};
-export function repere(oras,scene,mat){const z=new Zidar(),d=new Zidar();for(const k in SPECIALE)SPECIALE[k](z,d);monument(z);primarie(z,d);const m=new THREE.Mesh(z.gata(),mat);m.castShadow=m.receiveShadow=true;scene.add(m);if(d.i.length){const e=new THREE.Mesh(d.gata(),mat);e.castShadow=e.receiveShadow=true;scene.add(e)}oras.speciale=SPECIALE;return m}
+export const SPECIALE={catedrala,gara,casa_marin:casaMarin,sf_apostoli:sfApostoli,prefectura,primaria,finante};
+export function repere(oras,scene,mat){const z=new Zidar(),d=new Zidar();for(const k in SPECIALE)SPECIALE[k](z,d);monument(z);const m=new THREE.Mesh(z.gata(),mat);m.castShadow=m.receiveShadow=true;scene.add(m);if(d.i.length){const e=new THREE.Mesh(d.gata(),mat);e.castShadow=e.receiveShadow=true;scene.add(e)}oras.speciale=SPECIALE;return m}
