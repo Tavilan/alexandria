@@ -10,7 +10,7 @@ export async function incarcaStraturi(size,progress){
   const get=async f=>createImageBitmap(await (await fetch(f)).blob(),{colorSpaceConversion:'none'});
   const im=await Promise.all([...Array(N*2)].map(async(_,i)=>{const b=await get(`tex/${size<=512?'m/':''}${i<N?'d':'n'}${String(i%N).padStart(2,'0')}.webp`);progress?.();return b}));
   im.forEach((b,i)=>{cx.drawImage(b,0,0,size,size);b.close();(i<N?D:M).set(cx.getImageData(0,0,size,size).data,(i%N)*size*size*4)});
-  const mk=(d,srgb)=>{const t=new THREE.DataArrayTexture(d,size,size,N);t.format=THREE.RGBAFormat;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.generateMipmaps=true;t.anisotropy=8;if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.needsUpdate=true;return t};
+  const mk=(d,srgb)=>{const t=new THREE.DataArrayTexture(d,size,size,N);t.format=THREE.RGBAFormat;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.generateMipmaps=true;t.anisotropy=4;if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.needsUpdate=true;return t};
   return{d:mk(D,true),n:mk(M,false)};
 }
 const NOISE=`

@@ -14,5 +14,5 @@ export class Post{constructor(r,scene,cam,q){this.r=r;this.cam=cam;const rt=new 
     if(raze>.01&&s.z>0.){vec2 d=(s.xy-u)/22.;vec2 p=u+d*h(u+fract(t));vec3 a=vec3(0);float w=1.;for(int i=0;i<22;i++){vec3 q=texture2D(tDiffuse,p).rgb;float b=dot(q,vec3(.3,.5,.2));a+=min(q,vec3(6.))*smoothstep(.9,2.6,b)*w;w*=.94;p+=d;}c+=a*.007*raze*(1.-smoothstep(.0,1.3,length(s.xy-u)));}
     c*=exp;c=agx(c);c=mix(c,c*vec3(1.05,1.0,.93)+vec3(.0,.002,.008)*(1.-c),cald);vec2 q=u-.5;c*=1.-dot(q,q)*.42*v;c+=(h(u*913.+t)-.5)*.008;c=mix(c,vec3(1),fl);
     gl_FragColor=vec4(mix(c*12.92,1.055*pow(max(c,0.),vec3(1./2.4))-.055,step(.0031308,c)),1.);}`});this.c.addPass(this.g);if(q.smaa)this.c.addPass(new SMAAPass(4,4));this.v=new THREE.Vector3()}
-  marime(w,h,pr){this.c.setPixelRatio(pr);this.c.setSize(w,h);this.b?.setSize(w*pr*.5,h*pr*.5)}
+  marime(w,h,pr){this.c.setPixelRatio(pr);this.c.setSize(w,h);this.b?.setSize(w*pr*.28,h*pr*.28)}
   deseneaza(o){const u=this.g.uniforms;this.r.toneMapping=THREE.NoToneMapping;u.exp.value=(o?.exp??1)*1.18;u.cald.value=o?.cald??.6;this.v.copy(U.uSoare.value).multiplyScalar(1000).add(this.cam.position).project(this.cam);const f=new THREE.Vector3();this.cam.getWorldDirection(f);const d=f.dot(U.uSoare.value);u.s.value.set(this.v.x*.5+.5,this.v.y*.5+.5,d);u.raze.value=Math.max(0,d)*(U.uNoapte.value>.6?0:1);this.c.render()}}
