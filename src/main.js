@@ -3,8 +3,8 @@ import {Ploaie} from './ploaie.js';import {incarcaStraturi,materialOras,material
 // rețeaua mai scapă câte un fișier: orice descărcare eșuată se reia de câteva ori
 {const f0=window.fetch.bind(window);window.fetch=async(u,o)=>{for(let k=0;;k++){let r,e;try{r=await f0(u,k?{...o,cache:'reload'}:o)}catch(q){e=q}if(r&&(r.ok||r.status===404)||k>4||e?.name==='AbortError'){if(e)throw e;return r}await new Promise(q=>setTimeout(q,350*2**k+Math.random()*200))}}}
 const P=new URLSearchParams(location.search),TEST=P.has('test');const mobil=matchMedia('(pointer:coarse)').matches;
-const CAL={inalt:{tex:1024,vedere:900,copaciAproape:60,copaciMediu:260,copaciDeparte:7000,distAproape:34,distMediu:115,umbra:2048,casc:3,maxFar:240,pr:1.6,ao:'Performance',bloom:1,smaa:1,pietoni:26,trafic:18,iarba:14000,iarbaR:30},
- mediu:{tex:512,vedere:620,copaciAproape:24,copaciMediu:150,copaciDeparte:3600,distAproape:24,distMediu:90,umbra:1536,casc:2,maxFar:130,pr:1.15,ao:'Performance',bloom:1,smaa:1,pietoni:14,trafic:12,iarba:4500,iarbaR:17},
+const CAL={inalt:{tex:1024,vedere:900,copaciAproape:60,copaciMediu:260,copaciDeparte:7000,distAproape:34,distMediu:88,umbra:2048,casc:3,maxFar:240,pr:1.6,ao:'Performance',bloom:1,smaa:1,pietoni:26,trafic:18,iarba:14000,iarbaR:30},
+ mediu:{tex:512,vedere:620,copaciAproape:24,copaciMediu:150,copaciDeparte:3600,distAproape:24,distMediu:72,umbra:1536,casc:2,maxFar:130,pr:1.15,ao:'Performance',bloom:1,smaa:1,pietoni:14,trafic:12,iarba:4500,iarbaR:17},
  mic:{tex:512,vedere:430,copaciAproape:10,copaciMediu:80,copaciDeparte:1300,distAproape:14,distMediu:60,umbra:1024,casc:2,maxFar:80,pr:1,ao:null,bloom:0,smaa:0,pietoni:8,trafic:8,iarba:1500,iarbaR:10}};
 if(mobil)document.body.classList.add('mobil');const nivel=P.get('grafica')||(mobil?'mic':'inalt');const Q=CAL[nivel]||CAL.inalt;document.body.dataset.grafica=nivel;
 const bar=$('#bara i'),txt=$('#stare');let pas=0;const TOT=98;const prog=t=>{pas++;bar.style.width=Math.min(100,pas/TOT*100)+'%';if(t)txt.textContent=t};

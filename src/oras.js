@@ -19,15 +19,19 @@ export class Zidar{ // acumulator de geometrie
     for(let i=0;i<4;i++){if(o.fara?.includes(i))continue;const a=q[i],b=q[(i+1)%4];this.perete(a[0],a[2],b[0],b[2],cy-hy,cy+hy,o.L?.[i]??L,c,o.fete?(o.fete[i]||[0,0,0,0]):F)}
     const p=(i,y)=>new V3(q[i][0],y,q[i][2]);if(!o.farasus)this.quad(p(0,cy+hy),p(1,cy+hy),p(2,cy+hy),p(3,cy+hy),o.sus??L,o.csus||c);if(o.jos)this.quad(p(3,cy-hy),p(2,cy-hy),p(1,cy-hy),p(0,cy-hy),L,c)}
   // corp de rotație (turle, coloane, cupole): profil [[rază,y],...]
-  strung(cx,cz,prof,seg,L,c,o={}){const A0=o.a0||0;for(let j=0;j<prof.length-1;j++){const [r0,y0,LL,cc]=prof[j],[r1,y1]=prof[j+1];const l=LL??L,co=cc||c;
+  strung(cx,cz,prof,seg,L,c,o={}){const A0=o.a0||0,i0=this.i.length/3|0;for(let j=0;j<prof.length-1;j++){const [r0,y0,LL,cc]=prof[j],[r1,y1]=prof[j+1];const l=LL??L,co=cc||c;
       const ny=(r0-r1),nl=Math.hypot(ny,y1-y0)||1;let row=[];for(let i=0;i<seg;i++){const a=A0+i/seg*6.28318,b=A0+(i+1)/seg*6.28318;
         if(o.fatetat){const f=o.f&&j===(o.fj??0)?o.f:[0,0,0,0];if(Math.abs(r0-r1)<.02){this.perete(cx+Math.cos(a)*r0,cz-Math.sin(a)*r0,cx+Math.cos(b)*r0,cz-Math.sin(b)*r0,y0,y1,l,co,f);continue}}
         const w=[[a,r0,y0],[b,r0,y0],[b,r1,y1],[a,r1,y1]].map(([t,r,y])=>{const fa=o.fatetat?(a+b)/2:t;return this.v(cx+Math.cos(t)*r,y,cz-Math.sin(t)*r,Math.cos(fa)*(y1-y0)/nl,ny/nl,-Math.sin(fa)*(y1-y0)/nl,t*Math.max(r0,r1,.3),y,l,co,[0,0,0,0])});
-        this.i.push(w[0],w[1],w[2],w[0],w[2],w[3])}}}
+        this.i.push(w[0],w[1],w[2],w[0],w[2],w[3])}}
+    if(prof.some(q=>q[0]>.35)){this.tine??=[];for(let q=i0;q<this.i.length/3;q++)this.tine[q]=1}}
   // poligon orizontal (inele [[x,z],...])
   plan(rings,y,L,c,f=[0,0,0,0]){const sh=rings.map(r=>r.map(p=>new THREE.Vector2(p[0],-p[1])));let t;try{t=THREE.ShapeUtils.triangulateShape(sh[0],sh.slice(1))}catch{return}const b=this.k;for(const r of rings)for(const p of r)this.v(p[0],y,p[1],0,1,0,p[0],p[1],L,c,f);
     const all=sh.flat();for(const q of t){const [A,B,C]=q.map(i=>all[i]);const s=(B.x-A.x)*(C.y-A.y)-(B.y-A.y)*(C.x-A.x);s>0?this.i.push(b+q[0],b+q[1],b+q[2]):this.i.push(b+q[0],b+q[2],b+q[1])}}
   gata(){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(this.p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(this.n,3));g.setAttribute('aUv',new THREE.Float32BufferAttribute(this.u,2));g.setAttribute('aL',new THREE.Float32BufferAttribute(this.l,1));g.setAttribute('aC',new THREE.Float32BufferAttribute(this.c,3));g.setAttribute('aF',new THREE.Float32BufferAttribute(this.f,4));g.setIndex(this.i);g.computeBoundingSphere();return g}
+  // fețele mărunte (sub 0,9 m sau mai înguste de 6 cm) trec la coada listei: departe nu se mai desenează; întoarce câți indici rămân
+  cerne(){const P=this.p,I=this.i,A=[],B=[];for(let q=0;q<I.length;q+=3){const a=I[q]*3,b=I[q+1]*3,c=I[q+2]*3,ux=P[b]-P[a],uy=P[b+1]-P[a+1],uz=P[b+2]-P[a+2],vx=P[c]-P[a],vy=P[c+1]-P[a+1],vz=P[c+2]-P[a+2];const l=Math.sqrt(Math.max(ux*ux+uy*uy+uz*uz,vx*vx+vy*vy+vz*vz,(ux-vx)**2+(uy-vy)**2+(uz-vz)**2));const s=Math.hypot(uy*vz-uz*vy,uz*vx-ux*vz,ux*vy-uy*vx);(!this.tine?.[q/3|0]&&(l<.9||s<l*.06)?B:A).push(I[q],I[q+1],I[q+2])}
+    this.i=A;const n=A.length;for(const x of B)A.push(x);return n}
 }
 export function desf(a){let x=0,y=0;const o=[];for(let i=0;i<a.length;i+=2){x+=a[i];y+=a[i+1];o.push([x/10,-y/10])}return o} // delta dm → [x,z] m
 export function hex(h){const c=new THREE.Color(h);return[c.r,c.g,c.b]}
@@ -124,11 +128,12 @@ export class Oras{
       else{const L=t===1?S.TABLA:t===0?S.BETON:t===3?S.VOPSEA:S.TENCUIALA,cc=t===1?c.map(v=>v*1.5):t===0?[1,.98,.94]:t===3?c.map(v=>v*1.3):CUL.casa[r()*10|0];z.cutie(cx,.9,cz,ang,w/2,.9,t===4?.12:.05,L,cc,{sus:S.BETON,csus:[.9,.88,.84]});for(let s=0;s<w;s+=3.2)st(s,1.95)}
       if(g&&t!==7){const s=w*.45,c2=CUL.gard[r()*6|0].map(v=>v*1.4);z.cutie(a[0]+ux*s,1.02,a[1]+uz*s,ang,1.6,1.02,.09,S.TABLA,c2)}}
     const m=[];const mk=(g,mat,cast)=>{if(!g.i.length)return;const e=new THREE.Mesh(g.gata(),mat);e.castShadow=cast;e.receiveShadow=true;e.matrixAutoUpdate=false;this.scene.add(e);m.push(e);return e};
-    mk(z,this.mat,true);const d=mk(det,this.mat,true),bb=mk(bar,this.matB,true);
+    const nm=z.cerne(),zz=mk(z,this.mat,true);if(zz)zz.userData.mare=nm;const d=mk(det,this.mat,true),bb=mk(bar,this.matB,true);
     const W=new Zidar();if(T?.water)for(const p of T.water)W.plan(p.map(desf),-.25,0,[1,1,1]);if(W.i.length){const e=new THREE.Mesh(W.gata(),this.ap);e.receiveShadow=true;this.scene.add(e);m.push(e)}
     for(const x of [d,bb])if(x)x.userData.aproape=true;
     this.laDala?.(k,o,firme,m);return{m,firme,cx:(i+.5)*CS,cz:-(j+.5)*CS}}
   actualizeaza(x,z,R,buget=5){const t0=performance.now();if(!this.ux||Math.hypot(x-this.ux,z-this.uz)>25||!this.coada){this.ux=x;this.uz=z;const c=[];for(let i=Math.floor((x-R)/CS);i<=Math.floor((x+R)/CS);i++)for(let j=Math.floor((-z-R)/CS);j<=Math.floor((-z+R)/CS);j++){const k=i+','+j;if(!this.D.t[k])continue;const d=Math.hypot((i+.5)*CS-x,-(j+.5)*CS-z);if(d<R+70&&!this.dale.has(k))c.push([d,k])}c.sort((a,b)=>a[0]-b[0]);this.coada=c;
-      for(const [k,d] of this.dale){const e=Math.hypot(d.cx-x,d.cz-z);if(e>R+450){for(const m of d.m){this.scene.remove(m);m.geometry.dispose()}this.dale.delete(k);this.stergeDala?.(k)}else for(const m of d.m)if(m.userData.aproape)m.visible=e<330}}
-    while(this.coada.length&&performance.now()-t0<buget){const k=this.coada.shift()[1];this.dale.set(k,this.dala(k))}return this.coada.length}
+      for(const [k,d] of this.dale){if(Math.hypot(d.cx-x,d.cz-z)>R+450){for(const m of d.m){this.scene.remove(m);m.geometry.dispose()}this.dale.delete(k);this.stergeDala?.(k)}else this.treapta(d,x,z)}}
+    while(this.coada.length&&performance.now()-t0<buget){const k=this.coada.shift()[1];const d=this.dala(k);this.dale.set(k,d);this.treapta(d,x,z)}return this.coada.length}
+  treapta(d,x,z){const e=Math.hypot(d.cx-x,d.cz-z)<330;for(const m of d.m)if(m.userData.aproape)m.visible=e;else if(m.userData.mare)m.geometry.setDrawRange(0,e?Infinity:m.userData.mare)}
 }
