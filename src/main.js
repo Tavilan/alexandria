@@ -22,7 +22,7 @@ async function start(){
   const mat=materialOras(tex,csm),matB=materialOras(tex,csm,true),ap=materialSimplu(new THREE.MeshStandardMaterial({color:0x4b5140,roughness:.08}),csm);
   const oras=new Oras(D,scene,mat,matB,ap),cer=new Cer(r,scene,csm),nat=new Natura(scene,loader,csm,r,Q),str=new Strada(scene,oras,csm,loader,mat,locuri,Q.tex<1024),oameni=new Oameni(scene,loader,csm,oras,str),iarba=new Iarba(scene,oras,csm,Q),marc=new Marcaje(scene,oras,str,csm);
   repere(oras,scene,mat);prog('Plantez teii și văruiesc trunchiurile');await Promise.all([nat.incarca(),str.incarca(),oameni.incarca(()=>prog('Chem lumea pe centru')),cer.pregateste('zi')]);
-  oras.laDala=(k,o,f,m)=>{nat.adauga(k,o.tr);str.dala(k,o,f,m);marc.dala(k,o,m)};oras.stergeDala=k=>{nat.scoate(k);str.scoate(k)};
+  str.frunze(nat);oras.laDala=(k,o,f,m)=>{nat.adauga(k,o.tr);str.dala(k,o,f,m);marc.dala(k,o,m)};oras.stergeDala=k=>{nat.scoate(k);str.scoate(k)};
   const J={r,scene,cam,csm,oras,cer,nat,str,oameni,loader,U,THREE,Q,sunet:new Sunet(),ui:new UI(),mat};window.J=J;
   // înălțimea solului: trotuarele sunt cu 13 cm mai sus
   const inel=(r,x,y)=>{let c=false,a=0,b=0,px,py,fx,fy;for(let i=0;i<=r.length;i+=2){if(i<r.length){a+=r[i];b+=r[i+1]}else{a=fx;b=fy}if(i){if((b>y)!==(py>y)&&x<(px-a)*(y-b)/(py-b)+a)c=!c}else{fx=a;fy=b}px=a;py=b}return c};
@@ -57,9 +57,9 @@ async function start(){
   let ul=performance.now(),rau=0,bine=0,stab=0;const F=[];J.liniste=performance.now()+4000;const bucla=t=>{requestAnimationFrame(bucla);const dt=Math.min(.05,(t-ul)/1000);const real=t-ul;ul=t;if(J.stop)return;if(!J.pornit){const w=t*.00006;j.cadru[0].set(ti[0][0]+Math.sin(w*3)*.35,ti[0][1],ti[0][2]+Math.cos(w*3)*.3)}cadru(dt);
     // rezoluție dinamică: judecă după cadrul median, ca o sacadare de la încărcare să nu taie din calitate
     if(document.visibilityState!=='visible'||real>250){F.length=0;J.liniste=Math.max(J.liniste,t+1500);return}if(t<J.liniste)return;F.push(real);if(F.length<45)return;
-    const greu=F.filter(v=>v>20.5).length/F.length,m=F.sort((a,b)=>a-b)[27];F.length=0;const mx=Math.min(devicePixelRatio||1,Q.pr),mn=mobil?.7:.85;
-    if(m>18.6||greu>.1){bine=0;if(++rau>=(m>25?2:3)){rau=0;if(pr>mn+.01){pr=Math.max(mn,pr*Math.max(.8,Math.min(.93,Math.sqrt(16/m))));mar();J.sus=Math.min(40,(J.sus||6)*2)}else if(m>24&&!J.slab&&++stab>1)peLoc(.6)}}
-    else{rau=0;stab=0;if(greu>.03)bine=0;else if(++bine>(J.sus||6)){bine=0;if(J.slab){if(!mobil)peLoc(1);J.sus=40}else if(pr<mx-.01){pr=Math.min(mx,pr*1.08);mar()}}}};if(!TEST)requestAnimationFrame(bucla);
+    const greu=F.filter(v=>v>20.5).length/F.length,m=F.sort((a,b)=>a-b)[27];F.length=0;const mx=Math.min(devicePixelRatio||1,Q.pr),mn=mobil?.7:1;
+    if(m>18.6||greu>.1){bine=0;if(++rau>=(m>25?2:3)){rau=0;if(pr>mn+.01){pr=Math.max(mn,pr*Math.max(.8,Math.min(.93,Math.sqrt(16/m))));mar();J.sus=Math.min(20,(J.sus||6)*2)}else if(m>24&&!J.slab&&++stab>1)peLoc(.6)}}
+    else{rau=0;stab=0;if(greu>.03)bine=0;else if(++bine>(J.sus||6)){bine=0;if(J.slab){if(!mobil)peLoc(1);J.sus=20}else if(pr<mx-.01){pr=Math.min(mx,pr*1.08);mar()}}}};if(!TEST)requestAnimationFrame(bucla);
   bar.style.width='100%';document.body.classList.add('gata');txt.textContent='';const go=$('#start');go.disabled=false;
   go.onclick=async()=>{if(J.pornit)return;J.pornit=true;J.liniste=performance.now()+4000;J.sunet.start();J.ui.voce=true;try{speechSynthesis.getVoices()}catch{}document.body.classList.add('joaca');j.cadru=null;j.taie=1;joc.t0=performance.now();await joc.porneste();if(mobil)document.documentElement.requestFullscreen?.().catch(()=>{})};
   $('#ore').onchange=async e=>{await cer.pune(e.target.value);str.sch=1};for(const n of['dimineata','apus','noapte'])cer.pregateste(n);

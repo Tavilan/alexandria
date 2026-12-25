@@ -54,12 +54,17 @@ for c,n,l,_ in car:
             for sg in(1,-1):
                 q=LineString([a,(a.x-dy/m*30*sg,a.y+dx/m*30*sg)]);h=[a.distance(q.intersection(BR[i])) for i in brt.query(q,predicate='intersects')];front.setdefault((n,c),[]).append(min(h) if h else 30)
         k+=5
+def spreHan(s):return s[1]=='Strada Dunării' and s[2].interpolate(.5,True).x<-1640 # spre Nanov: o bandă pe sens, fără trotuar
+def margine(s): # cartierele de case de la periferie: fără trotuar, pământ până la asfalt
+    m=s[2].interpolate(.5,True);return spreHan(s) or s[0] in('residential','unclassified','living_street') and math.hypot(m.x,m.y-100)>1330
 def latime(s):
+    if spreHan(s):return 7.6
     if s[1]=='Strada Dunării' and s[0]=='primary' and dubla(s):return 8
     if s[1] in LAT and s[0]!='pedestrian':return LAT[s[1]]
     return W.get(s[0],4)+(1 if s[0]=='residential' and s[1] else 0)
 def limita(s): # jumătatea fâșiei publice, până la gard
     w=latime(s)/2
+    if spreHan(s):return 9.5
     if s[1]=='Strada Dunării':return 12.6 if w>5 else w+5.5
     v=sorted(front.get((s[1],s[0]),[8]));f=v[len(v)//10] if s[1] else 6.8
     return max(w+2.2,min(9.6 if s[0]!='primary' else 13,f-.3))
@@ -71,8 +76,8 @@ str_=[s for s in car if s[0] not in('service','unknown','trunk')]
 PLIN={'Strada Dunării','Strada Constantin Brâncoveanu','Strada Alexandru Colfescu'} # trotuar pavat până la bordură
 def inel(l,a,b):return l.buffer(b,cap_style='flat',quad_segs=3).difference(l.buffer(a,cap_style='flat',quad_segs=3))
 def plin(s):return s[1] in PLIN or limita(s)-latime(s)/2<3.2
-walk=unary_union([s[2].buffer(limita(s),cap_style='round',quad_segs=3) if plin(s) else inel(s[2],limita(s)-1.9,limita(s)-.2) for s in str_])
-verge=unary_union([s[2].buffer(limita(s)-1,cap_style='flat',quad_segs=3) for s in str_ if not plin(s)])
+walk=unary_union([s[2].buffer(limita(s),cap_style='round',quad_segs=3) if plin(s) else inel(s[2],limita(s)-1.9,limita(s)-.2) for s in str_ if not margine(s)])
+verge=unary_union([s[2].buffer(limita(s)-1,cap_style='flat',quad_segs=3) for s in str_ if not plin(s) and not margine(s)])
 bici=unary_union([inel(s[2],8.05,9.75) for s in str_ if s[1]=='Strada Dunării' and latime(s)>12])
 # ---------- clădiri
 B=[]
@@ -103,6 +108,7 @@ for x,g,c in B:
             if g.is_empty:break
     if g.is_empty or g.area<max(9,.35*A):continue
     keep.append([x,Polygon(g.exterior),g.centroid])
+SCO=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'corecturi.json')))['scoase'];keep=[b for b in keep if not any(b[2].distance(Point(q[0],-q[1]))<5 for q in SCO)]
 print('clădiri scoase de pe drum',len(B)-len(keep));B=keep
 centru=[s[2] for s in seg if s[1] in('Strada Libertății','Strada Dunării')];cU=unary_union(centru)
 name=lambda x:(x['names'] or {}).get('primary') or ''
@@ -118,7 +124,18 @@ for f in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 for i,f in fat.items():
     if 'sp' in f:sp[i]=f['sp']
 # case, școli și corpuri joase pe care harta le lasă fără tip (tools/corecturi.json)
-COR=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'corecturi.json')));cort=STRtree([Point(q[0],-q[1]) for q in COR['corecturi']]);etajt=STRtree([Point(q[0],-q[1]) for q in COR['case_cu_etaj']]);_c=0
+axS=[s[2] for s in seg if s[0] not in('service','unknown','track','footway','path','cycleway','steps')];axSt=STRtree(axS);bT=STRtree([b[1] for b in B])
+def fatade_strada(i,g): # care laturi ale unui bloc cu magazine dau spre stradă; celelalte au scări și apartamente la parter
+    r=list(shapely.geometry.polygon.orient(g).exterior.coords);o=''
+    for a,b in zip(r,r[1:]):
+        w=math.dist(a,b);v='0'
+        if w>.05:
+            nx,ny=(b[1]-a[1])/w,-(b[0]-a[0])/w;m=((a[0]+b[0])/2,(a[1]+b[1])/2);L=LineString([(m[0]+nx*.4,m[1]+ny*.4),(m[0]+nx*32,m[1]+ny*32)]);h=[L.project(Point(q)) for j in axSt.query(L,predicate='intersects') for q in [L.intersection(axS[j]).centroid.coords[0]]]
+            if h and not any(j!=i and L.intersects(B[j][1]) and L.project(L.intersection(B[j][1]).centroid)<min(h) for j in bT.query(L)):v='1'
+        o+=v
+    return o if '1' in o else '1'*len(o)
+PAR=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'partere_locuite.json'))) # parter cu apartamente
+COR=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'corecturi.json')));COR['corecturi']+=COR.get('adaugate',[]);cort=STRtree([Point(q[0],-q[1]) for q in COR['corecturi']]);etajt=STRtree([Point(q[0],-q[1]) for q in COR['case_cu_etaj']]);_c=0
 for i,(x,g,c) in enumerate(B):
     A=g.area;mr=g.minimum_rotated_rectangle;mc=list(mr.exterior.coords)
     a,b=sorted((math.dist(mc[0],mc[1]),math.dist(mc[1],mc[2])));cl=x['class'];nm=name(x);osm=x['sources'][0]['dataset']=='OpenStreetMap'
@@ -137,7 +154,7 @@ for i,(x,g,c) in enumerate(B):
     if i not in sp and 'c' not in fat.get(i,{}):
         for j in cort.query(c.buffer(6)):
             q=COR['corecturi'][j]
-            if c.distance(Point(q[0],-q[1]))<5:cor=q;_c+=1;t=0 if q[2]=='casa' else 3
+            if c.distance(Point(q[0],-q[1]))<5:cor=q;_c+=1;t={'casa':0,'hala':2,'bloc':1,'biserica':4}.get(q[2],3)
     if t==1:
         if not fl: fl=4
         H=(fl+1)*2.85+.9
@@ -148,13 +165,15 @@ for i,(x,g,c) in enumerate(B):
     elif t==6:fl=1;H=28
     elif t==7:fl=1;H=2.2+h*.7
     else:
-        fl={'primaria':4,'prefectura':5,'casa_cultura':3,'piata':1,'tineri':2,'lipscani':2,'muzeu':2,'gara':2,'mall':3,'inst':3,'tribuna':4,'spital':7,'hotel':8}.get(sp[i],1);H=fl*3.6+1.2
+        fl={'primaria':4,'prefectura':5,'casa_cultura':3,'piata':1,'tineri':2,'lipscani':2,'muzeu':2,'gara':2,'mall':3,'inst':3,'tribuna':4,'spital':7,'banca_colt':3,'polivalenta':3,'sticla':3,'siloz':11,'telecom':4,'telecom_jos':2,'strand':2,'hotel':8}.get(sp[i],1);H=fl*3.6+1.2
     if t==7 and AXP.distance(c)<17:t=5;sp[i]='kiosc';fl=1;H=4
     shop=1 if t==1 and d<62 and (c.distance(Point(230,-90))<760 or shopt.query_nearest(c,max_distance=45).size) else 0
+    if shop and i not in fat and any(math.hypot(c.x-q[0],c.y+q[1])<8 for q in PAR):shop=0
     f=fat.get(i,{});st=f.get('st',0);col=f.get('c',0)
     if t==1 and not col and AXP.distance(c)<75:f={**f,'fl':f.get('fl',fl)};col='#c3b8a2' # pe pietonală: beton bej, fără brâie
     if t==1 and 'fl' in f:fl=f['fl'];shop=f.get('s',shop);H=(fl+1+(shop==2))*2.85+.9
     out.append([t,ri(H),fl,shop,sp.get(i,0) or 0,ring(shapely.geometry.polygon.orient(g).exterior.coords)]+([st,col] if f and t==1 else []))
+    if t==1 and shop:out[-1]=(out[-1]+[0,0])[:8]+[fatade_strada(i,g)]
     if i in sp:SPB[sp[i]]=[round(c.x,1),round(c.y,1)]
 print('corectate',_c,'din',len(COR['corecturi']));print('clădiri',len(out),{t:sum(o[0]==t for o in out) for t in range(8)},SPB)
 bU=[b[1] for b in B];bt=STRtree(bU)
@@ -228,10 +247,13 @@ for c,n,l,_ in car:
             while k<q.length-3:
                 e=min(q.length,k+random.uniform(11,17));u=substring(q,k,e);m=u.interpolate(.5,True)
                 if len(ht.query(m.buffer(24),predicate='intersects')) and not len(bt.query(u.buffer(.15),predicate='intersects')):
-                    a,b=u.coords[0],u.coords[-1];poarta=random.random()<.8;F.append([ri(a[0]),ri(a[1]),ri(b[0]),ri(b[1]),random.randrange(6),1 if poarta else 0])
+                    a,b=u.coords[0],u.coords[-1];poarta=random.random()<.8;F.append([ri(a[0]),ri(a[1]),ri(b[0]),ri(b[1]),0 if margine(sg) and random.random()<.55 else random.randrange(6),1 if poarta else 0])
                     if poarta:
                         t=.45;px,py=a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t;ax=l.interpolate(l.project(Point(px,py)));drv.append(LineString([(px,py),(ax.x,ax.y)]).buffer(1.55,cap_style='flat'))
                 k=e
+pub=[b for b,o in zip(bU,out) if o[0] in(3,4) or o[4] in('catedrala','sf_apostoli','primaria','prefectura','casa_cultura')];put=STRtree(pub)
+for f in F: # la biserici, școli și instituții gardul e transparent: soclu alb și bare negre
+    if len(put.query(Point((f[0]+f[2])/20,(f[1]+f[3])/20).buffer(26),predicate='intersects')):f[4]=6
 print('garduri',len(F))
 railA=U([r.buffer(2.3,cap_style='flat') for r in rail])
 # ---------- grădinile din spatele caselor: straturi de legume, boltă de viță, pomi
@@ -275,7 +297,13 @@ for n,g in L:
             if q:tiles.setdefault(f"{i},{j}",{})[n]=q
 print('dale',len(tiles))
 # ---------- copaci: 0 tei/arțar 1 salcie 2 brad 3 plop 4 pom 5 nuc
-T=[];STAD=U([P(x['geometry']) for x in LU if x['class']=='stadium']);tree_no=unary_union([STAD,road.buffer(.7),railA.buffer(2),wat]+[LineString([(p[0][i]/10,p[0][i+1]/10) for i in range(0,len(p[0]),2)]).buffer(p[1]/10+4,cap_style='flat') for p in POD]);shapely.prepare(tree_no)
+_n={}
+for c_,n_,l_,cs_ in car:
+    if c_ in('service','unknown'):continue
+    for a_ in cs_:
+        q=l_.interpolate(a_,True);k_=(round(q.x),round(q.y));_n[k_]=_n.get(k_,0)+(1 if a_ in(0,1) else 2)
+COLT=unary_union([Point(k_).buffer(12) for k_,v in _n.items() if v>=3]) # la colțuri se vede intersecția
+T=[];STAD=U([P(x['geometry']) for x in LU if x['class']=='stadium']);tree_no=unary_union([STAD,COLT,road.buffer(.7),railA.buffer(2),wat]+[LineString([(p[0][i]/10,p[0][i+1]/10) for i in range(0,len(p[0]),2)]).buffer(p[1]/10+4,cap_style='flat') for p in POD]);shapely.prepare(tree_no)
 def tr(x,y,k,s,r=1.6):
     p=Point(x,y)
     if any(math.hypot(x-a,-y-b)<6.5 for a,b in((214.5,84.5),(-72,-181),(655,646),(-1186,-985),(262,112))):return
@@ -291,7 +319,7 @@ for c,n,l,_ in car:
         for s in(1,-1):
             if batran: # arbori bătrâni, chiar la bordură
                 if random.random()<.8:tr(p.x-dy/m*(w+1.15)*s,p.y+dx/m*(w+1.15)*s,random.choice([0,0,0,0,5]),random.uniform(.95,1.3),1.2)
-            elif random.random()<(.75 if c in('primary','secondary') else .5):tr(p.x-dy/m*o*s,p.y+dx/m*o*s,random.choices([0,1,3,5,4],[6,.5 if n not in wd else 1.3,1,2,2])[0],random.uniform(.6,1.15),1.2)
+            elif random.random()<(.75 if c in('primary','secondary') else .6):tr(p.x-dy/m*o*s,p.y+dx/m*o*s,random.choices([0,1,3,5,4],[6,.5 if n not in wd else 1.3,.6,3.4,1.4])[0],random.uniform(.8,1.3) if n not in wd else random.uniform(.6,1.15),1.2)
         k+=random.uniform(8,12) if batran else random.uniform(8,15)
 def fill(gs,den,kinds,rmin):
     for g in gs:

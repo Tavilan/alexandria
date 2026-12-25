@@ -67,7 +67,14 @@ void oras(inout vec3 alb){
   vec3 T=normalize(cross(dpy,N)*dux.x+cross(N,dpx)*duy.x+1e-6),B=normalize(cross(dpy,N)*dux.y+cross(N,dpx)*duy.y+1e-6);
   if(dot(N,vec3(0,1,0))<.01&&abs(N.y)<.3){T=normalize(cross(vec3(0,1,0),N));B=cross(N,T);}
   float dist=length(cameraPosition-vW);
-  vec4 t=texture(tD,vec3(uv,vL));vec3 nr=texture(tN,vec3(uv,vL)).xyz;
+  // relief: raza coboară în rosturile pavajului, cărămizii, țiglei și pietrișului
+  vec2 gx=dFdx(uv),gy=dFdy(uv);float adR=L==1?.030:L==2?.014:L==7?.022:L==11?.055:L==12?.026:L==8||L==17?.075:L==0||L==15?.010:0.;float cav=1.;
+  if(adR>0.&&dist<16.){float kf=smoothstep(16.,9.,dist);vec3 vt=vec3(dot(V,T),dot(V,B),max(.28,dot(V,N)));vec2 pas=-vt.xy/vt.z*adR*kf/sc/9.;float lum0=max(.02,dot(textureLod(tD,vec3(uv,vL),9.).rgb,vec3(.33)));
+    #define ADH(q) (1.-clamp(dot(textureGrad(tD,vec3(q,vL),gx,gy).rgb,vec3(.33))/lum0*.62,0.,1.))
+    vec2 q=uv;float h=ADH(q),pr=h,ad0=0.;for(int i=0;i<9;i++){if(ad0>=h)break;pr=h-ad0;q+=pas;ad0+=1./9.;h=ADH(q);}float dp=ad0-h;q-=pas*clamp(dp/(dp+max(pr,1e-3)),0.,1.);uv=q;cav=mix(1.,1.12-.62*ADH(q),kf);}
+  vec4 t=textureGrad(tD,vec3(uv,vL),gx,gy);vec3 nr=textureGrad(tN,vec3(uv,vL),gx,gy).xyz;t.rgb*=cav;
+  // granulație fină când ești aproape: aceeași textură, la altă scară, doar ca variație
+  if(dist<11.&&L!=13&&L!=14&&L!=16&&L!=18){float kd=smoothstep(11.,3.5,dist);vec2 ud=(abs(N.y)<.3?uv*vec2(5.3,4.7):mat2(.86,.5,-.5,.86)*uv*5.7)+.37;vec3 md=max(textureLod(tD,vec3(uv,vL),9.).rgb,.02);float vd=dot(texture(tD,vec3(ud,vL)).rgb,vec3(.33))/dot(md,vec3(.33));t.rgb*=mix(1.,clamp(vd,.55,1.5),.55*kd);nr.xy=mix(nr.xy,nr.xy+(texture(tN,vec3(ud,vL)).xy-.5)*.75,kd);}
   bool sol=N.y>.8&&L!=8&&L!=9&&L!=10&&L!=17;
   if(sol&&L!=16&&dist>9.){ // a doua scară rupe repetiția vizibilă de la distanță
     float k=smoothstep(9.,45.,dist)*.55;mat2 r=mat2(.8,.6,-.6,.8);t.rgb=mix(t.rgb,texture(tD,vec3(r*uv*.37,vL)).rgb,k);}

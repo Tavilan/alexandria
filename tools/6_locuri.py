@@ -44,15 +44,15 @@ for e in C['e']:
     p=[C['n'][e[0]]]+[e[4][i:i+2] for i in range(0,len(e[4]),2)]+[C['n'][e[1]]];road.append(LineString([(q[0]/10,-q[1]/10) for q in p]))
 rt=STRtree(road);polys=[Polygon(ring(b[5])) for b in C['b']];bt=STRtree(polys)
 for i,b in enumerate(C['b']):
-    if b[0] not in(0,1,2,3) and b[4] not in('mall','rosu','hotel_jos','lipscani','tineri','piata') and not str(b[4]).startswith('hala'):continue
+    if b[0] not in(0,1,2,3) and b[4] not in('mall','banca_colt','rosu','hotel_jos','lipscani','tineri','piata') and not str(b[4]).startswith('hala'):continue
     r=ring(b[5])
-    for a,q in zip(r,r[1:]+r[:1]):
+    for k,(a,q) in enumerate(zip(r,r[1:]+r[:1])):
         w=math.dist(a,q)
         if w<3.2:continue
         ux,uz=(q[0]-a[0])/w,(q[1]-a[1])/w;nx,nz=-uz,ux;m=Point((a[0]+q[0])/2+nx*1.2,(a[1]+q[1])/2+nz*1.2)
         if any(polys[j].contains(m) for j in bt.query(m)):continue
         s=rt.query_nearest(m)[0];d=road[s].distance(m)
-        W.append(dict(a=a,q=q,w=w,u=(ux,uz),nn=(nx,nz),b=i,d=d,l=LineString([a,q]),used=[]))
+        W.append(dict(k=k,spate=len(b)>8 and b[8][k]=='0',a=a,q=q,w=w,u=(ux,uz),nn=(nx,nz),b=i,d=d,l=LineString([a,q]),used=[]))
 wt=STRtree([w['l'] for w in W])
 def acoperit(w,s,lat): # altă clădire la mai puțin de 5 m în fața firmei
     n=0
@@ -70,7 +70,7 @@ for o in L:
     vaz.add(k);p=Point(o['x'],o['z']);mare=any(C['b'][W[j]['b']][0]==2 or str(C['b'][W[j]['b']][4]).startswith('hala') for j in wt.query(p.buffer(1)))
     best=None
     for j in wt.query(p.buffer(45)):
-        w=W[j];d=w['l'].distance(p);cost=d+max(0,w['d']-9)*.7+(6 if w['w']<5 else 0)+(0 if C['b'][w['b']][3] else 5)
+        w=W[j];d=w['l'].distance(p);cost=d+max(0,w['d']-9)*.7+(6 if w['w']<5 else 0)+(0 if C['b'][w['b']][3] else 5)+(12 if w['spate'] else 0)
         lat=min(w['w']-.6,max(2.6,min(7,1.6+len(n)*.3)));s0=w['l'].project(p);ok=None
         for ds in [0]+[v*t for t in range(1,40) for v in(1,-1)]:
             s=min(w['w']-lat/2-.3,max(lat/2+.3,s0+ds))
@@ -85,7 +85,7 @@ for o in L:
     if not bg:
         q=PAL[o['c']];bg=q[sum(map(ord,n))%len(q)];fg='#f7f3e8'
     fg=fg or '#ffffff'
-    O.append([n,o['c'],round(cx+w['nn'][0]*3,1),round(cz+w['nn'][1]*3,1),round(cx,2),round(cz,2),round(w['u'][0],4),round(w['u'][1],4),round(lat,1),bg,fg,1 if b[3] or b[4] in('mall','rosu') else 0,b[1]/10,1 if b[0]==2 and b[1]>65 or str(b[4]).startswith('hala') else 0])
+    O.append([n,o['c'],round(cx+w['nn'][0]*3,1),round(cz+w['nn'][1]*3,1),round(cx,2),round(cz,2),round(w['u'][0],4),round(w['u'][1],4),round(lat,1),bg,fg,1 if b[3] and not w['spate'] or b[4] in('mall','rosu','banca_colt') else 0,b[1]/10,2 if b[4] in('mall','banca_colt') else 1 if b[0]==2 and b[1]>65 or str(b[4]).startswith('hala') else 0])
 # panoul albastru de deasupra ușii gării
 O.append(['ALEXANDRIA','semn',-346,531,-337.55,538.78,-.66,.7513,3.6,'#1c3f8f','#ffffff',1,8.6,0])
 for i,(n,bg,fg) in enumerate((('JYSK','#143c8a','#ffffff'),('ALTEX','#e2001a','#ffe100'),('PENNY','#cd1719','#ffd500'),('LIDL','#0050aa','#ffe500'))): # totemul de la Kaufland, pe ambele fețe

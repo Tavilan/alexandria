@@ -1,4 +1,13 @@
 {"_nota":"Descrieri de clădiri, văzute și notate de mână: poziție [x,z] în metri locali, fl = etaje peste parter, st = stil (1 centuri de cărămidă, 2 dungi roșcate la fiecare etaj, 3 parapete portocalii, 4 reabilitat cu chenare albe), c = culoarea peretelui, s = parter comercial (2 = pe două niveluri)","b":[
+{"p": [390, 387], "sp": "telecom"},
+{"p": [365, 371], "sp": "telecom_jos"},
+{"p": [486, 1354], "sp": "siloz"},
+{"p": [365, 1243], "sp": "siloz"},
+{"p": [286, 1195], "sp": "siloz"},
+{"p": [728, -683], "sp": "strand"},
+{"p": [-4, 132], "sp": "banca_colt"},
+{"p": [478, -486], "sp": "polivalenta"},
+{"p": [-1680, -467], "sp": "sticla"},
 {"p": [520, -573], "sp": "tribuna"},
 {"p": [-1220, -1112], "sp": "spital"},
 {"p": [-1273, -1006], "fl": 4, "st": 9, "c": "#d9d6cd", "s": 0, "bloc": 1},
