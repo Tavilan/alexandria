@@ -41,7 +41,7 @@ um=Image.new('L',(W,H),0);du=ImageDraw.Draw(um);C=[]
 for b in D['b']:
     P=inel(b[5]);h=max(2.6,b[1]/10 if b[0]!=7 else 2.4);k=min(h,40)*S*.62;C.append((b,P,h))
     for i in range(6):du.polygon([(x-k*i/5*.72,y-k*i/5) for x,y in P],fill=120)
-for x,y,t,s in D['tr']:
+for x,y,t,s,*_ in D['tr']:
     r=(2.6 if t in(0,5,7) else 2 if t!=3 else 1.5)*s/100*S*1.15;X0,Y0=X(x)-r*1.3,Y(y)-r*1.8;du.ellipse([X0-r,Y0-r,X0+r,Y0+r],fill=95)
 um=um.filter(ImageFilter.GaussianBlur(1.2));im=Image.composite(Image.new('RGB',(W,H),(22,26,38)),im,um);d=ImageDraw.Draw(im)
 TIG=[(168,88,62),(150,76,54),(178,104,74),(132,70,54),(120,84,70),(148,140,132),(112,112,114),(96,62,52)];BIT=[(142,138,132),(120,118,116),(160,154,146),(104,102,102)]
@@ -68,7 +68,7 @@ for b,P,h in sorted(C,key=lambda q:q[2]):
                 a,e=r.uniform(0,x1-x0),r.uniform(0,y1-y0);w=r.uniform(2,6);dq.rectangle([a,e,a+w,e+w],fill=um2(c,r.choice([.7,1.25,1.35])))
             im.paste(q,(int(x0),int(y0)),m)
 LV=[(74,104,48),(120,144,84),(48,78,46),(92,124,56),(98,128,58),(70,98,46),(112,58,58),(72,104,46)]
-for x,y,t,s in D['tr']:
+for x,y,t,s,*_ in D['tr']:
     r=random.Random(x*3+y);R=(2.7 if t in(0,5,7) else 2.1 if t!=3 else 1.5)*s/100*S*1.15;c=um2(LV[t],r.uniform(.86,1.14));px,py=X(x),Y(y);d.ellipse([px-R,py-R,px+R,py+R],fill=um2(c,.78));d.ellipse([px-R*.7+R*.2,py-R*.7+R*.25,px+R*.7+R*.2,py+R*.7+R*.25],fill=c);d.ellipse([px-R*.1,py,px+R*.6,py+R*.65],fill=um2(c,1.2))
 im=im.resize((4800,4200),Image.LANCZOS);im.save('data/harta.webp',quality=80,method=5);im.resize((2400,2100),Image.LANCZOS).save('data/harta_mica.webp',quality=78,method=5)
 im.crop((2100,1300,3300,2200)).save('/tmp/h1.png');im.resize((1200,900),Image.LANCZOS).save('/tmp/h0.png')

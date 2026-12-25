@@ -66,7 +66,8 @@ function polivalenta(z,det,P){ // Sala Polivalentă: boltă joasă gri-antracit 
   for(let i=0;i<7;i++){const q=p(29.4+i*.4,0),y=.6-i*.085;z.cutie(q[0],y,q[1],R.ang,.22,y,9,S.BETON,[.95,.93,.9])}const q=p(29,0);z.cutie(q[0],2.6,q[1],R.ang,.25,1.3,3.2,S.VOPSEA,[.03,.04,.05]);
   for(let i=0;i<12;i++){const m=p(37,-26+i*4.7);z.strung(m[0],m[1],[[.28,0],[.36,.14],[.4,.4],[.3,.68],[.12,.79],[0,.8]],12,S.BETON,[1,.98,.94])}}
 function strand(z,det,P){ // ștrandul: boltă albă de prelată cu fronton de lemn, a doua mai mică
-  const R=dreptunghi(P),C=Math.cos(R.ang),s=Math.sin(R.ang),alb=[1.25,1.25,1.22];bolta(z,{...R,hz:R.hz},.6,8,S.TENCUIALA,alb,16);for(const e of[-1,1])for(let i=0;i<9;i++){const b=(-.78+i*.195)*R.hz,h=8*(1-(b/R.hz)**2);z.cutie(R.cx+e*(R.hx-.3)*C+b*s,.6+h/2,R.cz-e*(R.hx-.3)*s+b*C,R.ang,.12,h/2,R.hz*.098,S.VOPSEA,i%2?[.16,.09,.05]:[.2,.115,.06])}
+  const R=dreptunghi(P),C=Math.cos(R.ang),s=Math.sin(R.ang),alb=[1.25,1.25,1.22];bolta(z,{...R,hz:R.hz},.6,8,S.TENCUIALA,alb,16);const PT=(a,h,b)=>new THREE.Vector3(R.cx+a*C+b*s,h,R.cz-a*s+b*C);
+  for(const e of[-1,1])for(let i=0;i<20;i++){const u=-.92+i*.092,v=u+.092,h=q=>.6+7.75*(1-q*q),a=e*(R.hx+.06),c=i%2?[.17,.095,.05]:[.21,.12,.065],[p,q]=e>0?[v,u]:[u,v],A=[PT(a,.3,p*R.hz),PT(a,.3,q*R.hz),PT(a,h(q),q*R.hz),PT(a,h(p),p*R.hz)],w=R.hz*.092;for(const [K,l,o] of[[A,S.VOPSEA,c]]){const uv=[[0,0],[w,0],[w,h(q)],[0,h(p)]];z.tri(K[0],K[1],K[2],l,o,uv[0],uv[1],uv[2]);z.tri(K[0],K[2],K[3],l,o,uv[0],uv[2],uv[3])}}
   for(let i=0;i<=8;i++){const a=-R.hx+i*R.hx/4;for(const b of[-1,1])z.cutie(R.cx+a*C+b*R.hz*s,.6,R.cz-a*s+b*R.hz*C,R.ang,.14,.6,.14,S.BETON,[.9,.88,.84])}}
 function siloz(z,det,P){ // silozurile de lângă calea ferată: cilindri lipiți din beton, galerie cu geamuri sus
   const a0=Math.abs(P.reduce((s,p,i)=>{const q=P[(i+1)%P.length];return s+p[0]*q[1]-q[0]*p[1]},0)/2),H=a0<900?33:a0<1100?40:36,bet=[1.12,1.08,.98];

@@ -46,6 +46,13 @@ for al,lg in ALEI:
 print('alei adăugate',_n)
 GARA=lambda a,b,c=math.cos(.85),s=math.sin(.85):(-332+a*c+b*s,-(543.6-a*s+b*c)) # reperul gării: a = spre oraș, b = de-a lungul liniei
 linii_gara=[LineString([GARA(a-.8,-150+i*14),GARA(a+.8,170-i*12)]) for i,a in enumerate((-32,-37.5,-43))];rail+=linii_gara
+# linia spre Roșiori urcă pe un taluz și trece peste Șoseaua de Centură pe un pod de beton
+SUS=[];_z=box(-2235,200,-1815,300);_r=[]
+for r in rail:
+    q=r.intersection(_z)
+    if q.length>300:SUS.append(q if q.geom_type=='LineString' else max(q.geoms,key=lambda g:g.length));d=r.difference(_z.buffer(-.01));_r+=[g for g in getattr(d,'geoms',[d]) if g.length>1]
+    else:_r.append(r)
+rail=_r
 print('segmente',len(seg),'cale ferată',len(rail))
 car=[s for s in seg if s[0] not in('pedestrian','footway','path','cycleway','steps','track')]
 ped=[s for s in seg if s[0]=='pedestrian']
@@ -345,7 +352,7 @@ for c_,n_,l_,cs_ in car:
         q=l_.interpolate(a_,True);k_=(round(q.x),round(q.y));_n[k_]=_n.get(k_,0)+(1 if a_ in(0,1) else 2)
 COLT=unary_union([Point(k_).buffer(12) for k_,v in _n.items() if v>=3]) # la colțuri se vede intersecția
 DESCHIS=unary_union([s[2] for s in car if spreHan(s) or s[1]=='Șoseaua Alexandria-Pitești' or s[1]=='Strada Turnu Măgurele' and s[2].interpolate(.5,True).x<-1480]).buffer(15) # ieșirile din oraș n-au copaci la drum
-T=[];STAD=U([P(x['geometry']) for x in LU if x['class']=='stadium']);tree_no=unary_union([STAD,COLT,DESCHIS,unary_union([s[2] for s in car if s[1]=='Strada Dunării']).intersection(box(1300,-2400,1800,-1560)).buffer(14),road.buffer(.7),railA.buffer(2),wat]+[LineString([(p[0][i]/10,p[0][i+1]/10) for i in range(0,len(p[0]),2)]).buffer(p[1]/10+4,cap_style='flat') for p in POD]);shapely.prepare(tree_no)
+T=[];STAD=U([P(x['geometry']) for x in LU if x['class']=='stadium']);tree_no=unary_union([STAD]+[r.buffer(11) for r in SUS]+[box(1440,1250,1490,1290),box(1380,1350,1404,1374),COLT,DESCHIS,unary_union([s[2] for s in car if s[1]=='Strada Dunării']).intersection(box(1300,-2400,1800,-1560)).buffer(14),road.buffer(.7),railA.buffer(2),wat]+[LineString([(p[0][i]/10,p[0][i+1]/10) for i in range(0,len(p[0]),2)]).buffer(p[1]/10+4,cap_style='flat') for p in POD]);shapely.prepare(tree_no)
 for c_,n_,l_,_ in car: # spre Turnu Măgurele, pe dreapta, perete continuu de salcâmi
     if n_!='Strada Turnu Măgurele' or l_.interpolate(.5,True).x>-1480:continue
     k_=0
@@ -353,15 +360,17 @@ for c_,n_,l_,_ in car: # spre Turnu Măgurele, pe dreapta, perete continuu de sa
         p_,q_=l_.interpolate(k_),l_.interpolate(min(l_.length,k_+.5));dx,dy=q_.x-p_.x,q_.y-p_.y;m_=math.hypot(dx,dy) or 1;s_=1 if dx/m_*1>0 else -1;o_=11.5+random.uniform(-1,2.2);T_=(p_.x-dy/m_*o_*s_,p_.y+dx/m_*o_*s_)
         if not road.buffer(1).contains(Point(T_)) and not len(bt.query(Point(T_).buffer(3),predicate='intersects')):T.append([ri(T_[0]),ri(T_[1]),random.choice([5,5,4,0]),random.randint(62,105)])
         k_+=random.uniform(3.2,5.5)
+VAR=0 # 1 = trunchi văruit
 def tr(x,y,k,s,r=1.6):
     p=Point(x,y)
     if any(math.hypot(x-a,-y-b)<6.5 for a,b in((214.5,84.5),(-72,-181),(655,646),(-1186,-985),(262,112))):return
     if not area.contains(p) or shapely.intersects(tree_no,p) or len(bt.query(p.buffer(r),predicate='intersects')):return
-    T.append([ri(x),ri(y),k,int(s*100)])
+    T.append([ri(x),ri(y),k,int(s*100)]+([1] if VAR else []))
 wd={'Strada Libertății','Strada Dunării'}
+VARUITE={'Strada Dunării','Strada București','Strada Libertății','Strada Horea, Cloşca şi Crişan','Strada Confederației','Strada Carpați','Strada Ion Creangă','Strada Meșteșugarilor'} # bulevardele și cam una din cinci străzi de case
 for c,n,l,_ in car:
     if c in('service','unknown','trunk'):continue
-    k=random.uniform(3,9)
+    VAR=n in VARUITE;k=random.uniform(3,9)
     while k<l.length-4:
         p=l.interpolate(k);q=l.interpolate(k+.5);dx,dy=q.x-p.x,q.y-p.y;m=math.hypot(dx,dy) or 1;sg=(c,n,l,_);w=latime(sg)/2;o=(w+(limita(sg)-1.9-w)/2) if not plin(sg) else limita(sg)-.7
         batran=n in('Strada Dunării','Strada București') and c!='tertiary'
@@ -376,10 +385,10 @@ def fill(gs,den,kinds,rmin):
         for _ in range(n):
             x,y=random.uniform(a[0],a[2]),random.uniform(a[1],a[3])
             if g.contains(Point(x,y)) and not pedA.contains(Point(x,y)):tr(x,y,random.choice(kinds),random.uniform(.7,1.35),rmin)
-shapely.prepare(pedA)
+VAR=0;shapely.prepare(pedA)
 for i_ in range(5):tr(552+i_*3.6*.67,-(334-i_*3.6*.74),3,1.5,1) # plopii înalți din spatele patiseriei
-fill([g for g in parks if g.area<30000],75,[0,0,2,2,1,5],2.5);fill([g for g in parks if g.area>=30000],70,[0,0,3,5,0],2)
-fill(woods,150,[0,3,0,5],2);fill(cem,220,[2,0],1)
+VAR=1;fill([g for g in parks if g.area<30000],75,[0,0,2,2,1,5],2.5);fill([g for g in parks if g.area>=30000],70,[0,0,3,5,0],2)
+VAR=0;fill(woods,150,[0,3,0,5],2);fill(cem,220,[2,0],1)
 for h in houses:
     for _ in range(random.choice([0,1,1,2])):
         c=h.centroid;a=random.uniform(0,6.3);r=random.uniform(8,24);tr(c.x+r*math.cos(a),c.y+r*math.sin(a),random.choice([4,4,4,4,5,6]),random.uniform(.4,.8))
@@ -418,5 +427,5 @@ for p in cr:
     i=ct.nearest(p);c,n,l,_=car[i]
     if l.distance(p)>2 or c=='service':continue
     k=l.project(p);a,b=l.interpolate(max(0,k-1)),l.interpolate(min(l.length,k+1));X.append([ri(p.x),ri(p.y),round(math.atan2(b.y-a.y,b.x-a.x),3),ri(latime(car[i]))])
-json.dump(dict(b=out,t=tiles,f=F,tr=T,n=NL,e=E,nm=names,x=X,sp=SPB,pk=PK,gp=GP,pod=POD,rail=[[ri(v) for p in r.coords for v in p] for r in rail]),open(OUT,'w'),separators=(',',':'),ensure_ascii=False)
+json.dump(dict(b=out,t=tiles,f=F,tr=T,n=NL,e=E,nm=names,x=X,sp=SPB,pk=PK,gp=GP,pod=POD,sus=[[ri(v) for v in p] for p in SUS[0].coords],rail=[[ri(v) for p in r.coords for v in p] for r in rail]),open(OUT,'w'),separators=(',',':'),ensure_ascii=False)
 print('noduri',len(NL),'muchii',len(E),'treceri',len(X),os.path.getsize(OUT)//1024,'KB')
