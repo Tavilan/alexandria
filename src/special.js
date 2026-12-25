@@ -1,5 +1,5 @@
 // Clădiri pe care orice localnic le recunoaște, construite pe amprenta lor reală.
-import * as THREE from 'three';import {S} from './materiale.js';import {desf,hex,dreptunghi,plat,patruApe} from './oras.js';
+import * as THREE from 'three';import {crinulVechi,winmarkt,afir} from './crinuri.js';import {S} from './materiale.js';import {desf,hex,dreptunghi,plat,patruApe} from './oras.js';
 const muchii=(P,f)=>{for(let k=0;k<P.length;k++){const a=P[k],b=P[(k+1)%P.length],w=Math.hypot(b[0]-a[0],b[1]-a[1]);if(w<.05)continue;const ux=(b[0]-a[0])/w,uz=(b[1]-a[1])/w;f(a,b,w,ux,uz,-uz,ux,Math.atan2(-uz,ux),k)}};
 const CREM=hex('#cbbb95'),GRI=hex('#8f9294'),ALB=[.92,.92,.9];
 function hotel(z,det,P){ // Hotel Parc: ferestre în rame ieșite, în tablă de șah, și turnul scării cu numele pe verticală
@@ -105,7 +105,7 @@ function piataPeco(z,det,P){const R=dreptunghi(P),C=Math.cos(R.ang),s=Math.sin(R
   const ve=[.80,1.30,.95],al=[1.9,1.9,1.85];for(const [a0,a1,b,h] of toneteP(R)){const L=a1-a0,m=(a0+a1)/2,k=Math.max(1,Math.round(L/2.7)),w=L/k;cut(z,m,.26,b,L/2+.35,.08,h+.4,S.BETON,[.82,.8,.76]);cut(z,m,1.62,b,L/2,1.28,h,S.TABLA,ve,{sus:S.TABLA,csus:[.8,.82,.84]});cut(z,m,2.93,b,L/2+.1,.05,h+.25,S.TABLA,[.8,.83,.85],{jos:1});
     for(let i=0;i<k;i++)for(const e of[-1,1]){const c=a0+(i+.5)*w;for(const d of[-.46,.46]){cut(z,c+d,1.36,b+e*(h+.03),.43,1.0,.025,S.VOPSEA,al);cut(det,c+d*.2,1.36,b+e*(h+.065),.015,.09,.015,S.VOPSEA,[.2,.2,.2])}cut(det,c+w/2,1.62,b+e*(h+.02),.04,1.28,.03,S.VOPSEA,[.35,.62,.44])}}}
 export const ZIDURI={piata_peco:P=>{const R=dreptunghi(P),C=Math.cos(R.ang),s=Math.sin(R.ang),at=(a,b)=>[R.cx+a*C+b*s,R.cz-a*s+b*C],o=[];for(const [a0,a1,b,h] of toneteP(R)){const q=[at(a0,b-h),at(a1,b-h),at(a1,b+h),at(a0,b+h)];q.forEach((p,i)=>o.push([p,q[(i+1)%4]]))}return o},solar:()=>[]};
-const F={scoala_veche:scoalaVeche,solar,piata_peco:piataPeco,siloz_alb:silozAlb,complex_alb:complexAlb,grand,telecom,telecom_jos,siloz,strand,banca_colt,polivalenta,sticla,burnas,spital,inst,hotel,hotel_jos:hotelJos,mall,rosu,casa_cultura:casaCultura,kiosc:(z,d,P)=>{muchii(P,(a,b,w,ux,uz,nx,nz,ang,k)=>z.perete(a[0],a[1],b[0],b[1],0,4,S.VOPSEA,[.8,.8,.78],[w>4?3:0,1,0,k*.2]));plat(z,d,P,4,S.VOPSEA,[.5,.5,.52],.4)}};
+const F={scoala_veche:scoalaVeche,solar,piata_peco:piataPeco,siloz_alb:silozAlb,complex_alb:complexAlb,grand,telecom,telecom_jos,siloz,strand,banca_colt,polivalenta,sticla,burnas,spital,inst:(z,d)=>afir(z,d),hotel,hotel_jos:hotelJos,mall:(z,d)=>{crinulVechi(z,d);winmarkt(z,d)},rosu,casa_cultura:casaCultura,kiosc:()=>{}};
 export function special(z,det,b){const P=desf(b[5]),n=b[4];if(F[n]){F[n](z,det,P);return true}if(n.startsWith('peco_')){peco(z,det,P,n.slice(5));return true}if(n.startsWith('hala_')){hala(z,det,P,n.slice(5));return true}return false}
 // amprente sub care se poate merge
 export const DESCHIS=n=>typeof n==='string'&&n.startsWith('peco_');

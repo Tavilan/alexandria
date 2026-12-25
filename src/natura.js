@@ -2,7 +2,7 @@
 import * as THREE from 'three';import {materialSimplu,cuCeata,U} from './materiale.js';import {rnd} from './oras.js';import {creste,shaderFrunze,SPECII} from './copaci.js';
 const TIP=[['tei','tei2'],['salcie'],['brad'],['plop'],['pom'],['nuc','tei2'],['prun'],['castan','nuc'],['carpen']];const NM=['tei','tei2','salcie','brad','plop','pom','nuc','prun','castan','carpen'];
 // nuanța fiecărei specii peste textură și culoarea medie a frunzei, pentru imaginile de departe
-const CULF={tei:[1.85,1.75,1.5],tei2:[1.7,1.65,1.4],salcie:[2.2,2.2,1.9],brad:[.32,.42,.28],plop:[2.1,2.1,1.8],pom:[2.3,2.2,1.8],nuc:[1.75,1.75,1.5],prun:[2.3,1.9,1.9],castan:[1.9,1.95,1.6],carpen:[2.1,2.1,1.7]};
+const CULF={tei:[1.45,1.50,1.35],tei2:[1.38,1.42,1.28],salcie:[2.2,2.2,1.9],brad:[.32,.42,.28],plop:[2.1,2.1,1.8],pom:[2.3,2.2,1.8],nuc:[1.5,1.55,1.35],prun:[2.3,1.9,1.9],castan:[1.42,1.55,1.32],carpen:[1.7,1.78,1.5]};
 const MEDIE={tei:[.070,.112,.027],plop:[.048,.081,.021],salcie:[.064,.086,.034],prun:[.054,.083,.022],prunr:[.051,.018,.019],carpen:[.050,.077,.022],nuc:[.061,.100,.029],castan:[.051,.084,.023]};
 // scoate vârfurile nefolosite, câte patru, ca restul uneltelor să lucreze tot pe cartonașe întregi
 function compact(g){const I=g.index.array,m=new Map(),J=[];for(const i of I){if(!m.has(i))m.set(i,m.size);J.push(m.get(i))}for(const k of['position','normal','uv']){const a=g.attributes[k],o=new Float32Array(m.size*a.itemSize);for(const [i,j] of m)for(let c=0;c<a.itemSize;c++)o[j*a.itemSize+c]=a.getComponent(i,c);g.setAttribute(k,new THREE.BufferAttribute(o,a.itemSize))}g.setIndex(J);return g}

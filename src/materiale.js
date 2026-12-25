@@ -1,9 +1,9 @@
 // Materialul orașului: o singură suprafață PBR cu 18 straturi fotografiate, ferestre cu adâncime reală,
 // camere vizibile prin geam (interior mapping), bălți și ceață atmosferică. Un singur draw call pe dală.
-import * as THREE from 'three';import {CSMShader} from 'three/addons/csm/CSMShader.js';
+import * as THREE from 'three';import {FIGURI,RAZA_DISC,texDesene} from './pavaj.js';import {CSMShader} from 'three/addons/csm/CSMShader.js';
 export const S={ASFALT:0,PAVELE:1,GRANIT:2,IARBA:3,CURTE:4,TENCUIALA:5,BETON:6,CARAMIDA:7,TIGLA:8,TABLA:9,BITUM:10,PIETRIS:11,PIATRA:12,VOPSEA:13,FRUNZE:14,ASFALT2:15,DALE:16,TIGLA2:17,MOZAIC:18};
 const SCALE=[3.2,1.7,2.6,2.4,4,3,3.2,1.5,2.2,2.4,4,2,2.6,2.2,2.6,4,2.4,2.4,3.4];
-export const U={uTimp:{value:0},uCadru:{value:0},uMed:{value:[...Array(19)].map(()=>new THREE.Vector3(.2,.2,.2))},uNoapte:{value:0},uUd:{value:.35},uPloaie:{value:0},uSoare:{value:new THREE.Vector3(0,1,0)},uCeataSoare:{value:new THREE.Color(1,.8,.6)},uAmbient:{value:new THREE.Color(.5,.55,.6)},tVis:{value:null},tInt:{value:null},uVis:{value:new THREE.Vector4(0,0,0,0)},uSolLum:{value:new THREE.Color(0,0,0)},uFel:{value:new THREE.Vector4(0,0,0,0)},tFel:{value:null},uFar:{value:[...Array(5)].map(()=>new THREE.Vector4())},uFarD:{value:[...Array(5)].map(()=>new THREE.Vector3(0,0,1))}};
+export const U={tDesen:{value:null},uTimp:{value:0},uCadru:{value:0},uMed:{value:[...Array(19)].map(()=>new THREE.Vector3(.2,.2,.2))},uNoapte:{value:0},uUd:{value:.35},uPloaie:{value:0},uSoare:{value:new THREE.Vector3(0,1,0)},uCeataSoare:{value:new THREE.Color(1,.8,.6)},uAmbient:{value:new THREE.Color(.5,.55,.6)},tVis:{value:null},tInt:{value:null},uVis:{value:new THREE.Vector4(0,0,0,0)},uSolLum:{value:new THREE.Color(0,0,0)},uFel:{value:new THREE.Vector4(0,0,0,0)},tFel:{value:null},uFar:{value:[...Array(5)].map(()=>new THREE.Vector4())},uFarD:{value:[...Array(5)].map(()=>new THREE.Vector3(0,0,1))}};
 // Felinarele: o hartă din jurul jucătorului ține, la fiecare 3 m, cele mai puternice trei lămpi. Orice suprafață le citește și e luminată de ele,
 // oricâte ar fi pe stradă, cu trei citiri de textură pe pixel.
 export const FEL_N=256,FEL_M=3;
@@ -117,17 +117,17 @@ export function materialSimplu(m,csm){ // atașează umbrele în cascadă și ce
   m.customProgramCacheKey=()=>'simplu'+(m.userData.oglinda?'o':'')+(m.userData.cheie||'');return m}
 let zg;
 export function materialOras(tex,csm,bare=false){
-  const [tZ,tF]=zg??=texZgomot();const m=new THREE.MeshStandardMaterial({roughness:1,metalness:0,envMapIntensity:1,side:bare?THREE.DoubleSide:THREE.FrontSide});
+  const [tZ,tF]=zg??=texZgomot();U.tDesen.value??=texDesene();const m=new THREE.MeshStandardMaterial({roughness:1,metalness:0,envMapIntensity:1,side:bare?THREE.DoubleSide:THREE.FrontSide});
   csm.setupMaterial(m);const f=m.onBeforeCompile;
   m.onBeforeCompile=function(s,r){f.call(this,s,r);cuCeata(s);
-    Object.assign(s.uniforms,{tD:{value:tex.d},tN:{value:tex.n},tZ:{value:tZ},tF:{value:tF},uMed:U.uMed,uTimp:U.uTimp,uNoapte:U.uNoapte,uUd:U.uUd,uPloaie:U.uPloaie,uAmbient:U.uAmbient});
+    Object.assign(s.uniforms,{tDesen:U.tDesen,tD:{value:tex.d},tN:{value:tex.n},tZ:{value:tZ},tF:{value:tF},uMed:U.uMed,uTimp:U.uTimp,uNoapte:U.uNoapte,uUd:U.uUd,uPloaie:U.uPloaie,uAmbient:U.uAmbient});
     s.vertexShader=s.vertexShader.replace('#include <common>',`#include <common>
 attribute vec2 aUv;attribute float aL;attribute vec3 aC;attribute vec4 aF;varying vec2 vU;varying vec3 vC;varying vec4 vF;varying float vL;varying vec3 vW;varying vec3 vNW;flat varying float vS;`)
      .replace('#include <begin_vertex>',`#include <begin_vertex>
 vU=aUv;vC=aC;vF=aF;vL=aL;vW=(modelMatrix*vec4(position,1.)).xyz;vNW=normal;vS=aF.w;`);
     s.fragmentShader=s.fragmentShader.replace('#include <lights_physical_fragment>','#include <lights_physical_fragment>\nif(vL>2.5&&vL<4.5||abs(vL-14.)<.5){material.specularColor*=.15;}if(gM>.5){material.specularColor=vec3(.11);}').replace('#include <common>',`#include <common>
 precision highp sampler2DArray;
-const vec4 FG[34]=vec4[34](vec4(29.0,8.5,3.7,1.0),vec4(50.0,5.0,2.6,0.0),vec4(70.0,6.0,2.7,0.0),vec4(90.0,8.0,2.8,0.0),vec4(112.0,7.0,2.8,0.0),vec4(131.0,5.0,2.6,0.0),vec4(158.0,17.0,3.3,2.0),vec4(187.0,6.0,2.7,0.0),vec4(206.0,7.0,2.8,0.0),vec4(227.0,8.0,3.0,0.0),vec4(250.0,7.0,2.8,0.0),vec4(272.0,7.0,2.8,0.0),vec4(296.0,10.0,4.7,0.0),vec4(318.0,6.5,2.7,0.0),vec4(367.0,10.0,3.1,5.0),vec4(388.0,6.0,2.7,0.0),vec4(417.0,17.0,9.0,4.0),vec4(447.0,7.0,2.8,0.0),vec4(465.0,6.0,2.7,0.0),vec4(490.0,11.0,9.4,6.0),vec4(512.0,5.5,2.7,0.0),vec4(536.0,8.6,6.6,3.0),vec4(559.0,9.0,3.1,5.0),vec4(582.0,7.0,2.8,0.0),vec4(599.0,6.6,2.9,0.0),vec4(613.5,6.6,2.9,0.0),vec4(655.0,8.0,2.8,0.0),vec4(679.0,8.0,2.8,0.0),vec4(702.0,7.0,2.8,0.0),vec4(725.0,12.0,5.2,7.0),vec4(747.0,6.5,2.8,0.0),vec4(769.0,6.5,2.8,0.0),vec4(790.0,9.0,4.6,7.0),vec4(812.0,8.0,2.8,0.0));
+const vec4 FG[${FIGURI.length}]=vec4[${FIGURI.length}](${FIGURI.map(f=>`vec4(${f.map(v=>v.toFixed(1)).join(',')})`).join(',')});uniform sampler2D tDesen;
 uniform sampler2DArray tD,tN;uniform vec3 uMed[19];uniform float uTimp,uNoapte,uUd,uPloaie;uniform vec3 uAmbient;
 varying vec2 vU;varying vec3 vC;varying vec4 vF;varying float vL;varying vec3 vW;varying vec3 vNW;flat varying float vS;
 const float SC[19]=float[19](${SCALE.map(v=>v.toFixed(2)).join(',')});${NOISE}
@@ -164,23 +164,40 @@ void oras(inout vec3 alb){
     vec2 g=vW.xz-vec2(-109.4,-216.2);float s=dot(g,vec2(.7431,.6692)),q=dot(g,vec2(-.6692,.7431));bool ax=s>-4.&&s<834.&&abs(q)<30.;
     vec4 be=texture(tD,vec3(vW.xz/3.7,15.))*1.5;vec3 ben=texture(tN,vec3(vW.xz/3.7,15.)).xyz;vec2 ro=vec2(abs(fract(s/3.05)-.5),abs(fract(q/3.05+.5)-.5))*3.05;float rost=smoothstep(1.512,1.50,max(ro.x,ro.y));float ton=h12(floor(vec2(s/3.05,q/3.05+.5)));
     t.rgb=mix(vec3(.05),be.rgb*(.60+.18*ton),rost);nr=ben;
-    if(ax&&abs(q)<10.2)for(int i=0;i<34;i++){vec4 F=FG[i];if(F.x-F.y-.6>s)break;vec2 w=vec2(s-F.x,q),a=abs(w);if(a.x>F.y+.6||a.y>F.z+.6)continue;int k=int(F.w);float te=k==4?.2:F.z*.62,d=max(max(a.x-F.y,a.y-F.z),(a.x-F.y+a.y-F.z+te)*.7071),rr=length(w);
-      #define LIN(e,g) smoothstep(.02,-.02,abs(e)-(g))
-      float moz=smoothstep(.02,-.02,d),ros=LIN(d+.22,.2),ngr=0.,roz=0.,gal=0.;
-      if(k==1){ngr=max(LIN(d+.95,.17),LIN(d+1.6,.17));}
-      else if(k==2)ros=max(ros,LIN(a.y-F.z*.36,.15));
-      else if(k==5){ros=max(ros,LIN(a.y-F.z*.42,.13)*step(a.x,F.y*.45));ros=max(ros,LIN(a.x*.5-a.y*.87-F.y*.12,.13)*step(F.y*.3,a.x));}
-      else if(k==4){ros=0.;roz=.62;vec2 c=abs(fract(w/5.6+.5)-.5)*5.6;ngr=max(LIN(2.8-max(c.x,c.y),.17),LIN(d+.2,.2));}
-      else if(k==6){ros=max(ros,LIN(rr-7.6,.2));}
-      else if(k==7){ros=max(ros,LIN(rr-F.z*.62,.24));}
-      else if(k==3){ros=max(ros,LIN(rr-5.4,.17));if(rr<5.2){float an=atan(w.y,w.x),pt=abs(fract(an*8./6.2832+.5)-.5);roz=step(rr,4.1)*step(3.1,rr);if(rr<3.1){float pe=step(pt,.5*sin(clamp(rr/3.1,0.,1.)*3.1416)*.72+.04);roz=0.;gal=pe*step(rr,2.7);ngr=(1.-pe)*.65;}ros=max(ros,LIN(rr-3.1,.1));}}
-      float br=clamp(max(ros,ngr*step(1.,float(k))),0.,1.),fin=step(.5,br);float dc=mix(4.3,8.5,fin);vec2 pc=vW.xz*dc;float fw=max(length(dFdx(vW.xz)),length(dFdy(vW.xz)))*mix(4.3,8.5,fin);float av=smoothstep(.35,1.1,fw);
-      vec3 mo;float ro2=0.;vec3 med=mix(vec3(.60,.575,.54),vec3(.40,.26,.245),clamp(ros,0.,1.));med=mix(med,vec3(.17,.18,.19),clamp(ngr,0.,1.)*(1.-ros));med=mix(med,vec3(.56,.40,.36),roz*.6);med=mix(med,vec3(.62,.50,.22),gal*.8);
-      if(av<1.){vec4 sp=spart(pc);float c0=sp.y,c1=sp.z;ro2=smoothstep(.055+fw*.5,.055-fw*.5,sp.x-.03*c1);vec3 al=c0<.6?vec3(.70,.68,.64):c0<.8?vec3(.56,.57,.56):c0<.92?vec3(.66,.47,.38):vec3(.66,.58,.44);
-        al=mix(al,c0<.45?vec3(.62,.39,.31):al,step(.1,roz));al=mix(al,vec3(.72,.55,.20)*(.8+.4*c1),gal*.85);al=mix(al,mix(vec3(.30,.145,.13),vec3(.46,.27,.24),c0),clamp(ros,0.,1.));al=mix(al,mix(vec3(.11,.12,.13),vec3(.24,.25,.26),c0),clamp(ngr,0.,1.)*(1.-ros));
-        al*=.82+.32*c1;al*=.9+.2*vn(vW.xz*9.+c0*50.);mo=mix(al,mix(vec3(.25,.24,.225),vec3(.10,.095,.085),vn(vW.xz*.7)),ro2);mo=mix(mo,med,av);}else mo=med;
-      mo*=.74+.24*fbm(vW.xz*.5);
-      t.rgb=mix(t.rgb,mo,moz);nr=mix(nr,vec3(.5,.5,mix(.38,.9,max(ro2,av*.5))),moz);break;}
+    #define LIN(e,g) smoothstep(.02,-.02,abs(e)-(g))
+    if(ax&&(abs(q)<10.2||abs(s-487.)<8.&&q>0.&&q<16.)){float moz=0.,ros=0.,ngr=0.,roz=0.,brun=0.,k=0.,din=1e3;vec2 w=vec2(1e3);
+      // între figuri, pe porțiunile dinspre Crinuri și piață, covorul alb merge mai departe
+      bool alb=s>378.&&s<641.||s>662.&&s<820.;if(alb){moz=smoothstep(.02,-.02,abs(q)-7.4);ros=LIN(abs(q)-7.2,.17);}
+      for(int i=0;i<${FIGURI.length};i++){vec4 F=FG[i];if(F.x-F.y-.6>s)break;vec2 v=vec2(s-F.x,q),a=abs(v);if(a.x>F.y+.6||a.y>F.z+.6&&F.w!=12.)continue;w=v;k=F.w;if(k==12.)w.y-=9.;float te=k==4.?.2:F.z*.62,d=max(max(a.x-F.y,a.y-F.z),(a.x-F.y+a.y-F.z+te)*.7071),rr=length(w);din=d;
+        float in_=smoothstep(.02,-.02,d);moz=max(moz,in_);ros=max(ros*(1.-in_),LIN(d+.22,.19));
+        if(k==1.){ngr=max(LIN(d+.95,.17),LIN(d+1.6,.17));}
+        else if(k==2.)ros=max(ros,in_*LIN(a.y-F.z*.36,.15));
+        else if(k==5.){ros=max(ros,in_*max(LIN(a.y-F.z*.42,.14)*step(a.x,F.y*.45),LIN(a.x*.5-a.y*.87-F.y*.12,.14)*step(F.y*.3,a.x)));}
+        else if(k==4.){ros*=1.-in_*.999;roz=.55*in_;vec2 c=abs(fract(w/6.6+.5)-.5)*6.6;ngr=in_*max(LIN(3.3-max(c.x,c.y),.15),LIN(d+.2,.17));}
+        else if(k==6.)ros=max(ros,LIN(rr-4.6,.2));
+        else if(k==7.)ros=max(ros,LIN(rr-F.z*.55,.22));
+        else if(k==3.){ngr=max(LIN(rr-3.0,.24),step(rr,1.1));ros=max(ros,LIN(rr-4.4,.17));}
+        else if(k==8.){float o=max(max(a.x,a.y),(a.x+a.y)*.7071);ngr=LIN(o-3.3,.24);}
+        else if(k==9.){float o=max(max(a.x,a.y),(a.x+a.y)*.7071);ros=max(ros,LIN(o-3.0,.2));}
+        else if(k==10.){float o=max(max(a.x*.62,a.y),(a.x*.62+a.y)*.72);brun=step(o,4.4);ros=max(ros,LIN(o-4.6,.2));ngr=step(rr,1.55);if(rr<1.75)brun=0.;}
+        else if(k==11.){brun=step(rr,2.3);ngr=LIN(rr-2.55,.27);}
+        else if(k==12.){moz=max(moz,step(rr,6.75));ros=max(ros*step(6.6,rr),max(LIN(rr-6.55,.19),LIN(rr-4.7,.15)));}
+        break;}
+      if(moz>0.){float br=clamp(max(max(ros,ngr),brun*.8),0.,1.),fin=step(.5,br);float dc=mix(4.9,8.8,fin);vec2 pc=vW.xz*dc+vn(vW.xz*1.1)*.5;float fw=max(length(dFdx(vW.xz)),length(dFdy(vW.xz)))*dc,av=smoothstep(.45,1.3,fw);
+        // spărturile: cele mai multe albe-crem, câteva roz sau piersică, rar câte una cenușie
+        vec3 mo;float ro2=0.;vec3 med=vec3(.475,.452,.415);med=mix(med,vec3(.43,.335,.29),roz);med=mix(med,vec3(.245,.115,.088),clamp(ros,0.,1.));med=mix(med,vec3(.10,.115,.122),clamp(ngr,0.,1.)*(1.-ros));med=mix(med,vec3(.175,.088,.066),brun);
+        if(av<1.){vec4 sp=spart(pc);float c0=sp.y,c1=sp.z;float l=.024+.018*c1;ro2=smoothstep(l+fw*.5,l-fw*.5,sp.x);vec3 al=c0<.87-roz*.55?mix(vec3(.50,.485,.45),vec3(.64,.615,.565),c1):c0<.95?mix(vec3(.54,.375,.29),vec3(.60,.46,.36),c1):c0<.98?vec3(.52,.44,.33):vec3(.30,.31,.31);
+          al=mix(al,mix(vec3(.21,.095,.075),vec3(.40,.235,.185),c0*.6+c1*.4),clamp(ros,0.,1.));al=mix(al,mix(vec3(.07,.082,.09),vec3(.155,.17,.178),c0),clamp(ngr,0.,1.)*(1.-ros));al=mix(al,mix(vec3(.15,.062,.045),vec3(.30,.15,.11),c0*.5+c1*.5),brun);
+          al*=.80+.34*c1;{vec2 um=mat2(cos(c0*40.),-sin(c0*40.),sin(c0*40.),cos(c0*40.))*vW.xz*.55+c1*9.;vec3 pm=textureGrad(tD,vec3(um,12.),dFdx(vW.xz)*.55,dFdy(vW.xz)*.55).rgb/uMed[12];al*=mix(vec3(1.),clamp(pm,.35,1.7),.85);}al*=.80+.2*smoothstep(.0,.13,sp.x);float gol=smoothstep(.52,.70,vn(vW.xz*.55+3.));mo=mix(al,mix(vec3(.27,.26,.238),vec3(.062,.058,.05),gol),ro2);mo=mix(mo,med,av);}else mo=med;
+        float ros1=fbm(vW.xz*.42);mo*=(.46+.40*ros1)*(.86+.28*vn(vW.xz*.23+40.));
+        // desenele din bucăți
+        if((k==8.||k==9.)&&max(abs(w.x),abs(w.y))<2.){vec2 du=vec2(w.x,-w.y)/4.+.5;vec4 de=textureGrad(tDesen,vec2(du.x*.5+(k==9.?.5:0.),du.y),vec2(dFdx(w.x)*.125,dFdx(-w.y)*.25),vec2(dFdy(w.x)*.125,dFdy(-w.y)*.25));mo=mix(mo,de.rgb*(.46+.30*ros1),de.a);ro2*=1.-de.a;}
+        // rostul drept de pe ax și rosturile de lucru, la distanțe inegale
+        float ax_=smoothstep(.022+fw*.06,.008,abs(q+.02*sin(s*.7)))*step(.5,abs(k-8.))*step(.5,abs(k-9.));float tr=abs(fract(s/9.7)-.5)*9.7;ax_=max(ax_,smoothstep(.016+fw*.06,.004,tr)*.8*step(din,1e2));mo*=1.-.62*ax_;
+        // petice de ciment turnate peste găuri, unele cu spărturi rare înfipte în ele
+        vec2 pg=floor(vW.xz/6.5),pf2=fract(vW.xz/6.5)-.5;float ph=h12(pg+11.);if(ph>.80&&k!=8.&&k!=9.){vec2 o=pf2-(vec2(fract(ph*37.),fract(ph*91.))-.5)*.5;float an=atan(o.y,o.x),rz=(.35+1.0*fract(ph*53.))*(1.+.22*sin(an*3.+ph*40.)+.13*sin(an*7.+ph*90.)),dp=length(o)*6.5-rz-.05*vn(vW.xz*9.);float ip=smoothstep(.03,-.03,dp);vec3 ci=vec3(.20,.195,.18)*(.78+.44*vn(vW.xz*5.));if(fract(ph*71.)>.5){vec4 sq=spart(vW.xz*4.2+7.);ci=mix(ci,vec3(.36,.35,.32)*(.8+.3*sq.y),step(.24,sq.x)*step(.45,sq.z));}ci*=1.-.45*smoothstep(-.05,.0,dp);mo=mix(mo,ci,ip);ro2=mix(ro2,.8,ip);}
+        t.rgb=mix(t.rgb,mo,moz);nr=mix(nr,vec3(.5+(vn(vW.xz*31.)-.5)*.05,.5+(vn(vW.xz*31.+9.)-.5)*.05,mix(.56,.94,max(ro2,av*.45))),moz);}
+    }
     // crăpături și petice de ciment
     float pc=h12(floor(vW.xz/vec2(7.,5.)));vec2 pf=fract(vW.xz/vec2(7.,5.))-.5;if(ax&&pc>.88)t.rgb*=mix(1.,.72,smoothstep(.02,-.02,length(pf*vec2(7.,5.))-1.1-.35*sin(atan(pf.y,pf.x)*5.+pc*40.)));
   }
@@ -219,7 +236,7 @@ void oras(inout vec3 alb){
     else if(tip<3.5){bay=3.4;fh=3.3;y0=.0;ww=3.0;wh=2.55;sill=.28;ad=.25;}  // 3 vitrină
     else if(tip<4.5){bay=3.2;fh=3.5;y0=.9;ww=1.5;wh=2.;sill=.8;ad=.25;}     // 4 instituție
     else if(tip<5.5){bay=4.5;fh=4.;y0=1.6;ww=3.6;wh=1.1;sill=1.2;}          // 5 hală
-    else if(tip<6.5){bay=.78;fh=1.35;y0=.0;ww=.7;wh=1.3;sill=.02;ad=.05;}   // 6 balcon închis cu termopan
+    else if(tip<6.5){bay=vF.z<1.7?vF.z:.78;fh=1.35;y0=.0;ww=.7;wh=1.3;sill=.02;ad=.05;}   // 6 balcon închis cu termopan
     else if(tip<7.5){bay=2.7;fh=4.2;y0=1.1;ww=1.1;wh=2.2;sill=1.;arc=1.;ad=.28;} // 7 arc (gară, biserici, case vechi)
     else if(tip>9.5){bay=1.85;fh=3.4;y0=1.45;ww=1.5;wh=1.62;sill=.95;ad=.14;} // 10 primăria: benzi și montanți turcoaz
     else {bay=1.6;fh=3.5;y0=.6;ww=1.3;wh=2.5;sill=.5;ad=.45;}               // 8 ritm vertical (prefectura)
@@ -233,7 +250,7 @@ void oras(inout vec3 alb){
       if(da>.5){float h2=u>.90?u*10.-9.:h/.27,g=fract(h2*6.99);h2=floor(h2*6.99);vec3 pc=h2<.5?vec3(.80,.79,.75):h2<1.5?vec3(.78,.72,.58):h2<2.5?vec3(.72,.55,.25):h2<3.5?vec3(.58,.585,.58):h2<4.5?vec3(.60,.32,.19):h2<5.5?vec3(.74,.62,.44):vec3(.70,.70,.66);
         float x0=(ai*ap-of)*bw,xm=min(p.x-max(x0,0.),min(x0+ap*bw,W)-p.x),yy=p.y-y0-fi*fh;float gr=texture(tD,vec3(vU/1.7,1.)).g;alb=pc*(.86+.16*g)*(.90+.12*gr)*(1.-.10*fbm(vec2(p.x*1.1,p.y*.22)+seed*9.));
         alb*=mix(.62,1.,smoothstep(.0,.035,xm));alb*=mix(.66,1.,smoothstep(.0,.03,yy));alb*=mix(.80,1.,smoothstep(fh,fh-.05,yy));stil=0.;}}
-    if(stil>.5&&fi>=0.&&fi<fl){ // blocuri: centuri și parapete colorate între etaje
+    if(stil>.5&&tip<2.5&&fi>=0.&&fi<fl){ // blocuri: centuri și parapete colorate între etaje
       float yy=p.y-y0-fi*fh;vec3 rosu=stil>2.5?vec3(.58,.24,.13):vec3(.42,.20,.14);
       if(stil<1.5){float k=smoothstep(.06,.08,yy)*smoothstep(.84,.82,yy);alb=mix(alb,texture(tD,vec3(vU/1.5,7.)).rgb*vec3(1.05,.8,.72),k*.9);}
       else if(stil>6.5&&stil<7.5){ // pietonala: coloane de panouri cărămizii, de sus până jos, printre panouri bej
@@ -258,10 +275,10 @@ void oras(inout vec3 alb){
         if(gi>0.){ // glaful, cu umbră de contact
           vec2 o=abs(g)-hf;bool side=o.x>o.y;gN=side?-sign(g.x)*T:-sign(g.y)*B;alb=vC*t.rgb*.8;nxy=vec2(0);rg=.9;
         }else{
-          float fr=.055;vec2 a=abs(g);float npan=tip>2.5&&tip<3.5?2.:(tip>5.5&&tip<6.5?1.:(ww>1.3?2.:1.));
+          float fr=.055;vec2 a=abs(g);float npan=tip>2.5&&tip<3.5?2.:(tip>5.5&&tip<6.5?(ww>1.1?2.:1.):(ww>1.3?2.:1.));
           float m=abs(fract((g.x+hf.x)/ww*npan+.5)-.5)*ww/npan;float cad=min(-gi,m);if(npan<1.5)cad=-gi;
           if(tip>6.5&&tip<7.5||tip>3.5&&tip<4.5)cad=min(cad,abs(g.y-hf.y*.35));
-          bool lemn=fract(id*5.3)<.38&&tip<2.5;vec3 fc=lemn?vec3(.33,.2,.11):(fract(seed*13.)<.3?vec3(.25,.14,.08):vec3(.86));if(tip>2.5&&tip<3.5||tip>7.5)fc=tip>9.5?vec3(.30,.62,.57):vec3(.12,.12,.13);
+          bool lemn=fract(id*5.3)<.38&&tip<2.5;vec3 fc=lemn?vec3(.33,.2,.11):(fract(seed*13.)<.3?vec3(.25,.14,.08):vec3(.86));if(tip>2.5&&tip<3.5||tip>7.5)fc=tip>9.5?vec3(.30,.62,.57):(stil>.5&&tip<3.5?vec3(.74,.74,.72):vec3(.12,.12,.13));
           float w=smoothstep(fr+.004,fr-.004,cad);
           vec3 dr=vec3(par,1.);dr=normalize(dr);float lum;vec3 inr=vec3(.22,.19,.15);lum=.45;if(dist<110.)inr=camera(g,dr,vec2(-bw*.5,-hf.y-sill*.95),vec2(bw*.5,hf.y+.45),id*97.,lum);
           float per=fract(id*17.7);bool shop=tip>2.5&&tip<3.5;bool casa=tip<1.5||tip>3.5&&tip<4.5;float apr=shop?0.:step(1.-(casa?.30:.40),fract(id*41.3))*step(.5,uNoapte);float lmp=1.;if(apr>.5&&tip<9.5)per*=.78;
