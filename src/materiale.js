@@ -108,7 +108,7 @@ void oras(inout vec3 alb){
     }else if(L==1||L==2||L==16){float um=uUd*smoothstep(.35,.75,fbm(vW.xz*.12+4.));alb*=mix(1.,.62,um);rg=mix(rg,.32,um*.8);
       alb*=.9+.2*vn(vW.xz*1.3);}
     else if(L==4){float ie=smoothstep(.42,.62,fbm(vW.xz*.16));alb=mix(alb,texture(tD,vec3(vU/2.4,3.)).rgb*vec3(.95,.95,.8),ie);}
-    else if(L==3){alb=mix(vec3(dot(alb,vec3(.3,.6,.1))),alb,.72);alb*=mix(vec3(.98,.86,.62),vec3(.62,.72,.50),fbm(vW.xz*.09))*(.7+.5*vn(vW.xz*2.1));}
+    else if(L==3){vec2 pg=vW.xz-vec2(-109.4,-216.2);float ps=dot(pg,vec2(.7431,.6692)),pq=abs(dot(pg,vec2(-.6692,.7431)));if(ps>-4.&&ps<834.&&pq<19.)alb=mix(alb,texture(tD,vec3(vU/4.,4.)).rgb*vec3(.80,.68,.55),.82*smoothstep(19.,17.,pq)*smoothstep(.28,.5,fbm(vW.xz*.35)+.18));alb=mix(vec3(dot(alb,vec3(.3,.6,.1))),alb,.72);alb*=mix(vec3(.98,.86,.62),vec3(.62,.72,.50),fbm(vW.xz*.09))*(.7+.5*vn(vW.xz*2.1));}
   }else if(tip<.5||abs(N.y)>.3){alb*=.84+.32*mac;}
   if(abs(N.y)<.3){ // pereți: praf jos, prelingeri sus
     float y=vU.y;float st=fbm(vec2(vU.x*1.6+vS*37.,y*.16));alb*=mix(vec3(.72,.67,.6),vec3(1),smoothstep(.0,1.1,y+st*.7-.25));
@@ -135,6 +135,10 @@ void oras(inout vec3 alb){
     if(stil>.5&&fi>=0.&&fi<fl){ // blocuri: centuri și parapete colorate între etaje
       float yy=p.y-y0-fi*fh;vec3 rosu=stil>2.5?vec3(.58,.24,.13):vec3(.42,.20,.14);
       if(stil<1.5){float k=smoothstep(.06,.08,yy)*smoothstep(.84,.82,yy);alb=mix(alb,texture(tD,vec3(vU/1.5,7.)).rgb*vec3(1.05,.8,.72),k*.9);}
+      else if(stil>6.5&&stil<7.5){ // pietonala: coloane de panouri cărămizii, de sus până jos, printre panouri bej
+        float cap=step(nb-1.5,ci)+step(ci,.5),col=step(mod(ci+floor(seed*7.),3.),.5);vec2 qq=abs(p-c);float k=smoothstep(bw*.5-.03,bw*.5-.05,qq.x)*smoothstep(-.02,.02,max(qq.x-ww*.5-.12,qq.y-wh*.5-.12));alb=mix(alb,mix(vec3(.34,.145,.085),vec3(.27,.075,.058),step(.5,cap)*step(.5,seed))*(.75+.5*t.g),k*max(col,step(1.5,cap)*0.)*.94);
+        float rx=abs(fract(p.x/bw+.5)-.5)*bw;alb*=mix(.72,1.,smoothstep(0.,.022,rx));}
+      else if(stil>7.5){float rx=abs(fract(p.x/bw+.5)-.5)*bw;alb=mix(alb,vec3(.56,.27,.19),smoothstep(.09,.07,rx)*.85);}
       else if(stil<2.5||stil>5.5){float k=max(smoothstep(.0,.02,yy)*smoothstep(.13,.11,yy),smoothstep(.62,.64,yy)*smoothstep(.79,.77,yy));alb=mix(alb,alb*vec3(.70,.47,.40),k*.85);}
       else if(stil<3.5){float k=smoothstep(.02,.04,yy)*smoothstep(.86,.84,yy);alb=mix(alb,rosu*(.7+.6*t.g),k*.92);}
       else if(stil>4.5){float k=smoothstep(.02,.04,yy)*smoothstep(.86,.84,yy)*step(.5,h12(vec2(ci,seed*31.)));alb=mix(alb,mix(vec3(.10,.24,.52),vec3(.80,.60,.12),step(.55,h12(vec2(ci*1.7,seed*11.)))),k*.88);}

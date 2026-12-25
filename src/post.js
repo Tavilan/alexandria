@@ -8,7 +8,7 @@ export class Post{constructor(r,scene,cam,q){this.r=r;this.cam=cam;const rt=new 
    vec3 agx(vec3 c){mat3 A=mat3(.856627153315983,.137318972929847,.11189821299995,.0951212405381588,.761241990602591,.0767994186031903,.0482516061458583,.101439036467562,.811302368396859);mat3 B=mat3(1.1271005818144368,-.1413297634984383,-.14132976349843826,-.11060664309660323,1.157823702216272,-.11060664309660294,-.016493938717834573,-.016493938717834257,1.2519364065950405);
     const mat3 I=mat3(.6274,.0691,.0164,.3293,.9195,.0880,.0433,.0113,.8956);const mat3 O=mat3(1.6605,-.1246,-.0182,-.5876,1.1329,-.1006,-.0728,-.0083,1.1187);c=A*(I*c);c=clamp((log2(max(c,1e-10))+12.47393)/(4.026069+12.47393),0.,1.);vec3 x=c,x2=x*x,x4=x2*x2;c=15.5*x4*x2-40.14*x4*x+31.96*x4-6.868*x2*x+.4298*x2+.1191*x-.00232;
     // gradare: contrast și saturație de film
-    float l=dot(c,vec3(.2126,.7152,.0722));c=pow(max(c,0.),vec3(1.22));c=mix(vec3(dot(c,vec3(.2126,.7152,.0722))),c,1.34);c=B*c;c=pow(max(c,0.),vec3(2.2));return clamp(O*c,0.,1.);}
+    float l=dot(c,vec3(.2126,.7152,.0722));c=pow(max(c,0.),vec3(1.22));c=mix(vec3(dot(c,vec3(.2126,.7152,.0722))),c,1.22);c=B*c;c=pow(max(c,0.),vec3(2.2));return clamp(O*c,0.,1.);}
    float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
    void main(){vec3 c=texture2D(tDiffuse,u).rgb;
     if(raze>.01&&s.z>0.){vec2 d=(s.xy-u)/22.;vec2 p=u+d*h(u+fract(t));vec3 a=vec3(0);float w=1.;for(int i=0;i<22;i++){vec3 q=texture2D(tDiffuse,p).rgb;float b=dot(q,vec3(.3,.5,.2));a+=min(q,vec3(6.))*smoothstep(.9,2.6,b)*w;w*=.94;p+=d;}c+=a*.007*raze*(1.-smoothstep(.0,1.3,length(s.xy-u)));}

@@ -110,7 +110,7 @@ SPEC=[('catedrala',(85,-196)),('primaria',(-148,121)),('prefectura',(-120,-54)),
 out=[];sp={}
 def near(p):return min(range(len(B)),key=lambda i:B[i][2].distance(Point(p)))
 for n,p in SPEC:sp[near(p)]=n
-SPB={}
+SPB={};AXP=LineString([(-109,216),(507,-339)])
 FAT=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'fatade.json')))['b'];fat={near((f['p'][0],-f['p'][1])):f for f in FAT}
 for f in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'etaje.json')))['blocuri']: # etajele adunate bloc cu bloc
     q=((f['lon']-25.3333)*80112+300,(f['lat']-43.9763)*111132+750);i=near(q)
@@ -139,9 +139,11 @@ for i,(x,g,c) in enumerate(B):
     elif t==6:fl=1;H=28
     elif t==7:fl=1;H=2.2+h*.7
     else:
-        fl={'primaria':4,'prefectura':5,'casa_cultura':3,'piata':1,'tineri':2,'lipscani':2,'muzeu':2,'gara':2,'mall':3,'hotel':8}.get(sp[i],1);H=fl*3.6+1.2
+        fl={'primaria':4,'prefectura':5,'casa_cultura':3,'piata':1,'tineri':2,'lipscani':2,'muzeu':2,'gara':2,'mall':3,'inst':3,'hotel':8}.get(sp[i],1);H=fl*3.6+1.2
+    if t==7 and AXP.distance(c)<17:t=5;sp[i]='kiosc';fl=1;H=4
     shop=1 if t==1 and d<62 else 0
     f=fat.get(i,{});st=f.get('st',0);col=f.get('c',0)
+    if t==1 and not col and AXP.distance(c)<75:f={**f,'fl':f.get('fl',fl)};col='#c3b8a2' # pe pietonală: beton bej, fără brâie
     if t==1 and 'fl' in f:fl=f['fl'];shop=f.get('s',shop);H=(fl+1+(shop==2))*2.85+.9
     out.append([t,ri(H),fl,shop,sp.get(i,0) or 0,ring(shapely.geometry.polygon.orient(g).exterior.coords)]+([st,col] if f and t==1 else []))
     if i in sp:SPB[sp[i]]=[round(c.x,1),round(c.y,1)]
@@ -268,12 +270,12 @@ for b,o in zip(bU,out):
         for _ in range(3):
             c=b.exterior.interpolate(random.random(),True);a=random.uniform(0,6.3);tr(c.x+6*math.cos(a),c.y+6*math.sin(a),random.choice([0,2,5,3]),random.uniform(.6,1.1),2.5)
 # pietonala veche: castani, pruni roșii și conifere de o parte și de alta
+T=[t for t in T if AXP.distance(Point(t[0]/10,t[1]/10))>15] # doar cei puși aici, mici și rari, ca să se vadă fațadele
 s=5
 while s<826:
     for q in(1,-1):
-        if random.random()<.8:o=random.uniform(8.2,11.5);tr(-109.4+.7431*s+.6692*o*q,216.2-.6692*s+.7431*o*q,random.choice([7,7,0,6,6,2,7]),random.uniform(.55,.95),2.2)
-        if random.random()<.35:o=random.uniform(13,17);tr(-109.4+.7431*s+.6692*o*q,216.2-.6692*s+.7431*o*q,random.choice([7,0,2,5]),random.uniform(.8,1.15),2.6)
-    s+=random.uniform(6,9)
+        o=random.uniform(9,11.5);k=random.choice([7,7,0,6,6,2]);tr(-109.4+.7431*s+.6692*o*q,216.2-.6692*s+.7431*o*q,k,random.uniform(.42,.58) if k in(7,0) else random.uniform(.6,.85),2.2)
+    s+=random.uniform(10,15)
 print('copaci',len(T))
 # ---------- graf rutier
 N={};NL=[];E=[];names=[''];
