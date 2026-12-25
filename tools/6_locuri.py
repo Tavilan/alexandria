@@ -80,4 +80,6 @@ for o in L:
         q=PAL[o['c']];bg=q[sum(map(ord,n))%len(q)];fg='#f7f3e8'
     fg=fg or '#ffffff'
     O.append([n,o['c'],round(cx+w['nn'][0]*3,1),round(cz+w['nn'][1]*3,1),round(cx,2),round(cz,2),round(w['u'][0],4),round(w['u'][1],4),round(lat,1),bg,fg,1 if b[3] or b[4] in('mall','rosu') else 0,b[1]/10,1 if b[0]==2 and b[1]>65 or str(b[4]).startswith('hala') else 0])
+# panoul albastru de deasupra ușii gării
+O.append(['ALEXANDRIA','semn',-346,531,-337.55,538.78,-.66,.7513,3.6,'#1c3f8f','#ffffff',1,8.6,0])
 json.dump(O,open(os.path.join(OUT,'locuri.json'),'w'),ensure_ascii=False,separators=(',',':'));print('locuri',len(O),'fără perete',pierdut)

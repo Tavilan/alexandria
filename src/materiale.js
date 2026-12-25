@@ -75,7 +75,7 @@ void oras(inout vec3 alb){
     vec2 g=vW.xz-vec2(-109.4,-216.2);float s=dot(g,vec2(.7431,.6692)),q=dot(g,vec2(-.6692,.7431));bool ax=s>-4.&&s<834.&&abs(q)<30.;
     vec4 be=texture(tD,vec3(vW.xz/3.7,15.))*1.5;vec3 ben=texture(tN,vec3(vW.xz/3.7,15.)).xyz;vec2 ro=vec2(abs(fract(s/3.05)-.5),abs(fract(q/3.05+.5)-.5))*3.05;float rost=smoothstep(1.512,1.50,max(ro.x,ro.y));float ton=h12(floor(vec2(s/3.05,q/3.05+.5)));
     t.rgb=mix(vec3(.05),be.rgb*(.60+.18*ton),rost);nr=ben;
-    if(ax)for(int i=0;i<34;i++){vec4 F=FG[i];vec2 w=vec2(s-F.x,q),a=abs(w);if(a.x>F.y+.6||a.y>F.z+.6)continue;int k=int(F.w);float te=k==4?.2:F.z*.62,d=max(max(a.x-F.y,a.y-F.z),(a.x-F.y+a.y-F.z+te)*.7071),rr=length(w);
+    if(ax&&abs(q)<10.2)for(int i=0;i<34;i++){vec4 F=FG[i];if(F.x-F.y-.6>s)break;vec2 w=vec2(s-F.x,q),a=abs(w);if(a.x>F.y+.6||a.y>F.z+.6)continue;int k=int(F.w);float te=k==4?.2:F.z*.62,d=max(max(a.x-F.y,a.y-F.z),(a.x-F.y+a.y-F.z+te)*.7071),rr=length(w);
       #define LIN(e,g) smoothstep(.02,-.02,abs(e)-(g))
       float moz=smoothstep(.02,-.02,d),ros=LIN(d+.22,.2),ngr=0.,roz=0.,gal=0.;
       if(k==1){ngr=max(LIN(d+.95,.17),LIN(d+1.6,.17));}
@@ -169,7 +169,7 @@ void oras(inout vec3 alb){
             if(mg<.17){float pr=floor(cg.y*2.4);float r=h12(vec2(floor(cg.x*(5.+3.*h12(vec2(pr,id)))),pr)+id*9.);float raft=step(.12,fract(cg.y*2.4))*step(fract(cg.y*2.4),.35+.6*fract(r*5.3));vec3 mk=pow(vec3(.2+.75*r,.15+.7*fract(r*7.),.1+.7*fract(r*13.)),vec3(1.7));mk=mix(vec3(dot(mk,vec3(.33))),mk,.55);if(cg.y<.45)inr=mix(vec3(.05,.045,.04),mk,raft);}
             else if(mg<.36){float l=abs(fract(p.y*9.)-.5);inr=vec3(.50,.51,.52)*(.72+.5*l);w=max(w,.0);}
             else if(mg<.58){float pl=h12(floor(vec2(g.x*2.2,g.y*1.5)+id*40.));vec2 pp=fract(vec2(g.x*2.2,g.y*1.5)+id*40.);float on=step(.45,pl)*step(.07,pp.x)*step(pp.x,.93)*step(.07,pp.y)*step(pp.y,.93);vec3 af=pl<.62?vec3(.80,.79,.74):pl<.76?vec3(.62,.12,.08):pl<.9?vec3(.75,.58,.12):vec3(.10,.22,.45);af=mix(af,vec3(.12),step(.55,h12(floor(vec2(g.x*22.,g.y*17.))))*step(.3,pp.y)*step(pp.y,.75)*.6);inr=mix(inr*.6,af,on);}
-            else if(mg<.76){inr=mix(vec3(.62,.64,.63),vec3(.70,.70,.66),vn(g*3.));if(abs(g.y-.25)<.16&&abs(g.x)<.6)inr=mix(inr,fe<.3?vec3(.55,.08,.08):fe<.6?vec3(.08,.2,.45):vec3(.07,.35,.2),step(.35,h12(floor(vec2(g.x*13.,g.y*7.)+id*9.))));}
+            else if(mg<.76){inr=mix(vec3(.62,.64,.63),vec3(.70,.70,.66),vn(g*3.));vec3 fol=fe<.3?vec3(.48,.07,.07):fe<.6?vec3(.07,.17,.40):vec3(.06,.30,.17);float by=abs(g.y+.1);inr=mix(inr,fol,.9*(1.-smoothstep(.22,.225,by)));inr=mix(inr,vec3(.75),.8*(smoothstep(.255,.26,by)-smoothstep(.275,.28,by)));}
             else{vec2 mq=vec2(fract(cg.x*1.1+id)-.5,cg.y+.35);float man=smoothstep(.03,.0,max(abs(mq.x)-.13+.05*sin(mq.y*5.),abs(mq.y)-.72));vec3 hai=pow(vec3(.25+.6*fe,.2+.5*fract(fe*7.),.2+.55*fract(fe*13.)),vec3(1.6));inr=mix(inr*.75,hai,man*.9);}}
           float lit=step(1.-(shop?.92:.42),fract(id*41.3))*uNoapte;vec3 lc=mix(vec3(1.,.66,.34),vec3(.75,.88,1.),step(.72,fract(id*23.)));if(shop)lc=vec3(1.,.93,.82);
           em=inr*(uAmbient*.10*(1.-uNoapte*.9)+lit*lc*(shop?2.2:1.35)*(.35+lum))*(1.-w);

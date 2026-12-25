@@ -44,7 +44,11 @@ function catedrala(z){const k=new Cadru(z,65.6,197.9,.077);
   for(const [a,b] of[[12.5,3.6],[12.5,-3.6]]){const p=k.P(a,0,b);turla(z,p.x,p.z,13.6,1.25,3.6,ALB,{ang:k.ang+1.57})}
 }
 function gara(z,det){const k=new Cadru(z,-332,543.6,.85);// clădire de cărămidă, un etaj, ferestre în arc, acoperiș în patru ape
-  const c=[1.12,.95,.9];k.cut(0,.45,0,9.4,.45,7.2,S.BETON,[1.1,1.1,1.05]);k.cut(0,4.5,0,9.2,4.1,7,S.CARAMIDA,c,{f:[7,2,0,.3],farasus:1});k.cut(0,4.55,0,9.27,.1,7.07,S.PIATRA,PIA);const p=k.P(0,0,0);patruApe(z,{cx:p.x,cz:p.z,hx:9.2,hz:7,ang:k.ang},8.6,2.7,S.TABLA,[.45,.42,.4],1.1);
+  const c=[1.12,.95,.9],W=[1.15,1.14,1.1];k.cut(0,.45,0,9.45,.45,7.2,S.PIATRA,W);k.cut(0,4.5,0,9.2,4.1,7,S.CARAMIDA,c,{f:[4,2,0,.3],farasus:1});for(const a of[-7.4,7.4])k.cut(a,4.5,0,1.86,4.1,7.12,S.CARAMIDA,c,{f:[7,2,0,.3],farasus:1});k.cut(0,4.55,0,9.33,.1,7.2,S.PIATRA,W);k.cut(0,8.5,0,9.4,.14,7.22,S.PIATRA,W);
+  // colțurile albe de piatră de la ferestre, burlanele, ușa mare spre oraș și coșurile
+  for(const b of[-7.06,7.06])for(let i=-1;i<2;i++){const a=i*3.68;for(const y of b<0&&!i?[7.5]:[4,7.5])for(const e of[-.93,.93])k.cut(a+e,y,b,.17,.2,.07,S.PIATRA,W)}for(const a of[-9.3,9.3])for(const b of[-7.2,7.2])k.cut(a,4.3,b,.06,4.2,.06,S.VOPSEA,[.5,.5,.5]);
+  k.cut(0,2,-7.1,1.35,1.75,.16,S.PIATRA,W);for(const e of[-.56,.56]){k.cut(e,1.75,-7.28,.52,1.45,.05,S.VOPSEA,[.95,.95,.93]);k.cut(e,2.3,-7.34,.36,.7,.02,S.VOPSEA,[.05,.06,.07])}for(let i=0;i<3;i++)k.cut(0,.12+i*.14,-8.2+i*.32,2,.12+i*.14,.3,S.PIATRA,W);
+  const p=k.P(0,0,0);patruApe(z,{cx:p.x,cz:p.z,hx:9.2,hz:7,ang:k.ang},8.6,2.3,S.TABLA,[.45,.42,.4],.8);for(const [a,b] of[[-6,-3],[-6,3],[-1.5,-2.4],[2,2.4],[6,-3],[6,3]])k.cut(a,10.1,b,.32,1.1,.32,S.CARAMIDA,c);
   k.cut(0,3.7,10.6,16,.22,3.4,S.BETON,[.62,.6,.57],{jos:1});for(let i=-3;i<=3;i++)k.cut(i*4.8,1.8,12.6,.28,1.8,.28,S.CARAMIDA,c);k.cut(0,.14,13,60,.14,3.6,S.DALE,[1,1,1])}
 function casaMarin(z){const k=new Cadru(z,3.8,102.3,-.82);const c=[.80,.80,.80];k.cut(0,.5,0,8.2,.5,8,S.PIATRA,[.6,.58,.55]);k.cut(0,3,0,8,2.3,7.8,S.TENCUIALA,c,{f:[7,1,0,.55],farasus:1});const p=k.P(0,0,0);patruApe(z,{cx:p.x,cz:p.z,hx:8,hz:7.8,ang:k.ang},5.4,4.4,S.TIGLA2,[.6,.5,.48],1);
   k.fatada(arce(5.4,5.1,3,1.35,3.1,{y0:.9}),-8.7,.4,S.TENCUIALA,c);k.strung(-7.6,0,[[3.3,5.2],[3.2,5.6],[1.4,8.2],[.2,10.6],[0,10.9]],20,S.TIGLA2,[.62,.5,.48]);k.strung(-7.6,0,[[.16,10.7],[.2,11.1],[.05,11.7]],8,S.VOPSEA,[.7,.7,.7]);for(let i=0;i<3;i++)k.cut(-9.4-i*.35,.35-i*.12,0,.3,.35-i*.12,2.2,S.PIATRA,PIA)}

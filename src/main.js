@@ -46,13 +46,15 @@ async function start(){
   prog('Aprind focul la grătar');oras.ux=null;while(oras.actualizeaza(j.x,j.z,Q.vedere,30))await new Promise(q=>setTimeout(q));j.cadru=null;
   // cadrul de titlu: tu, mopedul și mozaicul vechi de pe centru
   {const M=J.moped;Object.assign(M,{x:j.x-.95,z:j.z+1.15,a:2.35,y:.13,st:.35});M.g.visible=true;M.aseaza()}const pt=innerWidth<innerHeight;const ti=pt?[[j.x+1.9,1.25,j.z+4.4],[j.x-.4,.35,j.z]]:[[j.x+2.6,1.15,j.z+2.9],[j.x-1.25,1.12,j.z+.9]];j.cadru=[new THREE.Vector3(...ti[0]),new THREE.Vector3(...ti[1])];j.cp.copy(j.cadru[0]);j.ct.copy(j.cadru[1]);cadru(.016);
-  let ul=performance.now(),ac=0,n=0,rau=0,bine=0;const bucla=t=>{requestAnimationFrame(bucla);const dt=Math.min(.05,(t-ul)/1000);const real=t-ul;ul=t;if(J.stop)return;if(!J.pornit){const w=t*.00006;j.cadru[0].set(ti[0][0]+Math.sin(w*3)*.35,ti[0][1],ti[0][2]+Math.cos(w*3)*.3)}cadru(dt);
-    // rezoluție dinamică: ține 55+ cadre fără să taie din efecte
-    if(document.visibilityState==='visible'&&real<250){ac+=real;if(++n>=30){const m=ac/n,mx=Math.min(devicePixelRatio||1,Q.pr);ac=n=0;
-      if(m>18.4){bine=0;if(++rau>=(m>24?1:3)){rau=0;if(pr>.86){pr=Math.max(.85,pr*Math.max(.75,Math.sqrt(16/m)));mar()}else if(m>24&&!J.slab){J.slab=1;Q.vedere*=.6;Q.distAproape*=.5;Q.distMediu*=.6;oras.ux=null;nat.schimbat=true}}}
-      else{rau=0;if(pr<mx&&++bine>(J.sus||6)){bine=0;J.sus=(J.sus||6)*2;pr=Math.min(mx,pr*1.1);mar()}}}}};if(!TEST)requestAnimationFrame(bucla);
+  const intreg={vedere:Q.vedere,distAproape:Q.distAproape,distMediu:Q.distMediu},peLoc=k=>{J.slab=k<1;for(const n in intreg)Q[n]=intreg[n]*(k<1?(n==='vedere'?.6:.55):1);oras.ux=null;nat.schimbat=true};
+  let ul=performance.now(),rau=0,bine=0,stab=0;const F=[];J.liniste=performance.now()+4000;const bucla=t=>{requestAnimationFrame(bucla);const dt=Math.min(.05,(t-ul)/1000);const real=t-ul;ul=t;if(J.stop)return;if(!J.pornit){const w=t*.00006;j.cadru[0].set(ti[0][0]+Math.sin(w*3)*.35,ti[0][1],ti[0][2]+Math.cos(w*3)*.3)}cadru(dt);
+    // rezoluție dinamică: judecă după cadrul median, ca o sacadare de la încărcare să nu taie din calitate
+    if(document.visibilityState!=='visible'||real>250){F.length=0;J.liniste=Math.max(J.liniste,t+1500);return}if(t<J.liniste)return;F.push(real);if(F.length<45)return;
+    const m=F.sort((a,b)=>a-b)[27];F.length=0;const mx=Math.min(devicePixelRatio||1,Q.pr),mn=mobil?.7:.85;
+    if(m>18.6){bine=0;if(++rau>=(m>25?2:3)){rau=0;if(pr>mn+.01){pr=Math.max(mn,pr*Math.max(.8,Math.sqrt(16/m)));mar();J.sus=Math.min(40,(J.sus||6)*2)}else if(m>24&&!J.slab&&++stab>1)peLoc(.6)}}
+    else{rau=0;stab=0;if(++bine>(J.sus||6)){bine=0;if(J.slab){if(!mobil)peLoc(1);J.sus=40}else if(pr<mx-.01){pr=Math.min(mx,pr*1.08);mar()}}}};if(!TEST)requestAnimationFrame(bucla);
   bar.style.width='100%';document.body.classList.add('gata');txt.textContent='';const go=$('#start');go.disabled=false;
-  go.onclick=async()=>{if(J.pornit)return;J.pornit=true;J.sunet.start();J.ui.voce=true;try{speechSynthesis.getVoices()}catch{}document.body.classList.add('joaca');j.cadru=null;j.taie=1;joc.t0=performance.now();await joc.porneste();if(mobil)document.documentElement.requestFullscreen?.().catch(()=>{})};
+  go.onclick=async()=>{if(J.pornit)return;J.pornit=true;J.liniste=performance.now()+4000;J.sunet.start();J.ui.voce=true;try{speechSynthesis.getVoices()}catch{}document.body.classList.add('joaca');j.cadru=null;j.taie=1;joc.t0=performance.now();await joc.porneste();if(mobil)document.documentElement.requestFullscreen?.().catch(()=>{})};
   $('#ore').onchange=async e=>{await cer.pune(e.target.value);str.sch=1};for(const n of['dimineata','apus','noapte'])cer.pregateste(n);
   J.poza=async(ora,x,y,z,yaw,pit,fov=58)=>{nc=0;await cer.pune(ora);j.cadru=null;const W=j.pas;j.pas=()=>{};cam.fov=fov;cam.position.set(x,y,z);cam.rotation.set(pit,yaw,0,'YXZ');mar();oras.ux=null;while(oras.actualizeaza(x,z,Q.vedere,1e9)){}nat.schimbat=1;str.sch=1;const jx=j.x,jz=j.z;j.x=x;j.z=z;for(let i=0;i<(J.nf||3);i++)cadru(.2);j.x=jx;j.z=jz;j.pas=W;return{tri:r.info.render.triangles,calls:r.info.render.calls}};
   window.GATA=1}
