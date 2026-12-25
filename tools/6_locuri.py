@@ -66,7 +66,7 @@ def cur(n):
     n=re.sub(r'\s+',' ',n).strip(' -–,|.');return n if len(n)<=30 else n[:30].rsplit(' ',1)[0]
 for o in L:
     n=cur(o['n']);k=(n.lower(),round(o['x']/40),round(o['z']/40))
-    if not n or k in vaz or not(-2300<o['x']<2300 and -1700<o['z']<1700):continue
+    if not n or k in vaz or not(-2300<o['x']<2300 and -1700<o['z']<2300):continue
     vaz.add(k);p=Point(o['x'],o['z']);mare=any(C['b'][W[j]['b']][0]==2 or str(C['b'][W[j]['b']][4]).startswith('hala') for j in wt.query(p.buffer(1)))
     best=None
     for j in wt.query(p.buffer(45)):
@@ -87,8 +87,15 @@ for o in L:
     fg=fg or '#ffffff'
     O.append([n,o['c'],round(cx+w['nn'][0]*3,1),round(cz+w['nn'][1]*3,1),round(cx,2),round(cz,2),round(w['u'][0],4),round(w['u'][1],4),round(lat,1),bg,fg,1 if b[3] and not w['spate'] or b[4] in('mall','rosu','banca_colt') else 0,b[1]/10,2 if b[4] in('mall','banca_colt') else 1 if b[0]==2 and b[1]>65 or str(b[4]).startswith('hala') else 0])
 # panoul albastru de deasupra ușii gării
-O.append(['ALEXANDRIA','semn',-346,531,-337.55,538.78,-.66,.7513,3.6,'#1c3f8f','#ffffff',1,8.6,0])
+O.append(['ALEXANDRIA','semn',-325,535.6,-326.98,537.89,-.7513,-.66,3,'#1c3f8f','#ffffff',1,6.75,1])
+O.append(['ALEXANDRIA','semn',-343,556,-340.75,553.56,.7513,.66,2.6,'#1c3f8f','#ffffff',1,6.8,1]) # al doilea, pe marginea copertinei
 for i,(n,bg,fg) in enumerate((('JYSK','#143c8a','#ffffff'),('ALTEX','#e2001a','#ffe100'),('PENNY','#cd1719','#ffd500'),('LIDL','#0050aa','#ffe500'))): # totemul de la Kaufland, pe ambele fețe
     for t in(1,-1):O.append([n,'semn',1150.6,-359.4,round(1150.63-.697*.32*t,2),round(-359.44+.718*.32*t,2),.718*t,.697*t,3,bg,fg,1,5.4+i*2.1,1])
+# firmele de pe chioșcuri (src/repere.js, chioscuri): centru, jumătate de adâncime, azimutul feței
+O=[l for l in O if l[0] not in('Antonis Non-Stop','5 To Go')]
+for n,c,x,z,d,A,l,bg,fg in(('Antonis Non-Stop','mancare',684,170,2.1,312,6.4,'#C8202F','#FFFFFF'),('5 To Go','mancare',-258.6,-179.2,1.85,222,2.6,'#FFFFFF','#1A1A1A'),('Open Fornetti','mancare',541,322,2.1,312,6,'#1f7a3a','#FFFFFF'),('Fast-food','mancare',-1317,-831,2.1,123,3.4,'#C8202F','#FFFFFF')):
+    s,k=math.sin(math.radians(A)),-math.cos(math.radians(A));O.append([n,c,round(x+s*(d+3),1),round(z+k*(d+3),1),round(x+s*d,2),round(z+k*d,2),round(k,4),round(-s,4),l,bg,fg,1,3.5,0])
+O.append(['GRAND','semn',1505,1704,1514.6,1701,.353,.936,5,'#7c1f16','#ffe9c0',1,7.9,1]) # panoul de pe acoperișul restaurantului
+O.append(['PETROMAR','semn',1428,1531,1411.6,1531.2,.342,.94,3,'#ffffff','#1b2f6e',1,8.2,1])
 O.append(['WinMarkt','semn',252,125,252,136.5,-1,0,6.5,'#1d4f9e','#ffffff',1,13.4,1])
 json.dump(O,open(os.path.join(OUT,'locuri.json'),'w'),ensure_ascii=False,separators=(',',':'));print('locuri',len(O),'fără perete',pierdut)

@@ -21,7 +21,7 @@ async function start(){
    D.f=D.f.filter(f=>{const a=f[0]/10,b=-f[1]/10,c=f[2]/10-a,d=-f[3]/10-b,X=Math.floor((a+c/2)/20),Z=Math.floor((b+d/2)/20);for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)for(const p of G.get((X+i)+','+(Z+j))||[]){const t=Math.max(0,Math.min(1,((p[0]-a)*c+(p[1]-b)*d)/(c*c+d*d||1)));if(Math.hypot(a+c*t-p[0],b+d*t-p[1])<p[2])return false}return true})}
   const mat=materialOras(tex,csm),matB=materialOras(tex,csm,true),ap=materialSimplu(new THREE.MeshStandardMaterial({color:0x4b5140,roughness:.08}),csm);
   const oras=new Oras(D,scene,mat,matB,ap),cer=new Cer(r,scene,csm),nat=new Natura(scene,loader,csm,r,Q),str=new Strada(scene,oras,csm,loader,mat,locuri,Q.tex<1024),oameni=new Oameni(scene,loader,csm,oras,str),iarba=new Iarba(scene,oras,csm,Q),marc=new Marcaje(scene,oras,str,csm);
-  repere(oras,scene,mat);prog('Plantez teii și văruiesc trunchiurile');await Promise.all([nat.incarca(),str.incarca(),oameni.incarca(()=>prog('Chem lumea pe centru')),cer.pregateste('zi')]);
+  oras.repere3d=[repere(oras,scene,mat)];prog('Plantez teii și văruiesc trunchiurile');await Promise.all([nat.incarca(),str.incarca(),oameni.incarca(()=>prog('Chem lumea pe centru')),cer.pregateste('zi')]);
   str.frunze(nat);oras.laDala=(k,o,f,m)=>{nat.adauga(k,o.tr);str.dala(k,o,f,m);marc.dala(k,o,m)};oras.stergeDala=k=>{nat.scoate(k);str.scoate(k)};
   const J={r,scene,cam,csm,oras,cer,nat,str,oameni,loader,U,THREE,Q,sunet:new Sunet(),ui:new UI(),mat};window.J=J;
   // înălțimea solului: trotuarele sunt cu 13 cm mai sus

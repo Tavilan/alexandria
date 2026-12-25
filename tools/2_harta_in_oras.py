@@ -8,7 +8,7 @@ COS=math.cos(math.radians(43.9763));K=111320*COS;KY=111132
 la0,lo0=43.9763-750/KY,25.3333-300/K
 P=lambda g:shapely.transform(shapely.from_wkb(g),lambda a:(a-[lo0,la0])*[K,KY])
 rd=lambda n:pq.read_table(f"{D}/{n}.parquet").to_pylist()
-XB=(-2400,-1800,2400,1800);area=box(*XB);CS=200
+XB=(-2400,-2400,2400,1800);area=box(*XB);CS=200
 def polys(g):
     if g.is_empty:return[]
     if g.geom_type=='Polygon':return[g]
@@ -44,6 +44,8 @@ for al,lg in ALEI:
     m=LineString([(q[0],-q[1]) for q in lg])
     if m.length>1.5 and not m.intersects(_bl):seg.append(('service','',m,[0,1]))
 print('alei adăugate',_n)
+GARA=lambda a,b,c=math.cos(.85),s=math.sin(.85):(-332+a*c+b*s,-(543.6-a*s+b*c)) # reperul gării: a = spre oraș, b = de-a lungul liniei
+linii_gara=[LineString([GARA(a-.8,-150+i*14),GARA(a+.8,170-i*12)]) for i,a in enumerate((-32,-37.5,-43))];rail+=linii_gara
 print('segmente',len(seg),'cale ferată',len(rail))
 car=[s for s in seg if s[0] not in('pedestrian','footway','path','cycleway','steps','track')]
 ped=[s for s in seg if s[0]=='pedestrian']
@@ -122,7 +124,9 @@ SCO=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'core
 print('clădiri scoase de pe drum',len(B)-len(keep));B=keep
 centru=[s[2] for s in seg if s[1] in('Strada Libertății','Strada Dunării')];cU=unary_union(centru)
 name=lambda x:(x['names'] or {}).get('primary') or ''
-SPEC=[('catedrala',(85,-196)),('primaria',(-148,121)),('prefectura',(-120,-54)),('gara',(-332,-544)),('casa_marin',(4,-102)),('finante',(-43,-80)),('casa_cultura',(1,28)),('piata',(411,-323)),('sf_apostoli',(-159,304)),('tineri',(215,-222)),('lipscani',(223,-133)),('muzeu',(-210,169))]
+SPEC=[('catedrala',(85,-196)),('primaria',(-148,121)),('prefectura',(-120,-54)),('gara',(-332,-544)),('casa_marin',(4,-102)),('finante',(-43,-80)),('casa_cultura',(1,28)),('piata',(411,-323)),('sf_apostoli',(-159,304)),('tineri',(215,-222)),('lipscani',(223,-133)),('muzeu',(-210,169)),('siloz_alb',(-612,-267)),('siloz_alb',(-625,-258)),('siloz_alb',(-638,-247)),
+ # ieșirea spre Zimnicea
+ ('complex_alb',(1414,-1794)),('hala_sali',(1612,-1826)),('hala_verde',(1521,-1475)),('grand',(1526,-1696)),('peco_petrom_sud',(1666,-2247))]
 out=[];sp={}
 def near(p):return min(range(len(B)),key=lambda i:B[i][2].distance(Point(p)))
 for n,p in SPEC:sp[near(p)]=n
@@ -199,7 +203,7 @@ for i,(x,g,c) in enumerate(B):
     elif t==6:fl=1;H=28
     elif t==7:fl=1;H=2.35 if gar else 2.2+h*.7
     else:
-        fl={'primaria':4,'prefectura':5,'casa_cultura':3,'piata':1,'tineri':2,'lipscani':2,'muzeu':2,'gara':2,'mall':3,'inst':3,'tribuna':4,'spital':7,'banca_colt':3,'polivalenta':3,'sticla':3,'siloz':11,'telecom':4,'telecom_jos':2,'strand':2,'hotel':8}.get(sp[i],1);H=fl*3.6+1.2
+        fl={'primaria':4,'prefectura':5,'casa_cultura':3,'piata':1,'tineri':2,'lipscani':2,'muzeu':2,'gara':2,'mall':3,'complex_alb':2,'inst':3,'tribuna':4,'spital':7,'banca_colt':3,'polivalenta':3,'sticla':3,'siloz':11,'telecom':4,'telecom_jos':2,'strand':2,'hotel':8}.get(sp[i],1);H=fl*3.6+1.2
     if t==7 and AXP.distance(c)<17:t=5;sp[i]='kiosc';fl=1;H=4
     shop=1 if t==1 and d<62 and (c.distance(Point(230,-90))<760 or shopt.query_nearest(c,max_distance=45).size) else 0
     if shop and i not in fat and any(math.hypot(c.x-q[0],c.y+q[1])<8 for q in PAR):shop=0
@@ -236,7 +240,7 @@ for x in rd('water'):
     if x['class']!='wastewater':water+=polys(g.intersection(area))
 U=lambda l:unary_union([g.buffer(0) for g in l])
 blocU=unary_union([b[1].buffer(17) for b,o in zip(B,out) if o[0]==1]);gaz=blocU
-parc=[]
+parc=[box(1396,-1548,1432,-1512),box(1506,-1735,1520,-1690),Polygon([GARA(7.4,-20),GARA(20,-20),GARA(20,20),GARA(7.4,20)])] # curtea benzinăriei Petromar și fața restaurantului Grand
 for x in rd('infrastructure'):
     if x['class'] in('parking','parking_space'):
         g=P(x['geometry']);parc+=polys(g.intersection(area))
@@ -271,7 +275,7 @@ print('locuri de parcare',len(PK))
 # ---------- garduri
 houses=[b for b,o in zip(bU,out) if o[0]==0];ht=STRtree(houses)
 block=unary_union([b.buffer(6) for b,o in zip(bU,out) if o[0] in(1,3,5)])
-noF=unary_union([road.buffer(1.2),block,pedA.buffer(2),U(parks+pitch+cem).buffer(1),wat0]);shapely.prepare(noF)
+noF=unary_union([road.buffer(1.2),block,pedA.buffer(2),U(parks+pitch+cem).buffer(1),wat0,unary_union(rail).buffer(5),Polygon([GARA(5,-24),GARA(24,-24),GARA(24,22),GARA(5,22)])]);shapely.prepare(noF)
 F=[];drv=[]
 for c,n,l,_ in car:
     if c in('service','unknown','trunk','primary') and c!='primary':continue
@@ -291,7 +295,7 @@ pub=[b for b,o in zip(bU,out) if o[0] in(3,4) or o[4] in('catedrala','sf_apostol
 for f in F: # la biserici, școli și instituții gardul e transparent: soclu alb și bare negre
     if len(put.query(Point((f[0]+f[2])/20,(f[1]+f[3])/20).buffer(26),predicate='intersects')):f[4]=6
 print('garduri',len(F))
-railA=U([r.buffer(2.3,cap_style='flat') for r in rail])
+railA=U([r.buffer(1.45 if r in linii_gara else 2.3,cap_style='flat') for r in rail])
 # ---------- grădinile din spatele caselor: straturi de legume, boltă de viță, pomi
 GP=[];pomi=[];axc=[s[2] for s in car if s[0]!='service'];axct=STRtree(axc);ocup={}
 from shapely.affinity import rotate,translate
@@ -339,7 +343,7 @@ for c_,n_,l_,cs_ in car:
     for a_ in cs_:
         q=l_.interpolate(a_,True);k_=(round(q.x),round(q.y));_n[k_]=_n.get(k_,0)+(1 if a_ in(0,1) else 2)
 COLT=unary_union([Point(k_).buffer(12) for k_,v in _n.items() if v>=3]) # la colțuri se vede intersecția
-T=[];STAD=U([P(x['geometry']) for x in LU if x['class']=='stadium']);tree_no=unary_union([STAD,COLT,road.buffer(.7),railA.buffer(2),wat]+[LineString([(p[0][i]/10,p[0][i+1]/10) for i in range(0,len(p[0]),2)]).buffer(p[1]/10+4,cap_style='flat') for p in POD]);shapely.prepare(tree_no)
+T=[];STAD=U([P(x['geometry']) for x in LU if x['class']=='stadium']);tree_no=unary_union([STAD,COLT,unary_union([s[2] for s in car if s[1]=='Strada Dunării']).intersection(box(1300,-2400,1800,-1560)).buffer(14),road.buffer(.7),railA.buffer(2),wat]+[LineString([(p[0][i]/10,p[0][i+1]/10) for i in range(0,len(p[0]),2)]).buffer(p[1]/10+4,cap_style='flat') for p in POD]);shapely.prepare(tree_no)
 def tr(x,y,k,s,r=1.6):
     p=Point(x,y)
     if any(math.hypot(x-a,-y-b)<6.5 for a,b in((214.5,84.5),(-72,-181),(655,646),(-1186,-985),(262,112))):return
@@ -364,6 +368,7 @@ def fill(gs,den,kinds,rmin):
             x,y=random.uniform(a[0],a[2]),random.uniform(a[1],a[3])
             if g.contains(Point(x,y)) and not pedA.contains(Point(x,y)):tr(x,y,random.choice(kinds),random.uniform(.7,1.35),rmin)
 shapely.prepare(pedA)
+for i_ in range(5):tr(552+i_*3.6*.67,-(334-i_*3.6*.74),3,1.5,1) # plopii înalți din spatele patiseriei
 fill([g for g in parks if g.area<30000],75,[0,0,2,2,1,5],2.5);fill([g for g in parks if g.area>=30000],70,[0,0,3,5,0],2)
 fill(woods,150,[0,3,0,5],2);fill(cem,220,[2,0],1)
 for h in houses:

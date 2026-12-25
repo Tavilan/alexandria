@@ -1,8 +1,8 @@
 """Harta mare a jocului: baza Sentinel-2 (Copernicus, 10 m/pixel, 8 iunie 2025), stilizată, cu străzile, casele și copacii din data/oras.json desenate deasupra.
-Folosire: python3 tools/8_harta_satelit.py s2.npy   (s2.npy: 3x900x1200, B04/B03/B02, 4 m/pixel, colțul NV la x=-2400, y=1800)"""
+Folosire: python3 tools/8_harta_satelit.py s2.npy   (s2.npy: 3x1050x1200, B04/B03/B02, 4 m/pixel, colțul NV la x=-2400, y=1800)"""
 import json,sys,random,numpy as np
 from PIL import Image,ImageDraw,ImageFilter,ImageChops
-S=2;W,H=4800*S,3600*S
+S=2;W,H=4800*S,4200*S
 D=json.load(open('data/oras.json'));X=lambda v:(v/10+2400)*S;Y=lambda v:(1800-v/10)*S
 o=np.load(sys.argv[1]);v=np.clip(o/np.array([2500,2250,2050])[:,None,None],0,1)**(1/1.8);v=v.transpose(1,2,0)
 g=v.mean(2,keepdims=True);v=np.clip(g+(v-g)*1.12,0,1);v=np.clip((v-.5)*1.0+.43,0,1)*np.array([1.0,1.0,.94])
@@ -70,5 +70,5 @@ for b,P,h in sorted(C,key=lambda q:q[2]):
 LV=[(74,104,48),(120,144,84),(48,78,46),(92,124,56),(98,128,58),(70,98,46),(112,58,58),(72,104,46)]
 for x,y,t,s in D['tr']:
     r=random.Random(x*3+y);R=(2.7 if t in(0,5,7) else 2.1 if t!=3 else 1.5)*s/100*S*1.15;c=um2(LV[t],r.uniform(.86,1.14));px,py=X(x),Y(y);d.ellipse([px-R,py-R,px+R,py+R],fill=um2(c,.78));d.ellipse([px-R*.7+R*.2,py-R*.7+R*.25,px+R*.7+R*.2,py+R*.7+R*.25],fill=c);d.ellipse([px-R*.1,py,px+R*.6,py+R*.65],fill=um2(c,1.2))
-im=im.resize((4800,3600),Image.LANCZOS);im.save('data/harta.webp',quality=80,method=5);im.resize((2400,1800),Image.LANCZOS).save('data/harta_mica.webp',quality=78,method=5)
+im=im.resize((4800,4200),Image.LANCZOS);im.save('data/harta.webp',quality=80,method=5);im.resize((2400,2100),Image.LANCZOS).save('data/harta_mica.webp',quality=78,method=5)
 im.crop((2100,1300,3300,2200)).save('/tmp/h1.png');im.resize((1200,900),Image.LANCZOS).save('/tmp/h0.png')
