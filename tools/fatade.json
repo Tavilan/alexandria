@@ -1,5 +1,5 @@
 {"_nota":"Descrieri de clădiri, văzute și notate de mână: poziție [x,z] în metri locali, fl = etaje peste parter, st = stil (1 centuri de cărămidă, 2 dungi roșcate la fiecare etaj, 3 parapete portocalii, 4 reabilitat cu chenare albe), c = culoarea peretelui, s = parter comercial (2 = pe două niveluri)","b":[
-{"p": [207, 293], "fl": 8, "st": 2, "c": "#b9ab93", "s": 1},
+{"p": [207, 293], "fl": 8, "st": 6, "c": "#b9ab93", "s": 1},
 {"p": [275, 367], "fl": 8, "st": 2, "c": "#b9ab93", "s": 1},
 {"p": [335, 401], "fl": 8, "st": 0, "c": "#b5aa97", "s": 1},
 {"p": [319, 314], "fl": 7, "st": 0, "c": "#a8a294", "s": 1},
@@ -48,5 +48,10 @@
 {"p": [-295, -56], "fl": 3},
 {"p": [510, 572], "fl": 3},
 {"p": [1047, 175], "fl": 3},
-{"p": [1028, 197], "fl": 3}
+{"p": [1028, 197], "fl": 3},
+{"p": [-125, -258], "fl": 4, "st": 5, "c": "#e9eaec", "s": 1},
+{"p": [-98, -261], "fl": 4, "st": 5, "c": "#e9eaec", "s": 1},
+{"p": [-148, -225], "fl": 4, "st": 5, "c": "#e9eaec", "s": 1},
+{"p": [-168, -186], "fl": 4, "st": 5, "c": "#e9eaec", "s": 1},
+{"p": [-56, -216], "sp": "burnas"}
 ]}

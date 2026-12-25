@@ -225,6 +225,13 @@ for b,o in zip(bU,out):
     if o[0]==1:
         for _ in range(3):
             c=b.exterior.interpolate(random.random(),True);a=random.uniform(0,6.3);tr(c.x+6*math.cos(a),c.y+6*math.sin(a),random.choice([0,2,5,3]),random.uniform(.6,1.1),2.5)
+# pietonala veche: castani, pruni roșii și conifere de o parte și de alta
+s=5
+while s<826:
+    for q in(1,-1):
+        if random.random()<.8:o=random.uniform(8.2,11.5);tr(-109.4+.7431*s+.6692*o*q,216.2-.6692*s+.7431*o*q,random.choice([7,7,0,6,6,2,7]),random.uniform(.55,.95),2.2)
+        if random.random()<.35:o=random.uniform(13,17);tr(-109.4+.7431*s+.6692*o*q,216.2-.6692*s+.7431*o*q,random.choice([7,0,2,5]),random.uniform(.8,1.15),2.6)
+    s+=random.uniform(6,9)
 print('copaci',len(T))
 # ---------- graf rutier
 N={};NL=[];E=[];names=[''];
