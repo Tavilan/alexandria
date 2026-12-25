@@ -67,7 +67,7 @@ for b,P,h in sorted(C,key=lambda q:q[2]):
             for _ in range(int((x1-x0)*(y1-y0)/900)+1):
                 a,e=r.uniform(0,x1-x0),r.uniform(0,y1-y0);w=r.uniform(2,6);dq.rectangle([a,e,a+w,e+w],fill=um2(c,r.choice([.7,1.25,1.35])))
             im.paste(q,(int(x0),int(y0)),m)
-LV=[(74,104,48),(120,144,84),(48,78,46),(92,124,56),(98,128,58),(70,98,46),(112,58,58),(72,104,46)]
+LV=[(74,104,48),(120,144,84),(48,78,46),(92,124,56),(98,128,58),(70,98,46),(112,58,58),(72,104,46),(84,116,48)]
 for x,y,t,s,*_ in D['tr']:
     r=random.Random(x*3+y);R=(2.7 if t in(0,5,7) else 2.1 if t!=3 else 1.5)*s/100*S*1.15;c=um2(LV[t],r.uniform(.86,1.14));px,py=X(x),Y(y);d.ellipse([px-R,py-R,px+R,py+R],fill=um2(c,.78));d.ellipse([px-R*.7+R*.2,py-R*.7+R*.25,px+R*.7+R*.2,py+R*.7+R*.25],fill=c);d.ellipse([px-R*.1,py,px+R*.6,py+R*.65],fill=um2(c,1.2))
 im=im.resize((4800,4200),Image.LANCZOS);im.save('data/harta.webp',quality=80,method=5);im.resize((2400,2100),Image.LANCZOS).save('data/harta_mica.webp',quality=78,method=5)

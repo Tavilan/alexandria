@@ -84,8 +84,9 @@ for c,n,l,_ in car:
                 q=LineString([a,(a.x-dy/m*30*sg,a.y+dx/m*30*sg)]);h=[a.distance(q.intersection(BR[i])) for i in brt.query(q,predicate='intersects')];front.setdefault((n,c),[]).append(min(h) if h else 30)
         k+=5
 def spreHan(s):return s[1]=='Strada Dunării' and s[2].interpolate(.5,True).x<-1640 # spre Nanov: o bandă pe sens, fără trotuar
+def viilor(s):return s[0]=='unclassified' and not s[1] and s[2].distance(LineString([(-240,-705),(-143,-801),(17,-944),(303,-1261)]))<12 # strada Viilor, fără nume pe hartă
 def margine(s): # cartierele de case de la periferie: fără trotuar, pământ până la asfalt
-    m=s[2].interpolate(.5,True);return spreHan(s) or s[1] in('Șoseaua Alexandria-Pitești','Șoseaua de Centură') and m.y>950 or s[0]=='primary' and not s[1] and math.hypot(m.x,m.y)>1800 or s[0] in('residential','unclassified','living_street') and math.hypot(m.x,m.y-100)>1330
+    m=s[2].interpolate(.5,True);return spreHan(s) or viilor(s) or s[1] in('Șoseaua Alexandria-Pitești','Șoseaua de Centură') and m.y>950 or s[0]=='primary' and not s[1] and math.hypot(m.x,m.y)>1800 or s[0] in('residential','unclassified','living_street') and math.hypot(m.x,m.y-100)>1330
 def latime(s):
     if s[0]=='service' and s[2].distance(Point(890,765))<12:return 3.6
     if spreHan(s):return 7.6
@@ -164,7 +165,7 @@ for f in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
     q=(f['p'][0],-f['p'][1]);i=near(q)
     if B[i][2].distance(Point(q))>9:print('clădire joasă negăsită',f);continue
     fat.pop(i,None);JOS[i]=f
-    if f['t']=='piata_peco':sp[i]=f['t']
+    if f['t'] in('piata_peco','scoala_veche','solar'):sp[i]=f['t']
 for i,f in fat.items():
     if 'sp' in f:sp[i]=f['sp']
 # case, școli și corpuri joase pe care harta le lasă fără tip (tools/corecturi.json)
@@ -218,14 +219,14 @@ for i,(x,g,c) in enumerate(B):
             q=COR['corecturi'][j]
             if c.distance(Point(q[0],-q[1]))<5:cor=q;_c+=1;t={'casa':0,'hala':2,'bloc':1,'biserica':4}.get(q[2],3)
     if 'c2' in fat.get(i,{}):t=3;cor=[0,0,'',fat[i]['fl']]
-    if i in JOS and i not in sp:f=JOS[i];t={'hala':2,'casa':0,'public':3}[f['t']];cor=[0,0,'',f['fl']]
+    if i in JOS and i not in sp:f=JOS[i];t={'hala':2,'sala':2,'ruginita':2,'casa':0,'crud':0,'public':3}[f['t']];cor=[0,0,'',f['fl']]
     gar=t in(0,7) and any(math.hypot(c.x-q[0],c.y+q[1])<4 for q in COR['garaje'])
     if gar:t=7;_g+=1
     if t==1:
         if not fl: fl=4
         H=(fl+1)*2.85+.9
     elif t==0:fl=min(2,cor[3]) if cor else 2 if len(etajt.query(c.buffer(4))) or A>85 and math.hypot(c.x+1462,c.y-1406)<250 else 1;H=fl*2.9+.5
-    elif t==2:fl=1;H=6+h*4 if A>400 else 4.5
+    elif t==2:fl=1;H=6.6 if JOS.get(i,{}).get('t')=='sala' else 5.2 if i in JOS else 6+h*4 if A>400 else 4.5
     elif t==3:fl=cor[3] if cor else 2+(h>.5);H=fl*3.4+.8
     elif t==4:fl=1;H=9
     elif t==6:fl=1;H=28
@@ -239,8 +240,9 @@ for i,(x,g,c) in enumerate(B):
     if t==1 and not col and AXP.distance(c)<75:f={**f,'fl':f.get('fl',fl)};col='#c3b8a2' # pe pietonală: beton bej, fără brâie
     if t==1 and 'fl' in f:fl=f['fl'];shop=f.get('s',shop);H=(fl+1+(shop==2))*2.85+.9
     out.append([t,ri(H),fl,shop,sp.get(i,0) or 0,ring(shapely.geometry.polygon.orient(g).exterior.coords)]+([st,col] if f and t==1 else [0,col,f['c2']] if t==3 and 'c2' in f else []))
+    if i in JOS and t in(2,3):q=JOS[i];out[-1]=out[-1][:6]+[{'sala':1,'ruginita':2}.get(q['t'],0),q.get('c',0)]
     if t==1 and shop:out[-1]=(out[-1]+[0,0])[:8]+[fatade_strada(i,g)]
-    if t==0:out[-1]=(out[-1]+[0,0])[:8]+[usa(i,g)]
+    if t==0:out[-1]=out[-1][:6]+[1 if JOS.get(i,{}).get('t')=='crud' else 0,0,usa(i,g)]
     if gar and t==7:out[-1]=(out[-1]+[0,0])[:8]+[usaGaraj(i,g)]
     if i in sp:SPB[sp[i]]=[round(c.x,1),round(c.y,1)]
 print('garaje',_g);print('corectate',_c,'din',len(COR['corecturi']));print('clădiri',len(out),{t:sum(o[0]==t for o in out) for t in range(8)},SPB)
@@ -420,8 +422,9 @@ for c_,n_,l_,cs_ in car:
     if c_ in('service','unknown'):continue
     for a_ in cs_:
         q=l_.interpolate(a_,True);k_=(round(q.x),round(q.y));_n[k_]=_n.get(k_,0)+(1 if a_ in(0,1) else 2)
+_fp=[s[2] for s in seg if s[0] in('footway','path','pedestrian') and s[2].distance(Point(-60,65))<120]
 COLT=unary_union([Point(k_).buffer(12) for k_,v in _n.items() if v>=3]) # la colțuri se vede intersecția
-_rb1=road.buffer(1);shapely.prepare(_rb1);DESCHIS=unary_union([s[2] for s in car if spreHan(s) or s[1]=='Strada Cartier Nou' or s[1]=='Șoseaua Alexandria-Pitești' or s[1]=='Strada Turnu Măgurele' and s[2].interpolate(.5,True).x<-1480]).buffer(15) # ieșirile din oraș n-au copaci la drum
+_rb1=road.buffer(1);shapely.prepare(_rb1);DESCHIS=unary_union([s[2] for s in car if spreHan(s) or s[1]=='Strada Cartier Nou' or viilor(s) or s[1]=='Șoseaua Alexandria-Pitești' or s[1]=='Strada Turnu Măgurele' and s[2].interpolate(.5,True).x<-1480]).buffer(15) # ieșirile din oraș n-au copaci la drum
 T=[];STAD=U([P(x['geometry']) for x in LU if x['class']=='stadium']);tree_no=unary_union([STAD]+[r.buffer(11) for r in SUS]+[box(1360,1288,1412,1336),box(1428,1283,1444,1299),COLT,DESCHIS,unary_union([s[2] for s in car if s[1]=='Strada Dunării']).intersection(box(1300,-2400,1800,-1560)).buffer(14),road.buffer(.7),railA.buffer(2),wat]+[LineString([(p[0][i]/10,p[0][i+1]/10) for i in range(0,len(p[0]),2)]).buffer(p[1]/10+4,cap_style='flat') for p in POD]);shapely.prepare(tree_no)
 for c_,n_,l_,_ in car: # spre Turnu Măgurele, pe dreapta, perete continuu de salcâmi
     if n_!='Strada Turnu Măgurele' or l_.interpolate(.5,True).x>-1480:continue
@@ -473,7 +476,9 @@ for l in polys_l(_cl): # Colfescu: arbori mari între mașini, coroanele se atin
     k=5
     while k<l.length-3:
         p,q=l.interpolate(k),l.interpolate(k+.5);dx,dy=q.x-p.x,q.y-p.y;m=math.hypot(dx,dy) or 1;k+=random.uniform(8,11)
-        for sd in(1,-1):tr(p.x-dy/m*9.9*sd,p.y+dx/m*9.9*sd,random.choice([0,0,5]),random.uniform(1.05,1.3),1.3)
+        for sd in(1,-1):
+            q=Point(p.x-dy/m*9.9*sd,p.y+dx/m*9.9*sd) # stau între mașini, deci nu trec prin filtrele obișnuite
+            if not COLT.contains(q) and not len(bt.query(q.buffer(1.7),predicate='intersects')):T.append([ri(q.x),ri(q.y),random.choice([0,0,5]),random.randint(108,132)])
 for i_ in range(5):tr(552+i_*3.6*.67,-(334-i_*3.6*.74),3,1.5,1) # plopii înalți din spatele patiseriei
 VAR=1;fill([g for g in parks if g.area<30000],75,[0,0,2,2,1,5],2.5);fill([g for g in parks if g.area>=30000],70,[0,0,3,5,0],2)
 VAR=0;fill(woods,150,[0,3,0,5],2);fill(cem,220,[2,0],1)
@@ -493,6 +498,14 @@ for b,o in zip(bU,out):
             c=b.exterior.interpolate(random.random(),True);a=random.uniform(0,6.3);tr(c.x+6*math.cos(a),c.y+6*math.sin(a),random.choice([0,2,5,3]),random.uniform(.6,1.1),2.5)
 fill([g for g in polys(U(albie).difference(U(water).buffer(5)).difference(road.buffer(9)))],150,[1,1,3,4,4,4,4],1);wat=U(water)
 for x,y in pomi:tr(x,y,random.choice([4,4,4,4,5,6]),random.uniform(.75,1.25),1.2)
+# Parcul Central: spre Dunării un zid de carpeni înalți, fără brazi; felinare la 22 m pe alei
+_pc=Polygon([(-131,66),(-92,110),(-70,92),(-36,128),(14,96),(-34,44),(-62,8)]);shapely.prepare(_pc);T=[t for t in T if not(t[2]==2 and _pc.contains(Point(t[0]/10,t[1]/10)))]
+_ml=LineString([(-131,66),(-62,8)]);_mf=_ml.buffer(8.5);T=[t for t in T if not(_mf.contains(Point(t[0]/10,t[1]/10)) and _pc.contains(Point(t[0]/10,t[1]/10)))]
+for o_ in(2.6,5.4):
+    k=2+o_*.4
+    while k<_ml.length-2:
+        p=_ml.interpolate(k);x,y=p.x+.644*o_,p.y+.766*o_;c=Point(x,y);k+=random.uniform(2.3,2.9)
+        if not pedA.contains(c) and _rb1.disjoint(c) and not any(f_.distance(c)<1.7 for f_ in _fp) and not len(bt.query(c.buffer(1),predicate='intersects')):T.append([ri(x),ri(y),8,random.randint(88,108)])
 # pietonala veche: castani, pruni roșii și conifere de o parte și de alta
 T=[t for t in T if AXP.distance(Point(t[0]/10,t[1]/10))>15] # doar cei puși aici, mici și rari, ca să se vadă fațadele
 s=5
@@ -522,5 +535,26 @@ for p in cr:
     i=ct.nearest(p);c,n,l,_=car[i]
     if l.distance(p)>2 or c=='service':continue
     k=l.project(p);a,b=l.interpolate(max(0,k-1)),l.interpolate(min(l.length,k+1));X.append([ri(p.x),ri(p.y),round(math.atan2(b.y-a.y,b.x-a.x),3),ri(latime(car[i]))])
-json.dump(dict(b=out,t=tiles,f=F,tr=T,n=NL,e=E,nm=names,x=X,sp=SPB,pk=PK,gp=GP,gv=GV,cp=CP,pod=POD,sus=[[ri(v) for v in p] for p in SUS[0].coords],rail=[[ri(v) for p in r.coords for v in p] for r in rail]),open(OUT,'w'),separators=(',',':'),ensure_ascii=False)
+# felinarele de pe aleile parcurilor
+FE=[];_pk=unary_union(parks);shapely.prepare(_pk)
+for s_ in foot:
+    l=s_[2]
+    if s_[0]!='footway' or l.length<14:continue
+    k=random.uniform(3,9);sd=1
+    while k<l.length:
+        p,q=l.interpolate(k),l.interpolate(min(l.length,k+.4));dx,dy=q.x-p.x,q.y-p.y;m=math.hypot(dx,dy) or 1;x,y=p.x-dy/m*1.7*sd,p.y+dx/m*1.7*sd;k+=21;sd=-sd;c=Point(x,y)
+        if _pk.contains(c) and not pedA.contains(c) and road.distance(c)>1.5 and not len(bt.query(c.buffer(1),predicate='intersects')) and all(math.hypot(x*10-f[0],y*10-f[1])>120 for f in FE):FE.append([ri(x),ri(y)])
+for s_ in seg:
+    l=s_[2]
+    if s_[0] not in('footway','pedestrian','path') or not _pc.intersects(l):continue
+    k=6
+    while k<l.length:
+        p,q=l.interpolate(k),l.interpolate(min(l.length,k+.4));dx,dy=q.x-p.x,q.y-p.y;m=math.hypot(dx,dy) or 1;w_=W.get(s_[0],3)/2+.7;x,y=p.x-dy/m*w_,p.y+dx/m*w_;k+=22
+        if _pc.contains(Point(x,y)) and all(math.hypot(x*10-f[0],y*10-f[1])>150 for f in FE):FE.append([ri(x),ri(y),1])
+FE+=[[-120,1090],[-340,1200,2]]
+print('felinare de parc',len(FE))
+_zc=LineString([(1748,-1804),(1816,-1775)]) # Cartier Nou: zidul vechi, căzut pe alocuri
+for f in F:
+    if _zc.distance(Point((f[0]+f[2])/20,(f[1]+f[3])/20))<5:f[4]=8;f[5]=0
+json.dump(dict(fe=FE,b=out,t=tiles,f=F,tr=T,n=NL,e=E,nm=names,x=X,sp=SPB,pk=PK,gp=GP,gv=GV,cp=CP,pod=POD,sus=[[ri(v) for v in p] for p in SUS[0].coords],rail=[[ri(v) for p in r.coords for v in p] for r in rail]),open(OUT,'w'),separators=(',',':'),ensure_ascii=False)
 print('noduri',len(NL),'muchii',len(E),'treceri',len(X),os.path.getsize(OUT)//1024,'KB')

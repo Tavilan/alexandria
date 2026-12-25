@@ -3,14 +3,15 @@
 import * as THREE from 'three';
 export const S={ASFALT:0,PAVELE:1,GRANIT:2,IARBA:3,CURTE:4,TENCUIALA:5,BETON:6,CARAMIDA:7,TIGLA:8,TABLA:9,BITUM:10,PIETRIS:11,PIATRA:12,VOPSEA:13,FRUNZE:14,ASFALT2:15,DALE:16,TIGLA2:17,MOZAIC:18};
 const SCALE=[3.2,1.7,2.6,2.4,4,3,3.2,1.5,2.2,2.4,4,2,2.6,2.2,2.6,4,2.4,2.4,3.4];
-export const U={uTimp:{value:0},uNoapte:{value:0},uUd:{value:.35},uPloaie:{value:0},uSoare:{value:new THREE.Vector3(0,1,0)},uCeataSoare:{value:new THREE.Color(1,.8,.6)},uAmbient:{value:new THREE.Color(.5,.55,.6)},uFel:{value:new THREE.Vector4(0,0,0,0)},tFel:{value:null},uFar:{value:new THREE.Vector4(0,0,0,0)},uFarD:{value:new THREE.Vector3(0,0,1)}};
-// Felinarele: o hartă din jurul jucătorului ține, la fiecare 3 m, cele mai apropiate două lămpi. Orice suprafață le citește și e luminată de ele,
-// oricâte ar fi pe stradă, cu două citiri de textură pe pixel.
+export const U={uTimp:{value:0},uNoapte:{value:0},uUd:{value:.35},uPloaie:{value:0},uSoare:{value:new THREE.Vector3(0,1,0)},uCeataSoare:{value:new THREE.Color(1,.8,.6)},uAmbient:{value:new THREE.Color(.5,.55,.6)},uFel:{value:new THREE.Vector4(0,0,0,0)},tFel:{value:null},uFar:{value:[...Array(5)].map(()=>new THREE.Vector4())},uFarD:{value:[...Array(5)].map(()=>new THREE.Vector3(0,0,1))}};
+// Felinarele: o hartă din jurul jucătorului ține, la fiecare 3 m, cele mai puternice trei lămpi. Orice suprafață le citește și e luminată de ele,
+// oricâte ar fi pe stradă, cu trei citiri de textură pe pixel.
 export const FEL_N=256,FEL_M=3;
-const felD=new Float32Array(FEL_N*FEL_N*2*4),felR=new Float32Array(FEL_N*FEL_N*2);U.tFel.value=new THREE.DataTexture(felD,FEL_N,FEL_N*2,THREE.RGBAFormat,THREE.FloatType);
-export function puneFelinare(L,cx,cz){const N=FEL_N,m=FEL_M,ox=(Math.floor(cx/m)-N/2)*m,oz=(Math.floor(cz/m)-N/2)*m,R=26;felD.fill(0);felR.fill(1e9);
-  for(const [x,y,z,t] of L){const i0=Math.max(0,Math.floor((x-R-ox)/m)),i1=Math.min(N-1,Math.ceil((x+R-ox)/m)),j0=Math.max(0,Math.floor((z-R-oz)/m)),j1=Math.min(N-1,Math.ceil((z+R-oz)/m));
-    for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const d=(ox+(i+.5)*m-x)**2+(oz+(j+.5)*m-z)**2;if(d>R*R)continue;let k=j*N+i,q=k+N*N;if(d<felR[k]){felR[q]=felR[k];felD.copyWithin(q*4,k*4,k*4+4)}else if(d<felR[q])k=q;else continue;felR[k]=d;k*=4;felD[k]=x;felD[k+1]=y;felD[k+2]=z;felD[k+3]=t}}
+const NL=3,felD=new Float32Array(FEL_N*FEL_N*NL*4),felR=new Float32Array(FEL_N*FEL_N*NL);U.tFel.value=new THREE.DataTexture(felD,FEL_N,FEL_N*NL,THREE.RGBAFormat,THREE.FloatType);
+export function puneFelinare(L,cx,cz){const N=FEL_N,NN=N*N,m=FEL_M,ox=(Math.floor(cx/m)-N/2)*m,oz=(Math.floor(cz/m)-N/2)*m,R=27;felD.fill(0);felR.fill(0);
+  for(const [x,y,z,t] of L){const I=t===1?520:60,i0=Math.max(0,Math.floor((x-R-ox)/m)),i1=Math.min(N-1,Math.ceil((x+R-ox)/m)),j0=Math.max(0,Math.floor((z-R-oz)/m)),j1=Math.min(N-1,Math.ceil((z+R-oz)/m));
+    for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const D=(ox+(i+.5)*m-x)**2+(oz+(j+.5)*m-z)**2+y*y*.6;if(D>R*R)continue;const e=I*(1-D/(R*R))**2/(D+1.5),k=j*N+i;let q=0;while(q<NL&&felR[k+q*NN]>=e)q++;if(q===NL)continue;
+      for(let p=NL-1;p>q;p--){const a=k+p*NN,b=a-NN;felR[a]=felR[b];felD.copyWithin(a*4,b*4,b*4+4)}const a=k+q*NN;felR[a]=e;felD[a*4]=x;felD[a*4+1]=y;felD[a*4+2]=z;felD[a*4+3]=t}}
   U.uFel.value.set(ox,oz,1/(N*m),1);U.tFel.value.needsUpdate=true}
 export async function incarcaStraturi(size,progress){
   const N=SCALE.length,D=new Uint8Array(size*size*4*N),M=new Uint8Array(size*size*4*N);
@@ -38,18 +39,18 @@ float fbm(vec2 p){return texture(tF,p/64.).r;}`;
 // ceață atmosferică: mai deasă jos, aprinsă spre soare
 THREE.ShaderChunk.fog_pars_vertex='#ifdef USE_FOG\nvarying vec3 vFogW;\n#endif';
 THREE.ShaderChunk.fog_vertex='#ifdef USE_FOG\n{vec4 fw=vec4(transformed,1.);\n#ifdef USE_INSTANCING\nfw=instanceMatrix*fw;\n#endif\nvFogW=(modelMatrix*fw).xyz;}\n#endif';
-THREE.ShaderChunk.fog_pars_fragment='#ifdef USE_FOG\nuniform vec3 fogColor;varying vec3 vFogW;uniform float fogDensity;uniform vec3 uSoare;uniform vec3 uCeataSoare;uniform vec4 uFel,uFar;uniform vec3 uFarD;uniform highp sampler2D tFel;\n#endif';
+THREE.ShaderChunk.fog_pars_fragment='#ifdef USE_FOG\nuniform vec3 fogColor;varying vec3 vFogW;uniform float fogDensity;uniform vec3 uSoare;uniform vec3 uCeataSoare;uniform vec4 uFel;uniform vec4 uFar[5];uniform vec3 uFarD[5];uniform highp sampler2D tFel;\n#endif';
 // lumina felinarelor și a farului, adunată după soare, cu aceeași formulă de material
 THREE.ShaderChunk.lights_fragment_end+=`
 #if defined(USE_FOG)&&defined(RE_Direct)
 if(uFel.w>.01){vec2 fu=(vFogW.xz-uFel.xy)*uFel.z;IncidentLight fL;fL.visible=true;
- if(fu.x>0.&&fu.y>0.&&fu.x<1.&&fu.y<1.)for(int k=0;k<2;k++){vec4 q=textureLod(tFel,vec2(fu.x,(fu.y+float(k))*.5),0.);if(q.w<.5)break;
+ if(fu.x>0.&&fu.y>0.&&fu.x<1.&&fu.y<1.)for(int k=0;k<3;k++){vec4 q=textureLod(tFel,vec2(fu.x,(fu.y+float(k))/3.),0.);if(q.w<.5)break;
   vec3 l=q.xyz-vFogW;float d=length(l);l/=d;float r=clamp(1.-pow(d/27.,2.),0.,1.);r*=r;
   float e=q.w<1.5?520.*smoothstep(-.02,.55,l.y):60.;
   fL.color=(q.w<1.5?vec3(1.,.66,.34):vec3(1.,.80,.55))*e*r/(d*d+1.5)*uFel.w;
   fL.direction=normalize((viewMatrix*vec4(l,0.)).xyz);RE_Direct(fL,geometryPosition,geometryNormal,geometryViewDir,geometryClearcoatNormal,material,reflectedLight);}
- if(uFar.w>.01){vec3 l=uFar.xyz-vFogW;float d=length(l);l/=d;float c=dot(-l,uFarD);
-  fL.color=vec3(1.,.86,.62)*uFar.w*(smoothstep(.80,.985,c)*420.+smoothstep(.55,.9,c)*30.)*clamp(1.-d/48.,0.,1.)/(d*d+14.);
+ for(int k=0;k<5;k++){if(uFar[k].w<.01)continue;vec3 l=uFar[k].xyz-vFogW;float d=length(l);if(d>48.)continue;l/=d;float c=dot(-l,uFarD[k]);if(c<.55)continue;
+  fL.color=(k==0?vec3(1.,.86,.62):vec3(1.,.95,.86))*uFar[k].w*(smoothstep(.80,.985,c)*420.+smoothstep(.55,.9,c)*30.)*clamp(1.-d/48.,0.,1.)/(d*d+14.);
   fL.direction=normalize((viewMatrix*vec4(l,0.)).xyz);RE_Direct(fL,geometryPosition,geometryNormal,geometryViewDir,geometryClearcoatNormal,material,reflectedLight);}}
 #endif`;
 THREE.ShaderChunk.fog_fragment=`#ifdef USE_FOG

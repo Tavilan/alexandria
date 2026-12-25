@@ -162,6 +162,202 @@
 "t": "piata_peco",
 "fl": 1,
 "ce": "a doua hală din Piața Peco"
+},
+{
+"p": [
+1282,
+1266
+],
+"t": "crud",
+"fl": 2,
+"ce": "casă neterminată din cărămidă, Fabricii"
+},
+{
+"p": [
+1273,
+1277
+],
+"t": "crud",
+"fl": 2,
+"ce": "casă neterminată din cărămidă, Fabricii"
+},
+{
+"p": [
+-99,
+-163
+],
+"t": "scoala_veche",
+"fl": 2,
+"ce": "ȘCOALA VECHE din centru (azi Școala Mihai Eminescu)"
+},
+{
+"p": [
+-71,
+-120
+],
+"t": "sala",
+"fl": 1,
+"ce": "sala de sport a școlii, la marginea parcului"
+},
+{
+"p": [
+-110,
+-115
+],
+"t": "solar",
+"fl": 1,
+"ce": "copertină cu panouri fotovoltaice în curtea Primăriei"
+},
+{
+"p": [
+-308,
+113
+],
+"t": "sala",
+"fl": 1,
+"ce": "SALA COLEGIULUI PEDAGOGIC, cu pictura mare"
+},
+{
+"p": [
+-284,
+104
+],
+"t": "public",
+"fl": 3,
+"ce": "Colegiul Pedagogic, corpul vechi (cu [-285,83])",
+"c": "#e6d9bd"
+},
+{
+"p": [
+-179,
+68
+],
+"t": "public",
+"fl": 1,
+"ce": "Alex Tell, Kogălniceanu",
+"c": "#94969a"
+},
+{
+"p": [
+945,
+274
+],
+"t": "public",
+"fl": 2,
+"ce": "Grădinița nr. 4",
+"c": "#e9e2cf"
+},
+{
+"p": [
+-1079,
+-661
+],
+"t": "public",
+"fl": 2,
+"ce": "Grădinița nr. 6, strada 1907",
+"c": "#e6ddd0"
+},
+{
+"p": [
+-1043,
+-717
+],
+"t": "sala",
+"fl": 1,
+"ce": "sala de sport a Școlii 7"
+},
+{
+"p": [
+-78,
+316
+],
+"t": "public",
+"fl": 2,
+"ce": "Școala Mihai Viteazul",
+"c": "#e3d6b6"
+},
+{
+"p": [
+-338,
+-100
+],
+"t": "hala",
+"fl": 1,
+"ce": "Tipoalex, tipografie"
+},
+{
+"p": [
+873,
+387
+],
+"t": "public",
+"fl": 2,
+"ce": "clădire cu acoperiș roșu",
+"c": "#e4dccb"
+},
+{
+"p": [
+151,
+1029
+],
+"t": "hala",
+"fl": 1,
+"ce": "hală, strada Viilor"
+},
+{
+"p": [
+74,
+1069
+],
+"t": "hala",
+"fl": 1,
+"ce": "depozit electrocasnice, Viilor"
+},
+{
+"p": [
+45,
+935
+],
+"t": "ruginita",
+"fl": 1,
+"ce": "șir de hale, Viilor"
+},
+{
+"p": [
+-122,
+-166
+],
+"t": "scoala_veche",
+"fl": 2,
+"ce": "aripă a școlii vechi"
+},
+{
+"p": [
+-93,
+-141
+],
+"t": "scoala_veche",
+"fl": 2,
+"ce": "aripă a școlii vechi"
+},
+{
+"p": [
+-109,
+-152
+],
+"t": "scoala_veche",
+"fl": 2,
+"ce": "aripă a școlii vechi"
+},
+{
+"p": [
+-285,
+83
+],
+"t": "public",
+"fl": 3,
+"c": "#e6d9bd",
+"ce": "Colegiul Pedagogic, corpul vechi"
 }
 ]
 }
