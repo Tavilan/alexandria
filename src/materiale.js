@@ -63,8 +63,22 @@ void oras(inout vec3 alb){
   float dist=length(cameraPosition-vW);
   vec4 t=texture(tD,vec3(uv,vL));vec3 nr=texture(tN,vec3(uv,vL)).xyz;
   bool sol=N.y>.8&&L!=8&&L!=9&&L!=10&&L!=17;
-  if(sol&&dist>9.){ // a doua scară rupe repetiția vizibilă de la distanță
+  if(sol&&L!=16&&dist>9.){ // a doua scară rupe repetiția vizibilă de la distanță
     float k=smoothstep(9.,45.,dist)*.55;mat2 r=mat2(.8,.6,-.6,.8);t.rgb=mix(t.rgb,texture(tD,vec3(r*uv*.37,vL)).rgb,k);}
+  if(L==16&&sol){ // pietonala veche: medalioane octogonale din marmură spartă, brâu roșcat, beton turnat pe margini
+    vec2 g=vW.xz-vec2(-109.4,-216.2);float s=dot(g,vec2(.7431,.6692)),q=dot(g,vec2(-.6692,.7431));bool ax=s>-4.&&s<834.&&abs(q)<30.;
+    vec4 be=texture(tD,vec3(vW.xz/3.4,6.));vec3 ben=texture(tN,vec3(vW.xz/3.4,6.)).xyz;vec2 ro=vec2(abs(fract(s/3.05)-.5),abs(fract(q/3.05+.5)-.5))*3.05;float rost=smoothstep(1.512,1.50,max(ro.x,ro.y));float ton=h12(floor(vec2(s/3.05,q/3.05+.5)));
+    t.rgb=mix(vec3(.05),be.rgb*(.72+.22*ton),rost);nr=ben;
+    if(ax){float per=14.6,id=floor(s/per),ss=(fract(s/per)-.5)*per;vec2 a=vec2(abs(ss),abs(q));float hx=6.55,hy=2.75;float oc=max(max(a.x-hx,a.y-hy),(a.x-hx+a.y-hy+1.75)*.7071);float d=oc;
+      // piațeta fântânii și capătul dinspre piață: mozaic pe toată lățimea, cu cercuri
+      float lat=step(478.,s)*step(s,520.)+step(662.,s)*step(s,700.);vec2 c0=s<600.?vec2(499.,0.):vec2(681.,0.);float rr=length(vec2(s,q)-c0);
+      if(lat>.5)d=min(d,abs(q)-9.);
+      float moz=smoothstep(.02,-.02,d),brau=smoothstep(.02,-.02,abs(d+.24)-.21);
+      float ner=mod(id,3.);if(ner<.5)brau=max(brau,smoothstep(.02,-.02,abs(length(vec2(ss,q))-1.55)-.17));else if(ner<1.5)brau=max(brau,smoothstep(.02,-.02,abs(a.x*.55+a.y-1.95)*.87-.15));else brau=max(brau,smoothstep(.02,-.02,a.x-.16));
+      if(lat>.5){brau=max(brau*step(oc,.1),smoothstep(.02,-.02,abs(rr-4.4)-.2));brau=max(brau,smoothstep(.02,-.02,abs(rr-2.1)-.14));}
+      vec3 mo=texture(tD,vec3(vW.xz/2.7,18.)).rgb,mn=texture(tN,vec3(vW.xz/2.7,18.)).xyz;vec3 pi=texture(tD,vec3(vW.xz/.95,18.)).rgb*vec3(.86,.60,.54);
+      vec3 pav=mix(mo*vec3(1.02,.97,.88),pi,clamp(brau,0.,1.));t.rgb=mix(t.rgb,pav,moz);nr=mix(nr,mn,moz);}
+  }
   alb=t.rgb*vC;vec2 nxy=nr.xy*2.-1.;float rg=nr.z;float met=0.;vec3 em=vec3(0);float ns=1.;
   if(L==3||L==4||L==14){rg=1.;}
   float mac=fbm(vW.xz*.045+vW.y*.03);
@@ -87,7 +101,7 @@ void oras(inout vec3 alb){
   gN=N;
   if(tip>8.5&&tip<9.5){float k=step(.5,fract(vU.x*.8));float uz=smoothstep(.35,.62,fbm(vU*vec2(3.,5.)+vW.xz));alb=mix(mix(vec3(.78,.76,.72),vec3(.55,.09,.07),k),alb*.8,uz*.75);}
   else if(tip>.5&&abs(N.y)<.3){
-    float W=vF.z,seed=vS;float fl=floor(vF.y+.5);vec2 p=vU;vec3 Vt=vec3(dot(V,T),dot(V,B),max(.03,dot(V,N)));vec2 par=-Vt.xy/Vt.z;
+    float W=vF.z,seed=vS;float fl=floor(vF.y+.5),stil=floor(fl/32.);fl-=stil*32.;vec2 p=vU;vec3 Vt=vec3(dot(V,T),dot(V,B),max(.03,dot(V,N)));vec2 par=-Vt.xy/Vt.z;
     float bay=3.1,fh=2.85,y0=1.05,ww=1.45,wh=1.4,sill=.85,arc=0.,ad=.16;
     if(tip<1.5){bay=2.9;fh=2.9;y0=.45;ww=1.15;wh=1.35;sill=.8;}          // 1 casă
     else if(tip<2.5){}                                                      // 2 bloc
@@ -102,6 +116,13 @@ void oras(inout vec3 alb){
     float ci=floor(p.x/bw),fi=floor((p.y-y0)/fh);vec2 c=vec2((ci+.5)*bw,y0+fi*fh+sill+wh*.5);
     bool ok=fi>=0.&&fi<fl&&W>bw*.6&&W>1.3;float id=h12(vec2(ci*7.3+seed*91.,fi*3.1+seed*17.));
     if(tip<1.5&&id<.12)ok=false;
+    if(stil>.5&&fi>=0.&&fi<fl){ // blocuri: centuri și parapete colorate între etaje
+      float yy=p.y-y0-fi*fh;vec3 rosu=stil>2.5?vec3(.58,.24,.13):vec3(.42,.20,.14);
+      if(stil<1.5){float k=smoothstep(.06,.08,yy)*smoothstep(.84,.82,yy);alb=mix(alb,texture(tD,vec3(vU/1.5,7.)).rgb*vec3(1.05,.8,.72),k*.9);}
+      else if(stil<2.5){float k=max(smoothstep(.0,.02,yy)*smoothstep(.13,.11,yy),smoothstep(.62,.64,yy)*smoothstep(.79,.77,yy));alb=mix(alb,alb*vec3(.70,.47,.40),k*.85);}
+      else if(stil<3.5){float k=smoothstep(.02,.04,yy)*smoothstep(.86,.84,yy);alb=mix(alb,rosu*(.7+.6*t.g),k*.92);}
+      else{vec2 qq=p-c;float k=smoothstep(.17,.15,max(abs(qq.x)-ww*.5,abs(qq.y)-wh*.5));alb=mix(alb,vec3(.8),k*.8);}
+    }
     vec2 q=p-c,hf=vec2(ww,wh)*.5;
     float inn=max(abs(q.x)-hf.x,abs(q.y)-hf.y);if(arc>.5&&q.y>hf.y-hf.x)inn=length(vec2(q.x,q.y-(hf.y-hf.x)))-hf.x;
     if(ok){

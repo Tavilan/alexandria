@@ -1,6 +1,6 @@
 // Construiește orașul din data/oras.json, dală cu dală (200 m), pe măsură ce te apropii.
 import * as THREE from 'three';
-import {S} from './materiale.js';
+import {S} from './materiale.js';import {special,DESCHIS} from './special.js';
 export const rnd=s=>{let a=s*2654435761>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
 const V3=THREE.Vector3;
 export class Zidar{ // acumulator de geometrie
@@ -29,12 +29,12 @@ export class Zidar{ // acumulator de geometrie
     const all=sh.flat();for(const q of t){const [A,B,C]=q.map(i=>all[i]);const s=(B.x-A.x)*(C.y-A.y)-(B.y-A.y)*(C.x-A.x);s>0?this.i.push(b+q[0],b+q[1],b+q[2]):this.i.push(b+q[0],b+q[2],b+q[1])}}
   gata(){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(this.p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(this.n,3));g.setAttribute('aUv',new THREE.Float32BufferAttribute(this.u,2));g.setAttribute('aL',new THREE.Float32BufferAttribute(this.l,1));g.setAttribute('aC',new THREE.Float32BufferAttribute(this.c,3));g.setAttribute('aF',new THREE.Float32BufferAttribute(this.f,4));g.setIndex(this.i);g.computeBoundingSphere();return g}
 }
-const desf=a=>{let x=0,y=0;const o=[];for(let i=0;i<a.length;i+=2){x+=a[i];y+=a[i+1];o.push([x/10,-y/10])}return o}; // delta dm → [x,z] m
-const hex=h=>{const c=new THREE.Color(h);return[c.r,c.g,c.b]};
-export const CUL={casa:['#e9dcc0','#e8c98f','#d9b48a','#cfd8c8','#e5e1d6','#d8a07e','#bcd0d6','#e7d48c','#c9b79c','#f0e8da'].map(hex),bloc:['#d6cfbf','#c9c1b0','#ddd2ba','#cdc6ba','#c8bfae'].map(hex),reab:['#e8c27a','#e2a56c','#d8d2c4','#cfd9c2','#e9d9b0','#c9d3da'].map(hex),
+export const desf=a=>{let x=0,y=0;const o=[];for(let i=0;i<a.length;i+=2){x+=a[i];y+=a[i+1];o.push([x/10,-y/10])}return o}; // delta dm → [x,z] m
+export const hex=h=>{const c=new THREE.Color(h);return[c.r,c.g,c.b]};
+export const CUL={casa:['#e9dcc0','#e8c98f','#d9b48a','#cfd8c8','#e5e1d6','#d8a07e','#bcd0d6','#e7d48c','#c9b79c','#f0e8da'].map(hex),bloc:['#b7ab97','#a99d88','#bfb39d','#b3a994','#a8a294'].map(hex),reab:['#d9c288','#d3b07c','#c9c3b4','#d6cba6','#cf9f7c'].map(hex),
   tabla:['#7a2f25','#5b3428','#3f4a45','#8a8f92','#54606b','#6b2a22'].map(hex),tigla:['#ffffff','#e8d0c0','#c9b0a0','#ffd9c4'].map(hex),gard:['#6b6f6b','#5a3a2a','#3b4f3f','#8c8a82','#40464d','#7a5a3a'].map(hex),alb:[1,1,1]};
 // acoperiș în patru ape pe dreptunghiul minim
-function dreptunghi(P){let best=null;for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(l<1)continue;const ux=(b[0]-a[0])/l,uz=(b[1]-a[1])/l;let m=[1e9,-1e9,1e9,-1e9];for(const p of P){const s=p[0]*ux+p[1]*uz,t=-p[0]*uz+p[1]*ux;m=[Math.min(m[0],s),Math.max(m[1],s),Math.min(m[2],t),Math.max(m[3],t)]}const A=(m[1]-m[0])*(m[3]-m[2]);if(!best||A<best.A)best={A,ux,uz,m}}
+export function dreptunghi(P){let best=null;for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(l<1)continue;const ux=(b[0]-a[0])/l,uz=(b[1]-a[1])/l;let m=[1e9,-1e9,1e9,-1e9];for(const p of P){const s=p[0]*ux+p[1]*uz,t=-p[0]*uz+p[1]*ux;m=[Math.min(m[0],s),Math.max(m[1],s),Math.min(m[2],t),Math.max(m[3],t)]}const A=(m[1]-m[0])*(m[3]-m[2]);if(!best||A<best.A)best={A,ux,uz,m}}
   if(!best)return null;let {ux,uz,m,A}=best,hx=(m[1]-m[0])/2,hz=(m[3]-m[2])/2;const s=(m[0]+m[1])/2,t=(m[2]+m[3])/2,cx=s*ux-t*uz,cz=s*uz+t*ux;let ang=Math.atan2(-uz,ux);if(hz>hx){[hx,hz]=[hz,hx];ang+=Math.PI/2}return{cx,cz,hx,hz,ang,A}}
 export function patruApe(z,R,y,inalt,L,c,ov=.45,fronton=0){const hx=R.hx+ov,hz=R.hz+ov,C=Math.cos(R.ang),s=Math.sin(R.ang);const P=(a,b,d)=>new V3(R.cx+a*C+d*s,y+b,R.cz-a*s+d*C);const r=Math.max(0,hx-hz*(fronton?0:1));const yj=-.12;
   const a=P(-hx,yj,hz),b=P(hx,yj,hz),d=P(hx,yj,-hz),e=P(-hx,yj,-hz),m=P(-r,inalt,0),n=P(r,inalt,0);z.quad(a,b,n,m,L,c);z.quad(d,e,m,n,L,c);
@@ -42,20 +42,20 @@ export function patruApe(z,R,y,inalt,L,c,ov=.45,fronton=0){const hx=R.hx+ov,hz=R
   // streașină
   const q=[a,b,d,e];for(let i=0;i<4;i++){const p=q[i],w=q[(i+1)%4];z.perete(p.x,p.z,w.x,w.z,p.y-.16,p.y,S.VOPSEA,[.32,.27,.23])}z.quad(...[e,d,b,a].map(p=>new V3(p.x,p.y-.16,p.z)),S.VOPSEA,[.55,.52,.47])}
 const aria=P=>{let a=0;for(let i=0;i<P.length;i++){const p=P[i],q=P[(i+1)%P.length];a+=p[0]*q[1]-q[0]*p[1]}return Math.abs(a/2)};
-function plat(z,det,P,H,L,c,par=.7,cp){z.plan([P],H,S.BITUM,[1.3,1.3,1.3]);if(par){for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length];z.perete(a[0],a[1],b[0],b[1],H,H+par,L,c);z.perete(b[0],b[1],a[0],a[1],H,H+par,L,cp||c)}}}
-export function cladire(z,det,b,i,firme){const [t,H0,fl,shop,,ring]=b;const P=desf(ring);if(P.length<3)return;const r=rnd(i+11),H=H0/10,pick=a=>a[r()*a.length|0],seed=r();const ed=f=>{for(let k=0;k<P.length;k++)f(P[k],P[(k+1)%P.length],k)};const A=aria(P);
+export function plat(z,det,P,H,L,c,par=.7,cp){z.plan([P],H,S.BITUM,[1.3,1.3,1.3]);if(par){for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length];z.perete(a[0],a[1],b[0],b[1],H,H+par,L,c);z.perete(b[0],b[1],a[0],a[1],H,H+par,L,cp||c)}}}
+export function cladire(z,det,b,i,firme){if(typeof b[4]==='string'&&special(z,det,b,i))return;const [t,H0,fl,shop,,ring,stil=0,cul=0]=b;const P=desf(ring);if(P.length<3)return;const r=rnd(i+11),H=H0/10,pick=a=>a[r()*a.length|0],seed=r();const ed=f=>{for(let k=0;k<P.length;k++)f(P[k],P[(k+1)%P.length],k)};const A=aria(P);
   if(t===0){const R=dreptunghi(P),c=pick(CUL.casa),br=r()<.07,L=br?S.CARAMIDA:S.TENCUIALA,cc=br?[1,1,1]:c;ed((a,q)=>{z.perete(a[0],a[1],q[0],q[1],.0,.45,S.BETON,[.75,.72,.68]);z.perete(a[0],a[1],q[0],q[1],.45,H,L,cc,[1,fl,0,seed],.45)});
     const tb=r()<.38,LL=tb?S.TABLA:r()<.75?S.TIGLA:S.TIGLA2,rc=tb?pick(CUL.tabla).map(v=>v*1.7):pick(CUL.tigla);if(R&&R.A/A<1.45){patruApe(z,R,H,Math.min(3.4,R.hz*(.55+r()*.3)),LL,rc);if(r()<.8){const k=(r()-.5)*R.hx,C=Math.cos(R.ang),s=Math.sin(R.ang);det.cutie(R.cx+k*C+.7*s,H+1.6,R.cz-k*s+.7*C,R.ang,.3,1.5,.3,S.CARAMIDA,[.9,.85,.8])}}else{z.plan([P],H,tb?S.TABLA:S.TIGLA,rc)}
-  }else if(t===1){const re=r()<.45,c=re?pick(CUL.reab):pick(CUL.bloc),L=re||r()<.65?S.TENCUIALA:S.BETON,c2=re?pick(CUL.reab):c.map(v=>v*.9),acc=re?[[.85,.38,.12],[.2,.45,.35],[.55,.12,.1],[.95,.7,.2]][r()*4|0]:c2;const y0=shop?3.7:.95;
-    ed((a,q,k)=>{const w=Math.hypot(q[0]-a[0],q[1]-a[1]);if(shop){z.perete(a[0],a[1],q[0],q[1],0,3.7,S.PIATRA,[.62,.6,.57],[w>4?3:0,1,0,seed]);if(w>7&&firme)firme.push([a,q,w,i*7+k])}else z.perete(a[0],a[1],q[0],q[1],0,.95,S.BETON,[.55,.54,.52]);
-      z.perete(a[0],a[1],q[0],q[1],y0,H,L,c,[w>5?2:0,fl-(shop?0:0),0,seed],0);
+  }else if(t===1){const r0=r(),re=cul?stil===4:r0<.3,c=cul?hex(cul):re?pick(CUL.reab):pick(CUL.bloc),SF=(stil||(re?(r0<.15?4:0):r0<.5?1:r0<.62?3:0))*32,L=re||r()<.65?S.TENCUIALA:S.BETON,c2=re?c.map(v=>v*1.08):c.map(v=>v*.92),acc=re?[[.85,.38,.12],[.2,.45,.35],[.55,.12,.1],[.95,.7,.2]][r()*4|0]:c2;const y0=shop?(shop===2?6.6:3.7):.95;
+    ed((a,q,k)=>{const w=Math.hypot(q[0]-a[0],q[1]-a[1]);if(shop){z.perete(a[0],a[1],q[0],q[1],0,3.7,S.PIATRA,[.62,.6,.57],[w>4?3:0,1,0,seed]);if(shop===2){const u=[(q[0]-a[0])/w,(q[1]-a[1])/w],m=[-u[1]*1.6,u[0]*1.6];z.perete(a[0],a[1],q[0],q[1],3.7,6.6,L,c.map(v=>v*.95),[w>4?10:0,1,0,seed]);if(w>6)z.cutie((a[0]+q[0])/2+m[0]*.5,3.62,(a[1]+q[1])/2+m[1]*.5,Math.atan2(-u[1],u[0]),w/2,.16,.8,S.BETON,c,{jos:1})}}else z.perete(a[0],a[1],q[0],q[1],0,.95,S.BETON,[.55,.54,.52]);
+      z.perete(a[0],a[1],q[0],q[1],y0,H,L,c,[w>5?2:0,fl+SF,0,seed],0);
       // balcoane reale: coloane, fiecare închis altfel
       if(w>9){const n=Math.max(1,Math.floor((w-.5)/3.1+.35)),bw=w/n,ux=(q[0]-a[0])/w,uz=(q[1]-a[1])/w,nx=-uz,nz=ux,ang=Math.atan2(-uz,ux);
         for(let j=0;j<n;j++){const m=(j+k*2+i)%4;if(m!==1&&!(n<4&&j===0))continue;const cx=a[0]+ux*(j+.5)*bw+nx*.62,cz=a[1]+uz*(j+.5)*bw+nz*.62;
-          for(let e=shop?0:1;e<fl+(shop?0:0);e++){const y=y0+1.05+e*2.85-.1,h=r(),pc=h<.5?c2:pick(re?[acc,c2]:[[.55,.6,.58],[.7,.55,.4],[.62,.62,.6],[.45,.52,.6]]);const hw=bw*.5-.06;if(y+2.6>H)continue;
+          for(let e=shop?0:1;e<fl+(shop?0:0);e++){const y=y0+1.05+e*2.85-.1,h=r(),pc=h<.74?c2:pick(re?[acc,c2]:[[.55,.55,.52],[.55,.42,.32],[.62,.6,.56],[.42,.46,.5]]);const hw=bw*.5-.06;if(y+2.6>H)continue;
             z.cutie(cx,y+.06,cz,ang,hw,.07,.62,S.BETON,[.7,.68,.65],{jos:1});
-            if(h<.68){z.cutie(cx,y+.6,cz,ang,hw,.5,.6,h<.3?S.TABLA:L,pc,{farasus:1});const g=[6,1,0,h];z.cutie(cx,y+1.86,cz,ang,hw,.76,.6,S.VOPSEA,[1.2,1.2,1.2],{f:[6,1,0,h*.99],sus:S.BETON})}
-            else{z.cutie(cx,y+.62,cz,ang,hw,.5,.6,h<.85?L:S.TABLA,pc,{farasus:1});if(h>.8){for(let rr=0;rr<3;rr++)det.cutie(cx+ux*(rr-1)*.6+nx*.75,y+.95,cz+uz*(rr-1)*.6+nz*.75,ang,.22,.32,.015,S.TENCUIALA,[[.8,.2,.2],[.9,.9,.95],[.2,.35,.7],[.9,.8,.3]][(h*97+rr)%4|0])}}
+            if(h<.84){z.cutie(cx,y+.6,cz,ang,hw,.5,.6,h<.1?S.TABLA:L,pc,{farasus:1});const g=[6,1,0,h];z.cutie(cx,y+1.86,cz,ang,hw,.76,.6,S.VOPSEA,[1.2,1.2,1.2],{f:[6,1,0,h*.99],sus:S.BETON})}
+            else{z.cutie(cx,y+.62,cz,ang,hw,.5,.6,h<.85?L:S.TABLA,pc,{farasus:1});if(h>.9){for(let rr=0;rr<3;rr++)det.cutie(cx+ux*(rr-1)*.6+nx*.75,y+.95,cz+uz*(rr-1)*.6+nz*.75,ang,.22,.32,.015,S.TENCUIALA,[[.8,.2,.2],[.9,.9,.95],[.2,.35,.7],[.9,.8,.3]][(h*97+rr)%4|0])}}
           }}
         // aparate de aer condiționat, unde le-a prins inspirația
         for(let j=0;j<w/7;j++){const s=r()*w,e=1+(r()*(fl-1)|0),y=y0+e*2.85+.35;if(y<H-1)det.cutie(a[0]+ux*s+nx*.2,y,a[1]+uz*s+nz*.2,ang,.42,.29,.17,S.VOPSEA,[1.45,1.45,1.42])}}});
@@ -70,7 +70,7 @@ export function turla(z,x,zz,y,r,h,c,o={}){const n=o.n||8,cap=o.cap||[.62,.68,.7
   const R=r*1.1,b=y+h+.45,pr=[];for(let i=0;i<=9;i++){const t=i/9*Math.PI/2;pr.push([R*Math.cos(t)*(1+.06*Math.sin(t*2)),b+R*(o.bulb||.85)*Math.sin(t)])}z.strung(x,zz,pr,20,S.TABLA,cap.map(v=>v*1.5));const T=b+R*(o.bulb||.85);z.strung(x,zz,[[.16,T-.1],[.22,T+.25],[.05,T+.5],[.04,T+.6]],8,S.VOPSEA,[1.4,1.1,.4]);cruce(z,x,T+.5,zz,Math.max(.7,r*.42),o.ang||0)}
 export function cruce(z,x,y,zz,h,ang=0){const c=[1.5,1.2,.45];z.cutie(x,y+h,zz,ang,.05*h,h,.05*h,S.VOPSEA,c);z.cutie(x,y+h*1.3,zz,ang,h*.5,.05*h,.05*h,S.VOPSEA,c)}
 // ---------------------------------------------------------------- dale
-const SOL={road:[0,S.ASFALT,[.92,.92,.94]],walk:[.13,S.PAVELE,[1,.98,.96]],ped:[.13,S.GRANIT,[.95,.96,1]],park:[.1,S.IARBA,[1,1,1]],ground:[.03,S.CURTE,[1,1,.95]],wood:[.05,S.FRUNZE,[1.1,1.15,.9]],farm:[.05,S.CURTE,[.9,.9,.7]],track:[.02,S.PIETRIS,[.75,.72,.68]],pitch:[.06,S.IARBA,[.85,1.05,.8]],rail:[.18,S.PIETRIS,[.62,.6,.6]]};
+const SOL={road:[0,S.ASFALT,[.92,.92,.94]],walk:[.13,S.PAVELE,[1,.98,.96]],ped:[.13,S.DALE,[1,.985,.95]],park:[.1,S.IARBA,[1,1,1]],verge:[.1,S.IARBA,[1.05,.98,.86]],bici:[.131,S.ASFALT,[.66,.66,.68]],ground:[.03,S.CURTE,[1,1,.95]],wood:[.05,S.FRUNZE,[1.1,1.15,.9]],farm:[.05,S.CURTE,[.9,.9,.7]],track:[.02,S.PIETRIS,[.75,.72,.68]],pitch:[.06,S.IARBA,[.85,1.05,.8]],rail:[.18,S.PIETRIS,[.62,.6,.6]]};
 export const CS=200;
 export class Oras{
   constructor(D,scene,mat,matB,ap){this.D=D;this.scene=scene;this.mat=mat;this.matB=matB;this.ap=ap;this.dale=new Map();this.per=new Map();const add=(x,y,k,v)=>{const q=Math.floor(x/CS/10)+','+Math.floor(y/CS/10);let o=this.per.get(q);if(!o)this.per.set(q,o={b:[],f:[],tr:[],x:[]});o[k].push(v)};
@@ -78,12 +78,13 @@ export class Oras{
     for(const f of D.f)add((f[0]+f[2])/2,(f[1]+f[3])/2,'f',f);for(const x of D.x)add(x[0],x[1],'x',x);for(const t of D.tr)add(t[0],t[1],'tr',t);this.coada=[];
     // coliziuni: muchii într-o grilă de 12 m
     this.gr=new Map();this.G=12;const mu=(a,b)=>{const n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/6)||1;let l='';for(let i=0;i<=n;i++){const k=Math.floor((a[0]+(b[0]-a[0])*i/n)/12)+','+Math.floor((a[1]+(b[1]-a[1])*i/n)/12);if(k!==l){let g=this.gr.get(k);if(!g)this.gr.set(k,g=[]);g.push([a[0],a[1],b[0],b[1]]);l=k}}};this.mu=mu;
-    D.b.forEach(b=>{if(b[4]&&this.sar?.has(b[4]))return;const P=desf(b[5]);P.forEach((p,i)=>mu(p,P[(i+1)%P.length]))});for(const f of D.f)mu([f[0]/10,-f[1]/10],[f[2]/10,-f[3]/10])}
+    D.b.forEach(b=>{if(DESCHIS(b[4]))return;const P=desf(b[5]);P.forEach((p,i)=>mu(p,P[(i+1)%P.length]))});for(const f of D.f)mu([f[0]/10,-f[1]/10],[f[2]/10,-f[3]/10])}
   ciocnire(x,z,r){let h=false;for(let it=0;it<3;it++){const kx=Math.floor(x/12),kz=Math.floor(z/12);let mv=false;for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)for(const e of this.gr.get((kx+i)+','+(kz+j))||[]){const dx=e[2]-e[0],dz=e[3]-e[1],t=Math.max(0,Math.min(1,((x-e[0])*dx+(z-e[1])*dz)/(dx*dx+dz*dz||1))),ox=x-e[0]-dx*t,oz=z-e[1]-dz*t,d=Math.hypot(ox,oz);if(d<r&&d>1e-4){x+=ox/d*(r-d);z+=oz/d*(r-d);mv=h=true}}if(!mv)break}return[x,z,h]}
+  liber(x,z,r){return !this.ciocnire(x,z,r)[2]}
   raza(x,z,dx,dz,L){let best=L;const n=Math.ceil(L/6);const vaz=new Set();for(let s=0;s<=n;s++){const kx=Math.floor((x+dx*L*s/n)/12),kz=Math.floor((z+dz*L*s/n)/12);for(let i=-1;i<2;i++)for(let j=-1;j<2;j++){const k=(kx+i)+','+(kz+j);if(vaz.has(k))continue;vaz.add(k);for(const e of this.gr.get(k)||[]){const ex=e[2]-e[0],ez=e[3]-e[1],den=dx*ez-dz*ex;if(Math.abs(den)<1e-6)continue;const t=((e[0]-x)*ez-(e[1]-z)*ex)/den,u=((e[0]-x)*dz-(e[1]-z)*dx)/den;if(t>0&&t<best&&u>=0&&u<=1)best=t}}}return best}
   dala(k){const [i,j]=k.split(',').map(Number),T=this.D.t[k];const z=new Zidar(),det=new Zidar(),bar=new Zidar(),firme=[];const o=this.per.get(k)||{b:[],f:[],tr:[],x:[]};
-    if(T)for(const n in T){if(n==='water')continue;const [y,L,c]=SOL[n]||SOL.ground;for(const p of T[n]){const R=p.map(desf);z.plan(R,y,L,c);
-      if(n==='walk'||n==='ped'||n==='park')for(const r of R)for(let q=0;q<r.length;q++){const a=r[q],b=r[(q+1)%r.length],x0=i*CS,z0=-j*CS;const lim=(v,w)=>Math.abs(v)<.06&&Math.abs(w)<.06;if(lim(a[0]-x0,b[0]-x0)||lim(a[0]-x0-CS,b[0]-x0-CS)||lim(a[1]-z0,b[1]-z0)||lim(a[1]-z0+CS,b[1]-z0+CS))continue;z.perete(b[0],b[1],a[0],a[1],-.04,y,S.BETON,[.62,.61,.58],n==='walk'?[9,0,0,0]:[0,0,0,0])}}}
+    if(T)for(const n in T){if(n==='water')continue;const [y,L,c]=SOL[n]||SOL.ground;const rosu=(a)=>Math.hypot(a[0]-120,a[1]-20)<480&&Math.abs((a[0]+150)*.671-(a[1]+68)*.742)>9;for(const p of T[n]){const R=p.map(desf);z.plan(R,y,L,c);
+      if(n==='walk'||n==='ped'||n==='park'||n==='verge')for(const r of R)for(let q=0;q<r.length;q++){const a=r[q],b=r[(q+1)%r.length],x0=i*CS,z0=-j*CS;const lim=(v,w)=>Math.abs(v)<.06&&Math.abs(w)<.06;if(lim(a[0]-x0,b[0]-x0)||lim(a[0]-x0-CS,b[0]-x0-CS)||lim(a[1]-z0,b[1]-z0)||lim(a[1]-z0+CS,b[1]-z0+CS))continue;z.perete(b[0],b[1],a[0],a[1],-.04,y,S.BETON,[.62,.61,.58],(n==='walk'||n==='verge')&&rosu(a)?[9,0,0,0]:[0,0,0,0])}}}
     for(const b of o.b)if(!this.D.b[b][4]||!this.speciale?.[this.D.b[b][4]])cladire(z,det,this.D.b[b],b,firme);
     for(const f of o.f){const a=[f[0]/10,-f[1]/10],b=[f[2]/10,-f[3]/10],w=Math.hypot(b[0]-a[0],b[1]-a[1]),ux=(b[0]-a[0])/w,uz=(b[1]-a[1])/w,ang=Math.atan2(-uz,ux),r=rnd(f[0]*31+f[1]),c=CUL.gard[r()*6|0],cx=(a[0]+b[0])/2,cz=(a[1]+b[1])/2;const t=f[4];const g=f[5]?1.3:0;const st=(s,h=2)=>z.cutie(a[0]+ux*s,h/2,a[1]+uz*s,ang,.17,h/2,.17,t===2?S.CARAMIDA:S.BETON,[.95,.93,.9]);
       if(t===2||t===5){z.cutie(cx,.25,cz,ang,w/2,.25,.1,S.BETON,[.85,.83,.8]);for(let s=0;s<w;s+=2.9)st(s,2.05);bar.perete(a[0],a[1],b[0],b[1],.5,2.05,S.VOPSEA,t===2?[.35,.35,.36]:[.5,.42,.35])}
