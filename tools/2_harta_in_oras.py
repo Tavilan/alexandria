@@ -90,6 +90,20 @@ for i,b in enumerate(B): # scoate dublurile suprapuse între surse
         if j!=i and b[1].intersection(B[j][1]).area>.4*b[1].area and (B[j][1].area,j)>(b[1].area,i):ok=False;break
     if ok:keep.append(b)
 B=keep
+# clădirile din hartă care calcă pe carosabil se taie la marginea lui; anexele mici de pe alei dispar
+AXE=[(s[2],latime(s)/2+.9,s[0]) for s in car];axt=STRtree([a[0] for a in AXE]);keep=[]
+for x,g,c in B:
+    A=g.area
+    for j in axt.query(g.buffer(6)):
+        l,w,k=AXE[j];alee=k in('service','unknown')
+        if alee and A>160:continue
+        q=l.buffer(1.7 if alee else w,cap_style='flat')
+        if q.intersects(g):
+            r=g.difference(q);g=max(polys(r),key=lambda v:v.area,default=Polygon()) if not r.is_empty else Polygon()
+            if g.is_empty:break
+    if g.is_empty or g.area<max(9,.35*A):continue
+    keep.append([x,Polygon(g.exterior),g.centroid])
+print('clădiri scoase de pe drum',len(B)-len(keep));B=keep
 centru=[s[2] for s in seg if s[1] in('Strada Libertății','Strada Dunării')];cU=unary_union(centru)
 name=lambda x:(x['names'] or {}).get('primary') or ''
 SPEC=[('catedrala',(85,-196)),('primaria',(-148,121)),('prefectura',(-120,-54)),('gara',(-332,-544)),('casa_marin',(4,-102)),('finante',(-43,-80)),('casa_cultura',(1,28)),('piata',(411,-323)),('sf_apostoli',(-159,304)),('tineri',(215,-222)),('lipscani',(223,-133)),('muzeu',(-210,169))]
@@ -161,6 +175,11 @@ for x in rd('infrastructure'):
 for b,o in zip(B,out):
     if str(o[4]).startswith(('peco','hala')):parc.append(b[1].buffer(26 if o[4][0]=='p' else 34,join_style='mitre'))
 road=road.union(U(parc).difference(walk).difference(verge)).buffer(0)
+# peticele de trotuar rămase în mijlocul intersecțiilor devin asfalt
+_n=0;_r=[]
+for g in polys(road):
+    h=[i for i in g.interiors if Polygon(i).area>=70];_n+=len(g.interiors)-len(h);_r.append(Polygon(g.exterior,h))
+road=unary_union(_r).buffer(0);print('petice umplute',_n)
 wat0=U(water)
 # locuri de parcare: rânduri față în față, de-a lungul laturii lungi
 PK=[]

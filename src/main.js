@@ -14,6 +14,9 @@ async function start(){
   let nc=0;const umbre=()=>{nc++;const c=[0,1,0,2][nc%4];csm.lights.forEach((l,i)=>{l.shadow.autoUpdate=false;l.shadow.needsUpdate=i===c||nc<8})};
   const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);prog('Desfac harta orașului');
   const [D,locuri,zone]=await Promise.all(['oras','locuri','zone'].map(async f=>(await fetch(`data/${f}.json`)).json()));prog('Întind asfaltul');const tex=await incarcaStraturi(Q.tex,()=>prog());
+  // fără gard în fața unui magazin
+  {const G=new Map();for(const l of locuri)for(const d of[1.5,4.5]){const x=l[4]-l[7]*d,z=l[5]+l[6]*d,k=Math.floor(x/20)+','+Math.floor(z/20);(G.get(k)||G.set(k,[]).get(k)).push([x,z,l[8]/2+1.2])}
+   D.f=D.f.filter(f=>{const a=f[0]/10,b=-f[1]/10,c=f[2]/10-a,d=-f[3]/10-b,X=Math.floor((a+c/2)/20),Z=Math.floor((b+d/2)/20);for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)for(const p of G.get((X+i)+','+(Z+j))||[]){const t=Math.max(0,Math.min(1,((p[0]-a)*c+(p[1]-b)*d)/(c*c+d*d||1)));if(Math.hypot(a+c*t-p[0],b+d*t-p[1])<p[2])return false}return true})}
   const mat=materialOras(tex,csm),matB=materialOras(tex,csm,true),ap=materialSimplu(new THREE.MeshStandardMaterial({color:0x4b5140,roughness:.08}),csm);
   const oras=new Oras(D,scene,mat,matB,ap),cer=new Cer(r,scene,csm),nat=new Natura(scene,loader,csm,r,Q),str=new Strada(scene,oras,csm,loader,mat,locuri,Q.tex<1024),oameni=new Oameni(scene,loader,csm,oras,str),iarba=new Iarba(scene,oras,csm,Q),marc=new Marcaje(scene,oras,str,csm);
   repere(oras,scene,mat);prog('Plantez teii și văruiesc trunchiurile');await Promise.all([nat.incarca(),str.incarca(),oameni.incarca(()=>prog('Chem lumea pe centru')),cer.pregateste('zi')]);

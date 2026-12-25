@@ -54,6 +54,12 @@ for i,b in enumerate(C['b']):
         s=rt.query_nearest(m)[0];d=road[s].distance(m)
         W.append(dict(a=a,q=q,w=w,u=(ux,uz),nn=(nx,nz),b=i,d=d,l=LineString([a,q]),used=[]))
 wt=STRtree([w['l'] for w in W])
+def acoperit(w,s,lat): # altă clădire la mai puțin de 5 m în fața firmei
+    n=0
+    for f in(-.4,0,.4):
+        x,z=w['a'][0]+w['u'][0]*(s+f*lat),w['a'][1]+w['u'][1]*(s+f*lat);l=LineString([(x+w['nn'][0]*.3,z+w['nn'][1]*.3),(x+w['nn'][0]*5,z+w['nn'][1]*5)])
+        n+=any(polys[j].intersects(l) for j in bt.query(l))
+    return n>1
 L.sort(key=lambda o:-o['conf']);O=[];vaz=set();pierdut=0
 def cur(n):
     n=re.sub(r'\b(s\.?r\.?l\.?|s\.?a\.?)\b\.?','',n,flags=re.I);n=re.sub(r'[-–,|]?\s*(Alexandria|Teleorman|ALEXANDRIA)\b.*$','',n) if len(n)>16 else n
@@ -68,7 +74,7 @@ for o in L:
         lat=min(w['w']-.6,max(2.6,min(7,1.6+len(n)*.3)));s0=w['l'].project(p);ok=None
         for ds in [0]+[v*t for t in range(1,40) for v in(1,-1)]:
             s=min(w['w']-lat/2-.3,max(lat/2+.3,s0+ds))
-            if all(abs(s-u)>(lat+v)/2+.25 for u,v in w['used']):ok=(s,abs(s-s0));break
+            if all(abs(s-u)>(lat+v)/2+.25 for u,v in w['used']) and not acoperit(w,s,lat):ok=(s,abs(s-s0));break
         if ok and (best is None or cost+ok[1]*.5<best[0]):best=(cost+ok[1]*.5,w,ok[0],lat)
     if not best:pierdut+=1;continue
     _,w,s,lat=best;w['used'].append((s,lat));b=C['b'][w['b']];cx,cz=w['a'][0]+w['u'][0]*s,w['a'][1]+w['u'][1]*s
