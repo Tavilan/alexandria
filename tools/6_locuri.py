@@ -30,10 +30,11 @@ if VERIF and os.path.exists(VERIF):
     V=json.load(open(VERIF));V=V.get('locuri',V) if isinstance(V,dict) else V
     norm=lambda s:re.sub(r'[^a-z0-9]','',s.lower().translate(str.maketrans('ăâîșşțţé','aaisstte')))
     for v in V:
-        if not v.get('lat'):continue
+        if not v.get('lat') or v.get('stare')!='confirmat' or v.get('pozitie_gresita') or v.get('cat') not in CAT:continue
         X,Z=XZ(v['lon'],v['lat']);q=norm(v['nume']);L=[o for o in L if not(math.hypot(o['x']-X,o['z']-Z)<70 and (norm(o['n'])[:6]==q[:6]))]
         if str(v.get('confirmat')).lower()=='inchis' or v.get('inchis') is True or v.get('stare')=='inchis':continue
         ct=str(v.get('categorie') or '').lower();cc='mancare' if re.search('restaur|bar|cafe|cofet|aliment|super|patis|fast|pizz|mag.*mixt',ct) else 'farmacie' if 'farm' in ct else 'haine' if re.search('hain|imbrac|incal|modă|moda',ct) else 'auto' if 'auto' in ct else 'alt'
+        cc=CAT[v['cat']];ct=v['cat']
         L.append(dict(n=v['nume'],c=cc,k=ct,x=X,z=Z,conf=2,a=v.get('adresa') or '',bg=v.get('culoare_firma'),fg=v.get('culoare_text')))
 # pereții pe care pot sta firme
 B=[];W=[]

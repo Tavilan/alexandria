@@ -2,9 +2,9 @@
 import * as THREE from 'three';import {HDRLoader} from 'three/addons/loaders/HDRLoader.js';import {U} from './materiale.js';
 export const ORE={
   dimineata:{f:'dupa',rot:2.2,sol:[1,.86,.66],put:7.2,elev:.42,amb:1.0,ceata:[.70,.78,.90],dens:.00055,glow:[.42,.27,.12],exp:1.3,ud:.55,noapte:0},
-  zi:{f:'zi',rot:.6,sol:[1,.95,.86],put:6.6,elev:.95,amb:.95,ceata:[.66,.78,.92],dens:.0005,glow:[.2,.16,.1],exp:1.12,ud:.12,noapte:0},
+  zi:{f:'zi',rot:.6,sol:[1,.95,.86],put:6.6,elev:.95,amb:1.3,ceata:[.66,.78,.92],dens:.0005,glow:[.2,.16,.1],exp:1.12,ud:.12,noapte:0},
   apus:{f:'apus',rot:0,sol:[1,.58,.28],put:8.0,elev:.17,amb:.95,ceata:[.80,.62,.56],dens:.00105,glow:[1.0,.46,.16],exp:1.15,ud:.35,noapte:.35},
-  noapte:{f:'noapte',rot:0,sol:[.55,.68,1],put:.42,elev:.8,amb:1.7,k:.03,ceata:[.026,.036,.062],dens:.0011,glow:[.006,.009,.016],exp:1.5,ud:.7,noapte:1}};
+  noapte:{f:'noapte',rot:0,sol:[.55,.68,1],put:.42,elev:.8,amb:2.6,k:.04,ceata:[.026,.036,.062],dens:.0011,glow:[.006,.009,.016],exp:1.5,ud:.7,noapte:1}};
 export class Cer{
   constructor(r,scene,csm){Object.assign(this,{r,scene,csm});this.g=new THREE.SphereGeometry(4000,48,24);this.mat=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,uniforms:{t:{value:null},rot:{value:0},k:{value:1},fc:{value:new THREE.Color()},gl:{value:new THREE.Color()},s:U.uSoare},vertexShader:'varying vec3 v;void main(){v=position;gl_Position=projectionMatrix*vec4(mat3(viewMatrix)*position,1.);gl_Position.z=gl_Position.w*.99999;}',
     fragmentShader:`uniform sampler2D t;uniform float rot,k;uniform vec3 fc,gl,s;varying vec3 v;void main(){vec3 d=normalize(v);float e=max(d.y,.004);vec2 u=vec2(fract((atan(d.z,d.x)+rot)/6.2831853+.5),acos(clamp(e,-1.,1.))/3.14159265);

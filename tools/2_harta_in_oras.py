@@ -98,6 +98,9 @@ def near(p):return min(range(len(B)),key=lambda i:B[i][2].distance(Point(p)))
 for n,p in SPEC:sp[near(p)]=n
 SPB={}
 FAT=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'fatade.json')))['b'];fat={near((f['p'][0],-f['p'][1])):f for f in FAT}
+for f in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'etaje.json')))['blocuri']: # etajele adunate bloc cu bloc
+    q=((f['lon']-25.3333)*80112+300,(f['lat']-43.9763)*111132+750);i=near(q)
+    if B[i][2].distance(Point(q))<12 and i not in fat and f['etaje']:fat[i]={'fl':f['etaje']}
 for i,f in fat.items():
     if 'sp' in f:sp[i]=f['sp']
 for i,(x,g,c) in enumerate(B):
@@ -198,6 +201,7 @@ print('dale',len(tiles))
 T=[];tree_no=unary_union([road.buffer(.7),railA.buffer(2),wat]);shapely.prepare(tree_no)
 def tr(x,y,k,s,r=1.6):
     p=Point(x,y)
+    if any(math.hypot(x-a,-y-b)<6.5 for a,b in((214.5,84.5),(-72,-181),(655,646),(-1186,-985),(262,112))):return
     if not area.contains(p) or shapely.intersects(tree_no,p) or len(bt.query(p.buffer(r),predicate='intersects')):return
     T.append([ri(x),ri(y),k,int(s*100)])
 wd={'Strada Libertății','Strada Dunării'}
