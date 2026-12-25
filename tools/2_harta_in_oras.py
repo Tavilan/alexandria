@@ -131,6 +131,10 @@ FAT=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'fata
 for f in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'etaje.json')))['blocuri']: # etajele adunate bloc cu bloc
     q=((f['lon']-25.3333)*80112+300,(f['lat']-43.9763)*111132+750);i=near(q)
     if B[i][2].distance(Point(q))<12 and i not in fat and f['etaje']:fat[i]={'fl':f['etaje']}
+for f in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'inaltimi_blocuri.json')))['b']: # au prioritate
+    q=(f['p'][0],-f['p'][1]);i=near(q)
+    if B[i][2].distance(Point(q))<9:fat[i]={**fat.get(i,{}),**f,'bloc':1}
+    else:print('bloc negăsit',f)
 for i,f in fat.items():
     if 'sp' in f:sp[i]=f['sp']
 # case, școli și corpuri joase pe care harta le lasă fără tip (tools/corecturi.json)
@@ -279,7 +283,7 @@ for c,n,l,_ in car:
             while k<q.length-3:
                 e=min(q.length,k+random.uniform(11,17));u=substring(q,k,e);m=u.interpolate(.5,True)
                 if len(ht.query(m.buffer(24),predicate='intersects')) and not len(bt.query(u.buffer(.15),predicate='intersects')):
-                    a,b=u.coords[0],u.coords[-1];poarta=random.random()<.8;F.append([ri(a[0]),ri(a[1]),ri(b[0]),ri(b[1]),0 if margine(sg) and random.random()<.55 else random.randrange(6),1 if poarta else 0])
+                    a,b=u.coords[0],u.coords[-1];poarta=random.random()<.8;F.append([ri(a[0]),ri(a[1]),ri(b[0]),ri(b[1]),0 if margine(sg) and random.random()<.22 else random.choices([7,2,5,1,4,3,0],[46,12,11,12,12,5,2])[0],1 if poarta else 0])
                     if poarta:
                         t=.45;px,py=a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t;ax=l.interpolate(l.project(Point(px,py)));drv.append(LineString([(px,py),(ax.x,ax.y)]).buffer(1.55,cap_style='flat'))
                 k=e

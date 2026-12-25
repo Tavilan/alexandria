@@ -74,9 +74,9 @@
    "lon": 25.34016,
    "aria_mp": 501,
    "zona": "Blocurile 700",
-   "etaje": 10,
-   "incredere": "estimat",
-   "sursa": "privit din stradă, potrivit cu blocul după poziție"
+   "etaje": 4,
+   "incredere": "privit",
+   "sursa": "corectat 25 dec.: din stradă, tot frontul e P+4; turnul fusese pus greșit aici"
   },
   {
    "id": "7720a46c-9418-480d-823b-b14b7191ff9b",
@@ -85,9 +85,9 @@
    "lon": 25.33929,
    "aria_mp": 481,
    "zona": "Blocurile 700",
-   "etaje": 10,
-   "incredere": "presupus",
-   "sursa": "formă de turn, ca blocul 713"
+   "etaje": 4,
+   "incredere": "privit",
+   "sursa": "corectat 25 dec.: din stradă, tot frontul e P+4; turnul fusese pus greșit aici"
   },
   {
    "id": "9d8d3b1f-5f60-47d3-8155-dae9ee85ab4d",
@@ -96,9 +96,9 @@
    "lon": 25.33969,
    "aria_mp": 461,
    "zona": "Blocurile 700",
-   "etaje": 10,
-   "incredere": "estimat",
-   "sursa": "privit din stradă, potrivit cu blocul după poziție"
+   "etaje": 4,
+   "incredere": "privit",
+   "sursa": "corectat 25 dec.: din stradă, tot frontul e P+4; turnul fusese pus greșit aici"
   },
   {
    "id": "71149e9b-bf83-4b63-8c42-98df903c3b35",

@@ -107,8 +107,9 @@ void oras(inout vec3 alb){
   float mac=fbm(vW.xz*.045+vW.y*.03);
   if(sol){alb*=.78+.44*mac;
     if(L==0||L==15){ // asfalt: petice, fisuri, bălți
-      vec2 g=vW.xz;float pt=step(.8,vn(floor(g*.13)*1.7+.5))*step(.25,vn(g*.13));alb=mix(alb,alb*.62,pt*.7);
-      float cr=abs(vn(g*.55+vn(g*1.7)*1.2)-.5);alb*=mix(.45,1.,smoothstep(.0,.022,cr+.012*vn(g*6.)));
+      vec2 g=vW.xz;{vec3 md=textureLod(tD,vec3(uv,vL),9.).rgb*vC;float lm=dot(alb,vec3(.33))/max(.01,dot(md,vec3(.33))*(.78+.44*mac));alb*=lm<.72?mix(.72,.60,smoothstep(.72,.2,lm))/max(lm,.08):1.;}
+      {vec2 ce=floor(g/13.),q=fract(g/13.)-.5;float h=h12(ce+3.);if(h>.62){float an=h*40.;q=mat2(cos(an),-sin(an),sin(an),cos(an))*q*13.;vec2 hs=vec2(.6+2.2*fract(h*17.),.5+1.3*fract(h*31.));float d=max(abs(q.x)-hs.x,abs(q.y)-hs.y);d+=.03*vn(g*7.);float inp=smoothstep(.02,-.02,d);vec3 fi=textureGrad(tD,vec3(uv*1.7+.3,vL),gx*1.7,gy*1.7).rgb;alb=mix(alb,fi*vec3(.50,.50,.52)*vC*(.85+.3*vn(g*3.)),inp*.85);alb*=1.-.55*smoothstep(.055,.03,abs(d+.02))*step(.3,vn(g*2.));}}
+      float cr=abs(vn(g*.55+vn(g*1.7)*1.2)-.5);alb*=mix(1.,mix(.55,1.,smoothstep(.0,.014,cr+.012*vn(g*6.))),smoothstep(.35,.65,vn(g*.09+5.)));
       alb*=.86+.28*fbm(g*.6);
       float b=smoothstep(.56,.70,fbm(g*.21+13.)+.10*vn(g*2.3)-(1.-uUd)*.34);float um=uUd*smoothstep(.2,.7,fbm(g*.08))*.7;
       alb*=mix(1.,.5,max(b,um));rg=mix(mix(rg,.45,um),.035,b);ns=mix(1.,.04,b);
@@ -124,6 +125,10 @@ void oras(inout vec3 alb){
   }
   gN=N;
   if(tip>8.5&&tip<9.5){float k=step(.5,fract(vU.x*.8));float uz=smoothstep(.35,.62,fbm(vU*vec2(3.,5.)+vW.xz));alb=mix(mix(vec3(.78,.76,.72),vec3(.55,.09,.07),k),alb*.8,uz*.75);}
+  else if(tip>10.5&&tip<11.5){ // gard din scânduri verticale, distanțate cam cât un deget
+    float x=vU.x/.128,f=abs(fract(x)-.5)*.128,aa=max(fwidth(vU.x),.0015);float gap=smoothstep(.0525-aa*.5,.0525+aa*.5,f)*smoothstep(.09,.02,aa);float id=h12(vec2(floor(x),floor(vS*97.)));
+    vec3 lm=textureGrad(tD,vec3(vU.y*.42+id*3.,vU.x*.42,13.),vec2(dFdx(vU.y),dFdx(vU.x))*.42,vec2(dFdy(vU.y),dFdy(vU.x))*.42).rgb;alb=vC*(.84+.32*id)*(.72+.42*lm.g/.55)*mix(1.,.86,smoothstep(.09,.03,aa)*0.+smoothstep(.02,.09,aa));
+    alb*=mix(1.,.10,gap);nxy=vec2(sign(fract(x)-.5)*smoothstep(.040,.052,f)*.55,0.);rg=.62;alb*=mix(.62,1.,smoothstep(.0,.28,vU.y));}
   else if(tip>.5&&abs(N.y)<.3){
     float W=vF.z,seed=vS,pet=step(1.5,seed);seed-=2.*pet;float fl=floor(vF.y+.5),stil=floor(fl/32.);fl-=stil*32.;vec2 p=vU;vec3 Vt=vec3(dot(V,T),dot(V,B),max(.03,dot(V,N)));vec2 par=-Vt.xy/Vt.z;
     float bay=3.1,fh=2.85,y0=1.05,ww=1.45,wh=1.4,sill=.85,arc=0.,ad=.16;
