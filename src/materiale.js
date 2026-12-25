@@ -13,14 +13,20 @@ export async function incarcaStraturi(size,progress){
   const mk=(d,srgb)=>{const t=new THREE.DataArrayTexture(d,size,size,N);t.format=THREE.RGBAFormat;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.generateMipmaps=true;t.anisotropy=4;if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.needsUpdate=true;return t};
   return{d:mk(D,true),n:mk(M,false)};
 }
+// zgomotul vine din două texturi calculate la pornire: o citire în loc de zeci de operații pe pixel
+function texZgomot(){const N=256,h=new Uint8Array(N*N);let s=123457;for(let i=0;i<N*N;i++){s=Math.imul(s,1664525)+1013904223>>>0;h[i]=s>>>24}
+  const M=1024,P=64,f=new Uint8Array(M*M),v=(x,y,per,o)=>{const i=Math.floor(x),j=Math.floor(y),a=x-i,b=y-j,u=a*a*(3-2*a),w=b*b*(3-2*b),g=(m,n)=>h[((n%per)+o&255)*N+((m%per)+o*3&255)];return(g(i,j)*(1-u)+g(i+1,j)*u)*(1-w)+(g(i,j+1)*(1-u)+g(i+1,j+1)*u)*w};
+  for(let y=0;y<M;y++)for(let x=0;x<M;x++){const p=x/M*P,q=y/M*P;f[y*M+x]=v(p,q,P,0)*.5+v(p*2,q*2,P*2,71)*.27+v(p*4,q*4,P*4,37)*.15+v(p*8,q*8,P*4,113)*.08}
+  const mk=(d,n,mip)=>{const t=new THREE.DataTexture(d,n,n,THREE.RedFormat);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.magFilter=THREE.LinearFilter;t.minFilter=mip?THREE.LinearMipmapLinearFilter:THREE.LinearFilter;t.generateMipmaps=mip;t.needsUpdate=true;return t};return[mk(h,N,false),mk(f,M,true)]}
 const NOISE=`
+uniform sampler2D tZ,tF;
 float h12(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
-float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h12(i),h12(i+vec2(1,0)),f.x),mix(h12(i+vec2(0,1)),h12(i+vec2(1,1)),f.x),f.y);}
+float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return textureLod(tZ,(i+f+.5)/256.,0.).r;}
 // spărturi de marmură: celule neregulate, cu distanța până la rost
 vec2 h22(vec2 p){vec3 q=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973));q+=dot(q,q.yzx+33.33);return fract((q.xx+q.yz)*q.zy);}
 vec4 spart(vec2 x){vec2 n=floor(x),f=fract(x),mg=vec2(0),mr=vec2(0);float md=8.;for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){vec2 g=vec2(i,j),r=g+h22(n+g)*.9+.05-f;float d=dot(r,r);if(d<md){md=d;mr=r;mg=g;}}
   md=8.;for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){vec2 g=mg+vec2(i,j),r=g+h22(n+g)*.9+.05-f;if(dot(mr-r,mr-r)>1e-4)md=min(md,dot(.5*(mr+r),normalize(r-mr)));}return vec4(md,h22(n+mg),1.);}
-float fbm(vec2 p){return vn(p)*.5+vn(p*2.03+7.1)*.27+vn(p*4.1+3.7)*.15+vn(p*8.3)*.08;}`;
+float fbm(vec2 p){return texture(tF,p/64.).r;}`;
 // ceață atmosferică: mai deasă jos, aprinsă spre soare
 THREE.ShaderChunk.fog_pars_vertex='#ifdef USE_FOG\nvarying vec3 vFogW;\n#endif';
 THREE.ShaderChunk.fog_vertex='#ifdef USE_FOG\n{vec4 fw=vec4(transformed,1.);\n#ifdef USE_INSTANCING\nfw=instanceMatrix*fw;\n#endif\nvFogW=(modelMatrix*fw).xyz;}\n#endif';
@@ -42,7 +48,7 @@ vec3 oglinda(vec3 R,vec3 P,vec3 cer,float asp){
   vec3 zid=mix(vec3(.50,.45,.37),mix(vec3(.60,.58,.54),vec3(.44,.27,.19),step(.6,fract(r*19.))),step(.3,fract(r*11.)))*so*1.15;
   vec2 g=vec2(fr*(5.+floor(r*4.)),e*26.);vec2 q=abs(fract(g)-.5);zid=mix(zid,vec3(.07,.085,.10),smoothstep(.30,.24,max(q.x,q.y))*step(.03,e)*(1.-smoothstep(.0,.25,asp)));
   vec3 c=cer;c=mix(c,zid*lum,bl*smoothstep(hb+m,hb-m,e)*smoothstep(0.,.02+m*.3,fr)*smoothstep(1.,.98-m*.3,fr));
-  c=mix(c,mix(vec3(.030,.048,.016),vec3(.10,.145,.045),on(a*17.,floor(e*40.))*so)*lum,smoothstep(hc+m,hc-m,e)*step(.28,on(a*.9,2.)));
+  c=mix(c,mix(vec3(.030,.048,.016),vec3(.10,.145,.045),on(a*7.,floor(e*13.))*so)*lum,smoothstep(hc+m,hc-m,e)*step(.28,on(a*.9,2.)));
   return mix(c,vec3(.17,.165,.155)*lum,smoothstep(.012+m,-.02-m,e));}`;
 export const OGLINDESTE=(cond,cc)=>`#include <lights_fragment_maps>
 #if defined(USE_ENVMAP)
@@ -56,11 +62,12 @@ export function cuCeata(sh){sh.uniforms.uSoare=U.uSoare;sh.uniforms.uCeataSoare=
 export function materialSimplu(m,csm){ // atașează umbrele în cascadă și ceața la un material obișnuit
   if(m.userData.gata)return m;m.userData.gata=1;csm?.setupMaterial(m);const f=m.onBeforeCompile;m.onBeforeCompile=function(s,r){f?.call(this,s,r);cuCeata(s);if(m.userData.oglinda){s.uniforms.uNoapte=U.uNoapte;s.uniforms.uAmbient=U.uAmbient;s.fragmentShader=s.fragmentShader.replace('#include <lights_fragment_maps>',OGLINDESTE('true',true)).replace('void main() {','uniform float uNoapte;uniform vec3 uAmbient;'+OGLINDA+'\nvoid main() {')}m.userData.extra?.(s)};
   m.customProgramCacheKey=()=>'simplu'+(m.userData.oglinda?'o':'')+(m.userData.cheie||'');return m}
+let zg;
 export function materialOras(tex,csm,bare=false){
-  const m=new THREE.MeshStandardMaterial({roughness:1,metalness:0,envMapIntensity:1,side:bare?THREE.DoubleSide:THREE.FrontSide});
+  const [tZ,tF]=zg??=texZgomot();const m=new THREE.MeshStandardMaterial({roughness:1,metalness:0,envMapIntensity:1,side:bare?THREE.DoubleSide:THREE.FrontSide});
   csm.setupMaterial(m);const f=m.onBeforeCompile;
   m.onBeforeCompile=function(s,r){f.call(this,s,r);cuCeata(s);
-    Object.assign(s.uniforms,{tD:{value:tex.d},tN:{value:tex.n},uTimp:U.uTimp,uNoapte:U.uNoapte,uUd:U.uUd,uPloaie:U.uPloaie,uAmbient:U.uAmbient});
+    Object.assign(s.uniforms,{tD:{value:tex.d},tN:{value:tex.n},tZ:{value:tZ},tF:{value:tF},uTimp:U.uTimp,uNoapte:U.uNoapte,uUd:U.uUd,uPloaie:U.uPloaie,uAmbient:U.uAmbient});
     s.vertexShader=s.vertexShader.replace('#include <common>',`#include <common>
 attribute vec2 aUv;attribute float aL;attribute vec3 aC;attribute vec4 aF;varying vec2 vU;varying vec3 vC;varying vec4 vF;varying float vL;varying vec3 vW;varying vec3 vNW;flat varying float vS;`)
      .replace('#include <begin_vertex>',`#include <begin_vertex>

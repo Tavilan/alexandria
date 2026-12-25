@@ -11,7 +11,7 @@ export class Post{constructor(r,scene,cam,q){this.r=r;this.cam=cam;const rt=new 
     float l=dot(c,vec3(.2126,.7152,.0722));c=pow(max(c,0.),vec3(1.22));c=mix(vec3(dot(c,vec3(.2126,.7152,.0722))),c,1.22);c=B*c;c=pow(max(c,0.),vec3(2.2));return clamp(O*c,0.,1.);}
    float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
    void main(){vec3 c=texture2D(tDiffuse,u).rgb;
-    if(raze>.01&&s.z>0.){vec2 d=(s.xy-u)/22.;vec2 p=u+d*h(u+fract(t));vec3 a=vec3(0);float w=1.;for(int i=0;i<22;i++){vec3 q=texture2D(tDiffuse,p).rgb;float b=dot(q,vec3(.3,.5,.2));a+=min(q,vec3(6.))*smoothstep(.9,2.6,b)*w;w*=.94;p+=d;}c+=a*.007*raze*(1.-smoothstep(.0,1.3,length(s.xy-u)));}
+    if(raze>.01&&s.z>0.){vec2 d=(s.xy-u)/12.;vec2 p=u+d*h(u+fract(t));vec3 a=vec3(0);float w=1.;for(int i=0;i<12;i++){vec3 q=texture2D(tDiffuse,p).rgb;float b=dot(q,vec3(.3,.5,.2));a+=min(q,vec3(6.))*smoothstep(.9,2.6,b)*w;w*=.89;p+=d;}c+=a*.0128*raze*(1.-smoothstep(.0,1.3,length(s.xy-u)));}
     c*=exp;c=agx(c);c=mix(c,c*vec3(1.05,1.0,.93)+vec3(.0,.002,.008)*(1.-c),cald);vec2 q=u-.5;c*=1.-dot(q,q)*.42*v;c+=(h(u*913.+t)-.5)*.008;c=mix(c,vec3(1),fl);
     gl_FragColor=vec4(mix(c*12.92,1.055*pow(max(c,0.),vec3(1./2.4))-.055,step(.0031308,c)),1.);}`});this.c.addPass(this.g);if(q.smaa)this.c.addPass(new SMAAPass(4,4));this.v=new THREE.Vector3()}
   marime(w,h,pr){this.c.setPixelRatio(pr);this.c.setSize(w,h);this.b?.setSize(w*pr*.28,h*pr*.28)}
