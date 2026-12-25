@@ -110,7 +110,7 @@ SPEC=[('catedrala',(85,-196)),('primaria',(-148,121)),('prefectura',(-120,-54)),
 out=[];sp={}
 def near(p):return min(range(len(B)),key=lambda i:B[i][2].distance(Point(p)))
 for n,p in SPEC:sp[near(p)]=n
-SPB={};AXP=LineString([(-109,216),(507,-339)])
+PL=[P(x['geometry']) for x in rd('place') if x['confidence']>.5];shopt=STRtree(PL);SPB={};AXP=LineString([(-109,216),(507,-339)])
 FAT=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'fatade.json')))['b'];fat={near((f['p'][0],-f['p'][1])):f for f in FAT}
 for f in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'etaje.json')))['blocuri']: # etajele adunate bloc cu bloc
     q=((f['lon']-25.3333)*80112+300,(f['lat']-43.9763)*111132+750);i=near(q)
@@ -131,6 +131,8 @@ for i,(x,g,c) in enumerate(B):
     elif cl in('school','government','hospital','public','commercial','retail','train_station','supermarket','kindergarten') or (nm and A>150):t=3
     elif A<34 or (not osm and A<60):t=7
     else:t=0
+    if fat.get(i,{}).get('bloc'):t=1
+    if fat.get(i,{}).get('hala'):t=2
     cor=None
     if i not in sp and 'c' not in fat.get(i,{}):
         for j in cort.query(c.buffer(6)):
@@ -148,7 +150,7 @@ for i,(x,g,c) in enumerate(B):
     else:
         fl={'primaria':4,'prefectura':5,'casa_cultura':3,'piata':1,'tineri':2,'lipscani':2,'muzeu':2,'gara':2,'mall':3,'inst':3,'hotel':8}.get(sp[i],1);H=fl*3.6+1.2
     if t==7 and AXP.distance(c)<17:t=5;sp[i]='kiosc';fl=1;H=4
-    shop=1 if t==1 and d<62 else 0
+    shop=1 if t==1 and d<62 and (c.distance(Point(230,-90))<760 or shopt.query_nearest(c,max_distance=45).size) else 0
     f=fat.get(i,{});st=f.get('st',0);col=f.get('c',0)
     if t==1 and not col and AXP.distance(c)<75:f={**f,'fl':f.get('fl',fl)};col='#c3b8a2' # pe pietonală: beton bej, fără brâie
     if t==1 and 'fl' in f:fl=f['fl'];shop=f.get('s',shop);H=(fl+1+(shop==2))*2.85+.9
@@ -230,6 +232,25 @@ for c,n,l,_ in car:
                 k=e
 print('garduri',len(F))
 railA=U([r.buffer(2.3,cap_style='flat') for r in rail])
+# ---------- grădinile din spatele caselor: straturi de legume, boltă de viță, pomi
+GP=[];pomi=[];axc=[s[2] for s in car if s[0]!='service'];axct=STRtree(axc);ocup={}
+from shapely.affinity import rotate,translate
+opr=unary_union([noF,walk,railA.buffer(2),U(woods) if 'woods' in globals() else Polygon()]);shapely.prepare(opr)
+for h in houses:
+    if h.area<45:continue
+    c=h.centroid;l=axc[axct.nearest(c)];a=l.interpolate(l.project(c));m=c.distance(a)
+    if not 4<m<70:continue
+    ux,uy=(c.x-a.x)/m,(c.y-a.y)/m;ad=max((x-c.x)*ux+(y-c.y)*uy for x,y in h.exterior.coords);k=0
+    for dist in(ad+9.5,ad+22,ad+34):
+        x,y=c.x+ux*dist,c.y+uy*dist;r=rotate(shapely.box(x-5,y-3.2,x+5,y+3.2),math.degrees(math.atan2(uy,ux)));q=(round(x/20),round(y/20))
+        if any(math.hypot(x-p[0],y-p[1])<12 for i in(-1,0,1) for j in(-1,0,1) for p in ocup.get((q[0]+i,q[1]+j),[])):break
+        if len(bt.query(r.buffer(.8),predicate='intersects')) or shapely.intersects(opr,r) or not area.contains(r):break
+        ocup.setdefault(q,[]).append((x,y))
+        if random.random()<.62:GP.append([ri(x),ri(y),round(math.atan2(uy,ux),2),1 if k==0 and random.random()<.6 else 0])
+        for _ in range(random.choice([1,2,3])):
+            s=random.choice((1,-1))*random.uniform(4.6,8);t=random.uniform(-6,6);pomi.append((x+ux*t-uy*s,y+uy*t+ux*s))
+        k+=1
+print('grădini',len(GP),'pomi',len(pomi))
 wat=U(water).difference(road);pk=[('road',road),('rail',railA),('bici',bici.difference(pedA.buffer(-1))),('ped',pedA),('walk',walk.union(U(drv))),('water',wat),('track',track),('pitch',U(pitch)),('park',U(parks+cem)),('wood',U(woods)),('verge',verge.union(gaz)),('farm',U(farm))]
 acc=None;L=[]
 for n,g in pk:
@@ -257,9 +278,12 @@ for c,n,l,_ in car:
     k=random.uniform(3,9)
     while k<l.length-4:
         p=l.interpolate(k);q=l.interpolate(k+.5);dx,dy=q.x-p.x,q.y-p.y;m=math.hypot(dx,dy) or 1;sg=(c,n,l,_);w=latime(sg)/2;o=(w+(limita(sg)-1.9-w)/2) if not plin(sg) else limita(sg)-.7
+        batran=n in('Strada Dunării','Strada București') and c!='tertiary'
         for s in(1,-1):
-            if random.random()<(.75 if c in('primary','secondary') else .5):tr(p.x-dy/m*o*s,p.y+dx/m*o*s,random.choices([0,1,3,5,4],[6,.5 if n not in wd else 1.3,1,2,2])[0],random.uniform(.6,1.15),1.2)
-        k+=random.uniform(8,15)
+            if batran: # arbori bătrâni, chiar la bordură
+                if random.random()<.8:tr(p.x-dy/m*(w+1.15)*s,p.y+dx/m*(w+1.15)*s,random.choice([0,0,0,0,5]),random.uniform(.95,1.3),1.2)
+            elif random.random()<(.75 if c in('primary','secondary') else .5):tr(p.x-dy/m*o*s,p.y+dx/m*o*s,random.choices([0,1,3,5,4],[6,.5 if n not in wd else 1.3,1,2,2])[0],random.uniform(.6,1.15),1.2)
+        k+=random.uniform(8,12) if batran else random.uniform(8,15)
 def fill(gs,den,kinds,rmin):
     for g in gs:
         a=g.bounds;n=int(g.area/den)
@@ -270,12 +294,13 @@ shapely.prepare(pedA)
 fill([g for g in parks if g.area<30000],75,[0,0,2,2,1,5],2.5);fill([g for g in parks if g.area>=30000],70,[0,0,3,5,0],2)
 fill(woods,150,[0,3,0,5],2);fill(cem,220,[2,0],1)
 for h in houses:
-    if random.random()<.75:
-        c=h.centroid;a=random.uniform(0,6.3);r=random.uniform(9,17);tr(c.x+r*math.cos(a),c.y+r*math.sin(a),random.choice([4,4,4,5,0]),random.uniform(.55,.95))
+    for _ in range(random.choice([0,1,1,2])):
+        c=h.centroid;a=random.uniform(0,6.3);r=random.uniform(8,24);tr(c.x+r*math.cos(a),c.y+r*math.sin(a),random.choice([4,4,4,4,5,6]),random.uniform(.4,.8))
 for b,o in zip(bU,out):
     if o[0]==1:
         for _ in range(3):
             c=b.exterior.interpolate(random.random(),True);a=random.uniform(0,6.3);tr(c.x+6*math.cos(a),c.y+6*math.sin(a),random.choice([0,2,5,3]),random.uniform(.6,1.1),2.5)
+for x,y in pomi:tr(x,y,random.choice([4,4,4,4,5,6]),random.uniform(.75,1.25),1.2)
 # pietonala veche: castani, pruni roșii și conifere de o parte și de alta
 T=[t for t in T if AXP.distance(Point(t[0]/10,t[1]/10))>15] # doar cei puși aici, mici și rari, ca să se vadă fațadele
 s=5
@@ -305,5 +330,5 @@ for p in cr:
     i=ct.nearest(p);c,n,l,_=car[i]
     if l.distance(p)>2 or c=='service':continue
     k=l.project(p);a,b=l.interpolate(max(0,k-1)),l.interpolate(min(l.length,k+1));X.append([ri(p.x),ri(p.y),round(math.atan2(b.y-a.y,b.x-a.x),3),ri(latime(car[i]))])
-json.dump(dict(b=out,t=tiles,f=F,tr=T,n=NL,e=E,nm=names,x=X,sp=SPB,pk=PK,rail=[[ri(v) for p in r.coords for v in p] for r in rail]),open(OUT,'w'),separators=(',',':'),ensure_ascii=False)
+json.dump(dict(b=out,t=tiles,f=F,tr=T,n=NL,e=E,nm=names,x=X,sp=SPB,pk=PK,gp=GP,rail=[[ri(v) for p in r.coords for v in p] for r in rail]),open(OUT,'w'),separators=(',',':'),ensure_ascii=False)
 print('noduri',len(NL),'muchii',len(E),'treceri',len(X),os.path.getsize(OUT)//1024,'KB')

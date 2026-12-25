@@ -1,4 +1,6 @@
 {"_nota":"Descrieri de clădiri, văzute și notate de mână: poziție [x,z] în metri locali, fl = etaje peste parter, st = stil (1 centuri de cărămidă, 2 dungi roșcate la fiecare etaj, 3 parapete portocalii, 4 reabilitat cu chenare albe), c = culoarea peretelui, s = parter comercial (2 = pe două niveluri)","b":[
+{"p": [-1273, -1006], "fl": 4, "st": 9, "c": "#d9d6cd", "s": 0, "bloc": 1},
+{"p": [1135, -166], "hala": 1},
 {"p": [-488, -430], "fl": 7, "st": 4, "c": "#b3aa98", "s": 1},
 {"p": [-549, -376], "fl": 7, "st": 4, "c": "#b3aa98", "s": 1},
 {"p": [207, 293], "fl": 10, "st": 6, "c": "#b9ab93", "s": 1},

@@ -88,5 +88,7 @@ for o in L:
     O.append([n,o['c'],round(cx+w['nn'][0]*3,1),round(cz+w['nn'][1]*3,1),round(cx,2),round(cz,2),round(w['u'][0],4),round(w['u'][1],4),round(lat,1),bg,fg,1 if b[3] or b[4] in('mall','rosu') else 0,b[1]/10,1 if b[0]==2 and b[1]>65 or str(b[4]).startswith('hala') else 0])
 # panoul albastru de deasupra ușii gării
 O.append(['ALEXANDRIA','semn',-346,531,-337.55,538.78,-.66,.7513,3.6,'#1c3f8f','#ffffff',1,8.6,0])
+for i,(n,bg,fg) in enumerate((('JYSK','#143c8a','#ffffff'),('ALTEX','#e2001a','#ffe100'),('PENNY','#cd1719','#ffd500'),('LIDL','#0050aa','#ffe500'))): # totemul de la Kaufland, pe ambele fețe
+    for t in(1,-1):O.append([n,'semn',1150.6,-359.4,round(1150.63-.697*.32*t,2),round(-359.44+.718*.32*t,2),.718*t,.697*t,3,bg,fg,1,5.4+i*2.1,1])
 O.append(['WinMarkt','semn',252,125,252,136.5,-1,0,6.5,'#1d4f9e','#ffffff',1,13.4,1])
 json.dump(O,open(os.path.join(OUT,'locuri.json'),'w'),ensure_ascii=False,separators=(',',':'));print('locuri',len(O),'fără perete',pierdut)
