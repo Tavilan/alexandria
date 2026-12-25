@@ -192,7 +192,7 @@ for i,(x,g,c) in enumerate(B):
     if t==1:
         if not fl: fl=4
         H=(fl+1)*2.85+.9
-    elif t==0:fl=min(2,cor[3]) if cor else 2 if len(etajt.query(c.buffer(4))) else 1;H=fl*2.9+.5
+    elif t==0:fl=min(2,cor[3]) if cor else 2 if len(etajt.query(c.buffer(4))) or A>85 and math.hypot(c.x+1462,c.y-1406)<250 else 1;H=fl*2.9+.5
     elif t==2:fl=1;H=6+h*4 if A>400 else 4.5
     elif t==3:fl=cor[3] if cor else 2+(h>.5);H=fl*3.4+.8
     elif t==4:fl=1;H=9

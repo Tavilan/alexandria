@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 export const S={ASFALT:0,PAVELE:1,GRANIT:2,IARBA:3,CURTE:4,TENCUIALA:5,BETON:6,CARAMIDA:7,TIGLA:8,TABLA:9,BITUM:10,PIETRIS:11,PIATRA:12,VOPSEA:13,FRUNZE:14,ASFALT2:15,DALE:16,TIGLA2:17,MOZAIC:18};
 const SCALE=[3.2,1.7,2.6,2.4,4,3,3.2,1.5,2.2,2.4,4,2,2.6,2.2,2.6,4,2.4,2.4,3.4];
-export const U={uTimp:{value:0},uNoapte:{value:0},uUd:{value:.35},uSoare:{value:new THREE.Vector3(0,1,0)},uCeataSoare:{value:new THREE.Color(1,.8,.6)},uAmbient:{value:new THREE.Color(.5,.55,.6)}};
+export const U={uTimp:{value:0},uNoapte:{value:0},uUd:{value:.35},uPloaie:{value:0},uSoare:{value:new THREE.Vector3(0,1,0)},uCeataSoare:{value:new THREE.Color(1,.8,.6)},uAmbient:{value:new THREE.Color(.5,.55,.6)}};
 export async function incarcaStraturi(size,progress){
   const N=SCALE.length,D=new Uint8Array(size*size*4*N),M=new Uint8Array(size*size*4*N);
   const cv=document.createElement('canvas');cv.width=cv.height=size;const cx=cv.getContext('2d',{willReadFrequently:true});
@@ -38,7 +38,7 @@ export function materialOras(tex,csm,bare=false){
   const m=new THREE.MeshStandardMaterial({roughness:1,metalness:0,envMapIntensity:1,side:bare?THREE.DoubleSide:THREE.FrontSide});
   csm.setupMaterial(m);const f=m.onBeforeCompile;
   m.onBeforeCompile=function(s,r){f.call(this,s,r);cuCeata(s);
-    Object.assign(s.uniforms,{tD:{value:tex.d},tN:{value:tex.n},uTimp:U.uTimp,uNoapte:U.uNoapte,uUd:U.uUd,uAmbient:U.uAmbient});
+    Object.assign(s.uniforms,{tD:{value:tex.d},tN:{value:tex.n},uTimp:U.uTimp,uNoapte:U.uNoapte,uUd:U.uUd,uPloaie:U.uPloaie,uAmbient:U.uAmbient});
     s.vertexShader=s.vertexShader.replace('#include <common>',`#include <common>
 attribute vec2 aUv;attribute float aL;attribute vec3 aC;attribute vec4 aF;varying vec2 vU;varying vec3 vC;varying vec4 vF;varying float vL;varying vec3 vW;varying vec3 vNW;flat varying float vS;`)
      .replace('#include <begin_vertex>',`#include <begin_vertex>
@@ -46,7 +46,7 @@ vU=aUv;vC=aC;vF=aF;vL=aL;vW=(modelMatrix*vec4(position,1.)).xyz;vNW=normal;vS=aF
     s.fragmentShader=s.fragmentShader.replace('#include <lights_physical_fragment>','#include <lights_physical_fragment>\nif(vL>2.5&&vL<4.5||abs(vL-14.)<.5){material.specularColor*=.15;}').replace('#include <common>',`#include <common>
 precision highp sampler2DArray;
 const vec4 FG[34]=vec4[34](vec4(29.0,8.5,3.7,1.0),vec4(50.0,5.0,2.6,0.0),vec4(70.0,6.0,2.7,0.0),vec4(90.0,8.0,2.8,0.0),vec4(112.0,7.0,2.8,0.0),vec4(131.0,5.0,2.6,0.0),vec4(158.0,17.0,3.3,2.0),vec4(187.0,6.0,2.7,0.0),vec4(206.0,7.0,2.8,0.0),vec4(227.0,8.0,3.0,0.0),vec4(250.0,7.0,2.8,0.0),vec4(272.0,7.0,2.8,0.0),vec4(296.0,10.0,4.7,0.0),vec4(318.0,6.5,2.7,0.0),vec4(367.0,10.0,3.1,5.0),vec4(388.0,6.0,2.7,0.0),vec4(417.0,17.0,9.0,4.0),vec4(447.0,7.0,2.8,0.0),vec4(465.0,6.0,2.7,0.0),vec4(490.0,11.0,9.4,6.0),vec4(512.0,5.5,2.7,0.0),vec4(536.0,8.6,6.6,3.0),vec4(559.0,9.0,3.1,5.0),vec4(582.0,7.0,2.8,0.0),vec4(599.0,6.6,2.9,0.0),vec4(613.5,6.6,2.9,0.0),vec4(655.0,8.0,2.8,0.0),vec4(679.0,8.0,2.8,0.0),vec4(702.0,7.0,2.8,0.0),vec4(725.0,12.0,5.2,7.0),vec4(747.0,6.5,2.8,0.0),vec4(769.0,6.5,2.8,0.0),vec4(790.0,9.0,4.6,7.0),vec4(812.0,8.0,2.8,0.0));
-uniform sampler2DArray tD,tN;uniform float uTimp,uNoapte,uUd;uniform vec3 uAmbient;
+uniform sampler2DArray tD,tN;uniform float uTimp,uNoapte,uUd,uPloaie;uniform vec3 uAmbient;
 varying vec2 vU;varying vec3 vC;varying vec4 vF;varying float vL;varying vec3 vW;varying vec3 vNW;flat varying float vS;
 const float SC[19]=float[19](${SCALE.map(v=>v.toFixed(2)).join(',')});${NOISE}
 vec3 gN;float gR;vec3 gE;float gM;
@@ -68,7 +68,7 @@ void oras(inout vec3 alb){
   if(dot(N,vec3(0,1,0))<.01&&abs(N.y)<.3){T=normalize(cross(vec3(0,1,0),N));B=cross(N,T);}
   float dist=length(cameraPosition-vW);
   // relief: raza coboară în rosturile pavajului, cărămizii, țiglei și pietrișului
-  vec2 gx=dFdx(uv),gy=dFdy(uv);float adR=L==1?.030:L==2?.014:L==7?.022:L==11?.055:L==12?.026:L==8||L==17?.075:L==0||L==15?.010:0.;float cav=1.;
+  vec2 gx=dFdx(uv),gy=dFdy(uv);float adR=L==1?.030:L==2?.014:L==7?.022:L==11?.055:L==12?.026:L==8||L==17?.075:0.;float cav=1.;
   if(adR>0.&&dist<16.){float kf=smoothstep(16.,9.,dist);vec3 vt=vec3(dot(V,T),dot(V,B),max(.28,dot(V,N)));vec2 pas=-vt.xy/vt.z*adR*kf/sc/9.;float lum0=max(.02,dot(textureLod(tD,vec3(uv,vL),9.).rgb,vec3(.33)));
     #define ADH(q) (1.-clamp(dot(textureGrad(tD,vec3(q,vL),gx,gy).rgb,vec3(.33))/lum0*.62,0.,1.))
     vec2 q=uv;float h=ADH(q),pr=h,ad0=0.;for(int i=0;i<9;i++){if(ad0>=h)break;pr=h-ad0;q+=pas;ad0+=1./9.;h=ADH(q);}float dp=ad0-h;q-=pas*clamp(dp/(dp+max(pr,1e-3)),0.,1.);uv=q;cav=mix(1.,1.12-.62*ADH(q),kf);}
@@ -108,12 +108,12 @@ void oras(inout vec3 alb){
   if(sol){alb*=.78+.44*mac;
     if(L==0||L==15){ // asfalt: petice, fisuri, bălți
       vec2 g=vW.xz;{vec3 md=textureLod(tD,vec3(uv,vL),9.).rgb*vC;float lm=dot(alb,vec3(.33))/max(.01,dot(md,vec3(.33))*(.78+.44*mac));alb*=lm<.72?mix(.72,.60,smoothstep(.72,.2,lm))/max(lm,.08):1.;}
-      {vec2 ce=floor(g/13.),q=fract(g/13.)-.5;float h=h12(ce+3.);if(h>.62){float an=h*40.;q=mat2(cos(an),-sin(an),sin(an),cos(an))*q*13.;vec2 hs=vec2(.6+2.2*fract(h*17.),.5+1.3*fract(h*31.));float d=max(abs(q.x)-hs.x,abs(q.y)-hs.y);d+=.03*vn(g*7.);float inp=smoothstep(.02,-.02,d);vec3 fi=textureGrad(tD,vec3(uv*1.7+.3,vL),gx*1.7,gy*1.7).rgb;alb=mix(alb,fi*vec3(.50,.50,.52)*vC*(.85+.3*vn(g*3.)),inp*.85);alb*=1.-.55*smoothstep(.055,.03,abs(d+.02))*step(.3,vn(g*2.));}}
+      {vec2 ce=floor(g/13.),q=fract(g/13.)-.5;float h=h12(ce+3.);if(h>.62){float an=h*40.;q=mat2(cos(an),-sin(an),sin(an),cos(an))*q*13.;vec2 hs=vec2(.6+2.2*fract(h*17.),.5+1.3*fract(h*31.));float d=max(abs(q.x)-hs.x,abs(q.y)-hs.y);d+=.03*vn(g*7.);if(d<.06){float inp=smoothstep(.02,-.02,d);vec3 fi=textureGrad(tD,vec3(uv*1.7+.3,vL),gx*1.7,gy*1.7).rgb;alb=mix(alb,fi*vec3(.50,.50,.52)*vC*(.85+.3*vn(g*3.)),inp*.85);alb*=1.-.55*smoothstep(.055,.03,abs(d+.02))*step(.3,vn(g*2.));}}}
       float cr=abs(vn(g*.55+vn(g*1.7)*1.2)-.5);alb*=mix(1.,mix(.55,1.,smoothstep(.0,.014,cr+.012*vn(g*6.))),smoothstep(.35,.65,vn(g*.09+5.)));
       alb*=.86+.28*fbm(g*.6);
-      float b=smoothstep(.56,.70,fbm(g*.21+13.)+.10*vn(g*2.3)-(1.-uUd)*.34);float um=uUd*smoothstep(.2,.7,fbm(g*.08))*.7;
+      float b=smoothstep(.56,.70,fbm(g*.21+13.)+.10*vn(g*2.3)-(1.-uUd)*.34);float um=max(uUd*smoothstep(.2,.7,fbm(g*.08))*.7,uPloaie*.62);
       alb*=mix(1.,.5,max(b,um));rg=mix(mix(rg,.45,um),.035,b);ns=mix(1.,.04,b);
-    }else if(L==1||L==2||L==16){float um=uUd*smoothstep(.35,.75,fbm(vW.xz*.12+4.));alb*=mix(1.,.62,um);rg=mix(rg,.32,um*.8);
+    }else if(L==1||L==2||L==16){float um=max(uUd*smoothstep(.35,.75,fbm(vW.xz*.12+4.)),uPloaie*(.7+.3*vn(vW.xz*.6)));alb*=mix(1.,.62,um);rg=mix(rg,mix(.32,.14,uPloaie),um*.85);
       alb*=.9+.2*vn(vW.xz*1.3);}
     else if(L==11&&vW.y<.01){float ie=smoothstep(.47,.60,fbm(vW.xz*.05)+.12*vn(vW.xz*.9));alb=mix(alb*(.8+.4*vn(vW.xz*.4)),texture(tD,vec3(vU/2.4,3.)).rgb*vec3(1.0,.92,.70),ie*.9);}
     else if(L==4){float ie=smoothstep(.42,.62,fbm(vW.xz*.16));alb=mix(alb,texture(tD,vec3(vU/2.4,3.)).rgb*vec3(.95,.95,.8),ie);}
@@ -201,6 +201,9 @@ void oras(inout vec3 alb){
       }
     }
   }
+  if(uPloaie>.5&&sol&&dist<26.){ // stropii fac cercuri pe apă
+    vec2 rp=vec2(0);for(int k=0;k<2;k++){vec2 g=vW.xz*(k==0?3.1:4.3)+float(k)*7.3,c=floor(g),f=fract(g)-.5;float h=h12(c+float(k)*13.),q=fract(uTimp*(1.1+.5*h)+h*7.);vec2 d=f-(vec2(h12(c+5.),h12(c+9.))-.5)*.4;float l=length(d);rp+=d/max(l,.02)*sin((l-q*.42)*46.)*smoothstep(.10,.0,abs(l-q*.42))*(1.-q)*smoothstep(.5,.4,l);}
+    gN+=(T*rp.x+B*rp.y)*.22*smoothstep(.5,.12,rg)*smoothstep(26.,10.,dist);}
   gN=normalize(gN+(T*nxy.x+B*nxy.y)*ns*(1.-smoothstep(60.,160.,dist)));gR=clamp(rg,.03,1.);gE=em;
 }`)
      .replace('#include <map_fragment>','gM=0.;oras(diffuseColor.rgb);'+(bare?`{vec2 b=vU;float x=abs(fract(b.x/.13)-.5)*.13,y=b.y;bool on=x<.011||abs(y-.35)<.022||abs(y-1.35)<.022||(y>1.05&&y<1.14&&abs(fract(b.x/.26)-.5)<.4);if(!on||y>1.55-.12*abs(sin(b.x*1.2)))discard;diffuseColor.rgb=vC*.25;gR=.55;}`:''))
