@@ -134,6 +134,16 @@ def fatade_strada(i,g): # care laturi ale unui bloc cu magazine dau spre stradă
             if h and not any(j!=i and L.intersects(B[j][1]) and L.project(L.intersection(B[j][1]).centroid)<min(h) for j in bT.query(L)):v='1'
         o+=v
     return o if '1' in o else '1'*len(o)
+def usa(i,g): # latura cu intrarea casei: lungă, liberă în față, de preferat spre stradă
+    r=list(shapely.geometry.polygon.orient(g).exterior.coords);best=(0,-1)
+    for k,(a,b) in enumerate(zip(r,r[1:])):
+        w=math.dist(a,b)
+        if w<4.5:continue
+        nx,ny=(b[1]-a[1])/w,-(b[0]-a[0])/w;m=((a[0]+b[0])/2,(a[1]+b[1])/2);L=LineString([(m[0]+nx*.3,m[1]+ny*.3),(m[0]+nx*2.6,m[1]+ny*2.6)]).buffer(.8,cap_style='flat')
+        if any(j!=i and L.intersects(B[j][1]) for j in bT.query(L)) or L.intersection(g).area>.2:continue
+        S=LineString([m,(m[0]+nx*30,m[1]+ny*30)]);q=w*(1.35 if len(axSt.query(S,predicate='intersects')) else 1)
+        if q>best[0]:best=(q,k)
+    return best[1]
 PAR=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'partere_locuite.json'))) # parter cu apartamente
 COR=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'corecturi.json')));COR['corecturi']+=COR.get('adaugate',[]);cort=STRtree([Point(q[0],-q[1]) for q in COR['corecturi']]);etajt=STRtree([Point(q[0],-q[1]) for q in COR['case_cu_etaj']]);_c=0
 for i,(x,g,c) in enumerate(B):
@@ -174,6 +184,7 @@ for i,(x,g,c) in enumerate(B):
     if t==1 and 'fl' in f:fl=f['fl'];shop=f.get('s',shop);H=(fl+1+(shop==2))*2.85+.9
     out.append([t,ri(H),fl,shop,sp.get(i,0) or 0,ring(shapely.geometry.polygon.orient(g).exterior.coords)]+([st,col] if f and t==1 else []))
     if t==1 and shop:out[-1]=(out[-1]+[0,0])[:8]+[fatade_strada(i,g)]
+    if t==0:out[-1]=(out[-1]+[0,0])[:8]+[usa(i,g)]
     if i in sp:SPB[sp[i]]=[round(c.x,1),round(c.y,1)]
 print('corectate',_c,'din',len(COR['corecturi']));print('clădiri',len(out),{t:sum(o[0]==t for o in out) for t in range(8)},SPB)
 bU=[b[1] for b in B];bt=STRtree(bU)

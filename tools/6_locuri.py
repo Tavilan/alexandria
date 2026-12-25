@@ -52,7 +52,7 @@ for i,b in enumerate(C['b']):
         ux,uz=(q[0]-a[0])/w,(q[1]-a[1])/w;nx,nz=-uz,ux;m=Point((a[0]+q[0])/2+nx*1.2,(a[1]+q[1])/2+nz*1.2)
         if any(polys[j].contains(m) for j in bt.query(m)):continue
         s=rt.query_nearest(m)[0];d=road[s].distance(m)
-        W.append(dict(k=k,spate=len(b)>8 and b[8][k]=='0',a=a,q=q,w=w,u=(ux,uz),nn=(nx,nz),b=i,d=d,l=LineString([a,q]),used=[]))
+        W.append(dict(k=k,spate=len(b)>8 and b[0]==1 and b[8][k]=='0',a=a,q=q,w=w,u=(ux,uz),nn=(nx,nz),b=i,d=d,l=LineString([a,q]),used=[]))
 wt=STRtree([w['l'] for w in W])
 def acoperit(w,s,lat): # altă clădire la mai puțin de 5 m în fața firmei
     n=0
