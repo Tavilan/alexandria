@@ -117,6 +117,8 @@ for f in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
     if B[i][2].distance(Point(q))<12 and i not in fat and f['etaje']:fat[i]={'fl':f['etaje']}
 for i,f in fat.items():
     if 'sp' in f:sp[i]=f['sp']
+# case, școli și corpuri joase pe care harta le lasă fără tip (tools/corecturi.json)
+COR=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'corecturi.json')));cort=STRtree([Point(q[0],-q[1]) for q in COR['corecturi']]);etajt=STRtree([Point(q[0],-q[1]) for q in COR['case_cu_etaj']]);_c=0
 for i,(x,g,c) in enumerate(B):
     A=g.area;mr=g.minimum_rotated_rectangle;mc=list(mr.exterior.coords)
     a,b=sorted((math.dist(mc[0],mc[1]),math.dist(mc[1],mc[2])));cl=x['class'];nm=name(x);osm=x['sources'][0]['dataset']=='OpenStreetMap'
@@ -129,12 +131,17 @@ for i,(x,g,c) in enumerate(B):
     elif cl in('school','government','hospital','public','commercial','retail','train_station','supermarket','kindergarten') or (nm and A>150):t=3
     elif A<34 or (not osm and A<60):t=7
     else:t=0
+    cor=None
+    if i not in sp and 'c' not in fat.get(i,{}):
+        for j in cort.query(c.buffer(6)):
+            q=COR['corecturi'][j]
+            if c.distance(Point(q[0],-q[1]))<5:cor=q;_c+=1;t=0 if q[2]=='casa' else 3
     if t==1:
         if not fl: fl=4
         H=(fl+1)*2.85+.9
-    elif t==0:fl=2 if (h<.17 and A>70) else 1;H=fl*2.9+.5
+    elif t==0:fl=min(2,cor[3]) if cor else 2 if len(etajt.query(c.buffer(4))) else 1;H=fl*2.9+.5
     elif t==2:fl=1;H=6+h*4 if A>400 else 4.5
-    elif t==3:fl=2+(h>.5);H=fl*3.4+.8
+    elif t==3:fl=cor[3] if cor else 2+(h>.5);H=fl*3.4+.8
     elif t==4:fl=1;H=9
     elif t==6:fl=1;H=28
     elif t==7:fl=1;H=2.2+h*.7
@@ -147,7 +154,7 @@ for i,(x,g,c) in enumerate(B):
     if t==1 and 'fl' in f:fl=f['fl'];shop=f.get('s',shop);H=(fl+1+(shop==2))*2.85+.9
     out.append([t,ri(H),fl,shop,sp.get(i,0) or 0,ring(shapely.geometry.polygon.orient(g).exterior.coords)]+([st,col] if f and t==1 else []))
     if i in sp:SPB[sp[i]]=[round(c.x,1),round(c.y,1)]
-print('clădiri',len(out),{t:sum(o[0]==t for o in out) for t in range(8)},SPB)
+print('corectate',_c,'din',len(COR['corecturi']));print('clădiri',len(out),{t:sum(o[0]==t for o in out) for t in range(8)},SPB)
 bU=[b[1] for b in B];bt=STRtree(bU)
 apron=unary_union([b[1].buffer(4.5,join_style='mitre') for b,o in zip(B,out) if o[3] or o[0]==5 and not str(o[4]).startswith(('peco','hala'))])
 shops=unary_union([b[1].buffer(7,join_style='mitre') for b,o in zip(B,out) if o[4] in('primaria','casa_cultura')]+[b[1].buffer(13,join_style='mitre') for b,o in zip(B,out) if o[4] in('mall','hotel')])
