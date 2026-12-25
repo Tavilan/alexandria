@@ -30,10 +30,32 @@ THREE.ShaderChunk.fog_fragment=`#ifdef USE_FOG
 float f=1.-exp(-pow(d*fogDensity,1.35)*hf);float s=max(0.,dot(v,uSoare));vec3 c=fogColor+uCeataSoare*(pow(s,6.)*.55+pow(s,40.)*.6);
 gl_FragColor.rgb=mix(gl_FragColor.rgb,c,clamp(f,0.,1.));}
 #endif`;
+// strada oglindită în geamuri și în vopsea: case, blocuri și copaci peste marginea cerului, asfalt sub ea
+export const OGLINDA=`
+float oh(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+float on(float x,float s){float i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(oh(vec2(i,s)),oh(vec2(i+1.,s)),f);}
+vec3 oglinda(vec3 R,vec3 P,vec3 cer,float asp){
+  float e=R.y/max(length(R.xz),1e-3),zi=1.-uNoapte*.96;vec2 d=normalize(R.xz+1e-4);float a=atan(d.y,d.x)*7.+dot(P.xz,vec2(-d.y,d.x))*.045;
+  float ce=floor(a),fr=fract(a),r=oh(vec2(ce,3.));float bl=step(.42,r),hb=mix(.10+.10*r,.20+.34*fract(r*7.3),step(.66,r))-.004*asp;
+  float hc=.10+.13*on(a*2.1,7.)+.04*on(a*7.,5.)+.010*on(a*19.,9.);float m=.012+asp*.10;
+  float so=.45+.55*max(0.,-dot(d,normalize(uSoare.xz+1e-4)));vec3 lum=uAmbient*zi+vec3(.004);
+  vec3 zid=mix(vec3(.50,.45,.37),mix(vec3(.60,.58,.54),vec3(.44,.27,.19),step(.6,fract(r*19.))),step(.3,fract(r*11.)))*so*1.15;
+  vec2 g=vec2(fr*(5.+floor(r*4.)),e*26.);vec2 q=abs(fract(g)-.5);zid=mix(zid,vec3(.07,.085,.10),smoothstep(.30,.24,max(q.x,q.y))*step(.03,e)*(1.-smoothstep(.0,.25,asp)));
+  vec3 c=cer;c=mix(c,zid*lum,bl*smoothstep(hb+m,hb-m,e)*smoothstep(0.,.02+m*.3,fr)*smoothstep(1.,.98-m*.3,fr));
+  c=mix(c,mix(vec3(.030,.048,.016),vec3(.10,.145,.045),on(a*17.,floor(e*40.))*so)*lum,smoothstep(hc+m,hc-m,e)*step(.28,on(a*.9,2.)));
+  return mix(c,vec3(.17,.165,.155)*lum,smoothstep(.012+m,-.02-m,e));}`;
+export const OGLINDESTE=(cond,cc)=>`#include <lights_fragment_maps>
+#if defined(USE_ENVMAP)
+if(${cond}){vec3 oP=cameraPosition+inverseTransformDirection(-vViewPosition,viewMatrix),oR=inverseTransformDirection(reflect(-geometryViewDir,geometryNormal),viewMatrix);radiance=oglinda(oR,oP,radiance,material.roughness);
+${cc?`#ifdef USE_CLEARCOAT
+oR=inverseTransformDirection(reflect(-geometryViewDir,geometryClearcoatNormal),viewMatrix);clearcoatRadiance=oglinda(oR,oP,clearcoatRadiance,material.clearcoatRoughness);
+#endif
+`:''}}
+#endif`;
 export function cuCeata(sh){sh.uniforms.uSoare=U.uSoare;sh.uniforms.uCeataSoare=U.uCeataSoare}
 export function materialSimplu(m,csm){ // atașează umbrele în cascadă și ceața la un material obișnuit
-  if(m.userData.gata)return m;m.userData.gata=1;csm?.setupMaterial(m);const f=m.onBeforeCompile;m.onBeforeCompile=function(s,r){f?.call(this,s,r);cuCeata(s);m.userData.extra?.(s)};
-  m.customProgramCacheKey=()=>'simplu'+(m.userData.cheie||'');return m}
+  if(m.userData.gata)return m;m.userData.gata=1;csm?.setupMaterial(m);const f=m.onBeforeCompile;m.onBeforeCompile=function(s,r){f?.call(this,s,r);cuCeata(s);if(m.userData.oglinda){s.uniforms.uNoapte=U.uNoapte;s.uniforms.uAmbient=U.uAmbient;s.fragmentShader=s.fragmentShader.replace('#include <lights_fragment_maps>',OGLINDESTE('true',true)).replace('void main() {','uniform float uNoapte;uniform vec3 uAmbient;'+OGLINDA+'\nvoid main() {')}m.userData.extra?.(s)};
+  m.customProgramCacheKey=()=>'simplu'+(m.userData.oglinda?'o':'')+(m.userData.cheie||'');return m}
 export function materialOras(tex,csm,bare=false){
   const m=new THREE.MeshStandardMaterial({roughness:1,metalness:0,envMapIntensity:1,side:bare?THREE.DoubleSide:THREE.FrontSide});
   csm.setupMaterial(m);const f=m.onBeforeCompile;
@@ -43,7 +65,7 @@ export function materialOras(tex,csm,bare=false){
 attribute vec2 aUv;attribute float aL;attribute vec3 aC;attribute vec4 aF;varying vec2 vU;varying vec3 vC;varying vec4 vF;varying float vL;varying vec3 vW;varying vec3 vNW;flat varying float vS;`)
      .replace('#include <begin_vertex>',`#include <begin_vertex>
 vU=aUv;vC=aC;vF=aF;vL=aL;vW=(modelMatrix*vec4(position,1.)).xyz;vNW=normal;vS=aF.w;`);
-    s.fragmentShader=s.fragmentShader.replace('#include <lights_physical_fragment>','#include <lights_physical_fragment>\nif(vL>2.5&&vL<4.5||abs(vL-14.)<.5){material.specularColor*=.15;}').replace('#include <common>',`#include <common>
+    s.fragmentShader=s.fragmentShader.replace('#include <lights_physical_fragment>','#include <lights_physical_fragment>\nif(vL>2.5&&vL<4.5||abs(vL-14.)<.5){material.specularColor*=.15;}if(gM>.5){material.specularColor=vec3(.11);}').replace('#include <common>',`#include <common>
 precision highp sampler2DArray;
 const vec4 FG[34]=vec4[34](vec4(29.0,8.5,3.7,1.0),vec4(50.0,5.0,2.6,0.0),vec4(70.0,6.0,2.7,0.0),vec4(90.0,8.0,2.8,0.0),vec4(112.0,7.0,2.8,0.0),vec4(131.0,5.0,2.6,0.0),vec4(158.0,17.0,3.3,2.0),vec4(187.0,6.0,2.7,0.0),vec4(206.0,7.0,2.8,0.0),vec4(227.0,8.0,3.0,0.0),vec4(250.0,7.0,2.8,0.0),vec4(272.0,7.0,2.8,0.0),vec4(296.0,10.0,4.7,0.0),vec4(318.0,6.5,2.7,0.0),vec4(367.0,10.0,3.1,5.0),vec4(388.0,6.0,2.7,0.0),vec4(417.0,17.0,9.0,4.0),vec4(447.0,7.0,2.8,0.0),vec4(465.0,6.0,2.7,0.0),vec4(490.0,11.0,9.4,6.0),vec4(512.0,5.5,2.7,0.0),vec4(536.0,8.6,6.6,3.0),vec4(559.0,9.0,3.1,5.0),vec4(582.0,7.0,2.8,0.0),vec4(599.0,6.6,2.9,0.0),vec4(613.5,6.6,2.9,0.0),vec4(655.0,8.0,2.8,0.0),vec4(679.0,8.0,2.8,0.0),vec4(702.0,7.0,2.8,0.0),vec4(725.0,12.0,5.2,7.0),vec4(747.0,6.5,2.8,0.0),vec4(769.0,6.5,2.8,0.0),vec4(790.0,9.0,4.6,7.0),vec4(812.0,8.0,2.8,0.0));
 uniform sampler2DArray tD,tN;uniform float uTimp,uNoapte,uUd,uPloaie;uniform vec3 uAmbient;
@@ -195,7 +217,7 @@ void oras(inout vec3 alb){
             else if(mg<.76){inr=mix(vec3(.62,.64,.63),vec3(.70,.70,.66),vn(g*3.));vec3 fol=fe<.3?vec3(.48,.07,.07):fe<.6?vec3(.07,.17,.40):vec3(.06,.30,.17);float by=abs(g.y+.1);inr=mix(inr,fol,.9*(1.-smoothstep(.22,.225,by)));inr=mix(inr,vec3(.75),.8*(smoothstep(.255,.26,by)-smoothstep(.275,.28,by)));}
             else{vec2 mq=vec2(fract(cg.x*1.1+id)-.5,cg.y+.35);float man=smoothstep(.03,.0,max(abs(mq.x)-.13+.05*sin(mq.y*5.),abs(mq.y)-.72));vec3 hai=pow(vec3(.25+.6*fe,.2+.5*fract(fe*7.),.2+.55*fract(fe*13.)),vec3(1.6));inr=mix(inr*.75,hai,man*.9);}}
           float lit=step(1.-(shop?.30:.42),shop?h12(vec2(floor(ci/3.)+seed*37.,seed*71.)):fract(id*41.3))*uNoapte;if(shop)lit=max(lit,.10*uNoapte);vec3 lc=mix(vec3(1.,.66,.34),vec3(.75,.88,1.),step(.72,fract(id*23.)));if(shop)lc=vec3(1.,.93,.82);
-          em=inr*(uAmbient*.10*(1.-uNoapte*.9)+lit*lc*(shop?1.25:1.35)*(.35+lum))*(1.-w);
+          em=inr*(uAmbient*(shop?.09:.05)*(1.-uNoapte*.9)+lit*lc*(shop?1.25:1.35)*(.35+lum))*(1.-w);
           alb=mix(vec3(.012,.016,.018),fc,w);rg=mix(.045,.45,w);nxy=vec2(0);if(w<.5)nxy=(vec2(vn(p*1.3+seed*9.),vn(p*1.3+31.))-.5)*.022;ns=1.;met=0.;gM=1.-w;
         }
       }
@@ -209,6 +231,7 @@ void oras(inout vec3 alb){
      .replace('#include <map_fragment>','gM=0.;oras(diffuseColor.rgb);'+(bare?`{vec2 b=vU;float x=abs(fract(b.x/.13)-.5)*.13,y=b.y;bool on=x<.011||abs(y-.35)<.022||abs(y-1.35)<.022||(y>1.05&&y<1.14&&abs(fract(b.x/.26)-.5)<.4);if(!on||y>1.55-.12*abs(sin(b.x*1.2)))discard;diffuseColor.rgb=vC*.25;gR=.55;}`:''))
      .replace('#include <roughnessmap_fragment>','float roughnessFactor=gR;')
      .replace('#include <normal_fragment_maps>',`normal=normalize((viewMatrix*vec4(gl_FrontFacing?gN:-gN,0.)).xyz);`)
+     .replace('void main() {',OGLINDA+'\nvoid main() {').replace('#include <lights_fragment_maps>',OGLINDESTE('gM>.5',false))
      .replace('#include <emissivemap_fragment>','totalEmissiveRadiance=gE;');
   };
   m.customProgramCacheKey=()=>'oras'+bare;return m;

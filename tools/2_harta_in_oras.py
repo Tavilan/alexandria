@@ -51,7 +51,7 @@ car=[s for s in seg if s[0] not in('pedestrian','footway','path','cycleway','ste
 ped=[s for s in seg if s[0]=='pedestrian']
 foot=[s for s in seg if s[0] in('footway','path','cycleway','steps')]
 # lățimile reale: străzile mari după înfățișarea de pe teren, celelalte după distanța dintre fronturile de case
-LAT={'Strada Dunării':13.5,'Strada București':13,'Strada Constantin Brâncoveanu':9,'Strada Alexandru Colfescu':9,'Strada Libertății':7.2,'Strada 1 Mai':7.5,'Strada Carpați':7.5,'Strada Ion Creangă':7.5,'Strada Turnu Măgurele':9}
+LAT={'Strada Turnu Măgurele':12.5,'Strada Dunării':13.5,'Strada București':13,'Strada Constantin Brâncoveanu':9,'Strada Alexandru Colfescu':9,'Strada Libertății':7.2,'Strada 1 Mai':7.5,'Strada Carpați':7.5,'Strada Ion Creangă':7.5,'Strada Turnu Măgurele':9}
 mari=[s for s in seg if s[1]=='Strada Dunării' and s[0]=='primary']
 def dubla(s): # sens separat: altă bucată aproape paralelă la mai puțin de 16 m
     m=s[2].interpolate(.5,True);return any(o is not s and 4<o[2].distance(m)<16 and 0<o[2].project(m)<o[2].length for o in mari)
@@ -68,7 +68,7 @@ for c,n,l,_ in car:
         k+=5
 def spreHan(s):return s[1]=='Strada Dunării' and s[2].interpolate(.5,True).x<-1640 # spre Nanov: o bandă pe sens, fără trotuar
 def margine(s): # cartierele de case de la periferie: fără trotuar, pământ până la asfalt
-    m=s[2].interpolate(.5,True);return spreHan(s) or s[0]=='primary' and not s[1] and math.hypot(m.x,m.y)>1800 or s[0] in('residential','unclassified','living_street') and math.hypot(m.x,m.y-100)>1330
+    m=s[2].interpolate(.5,True);return spreHan(s) or s[1] in('Șoseaua Alexandria-Pitești','Șoseaua de Centură') and m.y>950 or s[0]=='primary' and not s[1] and math.hypot(m.x,m.y)>1800 or s[0] in('residential','unclassified','living_street') and math.hypot(m.x,m.y-100)>1330
 def latime(s):
     if spreHan(s):return 7.6
     if s[1]=='Strada Dunării' and s[0]=='primary' and dubla(s):return 8
@@ -245,6 +245,7 @@ for x in rd('infrastructure'):
     if x['class'] in('parking','parking_space'):
         g=P(x['geometry']);parc+=polys(g.intersection(area))
 for b,o in zip(B,out):
+    if o[0]==1 and '#f1efe8' in o:parc.append(b[1].buffer(15,join_style='mitre')) # ANL: parcare deschisă, fără gard
     if str(o[4]).startswith(('peco','hala')):parc.append(b[1].buffer(26 if o[4][0]=='p' else 34,join_style='mitre'))
 road=road.union(U(parc).difference(walk).difference(verge)).buffer(0)
 # peticele de trotuar rămase în mijlocul intersecțiilor devin asfalt
@@ -343,7 +344,15 @@ for c_,n_,l_,cs_ in car:
     for a_ in cs_:
         q=l_.interpolate(a_,True);k_=(round(q.x),round(q.y));_n[k_]=_n.get(k_,0)+(1 if a_ in(0,1) else 2)
 COLT=unary_union([Point(k_).buffer(12) for k_,v in _n.items() if v>=3]) # la colțuri se vede intersecția
-T=[];STAD=U([P(x['geometry']) for x in LU if x['class']=='stadium']);tree_no=unary_union([STAD,COLT,unary_union([s[2] for s in car if s[1]=='Strada Dunării']).intersection(box(1300,-2400,1800,-1560)).buffer(14),road.buffer(.7),railA.buffer(2),wat]+[LineString([(p[0][i]/10,p[0][i+1]/10) for i in range(0,len(p[0]),2)]).buffer(p[1]/10+4,cap_style='flat') for p in POD]);shapely.prepare(tree_no)
+DESCHIS=unary_union([s[2] for s in car if spreHan(s) or s[1]=='Șoseaua Alexandria-Pitești' or s[1]=='Strada Turnu Măgurele' and s[2].interpolate(.5,True).x<-1480]).buffer(15) # ieșirile din oraș n-au copaci la drum
+T=[];STAD=U([P(x['geometry']) for x in LU if x['class']=='stadium']);tree_no=unary_union([STAD,COLT,DESCHIS,unary_union([s[2] for s in car if s[1]=='Strada Dunării']).intersection(box(1300,-2400,1800,-1560)).buffer(14),road.buffer(.7),railA.buffer(2),wat]+[LineString([(p[0][i]/10,p[0][i+1]/10) for i in range(0,len(p[0]),2)]).buffer(p[1]/10+4,cap_style='flat') for p in POD]);shapely.prepare(tree_no)
+for c_,n_,l_,_ in car: # spre Turnu Măgurele, pe dreapta, perete continuu de salcâmi
+    if n_!='Strada Turnu Măgurele' or l_.interpolate(.5,True).x>-1480:continue
+    k_=0
+    while k_<l_.length:
+        p_,q_=l_.interpolate(k_),l_.interpolate(min(l_.length,k_+.5));dx,dy=q_.x-p_.x,q_.y-p_.y;m_=math.hypot(dx,dy) or 1;s_=1 if dx/m_*1>0 else -1;o_=11.5+random.uniform(-1,2.2);T_=(p_.x-dy/m_*o_*s_,p_.y+dx/m_*o_*s_)
+        if not road.buffer(1).contains(Point(T_)) and not len(bt.query(Point(T_).buffer(3),predicate='intersects')):T.append([ri(T_[0]),ri(T_[1]),random.choice([5,5,4,0]),random.randint(62,105)])
+        k_+=random.uniform(3.2,5.5)
 def tr(x,y,k,s,r=1.6):
     p=Point(x,y)
     if any(math.hypot(x-a,-y-b)<6.5 for a,b in((214.5,84.5),(-72,-181),(655,646),(-1186,-985),(262,112))):return

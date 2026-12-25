@@ -87,8 +87,8 @@ for o in L:
     fg=fg or '#ffffff'
     O.append([n,o['c'],round(cx+w['nn'][0]*3,1),round(cz+w['nn'][1]*3,1),round(cx,2),round(cz,2),round(w['u'][0],4),round(w['u'][1],4),round(lat,1),bg,fg,1 if b[3] and not w['spate'] or b[4] in('mall','rosu','banca_colt') else 0,b[1]/10,2 if b[4] in('mall','banca_colt') else 1 if b[0]==2 and b[1]>65 or str(b[4]).startswith('hala') else 0])
 # panoul albastru de deasupra ușii gării
-O.append(['ALEXANDRIA','semn',-325,535.6,-326.98,537.89,-.7513,-.66,3,'#1c3f8f','#ffffff',1,6.75,1])
-O.append(['ALEXANDRIA','semn',-343,556,-340.75,553.56,.7513,.66,2.6,'#1c3f8f','#ffffff',1,6.8,1]) # al doilea, pe marginea copertinei
+O.append(['ALEXANDRIA','semn',-325,535.6,-326.98,537.89,-.7513,-.66,2.5,'#1c3f8f','#ffffff',1,6.75,1,4.75,.6])
+O.append(['ALEXANDRIA','semn',-343,556,-340.75,553.56,.7513,.66,2.6,'#1c3f8f','#ffffff',1,6.8,1,3.95,.62]) # al doilea, pe marginea copertinei
 for i,(n,bg,fg) in enumerate((('JYSK','#143c8a','#ffffff'),('ALTEX','#e2001a','#ffe100'),('PENNY','#cd1719','#ffd500'),('LIDL','#0050aa','#ffe500'))): # totemul de la Kaufland, pe ambele fețe
     for t in(1,-1):O.append([n,'semn',1150.6,-359.4,round(1150.63-.697*.32*t,2),round(-359.44+.718*.32*t,2),.718*t,.697*t,3,bg,fg,1,5.4+i*2.1,1])
 # firmele de pe chioșcuri (src/repere.js, chioscuri): centru, jumătate de adâncime, azimutul feței
