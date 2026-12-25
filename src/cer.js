@@ -19,5 +19,5 @@ export class Cer{
     this.scene.fog.color.setRGB(...o.ceata);this.scene.fog.density=o.dens;
     const s=new THREE.Scene(),m=this.m.clone();m.material=this.mat;s.add(m);const sol=new THREE.Mesh(new THREE.CircleGeometry(3000,32),new THREE.MeshBasicMaterial({color:new THREE.Color(...o.ceata).multiply(new THREE.Color(.50,.43,.34))}));sol.rotation.x=-Math.PI/2;sol.position.y=-6;s.add(sol);const tm=this.r.toneMapping;this.r.toneMapping=THREE.NoToneMapping;
     this.mat.uniforms.des.value=n==='zi'||n==='dimineata'?.5:o.gri||.15;const e=this.p.fromScene(s,0,.1,9000).texture;this.mat.uniforms.des.value=o.gri||0;U.uPloaie.value=o.ploaie||0;this.r.toneMapping=tm;this.env?.dispose();this.env=e;this.scene.environment=e;this.scene.environmentIntensity=o.amb;U.uAmbient.value.setRGB(...o.ceata).multiplyScalar(1.5);
-    this.csm.lightDirection.copy(U.uSoare.value).negate();for(const l of this.csm.lights){l.color.setRGB(...o.sol);l.intensity=o.put}this.r.toneMappingExposure=o.exp}
+    this.peOra?.();this.csm.lightDirection.copy(U.uSoare.value).negate();for(const l of this.csm.lights){l.color.setRGB(...o.sol);l.intensity=o.put}this.r.toneMappingExposure=o.exp}
 }
