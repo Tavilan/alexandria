@@ -3,8 +3,8 @@ import {MODELE as MASINI} from './masini.js';import {Ploaie} from './ploaie.js';
 // rețeaua mai scapă câte un fișier: orice descărcare eșuată se reia de câteva ori
 {const f0=window.fetch.bind(window);window.fetch=async(u,o)=>{for(let k=0;;k++){let r,e;try{r=await f0(u,k?{...o,cache:'reload'}:o)}catch(q){e=q}if(r&&(r.ok||r.status===404)||k>4||e?.name==='AbortError'){if(e)throw e;return r}await new Promise(q=>setTimeout(q,350*2**k+Math.random()*200))}}}
 const P=new URLSearchParams(location.search),TEST=P.has('test');const mobil=matchMedia('(pointer:coarse)').matches;
-const CAL={inalt:{tex:1024,vedere:900,copaciAproape:60,copaciMediu:260,copaciDeparte:7000,distAproape:34,distMediu:88,umbra:2048,casc:3,maxFar:240,pr:1.6,taa:1,ao:'Performance',bloom:1,smaa:1,pietoni:26,trafic:18,iarba:17000,iarbaR:36},
- mediu:{tex:512,vedere:620,copaciAproape:24,copaciMediu:150,copaciDeparte:3600,distAproape:24,distMediu:72,umbra:1536,casc:2,maxFar:130,pr:1.15,taa:1,ao:'Performance',bloom:1,smaa:1,pietoni:14,trafic:12,iarba:7000,iarbaR:22},
+const CAL={inalt:{tex:1024,vedere:900,copaciAproape:60,copaciMediu:260,copaciDeparte:7000,distAproape:25,distMediu:80,umbra:2048,casc:3,maxFar:240,pr:1.6,taa:1,ao:'Performance',bloom:1,smaa:1,pietoni:26,trafic:18,iarba:13000,iarbaR:32},
+ mediu:{tex:512,vedere:620,copaciAproape:24,copaciMediu:150,copaciDeparte:3600,distAproape:19,distMediu:66,umbra:1536,casc:2,maxFar:130,pr:1.15,taa:1,ao:'Performance',bloom:1,smaa:1,pietoni:14,trafic:12,iarba:7000,iarbaR:22},
  mic:{tex:512,vedere:430,copaciAproape:10,copaciMediu:80,copaciDeparte:1300,distAproape:14,distMediu:60,umbra:1024,casc:2,maxFar:80,pr:1,ao:null,bloom:0,smaa:0,pietoni:8,trafic:8,iarba:2200,iarbaR:12}};
 if(mobil)document.body.classList.add('mobil');const nivel=P.get('grafica')||(mobil?'mic':'inalt');const Q=CAL[nivel]||CAL.inalt;document.body.dataset.grafica=nivel;
 const bar=$('#bara i'),txt=$('#stare');let pas=0;const TOT=98;const prog=t=>{pas++;bar.style.width=Math.min(100,pas/TOT*100)+'%';if(t)txt.textContent=t};
@@ -63,7 +63,7 @@ async function start(){
   let ul=performance.now(),rau=0,bine=0,stab=0;const F=[];J.liniste=performance.now()+4000;const bucla=t=>{requestAnimationFrame(bucla);const dt=Math.min(.05,(t-ul)/1000);const real=t-ul;ul=t;if(J.stop)return;if(!J.pornit){const w=t*.00006;j.cadru[0].set(ti[0][0]+Math.sin(w*3)*.35,ti[0][1],ti[0][2]+Math.cos(w*3)*.3)}cadru(dt);
     // rezoluție dinamică: judecă după cadrul median, ca o sacadare de la încărcare să nu taie din calitate
     if(document.visibilityState!=='visible'||real>250){F.length=0;J.liniste=Math.max(J.liniste,t+1500);return}if(t<J.liniste)return;F.push(real);if(F.length<45)return;
-    const greu=F.filter(v=>v>20.5).length/F.length,m=F.sort((a,b)=>a-b)[27];F.length=0;const mx=Math.min(devicePixelRatio||1,Q.pr),mn=mobil?.7:1;
+    const greu=F.filter(v=>v>20.5).length/F.length,m=F.sort((a,b)=>a-b)[27];F.length=0;const mx=Math.min(devicePixelRatio||1,Q.pr),mn=mobil?.7:post.ta?.85:1;
     if(m>18.6||greu>.1){bine=0;if(++rau>=(m>25?2:3)){rau=0;if(pr>mn+.01){pr=Math.max(mn,pr*Math.max(.8,Math.min(.93,Math.sqrt(16/m))));mar();J.sus=Math.min(20,(J.sus||6)*2)}else if(m>24&&!J.slab&&++stab>1)peLoc(.6)}}
     else{rau=0;stab=0;if(greu>.03)bine=0;else if(++bine>(J.sus||6)){bine=0;if(J.slab){if(!mobil)peLoc(1);J.sus=20}else if(pr<mx-.01){pr=Math.min(mx,pr*1.08);mar()}}}};if(!TEST)requestAnimationFrame(bucla);
   bar.style.width='100%';document.body.classList.add('gata');txt.textContent='';const go=$('#start');go.disabled=false;
