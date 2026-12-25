@@ -56,10 +56,32 @@ function sfApostoli(z){const k=new Cadru(z,-158.5,-303.8,.47);const c=[1.0,.86,.
 export function monument(z){const k=new Cadru(z,-108,8,-.757);{const p=k.P(0,0,0),r=[];for(let i=0;i<8;i++){const a=i/8*6.283+.39;r.push([p.x+13*Math.cos(a),p.z-13*Math.sin(a)])}z.plan([r],.19,S.MOZAIC,[1.08,1.02,.96]);for(let i=0;i<8;i++){const a=r[i],b=r[(i+1)%8];z.perete(a[0],a[1],b[0],b[1],0,.19,S.BETON,[1,1,1],[9,0,0,0])}}k.cut(0,.2,0,3.4,.2,3.4,S.PIATRA,PIA);k.cut(0,.55,0,2.6,.2,2.6,S.PIATRA,PIA);k.cut(0,1.3,0,1.7,.65,1.7,S.PIATRA,PIA);k.strung(0,0,[[1.6,1.9],[1.25,2.6],[1.05,5.1],[1.35,5.4],[1.35,5.75],[0,5.75]],4,S.PIATRA,[.98,.95,.88],{a0:Math.PI/4,fatetat:1});k.cut(-1.12,3.6,0,.07,.5,.6,S.VOPSEA,[.22,.2,.15])}
 // totemul comun al magazinelor de la intrarea spre Kaufland; numele vin din data/locuri.json
 function totem(z){const k=new Cadru(z,1150.6,-359.4,Math.atan2(-.697,.718));k.cut(0,5.6,0,2.75,5.6,.3,S.VOPSEA,[.55,.56,.58]);k.cut(0,.3,0,3.2,.3,.8,S.BETON,[.9,.88,.85]);k.cut(0,11.4,0,2.9,.22,.36,S.VOPSEA,[.25,.26,.28])}
+// Stadionul Municipal, în șantier: tribuna nouă spre Ghica, cu grinzi în V și copertină în consolă
+function tribuna(z,d){const k=new Cadru(z,571,-600,Math.atan2(-.657,.754)),q=new Cadru(d,571,-600,k.ang),bet=[1.0,.99,.95],plan=(pts,y,L,c)=>z.plan([pts.map(([a,b])=>{const p=k.P(a,0,b);return[p.x,p.z]}).reverse()],y,L,c);
+  const oval=(hx,r)=>{const o=[];for(const [cx,a0] of[[hx,-Math.PI/2],[-hx,Math.PI/2]])for(let i=0;i<=14;i++){const a=a0+i/14*Math.PI;o.push([cx+Math.cos(a)*r,Math.sin(a)*r])}return o};
+  plan(oval(44,43),.05,S.ASFALT2,[1.35,.62,.5]);plan(oval(44,36.5),.09,S.IARBA,[.95,1.1,.85]);
+  const lin=(a,b,ha,hb)=>q.cut(a,.105,b,ha,.012,hb,S.VOPSEA,[1.1,1.1,1.1]);for(const s of[-1,1]){lin(0,s*32,50,.06);lin(s*50,0,.06,32);lin(s*41.7,-16.5+0,8.25,.06);lin(s*41.7,16.5,8.25,.06);lin(s*33.5,0,.06,16.5);for(const e of[-3.66,3.66])k.cut(s*50,1.22,e,.06,1.22,.06,S.VOPSEA,[1.2,1.2,1.2]);k.cut(s*50,2.44,0,.06,.06,3.7,S.VOPSEA,[1.2,1.2,1.2])}lin(0,0,.06,32);for(let i=0;i<28;i++){const a=i/28*6.283;lin(Math.cos(a)*9.15,Math.sin(a)*9.15,.5,.06)}
+  // tribuna veche de vizavi: trepte de beton
+  for(let i=0;i<6;i++)k.cut(0,.25+i*.22,-46-i*.9,40,.25+i*.22,.45,S.BETON,[.92,.9,.86]);
+  // tribuna nouă
+  for(let i=0;i<16;i++)k.cut(0,.7+i*.3,44.6+i*.78,38,.7+i*.3,.4,S.TENCUIALA,i%2?bet:[.94,.93,.89]);
+  for(const y of[3.7,7.3,10.9])k.cut(0,y,57.6,38.4,.2,2.4,S.TENCUIALA,bet,{jos:1});
+  const V=(a,h,b)=>k.P(a,h,b),grinda=(a0,h0,a1,h1,b,t=.28)=>{const c=[[a0-t,h0],[a0+t,h0],[a1+t,h1],[a1-t,h1]],f=c.map(([a,h])=>V(a,h,b+t)),g=c.map(([a,h])=>V(a,h,b-t));z.quad(f[0],f[1],f[2],f[3],S.TENCUIALA,bet);z.quad(g[1],g[0],g[3],g[2],S.TENCUIALA,bet);z.quad(f[1],g[1],g[2],f[2],S.TENCUIALA,bet);z.quad(g[0],f[0],f[3],g[3],S.TENCUIALA,bet)};
+  for(let i=-6;i<=6;i++){const a=i*6;for(const s of[-1,1]){grinda(a,0,a+s*2.6,7.2,59.8);grinda(a+s*2.6,7.4,a+s*2.6,13.4,59.8,.2)}k.cut(a,6.6,55.6,.25,6.6,.3,S.TENCUIALA,bet)}
+  k.cut(0,13.9,52,39,.12,9.5,S.TABLA,[1.25,1.27,1.3],{jos:1});for(let i=-9;i<=9;i++){const a=i*4.2;k.cut(a,13.4,52,.07,.07,9.2,S.VOPSEA,[.75,.77,.8]);k.cut(a,12.6,54.5,.06,.06,6.4,S.VOPSEA,[.75,.77,.8]);for(let j=0;j<5;j++)k.cut(a,13,49.2+j*2.6,.05,.42,.05,S.VOPSEA,[.75,.77,.8])}
+  for(const s of[-1,1])k.cut(s*38.2,3.6,52.5,.2,3.6,6,S.TENCUIALA,bet);
+  // plasa verde de șantier, pe stâlpi de lemn
+  k.cut(0,1.05,62.4,47,.95,.02,S.VOPSEA,[.03,.22,.09]);for(let i=0;i<=24;i++)k.cut(-47+i*3.92,1.1,62.5,.05,1.1,.05,S.VOPSEA,[.35,.24,.14]);
+  // stâlpii de nocturnă
+  for(const a of[-56,56])for(const b of[-46,46]){const p=k.P(a,0,b);z.strung(p.x,p.z,[[.35,0],[.22,24],[0,24.1]],10,S.VOPSEA,[.7,.72,.74]);k.cut(a,24.4,b,1.8,1,.2,S.VOPSEA,[.85,.86,.88])}}
 // poarta de pe Dunării, spre blocurile I: două capete rotunjite, cărămizii, în oglindă
 function poarta(z){const H=23.7,R=[.38,.145,.08],n=16;for(const [x,q,a] of[[-485.2,-407.2,0],[-525.6,-368.8,.4]]){z.strung(x,q,[[5.4,0],[5.4,3.9]],n,S.PIATRA,[.62,.6,.57],{fatetat:1,a0:a});z.strung(x,q,[[5.4,3.9],[5.4,H]],n,S.TENCUIALA,R,{fatetat:1,f:[2,7,0,.37],a0:a});for(let e=1;e<7;e++)z.strung(x,q,[[5.4,3.72+e*2.85],[5.52,3.74+e*2.85],[5.52,3.98+e*2.85],[5.4,4+e*2.85]],n,S.TENCUIALA,ALB,{a0:a});z.strung(x,q,[[5.4,H],[5.75,H+.05],[5.75,H+.75],[5.3,H+.75],[5.3,H+.2],[0,H+.2]],n,S.TENCUIALA,ALB,{a0:a})}}
-export const SPECIALE={catedrala,gara,poarta,totem,casa_marin:casaMarin,sf_apostoli:sfApostoli,prefectura,primaria,finante};
-export function repere(oras,scene,mat){const z=new Zidar(),d=new Zidar();for(const k in SPECIALE)SPECIALE[k](z,d);monument(z);
+// pod: trotuar îngust, parapet metalic gri, glisieră și borduri roșu cu alb
+function pod(z,d,r,w,oras){const P=[];for(let i=0;i<r.length;i+=2)P.push([r[i]/10,-r[i+1]/10]);const gri=[.72,.74,.75];for(let i=0;i<P.length-1;i++){const [a,b]=[P[i],P[i+1]],n=Math.hypot(b[0]-a[0],b[1]-a[1]);if(n<.5)continue;const ux=(b[0]-a[0])/n,uz=(b[1]-a[1])/n,ang=Math.atan2(-uz,ux);for(const s of[1,-1]){const la=(q,o)=>[a[0]+ux*q-uz*o*s,a[1]+uz*q+ux*o*s],m=o=>la(n/2,o);let p=m(w+.95);z.cutie(p[0],-.1,p[1],ang,n/2,.28,.95,S.BETON,[.92,.9,.86]);p=m(w+1.82);z.cutie(p[0],1.28,p[1],ang,n/2,.05,.06,S.VOPSEA,gri);z.cutie(p[0],.42,p[1],ang,n/2,.03,.03,S.VOPSEA,gri);
+    p=m(w+.28);z.cutie(p[0],.78,p[1],ang,n/2,.15,.03,S.TABLA,[1.1,1.1,1.1]);for(let q=.1;q<n;q+=.5){const t=la(q,w+1.82);d.cutie(t[0],.84,t[1],ang,.014,.42,.014,S.VOPSEA,gri)}for(let q=0;q<n;q+=2){let t=la(q,w+1.82);z.cutie(t[0],.74,t[1],ang,.045,.56,.045,S.VOPSEA,gri);t=la(q,w+.34);z.cutie(t[0],.48,t[1],ang,.05,.4,.05,S.VOPSEA,[.5,.5,.5])}for(let q=0;q<n;q+=1){const t=la(Math.min(n-.25,q+.5),w+.06);d.cutie(t[0],.1,t[1],ang,.5,.1,.07,S.VOPSEA,(q%2)?[1,1,1]:[.55,.05,.04])}const A=la(0,w+1.75),B=la(n,w+1.75);oras.mu(A,B)}
+    let p=[a[0]+ux*n/2,a[1]+uz*n/2];z.cutie(p[0],-.55,p[1],ang,n/2,.5,w+1.9,S.BETON,[.8,.78,.74],{sus:S.ASFALT,csus:[.9,.9,.9]});}}
+export const SPECIALE={catedrala,gara,poarta,totem,tribuna,casa_marin:casaMarin,sf_apostoli:sfApostoli,prefectura,primaria,finante};
+export function repere(oras,scene,mat){const z=new Zidar(),d=new Zidar();for(const k in SPECIALE)SPECIALE[k](z,d);for(const [r,w] of oras.D.pod||[])pod(z,d,r,w/10,oras);monument(z);
   // turnul rotund, cărămiziu, din fața blocului de lângă Crinul Vechi și castelul de apă de la gară
   {const c=[.62,.26,.18];z.strung(212.7,53.7,[[2.7,.1],[2.7,2.9]],20,S.CARAMIDA,[1.2,.72,.62]);z.strung(212.7,53.7,[[2.62,2.9],[2.62,3.9]],20,S.VOPSEA,[.10,.30,.20]);z.strung(212.7,53.7,[[2.75,3.9],[2.75,9.2],[2.5,9.2],[2.5,8.9],[0,8.9]],20,S.TENCUIALA,c);
    z.strung(-389,461,[[3.1,0],[2.9,9]],14,S.CARAMIDA,[1.15,.8,.7],{fatetat:1});z.strung(-389,461,[[3.5,9],[3.7,14],[.3,17.2],[0,17.4]],14,S.CARAMIDA,[1.05,.72,.62],{fatetat:1})}

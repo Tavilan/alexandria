@@ -148,7 +148,7 @@ for i,(x,g,c) in enumerate(B):
     elif t==6:fl=1;H=28
     elif t==7:fl=1;H=2.2+h*.7
     else:
-        fl={'primaria':4,'prefectura':5,'casa_cultura':3,'piata':1,'tineri':2,'lipscani':2,'muzeu':2,'gara':2,'mall':3,'inst':3,'hotel':8}.get(sp[i],1);H=fl*3.6+1.2
+        fl={'primaria':4,'prefectura':5,'casa_cultura':3,'piata':1,'tineri':2,'lipscani':2,'muzeu':2,'gara':2,'mall':3,'inst':3,'tribuna':4,'spital':7,'hotel':8}.get(sp[i],1);H=fl*3.6+1.2
     if t==7 and AXP.distance(c)<17:t=5;sp[i]='kiosc';fl=1;H=4
     shop=1 if t==1 and d<62 and (c.distance(Point(230,-90))<760 or shopt.query_nearest(c,max_distance=45).size) else 0
     f=fat.get(i,{});st=f.get('st',0);col=f.get('c',0)
@@ -173,9 +173,11 @@ for x in LU:
         elif c=='cemetery':cem.append(g)
 parks.append(Polygon([(-131,66),(-92,110),(-70,92),(-36,128),(14,96),(-34,44),(-62,8)])) # Parcul Central, lipsă din hartă
 woods=[g for x in rd('land') if x['class'] in('wood','forest') for g in polys(P(x['geometry']).intersection(area))]
-water=[]
+water=[];albie=[] # Vedea: curs îngust după axul din hartă; restul albiei e nisip și prundiș
 for x in rd('water'):
-    g=P(x['geometry']).buffer(0) if 'olygon' in P(x['geometry']).geom_type else P(x['geometry']).buffer(9 if x['class']=='river' else 2)
+    g=P(x['geometry']);pol='olygon' in g.geom_type
+    if x['class']=='river' and pol:albie+=polys(g.buffer(0).intersection(area));continue
+    g=g.buffer(0) if pol else g.intersection(area.buffer(300)).buffer(13 if x['class']=='river' else 2)
     if x['class']!='wastewater':water+=polys(g.intersection(area))
 U=lambda l:unary_union([g.buffer(0) for g in l])
 blocU=unary_union([b[1].buffer(17) for b,o in zip(B,out) if o[0]==1]);gaz=blocU
@@ -191,7 +193,7 @@ _n=0;_r=[]
 for g in polys(road):
     h=[i for i in g.interiors if Polygon(i).area>=70];_n+=len(g.interiors)-len(h);_r.append(Polygon(g.exterior,h))
 road=unary_union(_r).buffer(0);print('petice umplute',_n)
-wat0=U(water)
+wat0=U(water+albie)
 # locuri de parcare: rânduri față în față, de-a lungul laturii lungi
 PK=[]
 def parcari():
@@ -251,7 +253,14 @@ for h in houses:
             s=random.choice((1,-1))*random.uniform(4.6,8);t=random.uniform(-6,6);pomi.append((x+ux*t-uy*s,y+uy*t+ux*s))
         k+=1
 print('grădini',len(GP),'pomi',len(pomi))
-wat=U(water).difference(road);pk=[('road',road),('rail',railA),('bici',bici.difference(pedA.buffer(-1))),('ped',pedA),('walk',walk.union(U(drv))),('water',wat),('track',track),('pitch',U(pitch)),('park',U(parks+cem)),('wood',U(woods)),('verge',verge.union(gaz)),('farm',U(farm))]
+wat=U(water).difference(road);pk=[('road',road),('rail',railA),('bici',bici.difference(pedA.buffer(-1))),('ped',pedA),('walk',walk.union(U(drv))),('water',wat),('track',track),('nisip',U(albie)),('pitch',U(pitch)),('park',U(parks+cem)),('wood',U(woods)),('verge',verge.union(gaz)),('farm',U(farm))]
+# podurile: porțiunile de drum mare de deasupra albiei
+POD=[]
+for c,n,l,_ in car:
+    if c not in('primary','trunk','secondary','tertiary'):continue
+    for g in getattr(l.intersection(U(albie).buffer(4)),'geoms',[l.intersection(U(albie).buffer(4))]):
+        if g.geom_type=='LineString' and g.length>20:POD.append([[ri(v) for p in g.coords for v in p],ri(latime((c,n,l,_))/2)])
+print('poduri',[(len(p[0])//2,p[1]) for p in POD])
 acc=None;L=[]
 for n,g in pk:
     g=g.intersection(area).buffer(0);r=g if acc is None else g.difference(acc);acc=g if acc is None else acc.union(g);L.append((n,r.simplify(.08)))
@@ -266,7 +275,7 @@ for n,g in L:
             if q:tiles.setdefault(f"{i},{j}",{})[n]=q
 print('dale',len(tiles))
 # ---------- copaci: 0 tei/arțar 1 salcie 2 brad 3 plop 4 pom 5 nuc
-T=[];tree_no=unary_union([road.buffer(.7),railA.buffer(2),wat]);shapely.prepare(tree_no)
+T=[];STAD=U([P(x['geometry']) for x in LU if x['class']=='stadium']);tree_no=unary_union([STAD,road.buffer(.7),railA.buffer(2),wat]+[LineString([(p[0][i]/10,p[0][i+1]/10) for i in range(0,len(p[0]),2)]).buffer(p[1]/10+4,cap_style='flat') for p in POD]);shapely.prepare(tree_no)
 def tr(x,y,k,s,r=1.6):
     p=Point(x,y)
     if any(math.hypot(x-a,-y-b)<6.5 for a,b in((214.5,84.5),(-72,-181),(655,646),(-1186,-985),(262,112))):return
@@ -300,6 +309,7 @@ for b,o in zip(bU,out):
     if o[0]==1:
         for _ in range(3):
             c=b.exterior.interpolate(random.random(),True);a=random.uniform(0,6.3);tr(c.x+6*math.cos(a),c.y+6*math.sin(a),random.choice([0,2,5,3]),random.uniform(.6,1.1),2.5)
+fill([g for g in polys(U(albie).difference(U(water).buffer(5)).difference(road.buffer(9)))],150,[1,1,3,4,4,4,4],1);wat=U(water)
 for x,y in pomi:tr(x,y,random.choice([4,4,4,4,5,6]),random.uniform(.75,1.25),1.2)
 # pietonala veche: castani, pruni roșii și conifere de o parte și de alta
 T=[t for t in T if AXP.distance(Point(t[0]/10,t[1]/10))>15] # doar cei puși aici, mici și rari, ca să se vadă fațadele
@@ -330,5 +340,5 @@ for p in cr:
     i=ct.nearest(p);c,n,l,_=car[i]
     if l.distance(p)>2 or c=='service':continue
     k=l.project(p);a,b=l.interpolate(max(0,k-1)),l.interpolate(min(l.length,k+1));X.append([ri(p.x),ri(p.y),round(math.atan2(b.y-a.y,b.x-a.x),3),ri(latime(car[i]))])
-json.dump(dict(b=out,t=tiles,f=F,tr=T,n=NL,e=E,nm=names,x=X,sp=SPB,pk=PK,gp=GP,rail=[[ri(v) for p in r.coords for v in p] for r in rail]),open(OUT,'w'),separators=(',',':'),ensure_ascii=False)
+json.dump(dict(b=out,t=tiles,f=F,tr=T,n=NL,e=E,nm=names,x=X,sp=SPB,pk=PK,gp=GP,pod=POD,rail=[[ri(v) for p in r.coords for v in p] for r in rail]),open(OUT,'w'),separators=(',',':'),ensure_ascii=False)
 print('noduri',len(NL),'muchii',len(E),'treceri',len(X),os.path.getsize(OUT)//1024,'KB')

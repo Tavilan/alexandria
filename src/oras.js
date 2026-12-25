@@ -70,7 +70,7 @@ export function turla(z,x,zz,y,r,h,c,o={}){const n=o.n||8,cap=o.cap||[.62,.68,.7
   const R=r*1.1,b=y+h+.45,pr=[];for(let i=0;i<=9;i++){const t=i/9*Math.PI/2;pr.push([R*Math.cos(t)*(1+.06*Math.sin(t*2)),b+R*(o.bulb||.85)*Math.sin(t)])}z.strung(x,zz,pr,20,S.TABLA,cap.map(v=>v*1.5));const T=b+R*(o.bulb||.85);z.strung(x,zz,[[.16,T-.1],[.22,T+.25],[.05,T+.5],[.04,T+.6]],8,S.VOPSEA,[1.4,1.1,.4]);cruce(z,x,T+.5,zz,Math.max(.7,r*.42),o.ang||0)}
 export function cruce(z,x,y,zz,h,ang=0){const c=[1.5,1.2,.45];z.cutie(x,y+h,zz,ang,.05*h,h,.05*h,S.VOPSEA,c);z.cutie(x,y+h*1.3,zz,ang,h*.5,.05*h,.05*h,S.VOPSEA,c)}
 // ---------------------------------------------------------------- dale
-const SOL={road:[0,S.ASFALT,[.92,.92,.94]],walk:[.13,S.PAVELE,[1,.98,.96]],ped:[.13,S.DALE,[1,.985,.95]],park:[.1,S.IARBA,[1,1,1]],verge:[.1,S.IARBA,[1.05,.98,.86]],bici:[.131,S.ASFALT,[.66,.66,.68]],ground:[.03,S.CURTE,[1,1,.95]],wood:[.05,S.FRUNZE,[1.1,1.15,.9]],farm:[.05,S.CURTE,[.9,.9,.7]],track:[.02,S.PIETRIS,[.75,.72,.68]],pitch:[.06,S.IARBA,[.85,1.05,.8]],rail:[.18,S.PIETRIS,[.62,.6,.6]]};
+const SOL={road:[0,S.ASFALT,[.92,.92,.94]],walk:[.13,S.PAVELE,[1,.98,.96]],ped:[.13,S.DALE,[1,.985,.95]],park:[.1,S.IARBA,[1,1,1]],verge:[.1,S.IARBA,[1.05,.98,.86]],bici:[.131,S.ASFALT,[.66,.66,.68]],ground:[.03,S.CURTE,[1,1,.95]],wood:[.05,S.FRUNZE,[1.1,1.15,.9]],farm:[.05,S.CURTE,[.9,.9,.7]],track:[.02,S.PIETRIS,[.75,.72,.68]],nisip:[.0,S.PIETRIS,[1.02,1.0,.93]],pitch:[.06,S.IARBA,[.85,1.05,.8]],rail:[.18,S.PIETRIS,[.62,.6,.6]]};
 export const CS=200;
 legaBloc((z,det,b,i,h)=>cladire(z,det,b,i,null,h));
 export class Oras{

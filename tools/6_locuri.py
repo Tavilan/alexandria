@@ -17,7 +17,7 @@ PAL={'mancare':['#7a1f12','#c2501c','#1f1d1b','#2f5d3a','#8c1518'],'farmacie':['
 CAT={}
 for k,l in {'mancare':'restaurant food_and_beverage_store casual_eatery bar cafe coffee_shop fast_food_restaurant food_service lounge food_and_drink convenience_store superstore market farmers_market warehouse_club_store wholesaler alcoholic_beverage_venue winery dance_club','farmacie':'pharmacy_and_drug_store vision_or_eye_care_clinic diagnostics_imaging_or_lab_service','haine':'fashion_and_apparel_store second_hand_store shopping discount_store specialty_store','auto':'automotive_service vehicle_parts_store auto_dealer','casa':'hardware_home_and_garden_store building_or_construction_service','frumusete':'personal_or_beauty_service personal_care_and_beauty_store','alt':'gas_station electronics_store flowers_and_gifts_store bank_or_credit_union financial_service hotel casino gaming_venue animal_and_pet_store toys_and_games_store sporting_goods_store telecommunications_service printing_service travel_service laundry_service books_music_and_video_store shopping_mall movie_theater gym shipping_or_delivery_service'}.items():
     for c in l.split():CAT[c]=k
-FARA=re.compile(r'\b(lash\w*|\w*lashes|nails|logan|office|artificii|dr|doctor|avocat|notar|cabinet|p\.?f\.?a|executor|psiholog|medic|partid|psd|pnl|usr)\b',re.I)
+FARA=re.compile(r'\b(vis nail|hairby|pentru ma[sș]ina ta|lash\w*|\w*lashes|nails|logan|office|artificii|dr|doctor|avocat|notar|cabinet|p\.?f\.?a|executor|psiholog|medic|partid|psd|pnl|usr)\b',re.I)
 L=[]
 for x in pq.read_table(f'{D}/place.parquet').to_pylist():
     c=x['basic_category'];n=(x['names'] or {}).get('primary') or ''

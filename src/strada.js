@@ -53,7 +53,7 @@ export class Strada{
         else if(s%4===3)pune('banca',x+nx*3*(s%8<4?1:-1),z+nz*3*(s%8<4?1:-1),a+(s%8<4?Math.PI:0));continue}
       if(D6){if(s%5===2)for(const sd of[1,-1])pune('lampa',x+nx*(w+.45)*sd,z+nz*(w+.45)*sd,Math.atan2(nz*sd,-nx*sd));
         if(s%5===2&&Math.hypot(x+30,z+110)<130)for(const sd of[1,-1])pune('steag',x+nx*(w+.45)*sd,z+nz*(w+.45)*sd,a);
-        if(w<6.7&&cl===0){const sd=nx+nz<0?1:-1;for(let q=0;q<3;q++){const X=x+dx*q*2+nx*(w-1.75)*sd,Z=z+dz*q*2+nz*(w-1.75)*sd;if(!this.peDrum(X,Z,id,1.5))pune('flexi',X,Z,0)}}
+        if(w<6.7&&cl===0){const sd=nx+nz<0?1:-1;for(let q=0;q<3;q++){const X=x+dx*q*2+nx*(w-1.75)*sd,Z=z+dz*q*2+nz*(w-1.75)*sd;if(!this.peDrum(X,Z,id,1.5)&&!this.pePod(X,Z))pune('flexi',X,Z,0)}}
         if(this.D.nm[E[3]]==='Strada Dunării'&&Math.abs(x)<900)for(const sd of[1,-1])for(let q=0;q<3;q++){const X=x+dx*q*2+nx*(w+.38)*sd,Z=z+dz*q*2+nz*(w+.38)*sd;if(!this.peDrum(X,Z,id,1.6))pune('borna',X,Z,q)}}
       else if(cl===0&&s%5===2){pune('lampa',x+nx*(w+.6),z+nz*(w+.6),Math.atan2(nz,-nx))}
       else if(cl>=2&&s%6===2&&F>w+1.5){const X=x+nx*(w+.7),Z=z+nz*(w+.7);if(!this.peDrum(X,Z,id)){pune('stalp',X,Z,Math.atan2(nz,-nx));if(ult&&ult[2]===id&&Math.hypot(X-ult[0],Z-ult[1])<60)for(const [h,o] of[[7.72,.7],[7.72,-.7],[7.72,0],[7.12,.45],[7.12,-.45],[6.5,.1],[6.35,-.05]]){let p=null;for(let q=0;q<=6;q++){const t=q/6,v=[ult[0]+(X-ult[0])*t+nx*o,h-(h<7?1.1:.7)*4*t*(1-t),ult[1]+(Z-ult[1])*t+nz*o];if(p)fire.push(...p,...v);p=v}}ult=[X,Z,id]}}
@@ -69,6 +69,7 @@ export class Strada{
     this.pe.set(k,P);this.sch=1}
   // punctul cade pe orice carosabil, mai înăuntru decât marginea cu m metri?
   peCarosabil(x,z,m){const X=Math.floor(x/12),Z=Math.floor(z/12);for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)for(const p of this.dr.get((X+i)+','+(Z+j))||[]){const dx=x-p[0],dz=z-p[1];if(Math.abs(dx*p[2]+dz*p[3])<1.6&&Math.abs(dx*p[3]-dz*p[2])<p[4]-m)return true}return false}
+  pePod(x,z){return(this.D.pod||[]).some(([r,w])=>{const a=r[0]/10,b=-r[1]/10,c=r.at(-2)/10-a,d=-r.at(-1)/10-b,t=((x-a)*c+(z-b)*d)/(c*c+d*d);return t>-.02&&t<1.02&&Math.hypot(a+c*t-x,b+d*t-z)<w/10+2})}
   // punctul cade pe carosabilul altei străzi?
   peDrum(x,z,id,e=.9){const q=Math.floor(x/CS)+','+Math.floor(-z/CS);for(const p of this.pr.get(q)||[]){if(p[4]===10||p[5]===id)continue;const dx=x-p[0],dz=z-p[1];if(Math.abs(dx*p[2]+dz*p[3])<3.4&&Math.abs(dx*p[3]-dz*p[2])<this.D.e[p[5]][5]/10+e)return true}return false}
   scoate(k){this.pe.delete(k);this.sch=1}

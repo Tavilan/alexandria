@@ -43,7 +43,10 @@ function burnas(z,det,P){const c=hex('#e2dcc8'),y1=7.6,R=dreptunghi(P),sc=(f)=>P
   // colțul cu inel de beton deasupra terasei
   const e=P[4];z.strung(e[0]+3,e[1]-1,[[4.6,4.1],[4.6,4.9],[4.2,4.9],[4.2,4.1]],26,S.TENCUIALA,c)}
 let BLOC=()=>{};export const legaBloc=f=>{BLOC=f};
-const F={burnas,inst,hotel,hotel_jos:hotelJos,mall,rosu,casa_cultura:casaCultura,kiosc:(z,d,P)=>{muchii(P,(a,b,w,ux,uz,nx,nz,ang,k)=>z.perete(a[0],a[1],b[0],b[1],0,4,S.VOPSEA,[.8,.8,.78],[w>4?3:0,1,0,k*.2]));plat(z,d,P,4,S.VOPSEA,[.5,.5,.52],.4)}};
+function spital(z,det,P){ // Spitalul Județean: lamă albă P+6, benzi de ferestre cu lamele bej; în față, pavilion cu țiglă maro și stația de taxi
+  const H=25,alb=[1.05,1.04,1.0],bej=hex('#c9b48f');muchii(P,(a,b,w,ux,uz,nx,nz,ang)=>{z.perete(a[0],a[1],b[0],b[1],0,1,S.PIATRA,[.6,.58,.55]);z.perete(a[0],a[1],b[0],b[1],1,H,S.TENCUIALA,alb,[w>6?2:0,7,0,.41],0);if(w>14)for(let e=0;e<7;e++){const y=2.5+e*3.3;z.cutie((a[0]+b[0])/2+nx*.1,y+2.35,(a[1]+b[1])/2+nz*.1,ang,w/2,.28,.1,S.TENCUIALA,alb);for(let j=0;j<4;j++)det.cutie((a[0]+b[0])/2+nx*.45,y+.35+j*.42,(a[1]+b[1])/2+nz*.45,ang,w/2-.6,.05,.13,S.VOPSEA,bej)}});plat(z,det,P,H,S.TENCUIALA,alb,.9);
+  const R=dreptunghi(P);z.cutie(R.cx,H+1.6,R.cz,R.ang,5,1.6,3,S.TENCUIALA,alb,{sus:S.BITUM})}
+const F={burnas,spital,inst,hotel,hotel_jos:hotelJos,mall,rosu,casa_cultura:casaCultura,kiosc:(z,d,P)=>{muchii(P,(a,b,w,ux,uz,nx,nz,ang,k)=>z.perete(a[0],a[1],b[0],b[1],0,4,S.VOPSEA,[.8,.8,.78],[w>4?3:0,1,0,k*.2]));plat(z,d,P,4,S.VOPSEA,[.5,.5,.52],.4)}};
 export function special(z,det,b){const P=desf(b[5]),n=b[4];if(F[n]){F[n](z,det,P);return true}if(n.startsWith('peco_')){peco(z,det,P,n.slice(5));return true}if(n.startsWith('hala_')){hala(z,det,P,n.slice(5));return true}return false}
 // amprente sub care se poate merge
 export const DESCHIS=n=>typeof n==='string'&&n.startsWith('peco_');
