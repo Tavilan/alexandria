@@ -1,9 +1,9 @@
 // Materialul orașului: o singură suprafață PBR cu 18 straturi fotografiate, ferestre cu adâncime reală,
 // camere vizibile prin geam (interior mapping), bălți și ceață atmosferică. Un singur draw call pe dală.
-import * as THREE from 'three';
+import * as THREE from 'three';import {CSMShader} from 'three/addons/csm/CSMShader.js';
 export const S={ASFALT:0,PAVELE:1,GRANIT:2,IARBA:3,CURTE:4,TENCUIALA:5,BETON:6,CARAMIDA:7,TIGLA:8,TABLA:9,BITUM:10,PIETRIS:11,PIATRA:12,VOPSEA:13,FRUNZE:14,ASFALT2:15,DALE:16,TIGLA2:17,MOZAIC:18};
 const SCALE=[3.2,1.7,2.6,2.4,4,3,3.2,1.5,2.2,2.4,4,2,2.6,2.2,2.6,4,2.4,2.4,3.4];
-export const U={uTimp:{value:0},uNoapte:{value:0},uUd:{value:.35},uPloaie:{value:0},uSoare:{value:new THREE.Vector3(0,1,0)},uCeataSoare:{value:new THREE.Color(1,.8,.6)},uAmbient:{value:new THREE.Color(.5,.55,.6)},tVis:{value:null},tInt:{value:null},uVis:{value:new THREE.Vector4(0,0,0,0)},uSolLum:{value:new THREE.Color(0,0,0)},uFel:{value:new THREE.Vector4(0,0,0,0)},tFel:{value:null},uFar:{value:[...Array(5)].map(()=>new THREE.Vector4())},uFarD:{value:[...Array(5)].map(()=>new THREE.Vector3(0,0,1))}};
+export const U={uTimp:{value:0},uCadru:{value:0},uMed:{value:[...Array(19)].map(()=>new THREE.Vector3(.2,.2,.2))},uNoapte:{value:0},uUd:{value:.35},uPloaie:{value:0},uSoare:{value:new THREE.Vector3(0,1,0)},uCeataSoare:{value:new THREE.Color(1,.8,.6)},uAmbient:{value:new THREE.Color(.5,.55,.6)},tVis:{value:null},tInt:{value:null},uVis:{value:new THREE.Vector4(0,0,0,0)},uSolLum:{value:new THREE.Color(0,0,0)},uFel:{value:new THREE.Vector4(0,0,0,0)},tFel:{value:null},uFar:{value:[...Array(5)].map(()=>new THREE.Vector4())},uFarD:{value:[...Array(5)].map(()=>new THREE.Vector3(0,0,1))}};
 // Felinarele: o hartă din jurul jucătorului ține, la fiecare 3 m, cele mai puternice trei lămpi. Orice suprafață le citește și e luminată de ele,
 // oricâte ar fi pe stradă, cu trei citiri de textură pe pixel.
 export const FEL_N=256,FEL_M=3;
@@ -19,6 +19,8 @@ export async function incarcaStraturi(size,progress){
   const get=async f=>{for(let k=0;;k++)try{return await createImageBitmap(await (await fetch(f,k?{cache:'reload'}:{})).blob(),{colorSpaceConversion:'none'})}catch(e){if(k>4)throw e;await new Promise(q=>setTimeout(q,300*2**k))}};
   const im=await Promise.all([...Array(N*2)].map(async(_,i)=>{const b=await get(`tex/${size<=512?'m/':''}${i<N?'d':'n'}${String(i%N).padStart(2,'0')}.webp`);progress?.();return b}));
   im.forEach((b,i)=>{cx.drawImage(b,0,0,size,size);b.close();(i<N?D:M).set(cx.getImageData(0,0,size,size).data,(i%N)*size*size*4)});
+  // culoarea medie a fiecărui strat, ca materialul să n-o mai citească din textură la fiecare pixel
+  const li=v=>(v/=255)<=.04045?v/12.92:((v+.055)/1.055)**2.4;for(let k=0;k<N;k++){const m=[0,0,0];let n=0;for(let i=k*size*size*4,e=i+size*size*4;i<e;i+=4*61,n++)for(let c=0;c<3;c++)m[c]+=li(D[i+c]);U.uMed.value[k].set(...m.map(v=>v/n))}
   const mk=(d,srgb)=>{const t=new THREE.DataArrayTexture(d,size,size,N);t.format=THREE.RGBAFormat;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.generateMipmaps=true;t.anisotropy=4;if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.needsUpdate=true;return t};
   return{d:mk(D,true),n:mk(M,false)};
 }
@@ -36,6 +38,27 @@ vec2 h22(vec2 p){vec3 q=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973));q+=dot(q,q.yz
 vec4 spart(vec2 x){vec2 n=floor(x),f=fract(x),mg=vec2(0),mr=vec2(0);float md=8.;for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){vec2 g=vec2(i,j),r=g+h22(n+g)*.9+.05-f;float d=dot(r,r);if(d<md){md=d;mr=r;mg=g;}}
   md=8.;for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){vec2 g=mg+vec2(i,j),r=g+h22(n+g)*.9+.05-f;if(dot(mr-r,mr-r)>1e-4)md=min(md,dot(.5*(mr+r),normalize(r-mr)));}return vec4(md,h22(n+mg),1.);}
 float fbm(vec2 p){return texture(tF,p/64.).r;}`;
+// Umbra soarelui: opt citiri pe un disc rotit altfel la fiecare pixel și cadru (netezirea temporală le adună), în loc de șaisprezece citiri fixe.
+{const c='shadowmap_pars_fragment',t=THREE.ShaderChunk[c],a=t.indexOf('#elif defined( SHADOWMAP_TYPE_PCF_SOFT )'),b=t.indexOf('#elif defined( SHADOWMAP_TYPE_VSM )',a);if(a<0||b<0)throw Error('umbre');
+THREE.ShaderChunk[c]='uniform float uCadru;\n'+t.slice(0,a)+`#elif defined( SHADOWMAP_TYPE_PCF_SOFT )
+ vec2 tx=shadowRadius*1.9/shadowMapSize;float an=6.2831853*fract(52.9829189*fract(dot(gl_FragCoord.xy+5.588238*uCadru,vec2(.06711056,.00583715))));shadow=0.;
+ for(int i=0;i<8;i++){float r=sqrt((float(i)+.5)*.125),q=float(i)*2.3999632+an;shadow+=texture2DCompare(shadowMap,shadowCoord.xy+vec2(cos(q),sin(q))*r*tx,shadowCoord.z);}shadow*=.125;
+ `+t.slice(b);
+// Cele trei lumini ale cascadei sunt același soare: umbrele se amestecă întâi, iar lumina se socotește o singură dată, și deloc pe fețele întoarse de la soare.
+const k='lights_fragment_begin',l=CSMShader[k],i=l.indexOf('#pragma unroll_loop_start',l.indexOf('defined( CSM_FADE )')),j=l.indexOf('#elif defined (USE_SHADOWMAP)',i);if(i<0||j<0)throw Error('cascade');
+CSMShader[k]=l.slice(0,i)+`getDirectionalLightInfo(directionalLights[0],directLight);float sSo=1.;bool sP=true;
+ if(receiveShadow&&dot(geometryNormal,directLight.direction)>0.){
+ #pragma unroll_loop_start
+ for ( int i = 0; i < NUM_DIR_LIGHT_SHADOWS; i ++ ) {
+  cascade=CSM_cascades[ i ];cascadeCenter=(cascade.x+cascade.y)*.5;closestEdge=linearDepth<cascadeCenter?cascade.x:cascade.y;margin=.25*closestEdge*closestEdge;csmx=cascade.x-margin*.5;csmy=cascade.y+margin*.5;
+  if(linearDepth>=csmx&&linearDepth<csmy){float ra=clamp(min(linearDepth-csmx,csmy-linearDepth)/max(margin,1e-6),0.,1.);directionalLightShadow=directionalLightShadows[ i ];
+   float s1=getShadow(directionalShadowMap[ i ],directionalLightShadow.shadowMapSize,directionalLightShadow.shadowIntensity,directionalLightShadow.shadowBias,directionalLightShadow.shadowRadius,vDirectionalShadowCoord[ i ]);
+   if(UNROLLED_LOOP_INDEX==CSM_CASCADES-1&&linearDepth>cascadeCenter)s1=mix(1.,s1,ra);sSo=sP?s1:mix(sSo,s1,ra);sP=false;}
+ }
+ #pragma unroll_loop_end
+ }
+ directLight.color*=sSo;RE_Direct(directLight,geometryPosition,geometryNormal,geometryViewDir,geometryClearcoatNormal,material,reflectedLight);
+ `+l.slice(j)}
 // ceață atmosferică: mai deasă jos, aprinsă spre soare
 THREE.ShaderChunk.fog_pars_vertex='#ifdef USE_FOG\nvarying vec3 vFogW;\n#endif';
 THREE.ShaderChunk.fog_vertex='#ifdef USE_FOG\n{vec4 fw=vec4(transformed,1.);\n#ifdef USE_INSTANCING\nfw=instanceMatrix*fw;\n#endif\nvFogW=(modelMatrix*fw).xyz;}\n#endif';
@@ -88,7 +111,7 @@ oR=inverseTransformDirection(reflect(-geometryViewDir,geometryClearcoatNormal),v
 #endif
 `:''}}
 #endif`;
-export function cuCeata(sh){sh.uniforms.uSoare=U.uSoare;sh.uniforms.uCeataSoare=U.uCeataSoare;for(const k of['uFel','tFel','uFar','uFarD','tVis','tInt','uVis','uSolLum'])sh.uniforms[k]=U[k]}
+export function cuCeata(sh){sh.uniforms.uSoare=U.uSoare;sh.uniforms.uCeataSoare=U.uCeataSoare;for(const k of['uCadru','uFel','tFel','uFar','uFarD','tVis','tInt','uVis','uSolLum'])sh.uniforms[k]=U[k]}
 export function materialSimplu(m,csm){ // atașează umbrele în cascadă și ceața la un material obișnuit
   if(m.userData.gata)return m;m.userData.gata=1;csm?.setupMaterial(m);const f=m.onBeforeCompile;m.onBeforeCompile=function(s,r){f?.call(this,s,r);cuCeata(s);if(m.userData.oglinda){s.uniforms.uNoapte=U.uNoapte;s.uniforms.uAmbient=U.uAmbient;s.fragmentShader=s.fragmentShader.replace('#include <lights_fragment_maps>',OGLINDESTE('true',true)).replace('void main() {','uniform float uNoapte;uniform vec3 uAmbient;'+OGLINDA+'\nvoid main() {')}m.userData.extra?.(s)};
   m.customProgramCacheKey=()=>'simplu'+(m.userData.oglinda?'o':'')+(m.userData.cheie||'');return m}
@@ -97,7 +120,7 @@ export function materialOras(tex,csm,bare=false){
   const [tZ,tF]=zg??=texZgomot();const m=new THREE.MeshStandardMaterial({roughness:1,metalness:0,envMapIntensity:1,side:bare?THREE.DoubleSide:THREE.FrontSide});
   csm.setupMaterial(m);const f=m.onBeforeCompile;
   m.onBeforeCompile=function(s,r){f.call(this,s,r);cuCeata(s);
-    Object.assign(s.uniforms,{tD:{value:tex.d},tN:{value:tex.n},tZ:{value:tZ},tF:{value:tF},uTimp:U.uTimp,uNoapte:U.uNoapte,uUd:U.uUd,uPloaie:U.uPloaie,uAmbient:U.uAmbient});
+    Object.assign(s.uniforms,{tD:{value:tex.d},tN:{value:tex.n},tZ:{value:tZ},tF:{value:tF},uMed:U.uMed,uTimp:U.uTimp,uNoapte:U.uNoapte,uUd:U.uUd,uPloaie:U.uPloaie,uAmbient:U.uAmbient});
     s.vertexShader=s.vertexShader.replace('#include <common>',`#include <common>
 attribute vec2 aUv;attribute float aL;attribute vec3 aC;attribute vec4 aF;varying vec2 vU;varying vec3 vC;varying vec4 vF;varying float vL;varying vec3 vW;varying vec3 vNW;flat varying float vS;`)
      .replace('#include <begin_vertex>',`#include <begin_vertex>
@@ -105,7 +128,7 @@ vU=aUv;vC=aC;vF=aF;vL=aL;vW=(modelMatrix*vec4(position,1.)).xyz;vNW=normal;vS=aF
     s.fragmentShader=s.fragmentShader.replace('#include <lights_physical_fragment>','#include <lights_physical_fragment>\nif(vL>2.5&&vL<4.5||abs(vL-14.)<.5){material.specularColor*=.15;}if(gM>.5){material.specularColor=vec3(.11);}').replace('#include <common>',`#include <common>
 precision highp sampler2DArray;
 const vec4 FG[34]=vec4[34](vec4(29.0,8.5,3.7,1.0),vec4(50.0,5.0,2.6,0.0),vec4(70.0,6.0,2.7,0.0),vec4(90.0,8.0,2.8,0.0),vec4(112.0,7.0,2.8,0.0),vec4(131.0,5.0,2.6,0.0),vec4(158.0,17.0,3.3,2.0),vec4(187.0,6.0,2.7,0.0),vec4(206.0,7.0,2.8,0.0),vec4(227.0,8.0,3.0,0.0),vec4(250.0,7.0,2.8,0.0),vec4(272.0,7.0,2.8,0.0),vec4(296.0,10.0,4.7,0.0),vec4(318.0,6.5,2.7,0.0),vec4(367.0,10.0,3.1,5.0),vec4(388.0,6.0,2.7,0.0),vec4(417.0,17.0,9.0,4.0),vec4(447.0,7.0,2.8,0.0),vec4(465.0,6.0,2.7,0.0),vec4(490.0,11.0,9.4,6.0),vec4(512.0,5.5,2.7,0.0),vec4(536.0,8.6,6.6,3.0),vec4(559.0,9.0,3.1,5.0),vec4(582.0,7.0,2.8,0.0),vec4(599.0,6.6,2.9,0.0),vec4(613.5,6.6,2.9,0.0),vec4(655.0,8.0,2.8,0.0),vec4(679.0,8.0,2.8,0.0),vec4(702.0,7.0,2.8,0.0),vec4(725.0,12.0,5.2,7.0),vec4(747.0,6.5,2.8,0.0),vec4(769.0,6.5,2.8,0.0),vec4(790.0,9.0,4.6,7.0),vec4(812.0,8.0,2.8,0.0));
-uniform sampler2DArray tD,tN;uniform float uTimp,uNoapte,uUd,uPloaie;uniform vec3 uAmbient;
+uniform sampler2DArray tD,tN;uniform vec3 uMed[19];uniform float uTimp,uNoapte,uUd,uPloaie;uniform vec3 uAmbient;
 varying vec2 vU;varying vec3 vC;varying vec4 vF;varying float vL;varying vec3 vW;varying vec3 vNW;flat varying float vS;
 const float SC[19]=float[19](${SCALE.map(v=>v.toFixed(2)).join(',')});${NOISE}
 vec3 gN;float gR;vec3 gE;float gM;
@@ -128,12 +151,12 @@ void oras(inout vec3 alb){
   float dist=length(cameraPosition-vW);
   // relief: raza coboară în rosturile pavajului, cărămizii, țiglei și pietrișului
   vec2 gx=dFdx(uv),gy=dFdy(uv);float adR=L==1?.030:L==2?.014:L==7?.022:L==11?.055:L==12?.026:L==8||L==17?.075:0.;float cav=1.;
-  if(adR>0.&&dist<16.){float kf=smoothstep(16.,9.,dist);vec3 vt=vec3(dot(V,T),dot(V,B),max(.28,dot(V,N)));vec2 pas=-vt.xy/vt.z*adR*kf/sc/9.;float lum0=max(.02,dot(textureLod(tD,vec3(uv,vL),9.).rgb,vec3(.33)));
+  if(adR>0.&&dist<16.){float kf=smoothstep(16.,9.,dist);vec3 vt=vec3(dot(V,T),dot(V,B),max(.28,dot(V,N)));vec2 pas=-vt.xy/vt.z*adR*kf/sc/9.;float lum0=max(.02,dot(uMed[L],vec3(.33)));
     #define ADH(q) (1.-clamp(dot(textureGrad(tD,vec3(q,vL),gx,gy).rgb,vec3(.33))/lum0*.62,0.,1.))
     vec2 q=uv;float h=ADH(q),pr=h,ad0=0.;for(int i=0;i<9;i++){if(ad0>=h)break;pr=h-ad0;q+=pas;ad0+=1./9.;h=ADH(q);}float dp=ad0-h;q-=pas*clamp(dp/(dp+max(pr,1e-3)),0.,1.);uv=q;cav=mix(1.,1.12-.62*ADH(q),kf);}
   vec4 t=textureGrad(tD,vec3(uv,vL),gx,gy);vec3 nr=textureGrad(tN,vec3(uv,vL),gx,gy).xyz;t.rgb*=cav;
   // granulație fină când ești aproape: aceeași textură, la altă scară, doar ca variație
-  if(dist<11.&&L!=13&&L!=14&&L!=16&&L!=18){float kd=smoothstep(11.,3.5,dist);vec2 ud=(abs(N.y)<.3?uv*vec2(5.3,4.7):mat2(.86,.5,-.5,.86)*uv*5.7)+.37;vec3 md=max(textureLod(tD,vec3(uv,vL),9.).rgb,.02);float vd=dot(texture(tD,vec3(ud,vL)).rgb,vec3(.33))/dot(md,vec3(.33));t.rgb*=mix(1.,clamp(vd,.55,1.5),.55*kd);nr.xy=mix(nr.xy,nr.xy+(texture(tN,vec3(ud,vL)).xy-.5)*.75,kd);}
+  if(dist<11.&&L!=13&&L!=14&&L!=16&&L!=18){float kd=smoothstep(11.,3.5,dist);vec2 ud=(abs(N.y)<.3?uv*vec2(5.3,4.7):mat2(.86,.5,-.5,.86)*uv*5.7)+.37;vec3 md=max(uMed[L],.02);float vd=dot(texture(tD,vec3(ud,vL)).rgb,vec3(.33))/dot(md,vec3(.33));t.rgb*=mix(1.,clamp(vd,.55,1.5),.55*kd);nr.xy=mix(nr.xy,nr.xy+(texture(tN,vec3(ud,vL)).xy-.5)*.75,kd);}
   bool sol=N.y>.8&&L!=8&&L!=9&&L!=10&&L!=17;
   if(sol&&L!=16&&dist>9.){ // a doua scară rupe repetiția vizibilă de la distanță
     float k=smoothstep(9.,45.,dist)*.55;mat2 r=mat2(.8,.6,-.6,.8);t.rgb=mix(t.rgb,texture(tD,vec3(r*uv*.37,vL)).rgb,k);}
@@ -166,7 +189,7 @@ void oras(inout vec3 alb){
   float mac=fbm(vW.xz*.045+vW.y*.03);
   if(sol){alb*=.78+.44*mac;
     if(L==0||L==15){ // asfalt: petice, fisuri, bălți
-      vec2 g=vW.xz;{vec3 md=textureLod(tD,vec3(uv,vL),9.).rgb*vC;float lm=dot(alb,vec3(.33))/max(.01,dot(md,vec3(.33))*(.78+.44*mac));alb*=lm<.72?mix(.72,.60,smoothstep(.72,.2,lm))/max(lm,.08):1.;}
+      vec2 g=vW.xz;{vec3 md=uMed[L]*vC;float lm=dot(alb,vec3(.33))/max(.01,dot(md,vec3(.33))*(.78+.44*mac));alb*=lm<.72?mix(.72,.60,smoothstep(.72,.2,lm))/max(lm,.08):1.;}
       {vec2 ce=floor(g/13.),q=fract(g/13.)-.5;float h=h12(ce+3.);if(h>.62){float an=h*40.;q=mat2(cos(an),-sin(an),sin(an),cos(an))*q*13.;vec2 hs=vec2(.6+2.2*fract(h*17.),.5+1.3*fract(h*31.));float d=max(abs(q.x)-hs.x,abs(q.y)-hs.y);d+=.03*vn(g*7.);if(d<.06){float inp=smoothstep(.02,-.02,d);vec3 fi=textureGrad(tD,vec3(uv*1.7+.3,vL),gx*1.7,gy*1.7).rgb;alb=mix(alb,fi*vec3(.50,.50,.52)*vC*(.85+.3*vn(g*3.)),inp*.85);alb*=1.-.55*smoothstep(.055,.03,abs(d+.02))*step(.3,vn(g*2.));}}}
       float cr=abs(vn(g*.55+vn(g*1.7)*1.2)-.5);alb*=mix(1.,mix(.55,1.,smoothstep(.0,.014,cr+.012*vn(g*6.))),smoothstep(.35,.65,vn(g*.09+5.)));
       alb*=.86+.28*fbm(g*.6);
@@ -240,7 +263,7 @@ void oras(inout vec3 alb){
           if(tip>6.5&&tip<7.5||tip>3.5&&tip<4.5)cad=min(cad,abs(g.y-hf.y*.35));
           bool lemn=fract(id*5.3)<.38&&tip<2.5;vec3 fc=lemn?vec3(.33,.2,.11):(fract(seed*13.)<.3?vec3(.25,.14,.08):vec3(.86));if(tip>2.5&&tip<3.5||tip>7.5)fc=tip>9.5?vec3(.30,.62,.57):vec3(.12,.12,.13);
           float w=smoothstep(fr+.004,fr-.004,cad);
-          vec3 dr=vec3(par,1.);dr=normalize(dr);float lum;vec3 inr=camera(g,dr,vec2(-bw*.5,-hf.y-sill*.95),vec2(bw*.5,hf.y+.45),id*97.,lum);
+          vec3 dr=vec3(par,1.);dr=normalize(dr);float lum;vec3 inr=vec3(.22,.19,.15);lum=.45;if(dist<110.)inr=camera(g,dr,vec2(-bw*.5,-hf.y-sill*.95),vec2(bw*.5,hf.y+.45),id*97.,lum);
           float per=fract(id*17.7);bool shop=tip>2.5&&tip<3.5;bool casa=tip<1.5||tip>3.5&&tip<4.5;float apr=shop?0.:step(1.-(casa?.30:.40),fract(id*41.3))*step(.5,uNoapte);float lmp=1.;if(apr>.5&&tip<9.5)per*=.78;
           if(tip>9.5){vec2 cg=g+par*.12;if(per<.8&&cg.y>hf.y*(per*2.4-1.))inr=mix(vec3(.62,.07,.08),vec3(.82,.8,.76),step(.5,fract(cg.x*4.6)))*(.78+.22*step(.12,fract(cg.x*9.2)));}
           else if(!shop&&per<.72){vec2 cg=g+par*.12;float open=per<.3?.0:.25+.5*fract(id*31.);float x=abs(cg.x)/hf.x;
