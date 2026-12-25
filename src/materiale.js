@@ -3,7 +3,15 @@
 import * as THREE from 'three';
 export const S={ASFALT:0,PAVELE:1,GRANIT:2,IARBA:3,CURTE:4,TENCUIALA:5,BETON:6,CARAMIDA:7,TIGLA:8,TABLA:9,BITUM:10,PIETRIS:11,PIATRA:12,VOPSEA:13,FRUNZE:14,ASFALT2:15,DALE:16,TIGLA2:17,MOZAIC:18};
 const SCALE=[3.2,1.7,2.6,2.4,4,3,3.2,1.5,2.2,2.4,4,2,2.6,2.2,2.6,4,2.4,2.4,3.4];
-export const U={uTimp:{value:0},uNoapte:{value:0},uUd:{value:.35},uPloaie:{value:0},uSoare:{value:new THREE.Vector3(0,1,0)},uCeataSoare:{value:new THREE.Color(1,.8,.6)},uAmbient:{value:new THREE.Color(.5,.55,.6)}};
+export const U={uTimp:{value:0},uNoapte:{value:0},uUd:{value:.35},uPloaie:{value:0},uSoare:{value:new THREE.Vector3(0,1,0)},uCeataSoare:{value:new THREE.Color(1,.8,.6)},uAmbient:{value:new THREE.Color(.5,.55,.6)},uFel:{value:new THREE.Vector4(0,0,0,0)},tFel:{value:null},uFar:{value:new THREE.Vector4(0,0,0,0)},uFarD:{value:new THREE.Vector3(0,0,1)}};
+// Felinarele: o hartă din jurul jucătorului ține, la fiecare 3 m, cele mai apropiate două lămpi. Orice suprafață le citește și e luminată de ele,
+// oricâte ar fi pe stradă, cu două citiri de textură pe pixel.
+export const FEL_N=256,FEL_M=3;
+const felD=new Float32Array(FEL_N*FEL_N*2*4),felR=new Float32Array(FEL_N*FEL_N*2);U.tFel.value=new THREE.DataTexture(felD,FEL_N,FEL_N*2,THREE.RGBAFormat,THREE.FloatType);
+export function puneFelinare(L,cx,cz){const N=FEL_N,m=FEL_M,ox=(Math.floor(cx/m)-N/2)*m,oz=(Math.floor(cz/m)-N/2)*m,R=26;felD.fill(0);felR.fill(1e9);
+  for(const [x,y,z,t] of L){const i0=Math.max(0,Math.floor((x-R-ox)/m)),i1=Math.min(N-1,Math.ceil((x+R-ox)/m)),j0=Math.max(0,Math.floor((z-R-oz)/m)),j1=Math.min(N-1,Math.ceil((z+R-oz)/m));
+    for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const d=(ox+(i+.5)*m-x)**2+(oz+(j+.5)*m-z)**2;if(d>R*R)continue;let k=j*N+i,q=k+N*N;if(d<felR[k]){felR[q]=felR[k];felD.copyWithin(q*4,k*4,k*4+4)}else if(d<felR[q])k=q;else continue;felR[k]=d;k*=4;felD[k]=x;felD[k+1]=y;felD[k+2]=z;felD[k+3]=t}}
+  U.uFel.value.set(ox,oz,1/(N*m),1);U.tFel.value.needsUpdate=true}
 export async function incarcaStraturi(size,progress){
   const N=SCALE.length,D=new Uint8Array(size*size*4*N),M=new Uint8Array(size*size*4*N);
   const cv=document.createElement('canvas');cv.width=cv.height=size;const cx=cv.getContext('2d',{willReadFrequently:true});
@@ -30,7 +38,20 @@ float fbm(vec2 p){return texture(tF,p/64.).r;}`;
 // ceață atmosferică: mai deasă jos, aprinsă spre soare
 THREE.ShaderChunk.fog_pars_vertex='#ifdef USE_FOG\nvarying vec3 vFogW;\n#endif';
 THREE.ShaderChunk.fog_vertex='#ifdef USE_FOG\n{vec4 fw=vec4(transformed,1.);\n#ifdef USE_INSTANCING\nfw=instanceMatrix*fw;\n#endif\nvFogW=(modelMatrix*fw).xyz;}\n#endif';
-THREE.ShaderChunk.fog_pars_fragment='#ifdef USE_FOG\nuniform vec3 fogColor;varying vec3 vFogW;uniform float fogDensity;uniform vec3 uSoare;uniform vec3 uCeataSoare;\n#endif';
+THREE.ShaderChunk.fog_pars_fragment='#ifdef USE_FOG\nuniform vec3 fogColor;varying vec3 vFogW;uniform float fogDensity;uniform vec3 uSoare;uniform vec3 uCeataSoare;uniform vec4 uFel,uFar;uniform vec3 uFarD;uniform highp sampler2D tFel;\n#endif';
+// lumina felinarelor și a farului, adunată după soare, cu aceeași formulă de material
+THREE.ShaderChunk.lights_fragment_end+=`
+#if defined(USE_FOG)&&defined(RE_Direct)
+if(uFel.w>.01){vec2 fu=(vFogW.xz-uFel.xy)*uFel.z;IncidentLight fL;fL.visible=true;
+ if(fu.x>0.&&fu.y>0.&&fu.x<1.&&fu.y<1.)for(int k=0;k<2;k++){vec4 q=textureLod(tFel,vec2(fu.x,(fu.y+float(k))*.5),0.);if(q.w<.5)break;
+  vec3 l=q.xyz-vFogW;float d=length(l);l/=d;float r=clamp(1.-pow(d/27.,2.),0.,1.);r*=r;
+  float e=q.w<1.5?520.*smoothstep(-.02,.55,l.y):60.;
+  fL.color=(q.w<1.5?vec3(1.,.66,.34):vec3(1.,.80,.55))*e*r/(d*d+1.5)*uFel.w;
+  fL.direction=normalize((viewMatrix*vec4(l,0.)).xyz);RE_Direct(fL,geometryPosition,geometryNormal,geometryViewDir,geometryClearcoatNormal,material,reflectedLight);}
+ if(uFar.w>.01){vec3 l=uFar.xyz-vFogW;float d=length(l);l/=d;float c=dot(-l,uFarD);
+  fL.color=vec3(1.,.86,.62)*uFar.w*(smoothstep(.80,.985,c)*420.+smoothstep(.55,.9,c)*30.)*clamp(1.-d/48.,0.,1.)/(d*d+14.);
+  fL.direction=normalize((viewMatrix*vec4(l,0.)).xyz);RE_Direct(fL,geometryPosition,geometryNormal,geometryViewDir,geometryClearcoatNormal,material,reflectedLight);}}
+#endif`;
 THREE.ShaderChunk.fog_fragment=`#ifdef USE_FOG
 {vec3 r=vFogW-cameraPosition;float d=length(r);vec3 v=r/max(d,.001);float hf=exp(-max(0.,min(vFogW.y,cameraPosition.y))*.012);
 float f=1.-exp(-pow(d*fogDensity,1.35)*hf);float s=max(0.,dot(v,uSoare));vec3 c=fogColor+uCeataSoare*(pow(s,6.)*.55+pow(s,40.)*.6);
@@ -58,7 +79,7 @@ oR=inverseTransformDirection(reflect(-geometryViewDir,geometryClearcoatNormal),v
 #endif
 `:''}}
 #endif`;
-export function cuCeata(sh){sh.uniforms.uSoare=U.uSoare;sh.uniforms.uCeataSoare=U.uCeataSoare}
+export function cuCeata(sh){sh.uniforms.uSoare=U.uSoare;sh.uniforms.uCeataSoare=U.uCeataSoare;for(const k of['uFel','tFel','uFar','uFarD'])sh.uniforms[k]=U[k]}
 export function materialSimplu(m,csm){ // atașează umbrele în cascadă și ceața la un material obișnuit
   if(m.userData.gata)return m;m.userData.gata=1;csm?.setupMaterial(m);const f=m.onBeforeCompile;m.onBeforeCompile=function(s,r){f?.call(this,s,r);cuCeata(s);if(m.userData.oglinda){s.uniforms.uNoapte=U.uNoapte;s.uniforms.uAmbient=U.uAmbient;s.fragmentShader=s.fragmentShader.replace('#include <lights_fragment_maps>',OGLINDESTE('true',true)).replace('void main() {','uniform float uNoapte;uniform vec3 uAmbient;'+OGLINDA+'\nvoid main() {')}m.userData.extra?.(s)};
   m.customProgramCacheKey=()=>'simplu'+(m.userData.oglinda?'o':'')+(m.userData.cheie||'');return m}
@@ -211,10 +232,10 @@ void oras(inout vec3 alb){
           bool lemn=fract(id*5.3)<.38&&tip<2.5;vec3 fc=lemn?vec3(.33,.2,.11):(fract(seed*13.)<.3?vec3(.25,.14,.08):vec3(.86));if(tip>2.5&&tip<3.5||tip>7.5)fc=tip>9.5?vec3(.30,.62,.57):vec3(.12,.12,.13);
           float w=smoothstep(fr+.004,fr-.004,cad);
           vec3 dr=vec3(par,1.);dr=normalize(dr);float lum;vec3 inr=camera(g,dr,vec2(-bw*.5,-hf.y-sill*.95),vec2(bw*.5,hf.y+.45),id*97.,lum);
-          float per=fract(id*17.7);bool shop=tip>2.5&&tip<3.5;
+          float per=fract(id*17.7);bool shop=tip>2.5&&tip<3.5;bool casa=tip<1.5||tip>3.5&&tip<4.5;float apr=shop?0.:step(1.-(casa?.30:.40),fract(id*41.3))*step(.5,uNoapte);float lmp=1.;if(apr>.5&&tip<9.5)per*=.78;
           if(tip>9.5){vec2 cg=g+par*.12;if(per<.8&&cg.y>hf.y*(per*2.4-1.))inr=mix(vec3(.62,.07,.08),vec3(.82,.8,.76),step(.5,fract(cg.x*4.6)))*(.78+.22*step(.12,fract(cg.x*9.2)));}
           else if(!shop&&per<.72){vec2 cg=g+par*.12;float open=per<.3?.0:.25+.5*fract(id*31.);float x=abs(cg.x)/hf.x;
-            if(x>open){float pl=.8+.2*sin(cg.x*46.+sin(cg.y*3.)*1.5);inr=mix(vec3(.75,.73,.68),vec3(.8,.7,.55),fract(id*11.))*pl*.75;}
+            if(x>open){float pl=.8+.2*sin(cg.x*46.+sin(cg.y*3.)*1.5);inr=mix(vec3(.75,.73,.68),vec3(.8,.7,.55),fract(id*11.))*pl*.75;if(apr>.5){vec3 pz=per<.3?mix(vec3(.80,.62,.40),vec3(.62,.60,.58),step(.5,fract(id*29.)))*(per<.12?.42:.8):vec3(.72);vec2 bec=vec2(cg.x-(fract(id*7.1)-.5)*ww*.6,cg.y-hf.y*.7);lmp=.30+1.1*exp(-dot(bec,bec)*1.1);inr=pz*(.62+.38*pl)*(.9+.1*step(.12,fract((cg.y+hf.y)*(per<.3?.0:9.))));}}
             else if(per<.5)inr=mix(inr,vec3(.8),.35);}
           else if(!shop&&per>.9&&tip<2.5){inr=vec3(.55,.52,.47)*(.8+.2*step(.2,fract(g.y*18.)));w=max(w,0.);}
           if(shop){float mg=h12(vec2(floor(ci/2.)*3.7+seed*53.,seed*29.)),fe=fract(id*61.7);vec2 cg=g+par*.8;
@@ -223,7 +244,7 @@ void oras(inout vec3 alb){
             else if(mg<.58){float pl=h12(floor(vec2(g.x*2.2,g.y*1.5)+id*40.));vec2 pp=fract(vec2(g.x*2.2,g.y*1.5)+id*40.);float on=step(.45,pl)*step(.07,pp.x)*step(pp.x,.93)*step(.07,pp.y)*step(pp.y,.93);vec3 af=pl<.62?vec3(.80,.79,.74):pl<.76?vec3(.62,.12,.08):pl<.9?vec3(.75,.58,.12):vec3(.10,.22,.45);af=mix(af,vec3(.12),step(.55,h12(floor(vec2(g.x*22.,g.y*17.))))*step(.3,pp.y)*step(pp.y,.75)*.6);inr=mix(inr*.6,af,on);}
             else if(mg<.76){inr=mix(vec3(.62,.64,.63),vec3(.70,.70,.66),vn(g*3.));vec3 fol=fe<.3?vec3(.48,.07,.07):fe<.6?vec3(.07,.17,.40):vec3(.06,.30,.17);float by=abs(g.y+.1);inr=mix(inr,fol,.9*(1.-smoothstep(.22,.225,by)));inr=mix(inr,vec3(.75),.8*(smoothstep(.255,.26,by)-smoothstep(.275,.28,by)));}
             else{vec2 mq=vec2(fract(cg.x*1.1+id)-.5,cg.y+.35);float man=smoothstep(.03,.0,max(abs(mq.x)-.13+.05*sin(mq.y*5.),abs(mq.y)-.72));vec3 hai=pow(vec3(.25+.6*fe,.2+.5*fract(fe*7.),.2+.55*fract(fe*13.)),vec3(1.6));inr=mix(inr*.75,hai,man*.9);}}
-          float lit=step(1.-(shop?.30:.42),shop?h12(vec2(floor(ci/3.)+seed*37.,seed*71.)):fract(id*41.3))*uNoapte;if(shop)lit=max(lit,.10*uNoapte);vec3 lc=mix(vec3(1.,.66,.34),vec3(.75,.88,1.),step(.72,fract(id*23.)));if(shop)lc=vec3(1.,.93,.82);
+          float lit=step(1.-(shop?.30:.42),shop?h12(vec2(floor(ci/3.)+seed*37.,seed*71.)):0.)*uNoapte;if(!shop)lit=max(apr*uNoapte,step(.6,fract(id*41.3))*uNoapte*step(uNoapte,.5));lit*=shop?1.:lmp*(.45+.75*fract(id*53.1));if(!shop&&fract(id*67.)<.07)lit*=.55+.3*sin(uTimp*2.3+id*40.)*sin(uTimp*5.1);if(shop)lit=max(lit,.10*uNoapte);vec3 lc=mix(vec3(1.,.66,.34),vec3(.75,.88,1.),step(.72,fract(id*23.)));if(shop)lc=vec3(1.,.93,.82);else if(fract(id*67.)<.07)lc=vec3(.45,.62,1.);
           em=inr*(uAmbient*(shop?.09:.05)*(1.-uNoapte*.9)+lit*lc*(shop?1.25:1.35)*(.35+lum))*(1.-w);
           alb=mix(vec3(.012,.016,.018),fc,w);rg=mix(.045,.45,w);nxy=vec2(0);if(w<.5)nxy=(vec2(vn(p*1.3+seed*9.),vn(p*1.3+31.))-.5)*.022;ns=1.;met=0.;gM=1.-w;
         }

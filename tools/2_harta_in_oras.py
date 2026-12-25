@@ -159,6 +159,12 @@ for f in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
     q=(f['p'][0],-f['p'][1]);i=near(q)
     if B[i][2].distance(Point(q))<9:fat[i]={**fat.get(i,{}),**f,'bloc':1}
     else:print('bloc negăsit',f)
+JOS={}
+for f in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'joase.json')))['b']:
+    q=(f['p'][0],-f['p'][1]);i=near(q)
+    if B[i][2].distance(Point(q))>9:print('clădire joasă negăsită',f);continue
+    fat.pop(i,None);JOS[i]=f
+    if f['t']=='piata_peco':sp[i]=f['t']
 for i,f in fat.items():
     if 'sp' in f:sp[i]=f['sp']
 # case, școli și corpuri joase pe care harta le lasă fără tip (tools/corecturi.json)
@@ -211,6 +217,8 @@ for i,(x,g,c) in enumerate(B):
         for j in cort.query(c.buffer(6)):
             q=COR['corecturi'][j]
             if c.distance(Point(q[0],-q[1]))<5:cor=q;_c+=1;t={'casa':0,'hala':2,'bloc':1,'biserica':4}.get(q[2],3)
+    if 'c2' in fat.get(i,{}):t=3;cor=[0,0,'',fat[i]['fl']]
+    if i in JOS and i not in sp:f=JOS[i];t={'hala':2,'casa':0,'public':3}[f['t']];cor=[0,0,'',f['fl']]
     gar=t in(0,7) and any(math.hypot(c.x-q[0],c.y+q[1])<4 for q in COR['garaje'])
     if gar:t=7;_g+=1
     if t==1:
@@ -230,7 +238,7 @@ for i,(x,g,c) in enumerate(B):
     f=fat.get(i,{});st=f.get('st',0);col=f.get('c',0)
     if t==1 and not col and AXP.distance(c)<75:f={**f,'fl':f.get('fl',fl)};col='#c3b8a2' # pe pietonală: beton bej, fără brâie
     if t==1 and 'fl' in f:fl=f['fl'];shop=f.get('s',shop);H=(fl+1+(shop==2))*2.85+.9
-    out.append([t,ri(H),fl,shop,sp.get(i,0) or 0,ring(shapely.geometry.polygon.orient(g).exterior.coords)]+([st,col] if f and t==1 else []))
+    out.append([t,ri(H),fl,shop,sp.get(i,0) or 0,ring(shapely.geometry.polygon.orient(g).exterior.coords)]+([st,col] if f and t==1 else [0,col,f['c2']] if t==3 and 'c2' in f else []))
     if t==1 and shop:out[-1]=(out[-1]+[0,0])[:8]+[fatade_strada(i,g)]
     if t==0:out[-1]=(out[-1]+[0,0])[:8]+[usa(i,g)]
     if gar and t==7:out[-1]=(out[-1]+[0,0])[:8]+[usaGaraj(i,g)]
@@ -422,6 +430,7 @@ for c_,n_,l_,_ in car: # spre Turnu Măgurele, pe dreapta, perete continuu de sa
         p_,q_=l_.interpolate(k_),l_.interpolate(min(l_.length,k_+.5));dx,dy=q_.x-p_.x,q_.y-p_.y;m_=math.hypot(dx,dy) or 1;s_=1 if dx/m_*1>0 else -1;o_=11.5+random.uniform(-1,2.2);T_=(p_.x-dy/m_*o_*s_,p_.y+dx/m_*o_*s_)
         if not _rb1.contains(Point(T_)) and not len(bt.query(Point(T_).buffer(3),predicate='intersects')):T.append([ri(T_[0]),ri(T_[1]),random.choice([5,5,4,0]),random.randint(62,105)])
         k_+=random.uniform(3.2,5.5)
+polys_l=lambda g:[g] if g.geom_type=='LineString' else [x for x in getattr(g,'geoms',[]) if x.geom_type=='LineString']
 VAR=0 # 1 = trunchi văruit
 def tr(x,y,k,s,r=1.6):
     p=Point(x,y)
@@ -439,8 +448,12 @@ for c,n,l,_ in car:
         for s in(1,-1):
             if batran: # arbori bătrâni, chiar la bordură
                 if random.random()<.8:tr(p.x-dy/m*(w+1.15)*s,p.y+dx/m*(w+1.15)*s,random.choice([0,0,0,0,5]),random.uniform(.95,1.3),1.2)
+            elif n=='Strada Victor Antonescu': # pomi în grădinițele de la bordură
+                if random.random()<.7:tr(p.x-dy/m*o*s,p.y+dx/m*o*s,random.choice([4,4,4,6]),random.uniform(.55,.85),1.2)
+            elif n=='Strada Frații Golești': # front continuu de arbori mari
+                if random.random()<.93:tr(p.x-dy/m*o*s,p.y+dx/m*o*s,random.choice([0,0,5]),random.uniform(1.0,1.35),1.2)
             elif random.random()<(.75 if c in('primary','secondary') else .6):tr(p.x-dy/m*o*s,p.y+dx/m*o*s,random.choices([0,1,3,5,4],[6,.5 if n not in wd else 1.3,.6,3.4,1.4])[0],random.uniform(.8,1.3) if n not in wd else random.uniform(.6,1.15),1.2)
-        k+=random.uniform(8,12) if batran else random.uniform(8,15)
+        k+=random.uniform(6.5,8.5) if n in('Strada Victor Antonescu','Strada Frații Golești') else random.uniform(8,12) if batran else random.uniform(8,15)
 def fill(gs,den,kinds,rmin):
     for g in gs:
         a=g.bounds;n=int(g.area/den)
@@ -456,6 +469,11 @@ for c,n,l,_ in car: # Carpați, la Liceul Cuza: rând dublu de tei
             for sd in(1,-1):
                 for o in(w-.8,w+4):tr(p.x-dy/m*o*sd,p.y+dx/m*o*sd,0,random.uniform(.95,1.2),1.6)
 VAR=0;shapely.prepare(pedA)
+for l in polys_l(_cl): # Colfescu: arbori mari între mașini, coroanele se ating peste stradă
+    k=5
+    while k<l.length-3:
+        p,q=l.interpolate(k),l.interpolate(k+.5);dx,dy=q.x-p.x,q.y-p.y;m=math.hypot(dx,dy) or 1;k+=random.uniform(8,11)
+        for sd in(1,-1):tr(p.x-dy/m*9.9*sd,p.y+dx/m*9.9*sd,random.choice([0,0,5]),random.uniform(1.05,1.3),1.3)
 for i_ in range(5):tr(552+i_*3.6*.67,-(334-i_*3.6*.74),3,1.5,1) # plopii înalți din spatele patiseriei
 VAR=1;fill([g for g in parks if g.area<30000],75,[0,0,2,2,1,5],2.5);fill([g for g in parks if g.area>=30000],70,[0,0,3,5,0],2)
 VAR=0;fill(woods,150,[0,3,0,5],2);fill(cem,220,[2,0],1)

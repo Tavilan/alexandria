@@ -1,4 +1,9 @@
 {"_nota":"Descrieri de clădiri, văzute și notate de mână: poziție [x,z] în metri locali, fl = etaje peste parter, st = stil (1 centuri de cărămidă, 2 dungi roșcate la fiecare etaj, 3 parapete portocalii, 4 reabilitat cu chenare albe), c = culoarea peretelui, s = parter comercial (2 = pe două niveluri)","b":[
+{"p": [-407, -594], "c": "#eab98a", "c2": "#d99a8c", "fl": 3},
+{"p": [-1681, -690], "st": 10, "c": "#ddd3bd"},
+{"p": [-1657, -663], "st": 10, "c": "#d8cdb8"},
+{"p": [-1628, -637], "st": 10, "c": "#e0d8c6"},
+{"p": [-1604, -614], "st": 10, "c": "#d9cfb6"},
 {"p": [390, 387], "sp": "telecom"},
 {"p": [365, 371], "sp": "telecom_jos"},
 {"p": [486, 1354], "sp": "siloz"},

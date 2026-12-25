@@ -5,7 +5,7 @@ export const ORE={
   zi:{f:'zi',rot:.6,sol:[1,.93,.80],put:9.4,elev:.95,amb:1.15,ceata:[.66,.78,.92],dens:.0005,glow:[.2,.16,.1],exp:1.08,ud:.12,noapte:0},
   apus:{f:'apus',rot:0,sol:[1,.58,.28],put:8.0,elev:.17,amb:.95,ceata:[.80,.62,.56],dens:.00105,glow:[1.0,.46,.16],exp:1.15,ud:.35,noapte:.35},
   ploaie:{f:'dupa',rot:2.2,sol:[.86,.92,1],put:.7,elev:.9,amb:1.25,k:.55,gri:.85,ceata:[.50,.55,.60],dens:.0019,glow:[.0,.0,.0],exp:2.0,ud:1,noapte:0,ploaie:1},
-  noapte:{f:'noapte',rot:0,sol:[.55,.68,1],put:.8,elev:.8,amb:4.2,k:.026,ceata:[.026,.036,.062],dens:.0009,glow:[.006,.009,.016],exp:2.1,ud:.7,noapte:1}};
+  noapte:{f:'noapte',rot:0,sol:[.55,.68,1],put:.6,elev:.8,amb:4.2,k:.026,ceata:[.026,.036,.062],dens:.0009,glow:[.006,.009,.016],exp:2.1,ud:.7,noapte:1}};
 export class Cer{
   constructor(r,scene,csm){Object.assign(this,{r,scene,csm});this.g=new THREE.SphereGeometry(4000,48,24);this.mat=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,uniforms:{t:{value:null},rot:{value:0},k:{value:1},fc:{value:new THREE.Color()},gl:{value:new THREE.Color()},s:U.uSoare,des:{value:0}},vertexShader:'varying vec3 v;void main(){v=position;gl_Position=projectionMatrix*vec4(mat3(viewMatrix)*position,1.);gl_Position.z=gl_Position.w*.99999;}',
     fragmentShader:`uniform sampler2D t;uniform float rot,k,des;uniform vec3 fc,gl,s;varying vec3 v;void main(){vec3 d=normalize(v);float e=max(d.y,.004);vec2 u=vec2(fract((atan(d.z,d.x)+rot)/6.2831853+.5),acos(clamp(e,-1.,1.))/3.14159265);

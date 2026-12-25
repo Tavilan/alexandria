@@ -1,5 +1,5 @@
 // Mopedul ruginit din curtea bunicilor: model, fizică cu aderență și derapaj, urcare, fum, urme și poziția pilotului.
-import * as THREE from 'three';
+import * as THREE from 'three';import {U} from './materiale.js';
 const V=THREE.Vector3,cl=(v,a,b)=>Math.max(a,Math.min(b,v)),lp=(a,b,t)=>a+(b-a)*t;
 const FATA=.62,SPATE=.60; // punțile față de mijloc
 function material(sm){const m=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.62,metalness:.35});m.userData.cheie='rugina';m.userData.extra=s=>{s.vertexShader='varying vec3 vR;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvR=position;');
@@ -29,7 +29,7 @@ export class Moped{
     c.add(p.gata(mat));const gh=this.ghidon=new THREE.Group();gh.position.set(-.41,.82,0);gh.rotation.z=.0;const h=new Piese(),fx=-FATA+.41,fy=.30-.82; // furca înclinată
     for(const s of[-1,1])h.tub([[.02,.04,s*.055],[fx,fy,s*.075]],.017,CROM);h.tub([[.03,.06,0],[-.03,-.10,0]],.028,ROSU).tub([[.12,.23,-.33],[.045,.245,-.16],[.0,.15,0],[.045,.245,.16],[.12,.23,.33]],.012,CROM,20);for(const s of[-1,1]){h.tub([[.115,.23,s*.27],[.165,.222,s*.40]],.019,NEG);h.tub([[.02,.23,s*.24],[.05,.215,s*.37]],.006,CROM)}
     h.cil(-.115,.10,0,.078,.12,CREM,'x').cil(-.18,.10,0,.066,.012,[.8,.78,.66],'x').tub([[-.02,.24,.2],[-.06,.42,.27]],.005,CROM).elip(-.06,.46,.28,.014,.055,.042,CROM);for(let i=0;i<8;i++){const a=lp(.75,2.6,i/7);h.cut(fx+Math.cos(a)*.335,fy+Math.sin(a)*.335,0,.018,.13,.10,ROSU,a)}
-    gh.add(h.gata(mat));this.rf=roata(mat);this.rf.position.set(fx,fy,0);gh.add(this.rf);c.add(gh);this.rs=roata(mat);this.rs.position.set(SPATE,.30,0);c.add(this.rs);const cr=new Piese();cr.tub([[0,0,0],[-.05,-.24,.16]],.011,FIER);this.cric=cr.gata(mat);this.cric.position.set(.08,.29,.07);c.add(this.cric);
+    gh.add(h.gata(mat));this.bec=new THREE.Mesh(new THREE.CircleGeometry(.058,18).rotateY(-Math.PI/2),new THREE.MeshBasicMaterial({color:new THREE.Color(5,4.2,2.9)}));this.bec.position.set(-.188,.10,0);gh.add(this.bec);this.rf=roata(mat);this.rf.position.set(fx,fy,0);gh.add(this.rf);c.add(gh);this.rs=roata(mat);this.rs.position.set(SPATE,.30,0);c.add(this.rs);const cr=new Piese();cr.tub([[0,0,0],[-.05,-.24,.16]],.011,FIER);this.cric=cr.gata(mat);this.cric.position.set(.08,.29,.07);c.add(this.cric);
     g.visible=false;J.scene.add(g);Object.assign(this,{x:0,z:0,y:0,a:0,vx:0,vz:0,u:0,s:0,r:0,st:0,dr:0,rol:.16,pit:0,rot:0,scor:0,best:0,L:1.9});
     // fum de la derapaj și urme de cauciuc
     const cv=document.createElement('canvas');cv.width=cv.height=64;const x=cv.getContext('2d'),gr=x.createRadialGradient(32,32,1,32,32,31);gr.addColorStop(0,'rgba(225,222,215,.55)');gr.addColorStop(1,'rgba(225,222,215,0)');x.fillStyle=gr;x.fillRect(0,0,64,64);const t=new THREE.CanvasTexture(cv);this.fum=[...Array(26)].map(()=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false,opacity:0,fog:false}));s.t=9;s.visible=false;J.scene.add(s);return s});this.fi=0;
@@ -38,7 +38,9 @@ export class Moped{
   parcheaza(x,z,a){const o=this.J.oras;let best=null;for(let d=1.7;d<6&&!best;d+=.8)for(let i=0;i<14&&!best;i++){const w=a+Math.PI/2+(i%2?-1:1)*Math.ceil(i/2)*.45,X=x+Math.sin(w)*d,Z=z+Math.cos(w)*d;if(!o.ciocnire(X,Z,1)[2]&&!o.ciocnireMasini(X,Z,.8)[2]&&o.raza(x,z,Math.sin(w),Math.cos(w),d)>=d-.05)best=[X,Z]}const [X,Z]=best||[x+1,z];Object.assign(this,{x:X,z:Z,a:a+Math.PI/2,vx:0,vz:0,u:0,s:0,r:0,st:0,dr:0,rol:.16});this.g.visible=true;this.puf(8);this.aseaza()}
   puf(n){for(let i=0;i<n;i++)this.norisor(this.x+(Math.random()-.5),this.y+.2,this.z+(Math.random()-.5),.8)}
   norisor(x,y,z,k=1){const s=this.fum[this.fi=(this.fi+1)%this.fum.length];s.t=0;s.k=k;s.position.set(x,y,z);s.visible=true}
-  aseaza(){this.g.position.set(this.x,this.y,this.z);this.corp.rotation.set(this.rol,this.a,this.pit);this.ghidon.rotation.y=this.st*1.25;this.rs.rotation.z=this.rf.rotation.z=this.rot;this.cric.visible=!this.calare;this.g.updateMatrixWorld(true)}
+  aseaza(){this.g.position.set(this.x,this.y,this.z);this.corp.rotation.set(this.rol,this.a,this.pit);this.ghidon.rotation.y=this.st*1.25;this.rs.rotation.z=this.rf.rotation.z=this.rot;this.cric.visible=!this.calare;this.g.updateMatrixWorld(true);this.far()}
+  // farul merge după ghidon și tremură puțin la turație mică
+  far(){const on=this.calare&&U.uNoapte.value>.3;this.bec.visible=on;if(!on){U.uFar.value.w=0;return}const a=this.a+this.st*.8,p=this.local(-.62,.93,0),k=Math.abs(this.u)<1.5?.72+.10*Math.sin(performance.now()*.031):1;U.uFar.value.set(p.x,p.y,p.z,k);U.uFarD.value.set(-Math.cos(a),-.10+this.pit*.6,Math.sin(a)).normalize()}
   // dx: viraj, dy: gaz/frână, sp: frâna de mână pentru derapaj
   pas(dt,dx,dy,sp){const n=Math.ceil(dt/.0125),h=dt/n;let lov=0;for(let i=0;i<n;i++)lov=Math.max(lov,this.sub(h,dx,dy,sp));
     const y=this.J.sol(this.x,this.z);this.y+=(y-this.y)*Math.min(1,dt*14);const v=Math.abs(this.u);this.rot+=this.u*dt/.30;if(sp&&this.dr>.5&&this.u>0)this.rsBlocat=1;

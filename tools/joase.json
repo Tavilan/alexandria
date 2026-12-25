@@ -1,0 +1,167 @@
+{
+"despre": "Clădiri joase pe care harta le lăsa drept blocuri P+4; verificate din satelit sau din stradă. Au prioritate față de celelalte liste.",
+"b": [
+{
+"p": [
+-1218,
+-806
+],
+"t": "piata_peco",
+"fl": 1,
+"ce": "PIAȚA PECO, hala"
+},
+{
+"p": [
+-1110,
+-1204
+],
+"t": "public",
+"fl": 2,
+"ce": "Serviciul de Ambulanță Județean"
+},
+{
+"p": [
+1873,
+-1133
+],
+"t": "casa",
+"fl": 1,
+"ce": "Golden Star Events"
+},
+{
+"p": [
+812,
+-787
+],
+"t": "hala",
+"fl": 1,
+"ce": "hală"
+},
+{
+"p": [
+930,
+-768
+],
+"t": "hala",
+"fl": 1,
+"ce": "Stație ITP auto-moto, Vedea colț cu Mihăiță Filipescu"
+},
+{
+"p": [
+1572,
+1020
+],
+"t": "hala",
+"fl": 1,
+"ce": "curtea Agrotransport, Abatorului 3"
+},
+{
+"p": [
+1752,
+1783
+],
+"t": "hala",
+"fl": 1,
+"ce": "hală la Cartier Nou"
+},
+{
+"p": [
+1222,
+1917
+],
+"t": "hala",
+"fl": 1,
+"ce": "magazie lângă calea ferată"
+},
+{
+"p": [
+1295,
+1926
+],
+"t": "hala",
+"fl": 1,
+"ce": "hală, curtea TLC Shutters"
+},
+{
+"p": [
+1344,
+2010
+],
+"t": "hala",
+"fl": 1,
+"ce": "hală Amteh"
+},
+{
+"p": [
+1394,
+2027
+],
+"t": "hala",
+"fl": 1,
+"ce": "hală Amteh"
+},
+{
+"p": [
+1415,
+2016
+],
+"t": "hala",
+"fl": 1,
+"ce": "hală Amteh"
+},
+{
+"p": [
+-1699,
+-1283
+],
+"t": "casa",
+"fl": 1,
+"ce": "Hanul cu Noroc"
+},
+{
+"p": [
+-1707,
+-1326
+],
+"t": "hala",
+"fl": 1,
+"ce": "sala de evenimente de la han"
+},
+{
+"p": [
+-1603,
+-1258
+],
+"t": "casa",
+"fl": 1,
+"ce": "corp în formă de U"
+},
+{
+"p": [
+-1653,
+-1234
+],
+"t": "casa",
+"fl": 2,
+"ce": "corpul mare din curtea cu rond"
+},
+{
+"p": [
+-1689,
+-1205
+],
+"t": "casa",
+"fl": 1,
+"ce": "corp lung din aceeași curte"
+},
+{
+"p": [
+-1248,
+-762
+],
+"t": "piata_peco",
+"fl": 1,
+"ce": "a doua hală din Piața Peco"
+}
+]
+}

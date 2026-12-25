@@ -89,6 +89,7 @@ for o in L:
 # panoul albastru de deasupra ușii gării
 O.append(['ALEXANDRIA','semn',-325,535.6,-326.98,537.89,-.7513,-.66,2.5,'#1c3f8f','#ffffff',1,6.75,1,4.75,.6])
 O.append(['ALEXANDRIA','semn',-343,556,-340.75,553.56,.7513,.66,2.6,'#1c3f8f','#ffffff',1,6.8,1,3.95,.62]) # al doilea, pe marginea copertinei
+for t in(1,-1):O.append(['PENNY','semn',1332,1176,round(1332+math.sin(2.64)*.33*t,2),round(1176+math.cos(2.64)*.33*t,2),round(math.cos(2.64)*t,3),round(-math.sin(2.64)*t,3),5,'#cd1719','#ffffff',1,19.7,1]) # totemul roșu de la intersecția Meșteșugarilor
 for i,(n,bg,fg) in enumerate((('JYSK','#143c8a','#ffffff'),('ALTEX','#e2001a','#ffe100'),('PENNY','#cd1719','#ffd500'),('LIDL','#0050aa','#ffe500'))): # totemul de la Kaufland, pe ambele fețe
     for t in(1,-1):O.append([n,'semn',1150.6,-359.4,round(1150.63-.697*.32*t,2),round(-359.44+.718*.32*t,2),.718*t,.697*t,3,bg,fg,1,5.4+i*2.1,1])
 # firmele de pe chioșcuri (src/repere.js, chioscuri): centru, jumătate de adâncime, azimutul feței
