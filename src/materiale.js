@@ -125,7 +125,7 @@ void oras(inout vec3 alb){
   gN=N;
   if(tip>8.5&&tip<9.5){float k=step(.5,fract(vU.x*.8));float uz=smoothstep(.35,.62,fbm(vU*vec2(3.,5.)+vW.xz));alb=mix(mix(vec3(.78,.76,.72),vec3(.55,.09,.07),k),alb*.8,uz*.75);}
   else if(tip>.5&&abs(N.y)<.3){
-    float W=vF.z,seed=vS;float fl=floor(vF.y+.5),stil=floor(fl/32.);fl-=stil*32.;vec2 p=vU;vec3 Vt=vec3(dot(V,T),dot(V,B),max(.03,dot(V,N)));vec2 par=-Vt.xy/Vt.z;
+    float W=vF.z,seed=vS,pet=step(1.5,seed);seed-=2.*pet;float fl=floor(vF.y+.5),stil=floor(fl/32.);fl-=stil*32.;vec2 p=vU;vec3 Vt=vec3(dot(V,T),dot(V,B),max(.03,dot(V,N)));vec2 par=-Vt.xy/Vt.z;
     float bay=3.1,fh=2.85,y0=1.05,ww=1.45,wh=1.4,sill=.85,arc=0.,ad=.16;
     if(tip<1.5){bay=2.9;fh=2.9;y0=.45;ww=1.15;wh=1.35;sill=.8;}          // 1 casă
     else if(tip<2.5){}                                                      // 2 bloc
@@ -140,6 +140,12 @@ void oras(inout vec3 alb){
     float ci=floor(p.x/bw),fi=floor((p.y-y0)/fh);vec2 c=vec2((ci+.5)*bw,y0+fi*fh+sill+wh*.5);
     bool ok=fi>=0.&&fi<fl&&W>bw*.6&&W>1.3;float id=h12(vec2(ci*7.3+seed*91.,fi*3.1+seed*17.));
     if(tip<1.5&&id<.12)ok=false;
+    if(pet>.5&&tip>1.5&&tip<2.5&&fi>=0.&&fi<fl){ // fiecare apartament și-a izolat bucata lui
+      float ap=2.+step(.55,fract(seed*7.7)),of=floor(seed*5.),ai=floor((ci+of)/ap);float h=h12(vec2(ai*5.3+seed*61.,fi*2.9+seed*23.)),u=h12(vec2(ai*3.1+seed*19.,floor(fi*.5)*4.7+seed*41.));
+      float da=step(h,.27)+step(.90,u)*step(.27,h);
+      if(da>.5){float h2=u>.90?u*10.-9.:h/.27,g=fract(h2*6.99);h2=floor(h2*6.99);vec3 pc=h2<.5?vec3(.80,.79,.75):h2<1.5?vec3(.78,.72,.58):h2<2.5?vec3(.72,.55,.25):h2<3.5?vec3(.58,.585,.58):h2<4.5?vec3(.60,.32,.19):h2<5.5?vec3(.74,.62,.44):vec3(.70,.70,.66);
+        float x0=(ai*ap-of)*bw,xm=min(p.x-max(x0,0.),min(x0+ap*bw,W)-p.x),yy=p.y-y0-fi*fh;float gr=texture(tD,vec3(vU/1.7,1.)).g;alb=pc*(.86+.16*g)*(.90+.12*gr)*(1.-.10*fbm(vec2(p.x*1.1,p.y*.22)+seed*9.));
+        alb*=mix(.62,1.,smoothstep(.0,.035,xm));alb*=mix(.66,1.,smoothstep(.0,.03,yy));alb*=mix(.80,1.,smoothstep(fh,fh-.05,yy));stil=0.;}}
     if(stil>.5&&fi>=0.&&fi<fl){ // blocuri: centuri și parapete colorate între etaje
       float yy=p.y-y0-fi*fh;vec3 rosu=stil>2.5?vec3(.58,.24,.13):vec3(.42,.20,.14);
       if(stil<1.5){float k=smoothstep(.06,.08,yy)*smoothstep(.84,.82,yy);alb=mix(alb,texture(tD,vec3(vU/1.5,7.)).rgb*vec3(1.05,.8,.72),k*.9);}
@@ -183,8 +189,8 @@ void oras(inout vec3 alb){
             else if(mg<.58){float pl=h12(floor(vec2(g.x*2.2,g.y*1.5)+id*40.));vec2 pp=fract(vec2(g.x*2.2,g.y*1.5)+id*40.);float on=step(.45,pl)*step(.07,pp.x)*step(pp.x,.93)*step(.07,pp.y)*step(pp.y,.93);vec3 af=pl<.62?vec3(.80,.79,.74):pl<.76?vec3(.62,.12,.08):pl<.9?vec3(.75,.58,.12):vec3(.10,.22,.45);af=mix(af,vec3(.12),step(.55,h12(floor(vec2(g.x*22.,g.y*17.))))*step(.3,pp.y)*step(pp.y,.75)*.6);inr=mix(inr*.6,af,on);}
             else if(mg<.76){inr=mix(vec3(.62,.64,.63),vec3(.70,.70,.66),vn(g*3.));vec3 fol=fe<.3?vec3(.48,.07,.07):fe<.6?vec3(.07,.17,.40):vec3(.06,.30,.17);float by=abs(g.y+.1);inr=mix(inr,fol,.9*(1.-smoothstep(.22,.225,by)));inr=mix(inr,vec3(.75),.8*(smoothstep(.255,.26,by)-smoothstep(.275,.28,by)));}
             else{vec2 mq=vec2(fract(cg.x*1.1+id)-.5,cg.y+.35);float man=smoothstep(.03,.0,max(abs(mq.x)-.13+.05*sin(mq.y*5.),abs(mq.y)-.72));vec3 hai=pow(vec3(.25+.6*fe,.2+.5*fract(fe*7.),.2+.55*fract(fe*13.)),vec3(1.6));inr=mix(inr*.75,hai,man*.9);}}
-          float lit=step(1.-(shop?.92:.42),fract(id*41.3))*uNoapte;vec3 lc=mix(vec3(1.,.66,.34),vec3(.75,.88,1.),step(.72,fract(id*23.)));if(shop)lc=vec3(1.,.93,.82);
-          em=inr*(uAmbient*.10*(1.-uNoapte*.9)+lit*lc*(shop?2.2:1.35)*(.35+lum))*(1.-w);
+          float lit=step(1.-(shop?.30:.42),shop?h12(vec2(floor(ci/3.)+seed*37.,seed*71.)):fract(id*41.3))*uNoapte;if(shop)lit=max(lit,.10*uNoapte);vec3 lc=mix(vec3(1.,.66,.34),vec3(.75,.88,1.),step(.72,fract(id*23.)));if(shop)lc=vec3(1.,.93,.82);
+          em=inr*(uAmbient*.10*(1.-uNoapte*.9)+lit*lc*(shop?1.25:1.35)*(.35+lum))*(1.-w);
           alb=mix(vec3(.012,.016,.018),fc,w);rg=mix(.045,.45,w);nxy=vec2(0);if(w<.5)nxy=(vec2(vn(p*1.3+seed*9.),vn(p*1.3+31.))-.5)*.022;ns=1.;met=0.;gM=1.-w;
         }
       }

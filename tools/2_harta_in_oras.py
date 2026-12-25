@@ -34,6 +34,16 @@ for x in rd('segment'):
         if n=='109':n=''
         full=P(x['geometry']);cs=sorted({round(c['at'],6) for c in x['connectors'] or []}|{0,1})
         seg.append((x['class'],n,l,cs if l.equals(full) else [0,1]))
+ALEI=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'corecturi.json')))['alei'] # aleile din spatele blocurilor (presupuse)
+_bl=unary_union([P(x['geometry']) for x in rd('building')]).buffer(1.6);_dr=unary_union([s[2] for s in seg if s[0] not in('footway','path','pedestrian','steps','cycleway')])
+_n=0
+for al,lg in ALEI:
+    l=LineString([(q[0],-q[1]) for q in al])
+    if l.distance(_dr)<4 or l.intersects(_bl) or not lg:continue
+    seg.append(('service','',l,[0,1]));_n+=1
+    m=LineString([(q[0],-q[1]) for q in lg])
+    if m.length>1.5 and not m.intersects(_bl):seg.append(('service','',m,[0,1]))
+print('alei adăugate',_n)
 print('segmente',len(seg),'cale ferată',len(rail))
 car=[s for s in seg if s[0] not in('pedestrian','footway','path','cycleway','steps','track')]
 ped=[s for s in seg if s[0]=='pedestrian']
@@ -56,7 +66,7 @@ for c,n,l,_ in car:
         k+=5
 def spreHan(s):return s[1]=='Strada Dunării' and s[2].interpolate(.5,True).x<-1640 # spre Nanov: o bandă pe sens, fără trotuar
 def margine(s): # cartierele de case de la periferie: fără trotuar, pământ până la asfalt
-    m=s[2].interpolate(.5,True);return spreHan(s) or s[0] in('residential','unclassified','living_street') and math.hypot(m.x,m.y-100)>1330
+    m=s[2].interpolate(.5,True);return spreHan(s) or s[0]=='primary' and not s[1] and math.hypot(m.x,m.y)>1800 or s[0] in('residential','unclassified','living_street') and math.hypot(m.x,m.y-100)>1330
 def latime(s):
     if spreHan(s):return 7.6
     if s[1]=='Strada Dunării' and s[0]=='primary' and dubla(s):return 8
@@ -144,8 +154,16 @@ def usa(i,g): # latura cu intrarea casei: lungă, liberă în față, de prefera
         S=LineString([m,(m[0]+nx*30,m[1]+ny*30)]);q=w*(1.35 if len(axSt.query(S,predicate='intersects')) else 1)
         if q>best[0]:best=(q,k)
     return best[1]
+def usaGaraj(i,g): # latura lungă dinspre alee, cu loc de intrat cu mașina
+    r=list(shapely.geometry.polygon.orient(g).exterior.coords);best=(1e9,-1);R=[(math.dist(a,b),k,a,b) for k,(a,b) in enumerate(zip(r,r[1:]))];lung=max(R)[0]
+    for w,k,a,b in R:
+        if w<lung*.6:continue
+        nx,ny=(b[1]-a[1])/w,-(b[0]-a[0])/w;m=Point((a[0]+b[0])/2+nx*2,(a[1]+b[1])/2+ny*2);Z=LineString([a,b]).buffer(3,single_sided=False,cap_style='flat')
+        q=m.distance(_dr)+(40 if any(j!=i and Z.intersects(B[j][1]) for j in bT.query(Z)) else 0)
+        if q<best[0]:best=(q,k)
+    return best[1]
 PAR=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'partere_locuite.json'))) # parter cu apartamente
-COR=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'corecturi.json')));COR['corecturi']+=COR.get('adaugate',[]);cort=STRtree([Point(q[0],-q[1]) for q in COR['corecturi']]);etajt=STRtree([Point(q[0],-q[1]) for q in COR['case_cu_etaj']]);_c=0
+COR=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'corecturi.json')));COR['corecturi']+=COR.get('adaugate',[]);cort=STRtree([Point(q[0],-q[1]) for q in COR['corecturi']]);etajt=STRtree([Point(q[0],-q[1]) for q in COR['case_cu_etaj']]);_c=_g=0
 for i,(x,g,c) in enumerate(B):
     A=g.area;mr=g.minimum_rotated_rectangle;mc=list(mr.exterior.coords)
     a,b=sorted((math.dist(mc[0],mc[1]),math.dist(mc[1],mc[2])));cl=x['class'];nm=name(x);osm=x['sources'][0]['dataset']=='OpenStreetMap'
@@ -165,6 +183,8 @@ for i,(x,g,c) in enumerate(B):
         for j in cort.query(c.buffer(6)):
             q=COR['corecturi'][j]
             if c.distance(Point(q[0],-q[1]))<5:cor=q;_c+=1;t={'casa':0,'hala':2,'bloc':1,'biserica':4}.get(q[2],3)
+    gar=t in(0,7) and any(math.hypot(c.x-q[0],c.y+q[1])<4 for q in COR['garaje'])
+    if gar:t=7;_g+=1
     if t==1:
         if not fl: fl=4
         H=(fl+1)*2.85+.9
@@ -173,7 +193,7 @@ for i,(x,g,c) in enumerate(B):
     elif t==3:fl=cor[3] if cor else 2+(h>.5);H=fl*3.4+.8
     elif t==4:fl=1;H=9
     elif t==6:fl=1;H=28
-    elif t==7:fl=1;H=2.2+h*.7
+    elif t==7:fl=1;H=2.35 if gar else 2.2+h*.7
     else:
         fl={'primaria':4,'prefectura':5,'casa_cultura':3,'piata':1,'tineri':2,'lipscani':2,'muzeu':2,'gara':2,'mall':3,'inst':3,'tribuna':4,'spital':7,'banca_colt':3,'polivalenta':3,'sticla':3,'siloz':11,'telecom':4,'telecom_jos':2,'strand':2,'hotel':8}.get(sp[i],1);H=fl*3.6+1.2
     if t==7 and AXP.distance(c)<17:t=5;sp[i]='kiosc';fl=1;H=4
@@ -185,8 +205,9 @@ for i,(x,g,c) in enumerate(B):
     out.append([t,ri(H),fl,shop,sp.get(i,0) or 0,ring(shapely.geometry.polygon.orient(g).exterior.coords)]+([st,col] if f and t==1 else []))
     if t==1 and shop:out[-1]=(out[-1]+[0,0])[:8]+[fatade_strada(i,g)]
     if t==0:out[-1]=(out[-1]+[0,0])[:8]+[usa(i,g)]
+    if gar and t==7:out[-1]=(out[-1]+[0,0])[:8]+[usaGaraj(i,g)]
     if i in sp:SPB[sp[i]]=[round(c.x,1),round(c.y,1)]
-print('corectate',_c,'din',len(COR['corecturi']));print('clădiri',len(out),{t:sum(o[0]==t for o in out) for t in range(8)},SPB)
+print('garaje',_g);print('corectate',_c,'din',len(COR['corecturi']));print('clădiri',len(out),{t:sum(o[0]==t for o in out) for t in range(8)},SPB)
 bU=[b[1] for b in B];bt=STRtree(bU)
 apron=unary_union([b[1].buffer(4.5,join_style='mitre') for b,o in zip(B,out) if o[3] or o[0]==5 and not str(o[4]).startswith(('peco','hala'))])
 shops=unary_union([b[1].buffer(7,join_style='mitre') for b,o in zip(B,out) if o[4] in('primaria','casa_cultura')]+[b[1].buffer(13,join_style='mitre') for b,o in zip(B,out) if o[4] in('mall','hotel')])

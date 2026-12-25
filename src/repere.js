@@ -1,6 +1,6 @@
 // Reperele orașului, modelate după fotografii reale.
 import * as THREE from 'three';import {S} from './materiale.js';import {Zidar,turla,cruce,patruApe,CUL} from './oras.js';
-import {primaria,prefectura,finante} from './centru.js';
+import {clopotnite} from './biserici.js';import {primaria,prefectura,finante} from './centru.js';
 const V3=THREE.Vector3;
 const ALB=[.97,.93,.82],ALBA=[.46,.55,.66],PIA=[.88,.84,.76];
 // cadru local: a = în lungul axei, h = sus, b = lateral (dreapta, privind în lungul axei)
@@ -77,10 +77,12 @@ function poarta(z){const H=23.7,R=[.38,.145,.08],n=16;for(const [x,q,a] of[[-485
 function pod(z,d,r,w,oras){const P=[];for(let i=0;i<r.length;i+=2)P.push([r[i]/10,-r[i+1]/10]);const gri=[.72,.74,.75];for(let i=0;i<P.length-1;i++){const [a,b]=[P[i],P[i+1]],n=Math.hypot(b[0]-a[0],b[1]-a[1]);if(n<.5)continue;const ux=(b[0]-a[0])/n,uz=(b[1]-a[1])/n,ang=Math.atan2(-uz,ux);for(const s of[1,-1]){const la=(q,o)=>[a[0]+ux*q-uz*o*s,a[1]+uz*q+ux*o*s],m=o=>la(n/2,o);let p=m(w+.95);z.cutie(p[0],-.1,p[1],ang,n/2,.28,.95,S.BETON,[.92,.9,.86]);p=m(w+1.82);z.cutie(p[0],1.28,p[1],ang,n/2,.05,.06,S.VOPSEA,gri);z.cutie(p[0],.42,p[1],ang,n/2,.03,.03,S.VOPSEA,gri);
     p=m(w+.28);z.cutie(p[0],.78,p[1],ang,n/2,.15,.03,S.TABLA,[1.1,1.1,1.1]);for(let q=.1;q<n;q+=.5){const t=la(q,w+1.82);d.cutie(t[0],.84,t[1],ang,.014,.42,.014,S.VOPSEA,gri)}for(let q=0;q<n;q+=2){let t=la(q,w+1.82);z.cutie(t[0],.74,t[1],ang,.045,.56,.045,S.VOPSEA,gri);t=la(q,w+.34);z.cutie(t[0],.48,t[1],ang,.05,.4,.05,S.VOPSEA,[.5,.5,.5])}for(let q=0;q<n;q+=1){const t=la(Math.min(n-.25,q+.5),w+.06);d.cutie(t[0],.1,t[1],ang,.5,.1,.07,S.VOPSEA,(q%2)?[1,1,1]:[.55,.05,.04])}const A=la(0,w+1.75),B=la(n,w+1.75);oras.mu(A,B)}
     let p=[a[0]+ux*n/2,a[1]+uz*n/2];z.cutie(p[0],-.55,p[1],ang,n/2,.5,w+1.9,S.BETON,[.8,.78,.74],{sus:S.ASFALT,csus:[.9,.9,.9]});}}
+// Dedeman, dincolo de marginea hărții, pe DN6: siluetă care închide drumul
+function dedeman(z){const k=new Cadru(z,2560,-1650,.77),AL=[.10,.24,.58];k.cut(0,-.1,14,230,.1,150,S.IARBA,[.95,.92,.8]);k.cut(0,-.045,62,150,.09,24,S.ASFALT2,[1,1,1]);k.cut(-40,.02,96,260,.05,5.2,S.ASFALT,[1,1,1]);k.cut(0,5.2,0,62,5.2,34,S.TABLA,AL.map(v=>v*1.8),{sus:S.BITUM});k.cut(0,8.6,34.2,62.2,.42,.15,S.VOPSEA,[.62,.05,.04]);k.cut(-62.2,8.6,0,.15,.42,34.2,S.VOPSEA,[.62,.05,.04]);k.cut(-20,3.2,35.4,13,3.2,1.4,S.VOPSEA,[.10,.14,.18]);k.cut(-20,6.7,35.6,13.6,.4,1.8,S.TABLA,[.9,.92,.95]);k.cut(-62.4,4.2,14,.2,3,9,S.VOPSEA,[.10,.14,.18])}
 // garajele de tablă dintre blocurile 1600
 function garaje(z,d,oras){const k=new Cadru(z,722.5,599,Math.atan2(.766,.643)),C=[[.42,.05,.035],[.36,.12,.05],[.34,.35,.36],[.30,.16,.09],[.45,.06,.04],[.12,.2,.14],[.32,.13,.07]];for(let i=0;i<7;i++){const a=-9+i*3.02,h=1.12+(i%3)*.05,r=C[i];k.cut(a,h,0,1.49,h,2.75,S.TABLA,r.map(v=>v*1.7+.05));k.cut(a,h*2+.05,0,1.56,.05,2.95,S.TABLA,i%2?[.62,.3,.18]:[.75,.76,.76]);for(const s of[-1,1]){k.cut(a+s*.7,h-.06,2.8,.67,h-.12,.03,S.TABLA,r.map(v=>v*2.2));k.cut(a+s*.12,h,2.86,.025,.1,.02,S.VOPSEA,[.1,.1,.1])}for(const y of[.35,1.7])k.cut(a,y,2.84,1.38,.03,.015,S.VOPSEA,r.map(v=>v*.7))}
   const p=(a,b)=>{const q=k.P(a,0,b);return[q.x,q.z]},A=p(-10.6,2.9),B=p(10.7,2.9),D=p(10.7,-2.9),E=p(-10.6,-2.9);oras.mu(A,B);oras.mu(B,D);oras.mu(D,E);oras.mu(E,A);z.plan([[p(-11,2.9),p(11.2,2.9),p(11.2,7.4),p(-11,7.4)].reverse()],.045,S.PIETRIS,[.8,.72,.6])}
-export const SPECIALE={catedrala,gara,poarta,totem,tribuna,garaje,casa_marin:casaMarin,sf_apostoli:sfApostoli,prefectura,primaria,finante};
+export const SPECIALE={catedrala,gara,poarta,totem,tribuna,garaje,clopotnite,dedeman,casa_marin:casaMarin,sf_apostoli:sfApostoli,prefectura,primaria,finante};
 export function repere(oras,scene,mat){const z=new Zidar(),d=new Zidar();for(const k in SPECIALE)SPECIALE[k](z,d,oras);for(const [r,w] of oras.D.pod||[])pod(z,d,r,w/10,oras);monument(z);
   // turnul rotund, cărămiziu, din fața blocului de lângă Crinul Vechi și castelul de apă de la gară
   {const c=[.62,.26,.18];z.strung(212.7,53.7,[[2.7,.1],[2.7,2.9]],20,S.CARAMIDA,[1.2,.72,.62]);z.strung(212.7,53.7,[[2.62,2.9],[2.62,3.9]],20,S.VOPSEA,[.10,.30,.20]);z.strung(212.7,53.7,[[2.75,3.9],[2.75,9.2],[2.5,9.2],[2.5,8.9],[0,8.9]],20,S.TENCUIALA,c);
