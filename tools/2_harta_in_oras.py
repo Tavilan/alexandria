@@ -162,6 +162,25 @@ for b,o in zip(B,out):
     if str(o[4]).startswith(('peco','hala')):parc.append(b[1].buffer(26 if o[4][0]=='p' else 34,join_style='mitre'))
 road=road.union(U(parc).difference(walk).difference(verge)).buffer(0)
 wat0=U(water)
+# locuri de parcare: rânduri față în față, de-a lungul laturii lungi
+PK=[]
+def parcari():
+    lib=U(parc).difference(walk).difference(verge).difference(unary_union([b.buffer(1.5) for b in bU])).difference(unary_union([s[2].buffer(4.2) for s in car if s[0]!='service']))
+    for g in polys(lib.buffer(0)):
+        if g.area<260:continue
+        m=list(g.minimum_rotated_rectangle.exterior.coords);a,b=(m[0],m[1]) if math.dist(m[0],m[1])>math.dist(m[1],m[2]) else (m[1],m[2]);c=m[2] if a==m[0] else m[3]
+        L=math.dist(a,b);ux,uy=(b[0]-a[0])/L,(b[1]-a[1])/L;W=math.dist(b,c);vx,vy=(c[0]-b[0])/W,(c[1]-b[1])/W;shapely.prepare(g)
+        w=3.0
+        while w<W-2.4:
+            for rw in(0,5.1):
+                for i in range(int(L/2.55)):
+                    s_=1.3+i*2.55
+                    if i%14==13:continue
+                    x,y=a[0]+ux*s_+vx*(w+rw),a[1]+uy*s_+vy*(w+rw)
+                    if shapely.contains(g,Point(x,y).buffer(2.3)):PK.append([ri(x),ri(y),round(math.atan2(vy,vx)+(math.pi if rw else 0),2)])
+            w+=16.6
+parcari()
+print('locuri de parcare',len(PK))
 # ---------- garduri
 houses=[b for b,o in zip(bU,out) if o[0]==0];ht=STRtree(houses)
 block=unary_union([b.buffer(6) for b,o in zip(bU,out) if o[0] in(1,3,5)])
@@ -258,5 +277,5 @@ for p in cr:
     i=ct.nearest(p);c,n,l,_=car[i]
     if l.distance(p)>2 or c=='service':continue
     k=l.project(p);a,b=l.interpolate(max(0,k-1)),l.interpolate(min(l.length,k+1));X.append([ri(p.x),ri(p.y),round(math.atan2(b.y-a.y,b.x-a.x),3),ri(latime(car[i]))])
-json.dump(dict(b=out,t=tiles,f=F,tr=T,n=NL,e=E,nm=names,x=X,sp=SPB,rail=[[ri(v) for p in r.coords for v in p] for r in rail]),open(OUT,'w'),separators=(',',':'),ensure_ascii=False)
+json.dump(dict(b=out,t=tiles,f=F,tr=T,n=NL,e=E,nm=names,x=X,sp=SPB,pk=PK,rail=[[ri(v) for p in r.coords for v in p] for r in rail]),open(OUT,'w'),separators=(',',':'),ensure_ascii=False)
 print('noduri',len(NL),'muchii',len(E),'treceri',len(X),os.path.getsize(OUT)//1024,'KB')

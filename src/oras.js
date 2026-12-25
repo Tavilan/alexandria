@@ -74,16 +74,16 @@ const SOL={road:[0,S.ASFALT,[.92,.92,.94]],walk:[.13,S.PAVELE,[1,.98,.96]],ped:[
 export const CS=200;
 legaBloc((z,det,b,i,h)=>cladire(z,det,b,i,null,h));
 export class Oras{
-  constructor(D,scene,mat,matB,ap){this.D=D;this.scene=scene;this.mat=mat;this.matB=matB;this.ap=ap;this.dale=new Map();this.per=new Map();const add=(x,y,k,v)=>{const q=Math.floor(x/CS/10)+','+Math.floor(y/CS/10);let o=this.per.get(q);if(!o)this.per.set(q,o={b:[],f:[],tr:[],x:[]});o[k].push(v)};
+  constructor(D,scene,mat,matB,ap){this.D=D;this.scene=scene;this.mat=mat;this.matB=matB;this.ap=ap;this.dale=new Map();this.per=new Map();const add=(x,y,k,v)=>{const q=Math.floor(x/CS/10)+','+Math.floor(y/CS/10);let o=this.per.get(q);if(!o)this.per.set(q,o={b:[],f:[],tr:[],x:[],pk:[]});o[k].push(v)};
     D.b.forEach((b,i)=>{let sx=0,sy=0,x=0,y=0;const r=b[5];for(let k=0;k<r.length;k+=2){x+=r[k];y+=r[k+1];sx+=x;sy+=y}const n=r.length/2;add(sx/n,sy/n,'b',i)});
-    for(const f of D.f)add((f[0]+f[2])/2,(f[1]+f[3])/2,'f',f);for(const x of D.x)add(x[0],x[1],'x',x);for(const t of D.tr)add(t[0],t[1],'tr',t);this.coada=[];
+    for(const f of D.f)add((f[0]+f[2])/2,(f[1]+f[3])/2,'f',f);for(const x of D.x)add(x[0],x[1],'x',x);for(const t of D.tr)add(t[0],t[1],'tr',t);for(const p of D.pk||[])add(p[0],p[1],'pk',p);this.coada=[];
     // coliziuni: muchii într-o grilă de 12 m
     this.gr=new Map();this.G=12;const mu=(a,b)=>{const n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/6)||1;let l='';for(let i=0;i<=n;i++){const k=Math.floor((a[0]+(b[0]-a[0])*i/n)/12)+','+Math.floor((a[1]+(b[1]-a[1])*i/n)/12);if(k!==l){let g=this.gr.get(k);if(!g)this.gr.set(k,g=[]);g.push([a[0],a[1],b[0],b[1]]);l=k}}};this.mu=mu;
     D.b.forEach(b=>{if(DESCHIS(b[4]))return;const P=desf(b[5]);P.forEach((p,i)=>mu(p,P[(i+1)%P.length]))});for(const f of D.f)mu([f[0]/10,-f[1]/10],[f[2]/10,-f[3]/10])}
   ciocnire(x,z,r){let h=false;for(let it=0;it<3;it++){const kx=Math.floor(x/12),kz=Math.floor(z/12);let mv=false;for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)for(const e of this.gr.get((kx+i)+','+(kz+j))||[]){const dx=e[2]-e[0],dz=e[3]-e[1],t=Math.max(0,Math.min(1,((x-e[0])*dx+(z-e[1])*dz)/(dx*dx+dz*dz||1))),ox=x-e[0]-dx*t,oz=z-e[1]-dz*t,d=Math.hypot(ox,oz);if(d<r&&d>1e-4){x+=ox/d*(r-d);z+=oz/d*(r-d);mv=h=true}}if(!mv)break}return[x,z,h]}
   liber(x,z,r){return !this.ciocnire(x,z,r)[2]}
   raza(x,z,dx,dz,L){let best=L;const n=Math.ceil(L/6);const vaz=new Set();for(let s=0;s<=n;s++){const kx=Math.floor((x+dx*L*s/n)/12),kz=Math.floor((z+dz*L*s/n)/12);for(let i=-1;i<2;i++)for(let j=-1;j<2;j++){const k=(kx+i)+','+(kz+j);if(vaz.has(k))continue;vaz.add(k);for(const e of this.gr.get(k)||[]){const ex=e[2]-e[0],ez=e[3]-e[1],den=dx*ez-dz*ex;if(Math.abs(den)<1e-6)continue;const t=((e[0]-x)*ez-(e[1]-z)*ex)/den,u=((e[0]-x)*dz-(e[1]-z)*dx)/den;if(t>0&&t<best&&u>=0&&u<=1)best=t}}}return best}
-  dala(k){const [i,j]=k.split(',').map(Number),T=this.D.t[k];const z=new Zidar(),det=new Zidar(),bar=new Zidar(),firme=[];const o=this.per.get(k)||{b:[],f:[],tr:[],x:[]};
+  dala(k){const [i,j]=k.split(',').map(Number),T=this.D.t[k];const z=new Zidar(),det=new Zidar(),bar=new Zidar(),firme=[];const o=this.per.get(k)||{b:[],f:[],tr:[],x:[],pk:[]};
     if(T)for(const n in T){if(n==='water')continue;const [y,L,c]=SOL[n]||SOL.ground;const rosu=(a)=>Math.hypot(a[0]-120,a[1]-20)<480&&Math.abs((a[0]+150)*.671-(a[1]+68)*.742)>9;for(const p of T[n]){const R=p.map(desf);z.plan(R,y,L,c);
       if(n==='walk'||n==='ped'||n==='park'||n==='verge')for(const r of R)for(let q=0;q<r.length;q++){const a=r[q],b=r[(q+1)%r.length],x0=i*CS,z0=-j*CS;const lim=(v,w)=>Math.abs(v)<.06&&Math.abs(w)<.06;if(lim(a[0]-x0,b[0]-x0)||lim(a[0]-x0-CS,b[0]-x0-CS)||lim(a[1]-z0,b[1]-z0)||lim(a[1]-z0+CS,b[1]-z0+CS))continue;z.perete(b[0],b[1],a[0],a[1],-.04,y,S.BETON,[.62,.61,.58],(n==='walk'||n==='verge')&&rosu(a)?[9,0,0,0]:[0,0,0,0])}}}
     for(const b of o.b)if(!this.D.b[b][4]||!this.speciale?.[this.D.b[b][4]])cladire(z,det,this.D.b[b],b,firme);
