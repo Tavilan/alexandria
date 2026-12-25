@@ -7,7 +7,7 @@ export const U={uTimp:{value:0},uNoapte:{value:0},uUd:{value:.35},uSoare:{value:
 export async function incarcaStraturi(size,progress){
   const N=SCALE.length,D=new Uint8Array(size*size*4*N),M=new Uint8Array(size*size*4*N);
   const cv=document.createElement('canvas');cv.width=cv.height=size;const cx=cv.getContext('2d',{willReadFrequently:true});
-  const get=async f=>createImageBitmap(await (await fetch(f)).blob(),{colorSpaceConversion:'none'});
+  const get=async f=>{for(let k=0;;k++)try{return await createImageBitmap(await (await fetch(f,k?{cache:'reload'}:{})).blob(),{colorSpaceConversion:'none'})}catch(e){if(k>4)throw e;await new Promise(q=>setTimeout(q,300*2**k))}};
   const im=await Promise.all([...Array(N*2)].map(async(_,i)=>{const b=await get(`tex/${size<=512?'m/':''}${i<N?'d':'n'}${String(i%N).padStart(2,'0')}.webp`);progress?.();return b}));
   im.forEach((b,i)=>{cx.drawImage(b,0,0,size,size);b.close();(i<N?D:M).set(cx.getImageData(0,0,size,size).data,(i%N)*size*size*4)});
   const mk=(d,srgb)=>{const t=new THREE.DataArrayTexture(d,size,size,N);t.format=THREE.RGBAFormat;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.generateMipmaps=true;t.anisotropy=4;if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.needsUpdate=true;return t};
