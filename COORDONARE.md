@@ -218,3 +218,9 @@ Tabla din `src/materiale.js` e mată: culorile de acoperiș din fișe se văd ac
 - De la nord la sud: `mf_rosu` (`corp[2019]`), `mf_uluci` (`corp[2009]`), `mf_bca` (`corp[1904]`), `mf_mansarda` (`corp[1916]`, `corp[1918]`), `mf_germino` (`corp[1945]`, `corp[1946]`, `corp[1954]`), `mf_spal` (`corp[1666]`), `mf_frizerie` (parterul blocului 1665 și clădirea în lucru, care lipsește din hartă), `mf_stalpi` (`corp[1691]`), `mf_scoala` (`corp[1554]`), `mf_farmacie` (`corp[1493]`), `mf_firide`, apoi, după centru, `mf_conac` (`corp[7561]`, `corp[7562]`), `mf_garaj` (`corp[7396]`, `corp[7382]`, `corp[7380]`), `mf_nuci` (`corp[7369]`, `corp[7371]`) și `mf_gaspeco` (`corp[7348]`, `corp[7347]`, benzinăria în locul 7349, 7350 și 7352).
 - La `firme`, `y` este marginea de jos a firmei, nu mijlocul.
 - Clădirea 2021 (ITP Auto-Moto-ATV) lipsește, fiindcă în poză colțul e un schelet de hală fără acoperiș. Din `negru_voda.js` a plecat zidul alb care tăia trotuarul în fața casei 7562.
+
+## Strada Nicolae Bălcescu (`src/scene/balcescu.js`, `tools/27_balcescu.py`)
+- De la nord la sud: `nb_colt` (463, 465, 473, 474), `nb_salcii` (528), `nb_stejar` (514), `nb_aur` (624, 632, 635), `nb_duzi` (677, 678), `nb_roz` (665, 1122, 1123), `nb_sura` (8956, 8963), `nb_arcade`, `nb_scoala` (8933, lângă Dunării), `nb_jaluzele` (8890, 8904), `nb_romburi` (8776, 8829, 8841), `nb_vii` (8801, 8824), `nb_trandafiri` (8535, 8547, 8550), `nb_vanzare` (8567, 8568, 8569, 8594).
+- `zona()` trece cu 0,6 m dincolo de linia gardului: altfel gardurile din hartă, care stau exact pe linie, rămân peste cele din scenă.
+- Acoperișurile de tablă folosesc `S.TABLA` prin `tabla()`; cu `S.TIGLA2` griul iese maroniu.
+
