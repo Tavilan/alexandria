@@ -46,7 +46,7 @@ Fiecare fișier exportă un obiect citit de `src/scena.js`; exemple complete: `c
 `?test=1` nu pornește bucla; `J.cadru(dt)` desenează un cadru, `J.poza(ora,x,y,z,yaw,pitch,fov)` pune camera. `?loc=case|blocuri|padure` te lasă direct acolo. Viteza pe Mac o măsoară câte un singur fir odată; ordinea: pomi și asfalt, apoi tura, apoi eu, pe varianta adunată.
 
 ## Datele circuitului
-`tools/fise/padure.json`: `circuit` (axa, dus, intoarcere, intors), `obiecte`, `marcaje`, `parcari`, `terenuri`, `vegetatie`, `garduri`, `cladiri_detaliu`, în metri, coordonatele jocului. Clădirea 2102 trebuie mutată de la [450,-856] la [445,-842]: o face ramura `padure-cladiri`.
+`tools/fise/padure.json`: `circuit` (axa, dus, intoarcere, intors), `obiecte`, `marcaje`, `parcari`, `terenuri`, `vegetatie`, `garduri`, `cladiri_detaliu`, în metri, coordonatele jocului. Clădirea 2102 e scoasă din carosabil pe ramura `padure-teren`, care ridică și cele două cabane vișinii ([445,-842.3] și [463,-839.9]); `padure-cladiri` nu le mai face.
 
 ## Tura de noapte: liniile de legat (ramura `tura-noapte`)
 Module noi: `src/tura.js` (clasa `Tura`) și `src/tura_date.js` (benzile, mașinile parcate, grupurile de tineri). Nu am schimbat niciun fișier al altcuiva. În `src/main.js`:
@@ -61,4 +61,4 @@ Ce face: butonul „Tura de noapte” din bara de jos trece jocul în noapte, î
 De știut la adunare:
 - Benzile din parcarea de sus (`TRASEU` în `tura_date.js`) ocolesc șase locuri din rândul din mijloc (s de la 10 la −6,5 în cadrul din `padure.js`), camionul și restaurantul. Dacă se mută ceva acolo, ele se schimbă în `tura_date.js`.
 - Mașinile parcate la întâmplare care intră pe bandă sunt împinse cu două roți pe trotuar (`elibereaza`), pentru că pe Ion Creangă traficul trecea prin ele.
-- Clădirea 2102 stă pe sensul de întoarcere până o mută ramura `padure-cladiri`.
+- Clădirea 2102 e rezolvată pe ramura `padure-teren`.
