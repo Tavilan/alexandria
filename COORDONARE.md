@@ -17,6 +17,10 @@ Dacă aveți nevoie de o schimbare într-un fișier al altcuiva, scrieți în jo
 - Fața mașinii este spre −x local. Mersul înainte pentru unghiul `a` este `(-cos a, +sin a)` în (x, z), ca la trafic.
 - O mașină mutată în fiecare cadru: `J.juc.faMasina(nume, '#culoare', x, z, a, 'TR 01 ABC')` întoarce `{g,x,z,a,v,L}`; după ce schimbi `x,z,a` chemi `J.juc.pune(m)`.
 - Multe mașini deodată (trafic): `J.tm[nume]` sunt instanțele de aproape, `J.tm[nume+'~']`, `'_'`, `'-'` cele tot mai simple; vezi `traficPas` din `src/main.js`.
+- **Lumini, o mașină făcută cu `faMasina`**: `J.juc.lumini(m, 0)` stinse, `1` faruri și stopuri aprinse, `2` aprinse și frână. Mașina condusă de jucător le pune singură și luminează drumul.
+- **Mașini multe, mișcate de voi**: puneți în `J.masiniVii` obiecte `{vie:1, m:'lux', x, z, y, a, cul:new THREE.Color('#101114'), frana:false, stins:false}` și schimbați-le `x, z, a, y, frana` în fiecare cadru. Le desenează `J.punTrafic` prin aceleași instanțe `J.tm` (cel mult 40 în plus, pe toate modelele). Noaptea au farurile aprinse singure, stopurile după `frana`, iar cele mai apropiate patru mașini din tot orașul luminează și asfaltul. `stins:true` le ține stinse. Jucătorul se lovește de ele fără să faceți nimic.
+- Culoarea cu lumini, dacă folosiți instanțe proprii: `cuLumini(culoare, 0|1|2)` din `src/masini.js`, dată la `setColorAt`.
+- Fizica de condus: `conduce(m, dt, volan, gaz, frânaDeMână, oras, obstacole)` din `src/condus.js`; merge și pentru o mașină condusă de calculator, dacă `m` are `{n:'lux', x, z, a}`.
 - Mașini parcate: `obiecte` într-o descriere din `src/scene/`: `[nume, s, d, unghi, scară, înălțime, '#culoare']`.
 - Condusul: `J.juc.urca(m)`, `J.juc.coboara()`, `J.juc.masina` (null pe jos), `J.juc.masini` (cele la care te poți urca). Fizica și camera de condus le lucrez eu; numele rămân acestea.
 
@@ -40,3 +44,6 @@ Fiecare fișier exportă un obiect citit de `src/scena.js`; exemple complete: `c
 
 ## Teste
 `?test=1` nu pornește bucla; `J.cadru(dt)` desenează un cadru, `J.poza(ora,x,y,z,yaw,pitch,fov)` pune camera. `?loc=case|blocuri|padure` te lasă direct acolo. Viteza pe Mac o măsoară câte un singur fir odată; ordinea: pomi și asfalt, apoi tura, apoi eu, pe varianta adunată.
+
+## Datele circuitului
+`tools/fise/padure.json`: `circuit` (axa, dus, intoarcere, intors), `obiecte`, `marcaje`, `parcari`, `terenuri`, `vegetatie`, `garduri`, `cladiri_detaliu`, în metri, coordonatele jocului. Clădirea 2102 trebuie mutată de la [450,-856] la [445,-842]: o face ramura `padure-cladiri`.
