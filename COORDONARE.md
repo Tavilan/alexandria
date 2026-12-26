@@ -131,3 +131,8 @@ Verificare: `lucru/teste/centru.mjs` merge pe ax și caută dacă se ajunge la n
 - Chei în plus la blocuri: `acc` parapete sub ferestre, `bal` parapetul balcoanelor, `pet` izolații pe apartamente, `car` cărămidă, `cap` capătul, `dungi` brâie, `eav` streașină, `soc` parter, `romb`. La `fel: bloc`, `et` numără etajele de deasupra parterului; la celelalte, nivelurile cu tot cu parter.
 - Ordinea la desenat: `corp[id]` (centrul), apoi clădirile speciale, apoi fișele.
 - `src/repere_oras.js`: clădiri cunoscute refăcute cu goluri adevărate (`corp[6706]` BCR, `corp[6705]` vila de lângă, `aripa` pentru Finanțe) și `curata(D)`, care scoate pomii din fața lor. `travee()` ridică orice fațadă dintr-o listă de travee cu goluri. Sf. Apostoli și Catedrala sunt în `src/repere.js`.
+
+## Spitalul, țiglele vechi și frunzele (ramura `spital-tigle-frunze`)
+- `src/spital.js` (nou): `corp[3863]` lama spitalului, `3855` corpul nou cu platforma, `3861`, `3859` Casa de Pensii, `3862` pavilionul de la Dunării, `3865` cabina de la poartă. `src/scene/spital.js`: taxiurile, chioșcul cu țiglă, Hey Doner, gardurile și pomii; `src/desene_spital.js`: firmele. Locul se adaugă în `scena.js` pe un rând separat, `SCENE.push(spital)`, ca să nu se ciocnească la unire.
+- `S.TIGLA_V` (stratul 17 cu fracție .25) e țigla veche: culoarea dată e cea văzută în poză, nu un multiplicator. `mat: tigla` din fișe și casele fără fișă o primesc singure; `patruApe` îi pune olane pe coamă și pe muchii. `S.TIGLA` și `S.TIGLA2` au rămas pentru acoperișuri noi și tablă tip țiglă.
+- Frunze: `indoaie()` din `copaci.js` frânge cartonașele numai la treapta apropiată. Cine are nevoie de geometria plată (tufe, garduri vii) ia `nat.tipuri[n].near[1].plat`, nu `.geometry`.
