@@ -205,3 +205,8 @@ Tabla din `src/materiale.js` e mată: culorile de acoperiș din fișe se văd ac
 ## Tudor Vladimirescu (`src/scene/tudor.js`, `tools/24_tudor.py`)
 - `tv_metal` (Metallic Group, în locul 5022 și 5028), `tv_rosie` (`corp[5003]`), `tv_fronton` (`corp[5035]`, `corp[5679]`), `tv_placi` (`corp[5554]`, `corp[5553]`, `corp[5572]`, `corp[5564]`), `tv_alb`, `tv_bovindou` (`corp[6651]`), `tv_galbena` (`corp[6506]`), `tv_habibi` (Habibi DNS, `corp[6684]`, `corp[6685]`), `tv_bloc` (parterul blocului 6513), `tv_curte`, `tv_gri` (`corp[6852]`, `corp[6851]`), `tv_alba` (`corp[6917]`, `corp[6862]`), `tv_hala` (`corp[7042]`).
 - `timpan` din `ghica.js` desenează acum un singur triunghi; înainte făcea trepte care se vedeau sub streașină, la toate casele cu acoperiș în două ape.
+
+## Interfața Alexandria Simulator (ramura `interfata`)
+- Fonturi: `Titlu` (Archivo lat 116, 600–800) și `Text` (Archivo, 400–700), în `font/`, numai cu semnele folosite în română. Culorile stau în `:root` din `stil.css`: albastru `--alba` = locuri (plăcuțe de stradă), galben `--gal` = ce ai de făcut.
+- HUD: `#stanga` ține misiunea, radioul și (pe telefon) ce se aude acum. `ui.viteza(kmh, max)` desenează vitezometrul, `ui.post(nume, piesa)` arată ce se aude, `ui.post()` ascunde rândul.
+- Ecranul de start: `titlu/*.webp` sunt capturi din joc, trecute prin `tools/cadre_titlu.py`; lista lor e în scriptul din `index.html`. Pe telefon se încarcă variantele `_mic`, cel mult două odată, și se scot după intrare. Sub ecranul de start orașul se desenează 40 de cadre, apoi bucla stă până la „Intră în oraș”.
