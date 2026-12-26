@@ -16,6 +16,8 @@ import {negruVoda} from './scene/negru_voda.js';SCENE.push(...negruVoda);
 import {mircea} from './scene/mircea.js';SCENE.push(...mircea);
 import {horea} from './scene/horea.js';SCENE.push(...horea);
 import {agricultori} from './scene/agricultori.js';SCENE.push(...agricultori);
+import {creanga} from './scene/creanga.js';SCENE.push(...creanga);
+import {o1907} from './scene/o1907.js';SCENE.push(...o1907);
 import {peco} from './scene/peco.js';SCENE.push(peco);
 import {catedralaParc} from './scene/catedrala.js';import {capela} from './scene/capela.js';SCENE.push(catedralaParc,capela);
 import {civic} from './scene/civic.js';SCENE.push(civic);
