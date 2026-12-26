@@ -13,7 +13,7 @@ def bun(v):
 out={};S={};rau=[];n=0;fol=sys.argv[1:]+[R+'/tools/fise']
 for fol in fol:
   for f in sorted(glob.glob(fol+'/*.json')):
-    if 'padure' in f or f.endswith('proba_sonnet.json'):continue # zona Pădure are descrierile ei în src/scene
+    if 'padure' in f or 'proba_sonnet' in f:continue # zona Pădure are descrierile ei în src/scene
     d=json.load(open(f))
     if not isinstance(d,dict) or not isinstance(d.get('cladiri'),list):continue
     st=d.get('strada') or {}
