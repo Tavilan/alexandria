@@ -27,7 +27,7 @@ import {brancoveanu_a,brancoveanu_b,brancoveanu_c} from './scene/brancoveanu.js'
 import {dunarii_a,dunarii_b,dunarii_c,dunarii_d} from './scene/dunarii_centru.js';SCENE.push(dunarii_a,dunarii_b,dunarii_c,dunarii_d);
 import {dunarii_e,dunarii_f} from './scene/dunarii_parc.js';SCENE.push(dunarii_e,dunarii_f);
 import {telecom} from './scene/telecom.js';SCENE.push(telecom);
-import {manastire} from './scene/manastire.js';SCENE.push(manastire);
+import {manastire} from './scene/manastire.js';import {scoala} from './scene/scoala.js';SCENE.push(manastire,scoala);
 import {stadionScena} from './scene/stadion.js';SCENE.push(stadionScena);
 const V3=(p,y)=>new THREE.Vector3(p[0],y,p[1]),cul=new Map();
 export const hex=h=>{if(typeof h!=='string')return h;let c=cul.get(h);if(!c){const q=new THREE.Color(h);cul.set(h,c=[q.r,q.g,q.b])}return c};
@@ -57,6 +57,8 @@ export function pregateste(D){for(const q of SCENE)q.harta?.(D);for(const q of S
     // solul schimbat, tăiat pe dale; iarba de sub el dispare
     q.solPe=new Map();for(const g of q.sol||[]){const k=g.cadru?K.sub(...g.cadru):K,W=g.p.map(p=>k.la(...p)),X=W.map(p=>p[0]),Z=W.map(p=>p[1]);g.W=W;for(let i=Math.floor(Math.min(...X)/CS);i<=Math.floor(Math.max(...X)/CS);i++)for(let j=Math.floor(-Math.max(...Z)/CS);j<=Math.floor(-Math.min(...Z)/CS);j++){const T=i+','+j;(q.solPe.get(T)||q.solPe.set(T,[]).get(T)).push(g)}}}
   return scena}
+// în scenele cu `faraFise`, gardurile din fișe nu se mai pun: sunt desenate în scenă
+export const faraFise=(x,z)=>SCENE.some(q=>q.faraFise&&q.Pg?.some(P=>inP(P,x,z)));
 export const mascaSol=(k,f)=>{for(const q of SCENE)for(const g of q.solPe.get(k)||[])f(g.W,g.m==='iarba'?'#a00':'#000')};
 // înălțimea la care se calcă pe solul schimbat
 export function sol(x,z){let h;for(const q of SCENE)if(Math.hypot(x-q.o[0],z-q.o[1])<q.R&&q.Pg.some(P=>inP(P,x,z)))for(const g of q.sol||[])if(inP(g.W,x,z))h=g.h;return h}
