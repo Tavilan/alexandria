@@ -32,6 +32,7 @@ import {manastire} from './scene/manastire.js';import {scoala} from './scene/sco
 import {curte} from './scene/curte.js';SCENE.push(curte);
 import {curte2} from './scene/curte2.js';SCENE.push(curte2);
 import {scoalab} from './scene/scoalab.js';SCENE.push(scoalab);
+import {brancov} from './scene/brancov.js';SCENE.push(brancov);
 import {stadionScena} from './scene/stadion.js';SCENE.push(stadionScena);
 const V3=(p,y)=>new THREE.Vector3(p[0],y,p[1]),cul=new Map();
 export const hex=h=>{if(typeof h!=='string')return h;let c=cul.get(h);if(!c){const q=new THREE.Color(h);cul.set(h,c=[q.r,q.g,q.b])}return c};
@@ -80,7 +81,7 @@ export function geam(z,det,K,[u0,u1,y0,y1,o={}],per){const ad=o.ad??.14,n=o.n||0
       for(const e of[u0-g/2,u1+g/2])for(let y=y0;y<yc-.02;y+=.24)K.cut(z,e,Math.min(yc,y+.115),n+.04,g/2,o.neted?.125:.11,.05,S.VOPSEA,m(o.ancadr,o.neted?1:.85+.3*((y*37)%1)));K.cut(z,um,y0-.09,n+.09,w/2+.28,.075,.13,S.VOPSEA,hex(o.ancadr))}}}
 // ușa: ramă, foaie plină jos și geam sus, treaptă
 function usa(z,det,K,[u0,u1,y0,y1,o={}],per){const um=(u0+u1)/2,w=u1-u0,c=hex(o.c||'#6b4a33'),n=-(o.ad??.12),J=(u,y,hu,hy,k=1,nn=.03)=>K.cut(det,u,y,n+nn,hu,hy,.03,S.VOPSEA,m(c,k));gol(z,det,K,u0,u1,y0,y1,0,per,()=>.7,{ad:o.ad??.12,pervaz:0});const N=o.canat||1;for(let i=0;i<N;i++){const a=u0+w*i/N,b=u0+w*(i+1)/N,q=(a+b)/2,l=b-a;for(const u of[a+.05,b-.05])J(u,(y0+y1)/2,.055,(y1-y0)/2);for(const y of[y0+.05,y1-.05])J(q,y,l/2,.055);const g=o.geam??.45,yg=y0+(y1-y0)*(1-g);if(g<1){J(q,(y0+yg)/2,l/2-.04,(yg-y0)/2,.92,.015);for(let e=a+.2;e<b-.1;e+=.14)J(e,(y0+yg)/2,.004,(yg-y0)/2-.05,.5,.05)}if(o.supr)J(q,y1-o.supr,l/2,.05)}K.cut(det,u1-.14-(N>1?w/2-.06:0),y0+1.02,n+.07,.012,.08,.03,S.VOPSEA,[.55,.55,.52])}
-const mat1=t=>({ten:S.TENCUIALA,car:S.CARAMIDA,bet:S.BETON,pia:S.PIATRA,tab:S.TABLA,vop:S.VOPSEA,tig:S.TIGLA2,dal:S.DALE})[t]??S.VOPSEA;
+const mat1=t=>({ten:S.TENCUIALA,car:S.CARAMIDA,bet:S.BETON,pia:S.PIATRA,tab:S.TABLA,vop:S.VOPSEA,tig:S.TIGLA2,tigv:S.TIGLA_V,dal:S.DALE})[t]??S.VOPSEA;
 // materialele cu desen propriu primesc un acumulator al lor
 const PROPRII={piatra:1,bolovani:1,sindrila:1};
 function cladire(c,z,det,Z){const k=c.k,P=c.P.map(p=>k.la(...p)),n=P.length,y0=c.y0||0,[tm,cm]=c.per||['ten','#d8d0c0'];
@@ -96,7 +97,7 @@ function acoperis(a,c,k,P,z,det,Z){const y=a.y??c.H,pro=PROPRII[a.mat],zz=pro?Z[
   if(a.t==='sopron'){// o singură apă: latura joasă e `jos` (0..3, ca la pereți), urcă h
     const S0=s0-ov,S1=s1+ov,D0=d0-ov,D1=d1+ov,Q=[[[S0,D0],[S0,D1],[S1,D1],[S1,D0]],[[S0,D1],[S1,D1],[S1,D0],[S0,D0]],[[S1,D1],[S1,D0],[S0,D0],[S0,D1]],[[S1,D0],[S0,D0],[S0,D1],[S1,D1]]][a.jos],ys=y+a.h;const A=[p(...Q[0],y),p(...Q[1],y),p(...Q[2],ys),p(...Q[3],ys)];zz.quad(...A,L,cc);const g=.13,B=A.map(v=>v.clone().setY(v.y-g));z.quad(B[1],B[0],B[3],B[2],S.VOPSEA,[.30,.20,.13]);for(let i=0;i<4;i++){const j=(i+1)%4;z.quad(B[i],B[j],A[j],A[i],S.VOPSEA,hex(a.pazie||'#5a2a20'))}return}
   const cx=(s0+s1)/2,cd=(d0+d1)/2,W=k.la(cx,cd),lung=a.ax?a.ax==='s':s1-s0>=d1-d0,R={cx:W[0],cz:W[1],hx:(lung?s1-s0:d1-d0)/2,hz:(lung?d1-d0:s1-s0)/2,ang:k.ang(lung?0:90)};
-  if(a.t==='tesit')tesita(a,c,R,y,zz,z,L,cc,ov);else patruApe(zz,R,y,a.h,L,cc,ov,a.t==='2'?1:0);if(a.t==='2'){// timpanele
+  if(a.t==='tesit')tesita(a,c,R,y,zz,z,L,cc,ov);else patruApe(zz,R,y,a.h,L,cc,ov,a.t==='2'?1:0,a.sub&&hex(a.sub));if(a.t==='2'){// timpanele
     const C=Math.cos(R.ang),s=Math.sin(R.ang),V=(q,h,b)=>new THREE.Vector3(R.cx+q*C+b*s,h,R.cz-q*s+b*C),[tm,cm]=c.per||['ten','#ddd'],pr=PROPRII[tm],Lt=pr?0:mat1(tm),ct=pr?hex(cm):vop(Lt,a.timpan||cm);for(const e of[-1,1]){const w=[V(e*R.hx,y,R.hz),V(e*R.hx,y,-R.hz),V(e*R.hx,y+a.h*.97,0)],q=e>0?w:[w[1],w[0],w[2]];(pr?Z[tm]:z).tri(...q,Lt,ct,[0,y],[R.hz*2,y],[R.hz,y+a.h])}}
   if(a.streasina!==0&&a.t!=='tesit'){const u=hex(a.pazie||'#5a3a2c');for(const e of[-1,1]){const q=k.la(lung?cx:cx+e*((s1-s0)/2+ov+.04),lung?cd+e*((d1-d0)/2+ov+.04):cd);det.cutie(q[0],y-.16,q[1],R.ang,R.hx+ov,.06,.07,S.VOPSEA,u)}}
   for(const [s,d,h,l=.28,cc='#9b8f82'] of a.cosuri||[]){const q=k.la(s,d);z.cutie(q[0],y+h/2,q[1],k.ang(),l,h/2,l*.8,S.TENCUIALA,hex(cc));z.cutie(q[0],y+h+.05,q[1],k.ang(),l+.06,.05,l*.8+.06,S.BETON,[.8,.78,.74])}}
