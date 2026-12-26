@@ -9,6 +9,12 @@ const G=GRUPURI.find(g=>g.a===26.4).m,geamT=(k)=>9.95+k*2.62;
 // centrele deschiderilor și magazinele lor, în ordinea din poze
 const MAG=[{r:'#8a2230',n:4,u:[2,3],f:'inchis',p:[.12,'#8a2230'],t:.75,ct:'#b08a5a'},...G.slice(1).map(([,,r,n,u,f,p,t,ct])=>({r,n,u,f,p,t,ct}))];
 const BAI=ST.slice(0,-1).map((a,i)=>[a+.42,ST[i+1]-.42]);
+// bovindou rotunjit: câte un parapet la fiecare etaj, geam între ele
+export const rotund=({z,det,K,V3},P,niv,C,o={})=>{const p=(s,d,y)=>V3(K.la(s,d),y),R=lum(C,1.05);P.slice(1).forEach((b,i)=>{const a=P[i],w=Math.hypot(b[0]-a[0],b[1]-a[1]),E=latura(K.la(...a),K.la(...b)),E2=latura(K.la(...b),K.la(...a));
+        for(const [y0,y1] of niv)for(const e of[E,E2])e.pan(z,0,w,e===E?0:-.1,y0,y1,S.TENCUIALA,R,R);
+        for(let j=0;j+1<niv.length;j++){if(o.gol?.includes(j))continue;const y0=niv[j][1],y1=niv[j+1][0];for(const e of[E,E2]){e.pan(z,0,w,-.08,y0,y1,V,[.13,.16,.19],[.2,.24,.28])}const n=Math.max(1,Math.round(w/.72));for(let q=0;q<=n;q++)for(const e of[E,E2])e.cut(det,Math.min(w-.03,Math.max(.03,w*q/n)),(y0+y1)/2,-.04,.032,(y1-y0)/2,.03,V,[.88,.9,.9]);for(const e of[E,E2])e.cut(det,w/2,y1-.38,-.04,w/2,.025,.03,V,[.88,.9,.9])}});
+      const M=P.reduce((q,e)=>[q[0]+e[0]/P.length,q[1]+e[1]/P.length],[0,0]);for(const [y0,y1] of niv)for(let i=0;i+1<P.length;i++)for(const y of[y0+.02,y1-.02]){const a=p(...P[i],y),b=p(...P[i+1],y),m=p(...M,y);z.tri(a,b,m,S.TENCUIALA,R,[0,0],[1,0],[0,1]);z.tri(b,a,m,S.TENCUIALA,R,[0,0],[1,0],[0,1])}};
+export const arc=(a,b,ce,r,n)=>sir(n+1,i=>{const t=(a+(b-a)*i/n)/57.2958;return[ce[0]+Math.cos(t)*r,ce[1]+Math.sin(t)*r]});
 export const burnas={id:'burnas',o:O,az:AZ,faraFise:1,inloc:[5492],faraFirme:[],goleste:[dr(-60,0,31,63.2)],
   sol:[{m:'beton',h:.14,p:dr(-60,0,54,63),c:'#b7b2a8'},{m:'asfalt_vechi',h:.13,p:dr(-39,-4,29.6,36),c:'#8d8881'}],linii:[],garduri:[],ziduri:[],pomi:[],
   obiecte:[['tufis',-55.4,61.6,0,.8,.14],['tufis',-54,62,40,.7,.14]],
@@ -71,11 +77,7 @@ export const burnas={id:'burnas',o:O,az:AZ,faraFise:1,inloc:[5492],faraFirme:[],
     // scheletul de beton de pe acoperiș, dinspre blocul cu Mobila
     for(const d of[38,42,46,50])for(const s of[-9,-3.2])c(z,s,10.1,d,.24,1.55,.24,S.TENCUIALA,LB);for(const s of[-9,-3.2])c(z,s,11.9,44,.3,.32,6.4,S.TENCUIALA,LB,0,J);for(const d of[38,42,46,50])c(z,-6.1,11.85,d,3,.25,.2,S.TENCUIALA,LB,0,J);
     // bovindourile roșii: câte un parapet rotunjit la fiecare etaj, geam între ele
-    const rot=(P,niv,o={})=>{const R=lum(ROS,1.05);P.slice(1).forEach((b,i)=>{const a=P[i],w=Math.hypot(b[0]-a[0],b[1]-a[1]),E=latura(K.la(...a),K.la(...b)),E2=latura(K.la(...b),K.la(...a));
-        for(const [y0,y1] of niv)for(const e of[E,E2])e.pan(z,0,w,e===E?0:-.1,y0,y1,S.TENCUIALA,R,R);
-        for(let j=0;j+1<niv.length;j++){if(o.gol?.includes(j))continue;const y0=niv[j][1],y1=niv[j+1][0];for(const e of[E,E2]){e.pan(z,0,w,-.08,y0,y1,V,[.13,.16,.19],[.2,.24,.28])}const n=Math.max(1,Math.round(w/.72));for(let q=0;q<=n;q++)for(const e of[E,E2])e.cut(det,Math.min(w-.03,Math.max(.03,w*q/n)),(y0+y1)/2,-.04,.032,(y1-y0)/2,.03,V,[.88,.9,.9]);for(const e of[E,E2])e.cut(det,w/2,y1-.38,-.04,w/2,.025,.03,V,[.88,.9,.9])}});
-      const M=P.reduce((q,e)=>[q[0]+e[0]/P.length,q[1]+e[1]/P.length],[0,0]);for(const [y0,y1] of niv)for(let i=0;i+1<P.length;i++)for(const y of[y0+.02,y1-.02]){const a=p(...P[i],y),b=p(...P[i+1],y),m=p(...M,y);z.tri(a,b,m,S.TENCUIALA,R,[0,0],[1,0],[0,1]);z.tri(b,a,m,S.TENCUIALA,R,[0,0],[1,0],[0,1])}};
-    const arc=(a,b,ce,r,n)=>sir(n+1,i=>{const t=(a+(b-a)*i/n)/57.2958;return[ce[0]+Math.cos(t)*r,ce[1]+Math.sin(t)*r]});
+    const rot=(P,niv,o)=>rotund({z,det,K,V3},P,niv,ROS,o);
     const stg=[[-58.1,48.6],[-59.2,48.6],...arc(180,90,[-57,54.4],2.2,6),[-48.3,56.6],[-48.3,55]];
     rot(stg,sir(6,j=>[8.35+j*2.62,9.95+j*2.62]),{gol:[1]});
     for(let i=0;i<9;i++)c(det,-58+i*1.2,23.6,56.4,.03,.55,.03,V,NG);
