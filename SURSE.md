@@ -7,7 +7,7 @@
 - **Materiale, ceruri HDR, obiecte**: Poly Haven și ambientCG (CC0). Asfaltul (stratul 00) e cusut din bucățile fără fisuri ale texturii Poly Haven; fisurile, petele și urmele de roți (`tex/u0`, `tex/u1`) sunt generate de `tools/10_asfalt.html`, iar frunzele de `tools/9_frunze.html`.
 - **Oameni și animații**: Microsoft Rocketbox (MIT).
 - **Copaci**: generați cu ez-tree (MIT).
-- **Motor**: three.js (MIT), N8AO (CC0). **Fonturi**: Sofia Sans Extra Condensed și Instrument Sans (OFL).
+- **Motor**: three.js (MIT), N8AO (CC0). **Fonturi**: Archivo (OFL).
 - **Manelele** („Mopedul ruginit”, „Alexandrie, inima mea”, „Grătar la Pădure”): versuri originale scrise pentru joc, muzică și voce generate cu Suno, planul Pro.
 - **Sunet de oraș**: „City”, gezortenplotz, freesound.org/s/44796, CC BY, modificat. Celelalte sunete sunt CC0 sau domeniu public: [lista completă](sunete/SURSE.md).
 
