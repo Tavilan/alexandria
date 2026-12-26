@@ -10,7 +10,7 @@ const CAL={inalt:{tex:1024,vedere:900,copaciAproape:60,copaciMediu:260,copaciDep
  mediu:{tex:512,vedere:620,copaciAproape:24,copaciMediu:150,copaciDeparte:3600,distAproape:19,distMediu:66,umbra:1536,casc:2,maxFar:130,pr:1.15,taa:1,ao:'Performance',bloom:1,smaa:1,pietoni:14,trafic:12,iarba:7000,iarbaR:22},
  mic:{tex:512,vedere:430,copaciAproape:10,copaciMediu:80,copaciDeparte:1300,distAproape:14,distMediu:60,umbra:1024,casc:2,maxFar:80,pr:1,ao:null,bloom:0,smaa:0,pietoni:8,trafic:8,iarba:2200,iarbaR:12}};
 if(mobil)document.body.classList.add('mobil');const nivel=P.get('grafica')||(mobil?'mic':'inalt');const Q=CAL[nivel]||CAL.inalt;document.body.dataset.grafica=nivel;
-const bar=$('#bara i'),txt=$('#stare');let pas=0;const TOT=98;const prog=t=>{pas++;bar.style.width=Math.min(100,pas/TOT*100)+'%';if(t)txt.textContent=t};
+const bar=$('#bara i'),txt=$('#stare');let pas=0;const TOT=100;const prog=t=>{pas++;bar.style.width=Math.min(100,pas/TOT*100)+'%';if(t)txt.textContent=t};
 async function start(){
   const r=new THREE.WebGLRenderer({canvas:$('#joc'),antialias:false,powerPreference:'high-performance',preserveDrawingBuffer:TEST,stencil:false});r.shadowMap.enabled=true;r.shadowMap.type=Q.taa?THREE.PCFSoftShadowMap:THREE.PCFShadowMap;r.info.autoReset=false;
   const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0xffffff,.0007);const cam=new THREE.PerspectiveCamera(58,1,.2,5000);
