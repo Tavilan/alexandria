@@ -86,7 +86,8 @@ def strat(k, n): return unary_union([Polygon(inel(p[0]), [inel(q) for q in p[1:]
 capsula = lambda P, r: LineString(P).buffer(r, 6)
 drept = lambda x0, z0, x1, z1, r=.6: box(x0 + r, z0 + r, x1 - r, z1 - r).buffer(r, 4)
 sus_ = [[(26, -22), (26, 11), (17, 12.5), (9, 10), (-17, 13), (-17, 8.2), (-26, 8.6), (-34, 10.8), (-58, 14.6), (-58, 8), (-42, 6), (-31, .5), (-28.5, -6), (-27, -15.6), (-5, -19.6), (8, -21.6), (12, -26)], [(26, -22), (12, -26), (14, -50), (27, -50)]]
-drum = unary_union([LineString([p for p in axa if p[0] > 555]).buffer(3.3, cap_style=2), box(476, -837.9, 479.6, -805.8).buffer(.3), Polygon([drL[0], drL[-1]] + [(p[0] - 6, p[1]) for p in drL[::-1][:1] + drL[:1]])] + [Polygon([la(*p) for p in P]).buffer(.05) for P in sus_])
+drum = unary_union([LineString([p for p in axa if p[0] > 555]).buffer(3.3, cap_style=2), box(476, -837.9, 479.6, -805.8).buffer(.3), Polygon([drL[0], drL[-1]] + [(p[0] - 6, p[1]) for p in drL[::-1][:1] + drL[:1]])] + [Polygon([la(*p) for p in P]).buffer(.05) for P in sus_]
+    + [Polygon([(580, -992), (603, -992), (603, -970.5), (593.7, -970.5), (593.7, -975), (580, -973.4)]), Polygon([(575, -945), (583.4, -945), (585, -929.5), (579, -927.5), (572, -938)])])
 insule = unary_union([capsula([(445, -845), (445, -809.6)], .9), drept(442.4, -846.4, 447.6, -838.6), capsula([(463, -842.6), (463, -809.6)], .9), drept(460.4, -843.9, 465.6, -836.1),
     capsula([(427.2, -819.8), (428.6, -812.8), (437.5, -809.8)], 1.0), drept(473.5, -867.4, 476, -861.8), drept(515.4, -869.5, 519.6, -863.4), capsula([(560.9, -866.8), (561.2, -866.4)], .9),
     Polygon([la(*p) for p in [(-26.6, -15.9), (8, -21.8), (8, -22.6), (-26.6, -16.8)]])])
@@ -95,8 +96,10 @@ T = {}
 for k in DALE:
     i, j = map(int, k.split(',')); cel = box(i * CS, -(j + 1) * CS, (i + 1) * CS, -j * CS); ap = strat(k, 'water'); V = {n: strat(k, n) for n in D['t'][k] if n not in ('water',)}
     add = drum.intersection(cel).difference(ap); isl = insule.intersection(cel); N = {}
+    pod = V['ped'].intersection(box(655.6, -911.6, 668.6, -888.8)) if k == '3,4' else Polygon()   # podețul e construit aparte, deasupra apei
+    if not pod.is_empty: V['ped'] = V['ped'].difference(pod.buffer(.05)); V['water'] = ap.union(pod.buffer(.15).difference(V['park']))
     for n, g in V.items():
-        g = g.union(add) if n == 'road' else g.difference(add)
+        g = g.union(add) if n == 'road' else g if n == 'water' else g.difference(add)
         if n == 'road': g = g.difference(isl)
         if n == 'park': g = g.union(isl)
         N[n] = g.buffer(-.04, join_style=2).buffer(.04, join_style=2) if n in ('road', 'park') else g
@@ -115,7 +118,7 @@ r2 = lambda P: [[round(x, 2), round(z, 2)] for x, z in P]
 sd = lambda x, z: (round(O[1] - z, 2), round(x - O[0], 2))
 L = [[*sd(a, b), *sd(c, d), w] for a, b, c, d, w in linii]
 with open(R + '/src/scene/padure_sol.js', 'w') as f:
-    f.write('// Scris de tools/10_padure.py: dalele hărții cu marginile asfaltului de la Pădure și liniile locurilor de parcare. Nu se modifică de mână.\nexport const DALE_PADURE=' + json.dumps(T, separators=(',', ':')) + ';\nexport const LINII_PARCARE=' + json.dumps(L, separators=(',', ':')) + ';\nexport const AX_PADURE=' + json.dumps([list(sd(*p)) for p in axa[::1]], separators=(',', ':')) + ';\n')
+    f.write('// Scris de tools/10_padure.py: dalele hărții cu marginile asfaltului de la Pădure și liniile locurilor de parcare. Nu se modifică de mână.\nexport const DALE_PADURE=' + json.dumps(T, separators=(',', ':')) + ';\nexport const LINII_PARCARE=' + json.dumps(L, separators=(',', ':')) + ';\n// s, d și unghiul pentru `obiecte`\nexport const LOCURI=' + json.dumps([[*sd(q['x'], q['z']), round((270 - math.degrees(q['a'])) % 360, 1)] for q in locuri], separators=(',', ':')) + ';\nexport const AX_PADURE=' + json.dumps([list(sd(*p)) for p in axa[::1]], separators=(',', ':')) + ';\n')
 json.dump({'despre': 'Circuitul de la Pădure, în coordonatele jocului (x spre est, z spre sud, metri), puncte la circa 1 m. dus: de la răscruce spre parcarea de sus; intoarcere: bucla din parcarea de sus; intors: înapoi spre oraș. Se merge în ordinea dus, intoarcere, intors. a: unghiul mașinii parcate, cu botul la bordură, în convenția din COORDONARE.md (înainte = (-cos a, sin a)).',
            'sol': 0, 'latime': 6.6, 'viteza_km_h': 10, 'axa': r2(axa), 'dus': r2(dus), 'intoarcere': r2(bucla), 'intors': r2(intors), 'parcare': locuri,
            'adunare': [{'nume': 'parcarea de sus', 'x': 567, 'z': -962}, {'nume': 'parcarea mare', 'x': 454, 'z': -824}, {'nume': 'parcarea de lângă lac', 'x': 606, 'z': -882}]}, open(R + '/data/padure_tura.json', 'w'), ensure_ascii=False, separators=(',', ':'))
