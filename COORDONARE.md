@@ -62,3 +62,15 @@ De știut la adunare:
 - Benzile din parcarea de sus (`TRASEU` în `tura_date.js`) ocolesc șase locuri din rândul din mijloc (s de la 10 la −6,5 în cadrul din `padure.js`), camionul și restaurantul. Dacă se mută ceva acolo, ele se schimbă în `tura_date.js`.
 - Mașinile parcate la întâmplare care intră pe bandă sunt împinse cu două roți pe trotuar (`elibereaza`), pentru că pe Ion Creangă traficul trecea prin ele.
 - Clădirea 2102 stă pe sensul de întoarcere până o mută ramura `padure-cladiri`.
+
+## Clădirile de la Pădure (ramura `padure-cladiri`)
+Module noi: `src/scene/padure_cladiri.js` (toate clădirile, gardurile și firmele lipite de ele), `src/padure_piese.js` (învelitori curbe, contraforturi, lambriu, franjuri), `src/desene_padure.js` (firme), `src/piatra.js` și `tex/padure/` (piatră, bolovani, șindrilă, făcute de `tools/10_piatra.py`).
+
+Schimbări în fișierele altora, deja făcute pe ramură:
+- `src/desene.js`: `txt` e exportată, plus `export const DESENE=D;`.
+- `src/scena.js`: importă `desene_padure.js` și ia piatra și șindrila din `piatra.js`; câmpul nou `lumini` dintr-o descriere aprinde lumini noaptea; `sem` la o fereastră îi alege camera (`.503`, `.663` sunt luminate).
+- `src/strada.js`: obiectul `lumina` intră la lumini și nu se desenează.
+- `src/materiale.js`: ferestrele de scenă între 1,2 și 1,3 m lățime au și ele cameră în spate.
+- `src/scene/padure.js`: am scos clădirile, `anume`, medalionul, `inloc`, `faraFirme` și `schimba`; panoul camionului a rămas.
+
+De știut: media reală a texturii VOPSEA e .28, iar a lui TIGLA2 (.15,.11,.08), nu cât scrie în `MEDIE` din `scena.js`; de aceea culorile din modulul meu trec prin `V()` și `tigla()`. Robotul găsește un pom pe un drum la [585,2, −992,7], din lista de pomi din `padure.js`.

@@ -242,7 +242,7 @@ void oras(inout vec3 alb){
     else {bay=1.6;fh=3.5;y0=.6;ww=1.3;wh=2.5;sill=.5;ad=.45;}               // 8 ritm vertical (prefectura)
     float nb=max(1.,floor((W-(tip>5.5&&tip<6.5?.05:.5))/bay+.35));float bw=W/nb;if(tip>2.5&&tip<3.5||tip>5.5&&tip<6.5)ww=bw-(tip<3.5?.35:.07);
     float ci=floor(p.x/bw),fi=floor((p.y-y0)/fh);vec2 c=vec2((ci+.5)*bw,y0+fi*fh+sill+wh*.5);
-    bool ok=fi>=0.&&fi<fl&&W>bw*.6&&W>1.3;float id=h12(vec2(ci*7.3+seed*91.,fi*3.1+seed*17.));
+    bool ok=fi>=0.&&fi<fl&&W>bw*.6&&(W>1.3||tip>5.5&&tip<6.5&&W>1.2);float id=h12(vec2(ci*7.3+seed*91.,fi*3.1+seed*17.));
     if(tip<1.5&&id<.12)ok=false;
     if(pet>.5&&tip>1.5&&tip<2.5&&fi>=0.&&fi<fl){ // fiecare apartament și-a izolat bucata lui
       float ap=2.+step(.55,fract(seed*7.7)),of=floor(seed*5.),ai=floor((ci+of)/ap);float h=h12(vec2(ai*5.3+seed*61.,fi*2.9+seed*23.)),u=h12(vec2(ai*3.1+seed*19.,floor(fi*.5)*4.7+seed*41.));
