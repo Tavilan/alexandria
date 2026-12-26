@@ -13,7 +13,7 @@ export const SPECII={
   mesteacan:{tx:'salcie',H:12.5,R:3.1,jos:3.2,n:1950,m:0.82,bul:20,tr:.13,f:t=>Math.pow(Math.sin(Math.PI*Math.pow(t*.94+.05,.85)),.65)},
   tei:{tx:'tei',H:9.2,R:3.5,jos:2.7,n:3450,m:0.89,bul:26,tr:.21,f:t=>Math.pow(Math.sin(Math.PI*Math.pow(t*.94+.05,.80)),.62)},
   tei2:{tx:'tei',H:10.2,R:4.1,jos:2.7,n:4200,m:0.92,bul:30,tr:.25,f:t=>Math.pow(Math.sin(Math.PI*Math.pow(t*.94+.05,.72)),.58)},
-  salcie:{tx:'salcie',H:8.8,R:4.0,jos:1.7,n:3450,m:0.94,bul:20,tr:.27,plang:1,f:t=>Math.pow(Math.sin(Math.PI*Math.pow(t*.92+.07,.72)),.5)},
+  salcie:{tx:'salcie',H:9.4,R:4.3,jos:2.6,n:2300,m:0.94,bul:20,tr:.27,plang:1,f:t=>Math.pow(Math.sin(Math.PI*Math.pow(t*.92+.07,.72)),.5)},
   plop:{tx:'plop',H:16,R:3.6,jos:4.4,n:4350,m:0.98,bul:34,tr:.30,f:t=>Math.pow(Math.sin(Math.PI*Math.pow(t*.95+.04,.85)),.75)},
   pom:{tx:'prun',H:5,R:2.0,jos:1.75,n:850,m:.86,bul:13,tr:.10,f:t=>Math.pow(Math.sin(Math.PI*Math.pow(t*.93+.05,.85)),.6)},
   prun:{tx:'prunr',H:4.9,R:1.95,jos:1.75,n:900,m:.86,bul:13,tr:.10,f:t=>Math.pow(Math.sin(Math.PI*Math.pow(t*.93+.05,.85)),.6)},
@@ -39,6 +39,9 @@ export function creste(nume){const S=SPECII[nume];let u=nume.split('').reduce((a
       if(S.plang)v.set(d.x*.45,-1.1+Math.max(0,d.y)*.9,d.z*.45);else v.copy(d).multiplyScalar(.9);v.x+=(r()-.5)*.9;v.y+=(r()-.5)*.8+(S.plang?0:.10);v.z+=(r()-.5)*.9;v.normalize();lat.set(r()-.5,r()-.5,r()-.5).addScaledVector(d,.0).cross(v).normalize();nr.crossVectors(lat,v);const m=S.m*(S.m>=.7?.90:1)*(.66+.56*r()),w=m*(S.plang?.75:1),y0=S.jos<1?.05:S.jos-.35;
       const E=Math.min(1,Math.max(0,Math.hypot((q.x)/(raza(q.y)||S.R*.3),(q.z)/(raza(q.y)||S.R*.3)))),adanc=Math.max(E,(q.y-S.jos)/(S.H-S.jos)*1.06),ao=(.46+.54*THREE.MathUtils.smoothstep(adanc,.30,.98))*(.72+.28*THREE.MathUtils.smoothstep(e,.5,.95))*(.80+.20*d.y)*b.k;
       C.push([q.x,q.y,q.z]);const vr=r()<.5?0:.5,B=p.length/3;for(const [a,h] of[[-.5,0],[.5,0],[.5,1],[-.5,1]]){const X=q.x+lat.x*a*w+v.x*(h-.45)*m,Y=Math.max(y0,q.y+lat.y*a*w+v.y*(h-.45)*m),Z=q.z+lat.z*a*w+v.z*(h-.45)*m;p.push(X,Y,Z);no.set(X-b.p.x,(Y-b.p.y)*1.1,Z-b.p.z).normalize().multiplyScalar(.75).add(q.clone().sub(mij).normalize().multiplyScalar(.55));no.y+=.12;no.normalize().multiplyScalar(Math.max(.16,Math.min(1,ao)));n.push(no.x,no.y,no.z);t.push(vr+(a+.5)*.5,h)}ix.push(B,B+1,B+2,B,B+2,B+3)}}
+  // salcia plângătoare: din coroană cad șuvițe lungi, aproape verticale, până jos
+  if(S.plang)for(let i=0;i<270;i++){const a=r()*6.283,q=S.R*(.45+.62*Math.sqrt(r())),x0=Math.cos(a)*q,z0=Math.sin(a)*q,ys=S.H*(.93-.42*Math.pow(q/S.R,2)*(.6+.6*r())),yj=Math.max(1.0,ys-(2.4+4.2*r())),fi=a+(r()-.5)*2.4,cx=-Math.sin(fi),cz=Math.cos(fi),k0=.55+.5*r();let y=ys,x=x0,z=z0;const cl=(r()-.5)*.10,um=.05+.10*r();
+    while(y>yj){const m=.95+.35*r(),w=.30+.16*r(),y1=Math.max(yj-.2,y-m),x1=x+Math.cos(a)*um+cl,z1=z+Math.sin(a)*um-cl,B=p.length/3,vr=r()<.5?0:.5,ao=Math.min(1,k0*(.55+.5*(y-1)/(S.H-1)));for(const [e,X,Y,Z,h] of[[-.5,x,y,z,0],[.5,x,y,z,0],[.5,x1,y1,z1,1],[-.5,x1,y1,z1,1]]){p.push(X+cx*e*w,Y,Z+cz*e*w);no.set(Math.cos(a),.35,Math.sin(a)).normalize().multiplyScalar(Math.max(.2,ao));n.push(no.x,no.y,no.z);t.push(vr+(e+.5)*.5,h)}ix.push(B,B+1,B+2,B,B+2,B+3);y-=m*.72;x+=(x1-x)*.72;z+=(z1-z)*.72}}
   // cartonașele se amestecă, ca varianta rară de la distanță să rămână uniformă
   const K=p.length/12,o=[...Array(K).keys()];for(let i=K-1;i>0;i--){const j=r()*(i+1)|0;[o[i],o[j]]=[o[j],o[i]]}const p2=[],n2=[],t2=[];for(const i of o){p2.push(...p.slice(i*12,i*12+12));n2.push(...n.slice(i*12,i*12+12));t2.push(...t.slice(i*8,i*8+8))}
   return[lemn,g(p2,n2,t2,ix)]}

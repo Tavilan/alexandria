@@ -159,3 +159,10 @@ Verificare: `lucru/teste/centru.mjs` merge pe ax și caută dacă se ajunge la n
 - Ordinea scripturilor care schimbă `data/oras.json` pe loc: `13_gradini.py`, `14_strazi_case.py`, `15_dunarii.py` (acesta schimbă și `data/fise.json`: 10057 e bloc P+4). Fiecare ține minte în cheia `gradini` ce a făcut.
 - `gv` are un al patrulea câmp opțional: 1 = plasă joasă cu stâlpi albi (`plasuta`) în loc de gard viu.
 - `src/scene/dunarii_sud.js`: Petromar, vulcanizarea, spălătoria, vilele `corp[9524]` și `corp[9525]`. `src/scene/dunarii_nord.js`: locul de joacă, panourile, chioșcul, farmacia din colț. Semnele: `src/desene_dunarii.js`.
+
+## Gara, autogara, Piața Peco (firul orașului)
+- `src/scene/gara.js`: piața, castelul de apă, casa funerară, terasa din colț (`corp[7337]`), drumul de peste linii cu depozitul și poarta roșie. `gara()` din `src/repere.js` are doar culorile schimbate.
+- `src/scene/autogara.js`: `corp[1421]` (blocul nou, conturul lui e schimbat în `harta`), `corp[1232]`, `corp[958]`, sălciile.
+- `src/scene/peco.js`: `corp[3340]` (aprozar, haine), `corp[3442]` (vila neterminată), țarcul de reciclare, parcarea de la Turnu Măgurele.
+- `tools/16_blocuri.py`: pomi, gard viu și plasă joasă în jurul blocurilor din cartiere; se rulează după 15.
+- Piese comune schimbate: salcia (`src/copaci.js`) are șuvițe care atârnă; copertina de parcare (`src/strada.js`) e înclinată și mai înaltă; pomii puși de scene își păstrează specia (`src/scena.js`).

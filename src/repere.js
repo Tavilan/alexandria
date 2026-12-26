@@ -44,11 +44,11 @@ function catedrala(z){const ALB=[1.02,1.0,.96],ALBA=[.74,.77,.79],STR=[.40,.14,.
   for(const [a,b] of[[12.5,3.6],[12.5,-3.6]]){const p=k.P(a,0,b);turla(z,p.x,p.z,13.6,1.25,3.6,ALB,{ang:k.ang+1.57})}
 }
 function gara(z,det,oras){const k=new Cadru(z,-332,543.6,.85-Math.PI/2);// clădire de cărămidă, un etaj, ferestre în arc; a = de-a lungul liniei, b = spre linie, fața spre oraș la b negativ
-  const c=[1.12,.95,.9],W=[1.15,1.14,1.1],NEG=[.12,.12,.12];
+  const c=[1.55,.86,.60],W=[1.15,1.14,1.1],NEG=[.12,.12,.12];
   k.cut(0,.45,0,14.05,.45,6.6,S.PIATRA,W);k.cut(0,.45,0,9.6,.45,7.3,S.PIATRA,W);k.cut(0,4.5,0,13.8,4.1,6.4,S.CARAMIDA,c,{f:[7,2,0,.3],farasus:1});k.cut(0,4.5,0,9.4,4.1,7.12,S.CARAMIDA,c,{f:[4,2,0,.3],farasus:1});for(const y of[4.55,8.5]){k.cut(0,y,0,13.93,.12,6.53,S.PIATRA,W);k.cut(0,y,0,9.53,.12,7.25,S.PIATRA,W)}
   for(const b of[-7.18,7.18])for(let i=-1;i<2;i++){const a=i*3.68;for(const y of !i?[7.5]:[4,7.5])for(const e of[-.93,.93])k.cut(a+e,y,b,.17,.2,.07,S.PIATRA,W)}for(const a of[-9.5,9.5])for(const b of[-7.3,7.3])k.cut(a,4.3,b,.06,4.2,.06,S.VOPSEA,[.5,.5,.5]);
   for(const s of[-1,1])for(const a of[-3.7,0,3.7]){k.cut(a,2,s*7.2,1.05,1.75,.14,S.PIATRA,W);for(const e of[-.44,.44]){k.cut(a+e,1.75,s*7.37,.42,1.45,.05,S.VOPSEA,[.95,.95,.93]);k.cut(a+e,2.3,s*7.43,.3,.7,.02,S.VOPSEA,[.05,.06,.07])}for(let i=0;i<2;i++)k.cut(a,.12+i*.14,s*(8-i*.32),1.4,.12+i*.14,.3,S.PIATRA,W)}
-  const p=k.P(0,0,0);patruApe(z,{cx:p.x,cz:p.z,hx:14,hz:7,ang:k.ang},8.6,2.6,S.TABLA,[.52,.33,.24],.9);for(const [a,b] of[[-9,-2.6],[-9,2.6],[-2.6,-2.2],[2.6,2.2],[9,-2.6],[9,2.6]])k.cut(a,10.3,b,.32,1,.32,S.CARAMIDA,c);for(const a of[-4.5,4.5]){k.cut(a,9.75,-4.6,.6,.45,.8,S.VOPSEA,[.75,.74,.7]);k.cut(a,9.8,-5.42,.42,.3,.03,S.VOPSEA,NEG)}
+  const p=k.P(0,0,0);patruApe(z,{cx:p.x,cz:p.z,hx:14,hz:7,ang:k.ang},8.6,2.6,S.TABLA,[.80,.62,.50],.9);for(const [a,b] of[[-9,-2.6],[-9,2.6],[-2.6,-2.2],[2.6,2.2],[9,-2.6],[9,2.6]])k.cut(a,10.3,b,.32,1,.32,S.CARAMIDA,c);for(const a of[-4.5,4.5]){k.cut(a,9.75,-4.6,.6,.45,.8,S.VOPSEA,[.75,.74,.7]);k.cut(a,9.8,-5.42,.42,.3,.03,S.VOPSEA,NEG)}
   // peronul e pe partea opusă orașului, între clădire și prima linie; copertina, de două ori cât clădirea, iese egal în ambele părți
   k.cut(0,.16,11.35,60,.16,1.75,S.DALE,[1,1,1]);for(let i=-24;i<25;i++)if((i*7+100)%5)k.cut(i*2.45,.17,13.05,1.1,.17,.16,S.BETON,[1.25,1.25,1.2]);k.cut(0,3.7,11,27,.12,2.3,S.BETON,[.62,.6,.57],{jos:1});k.cut(0,3.7,13.32,27.05,.16,.04,S.VOPSEA,[.32,.12,.08]);
   for(let i=0;i<11;i++){const a=(i-5)*5.2;k.cut(a,1.9,12,.26,1.7,.26,S.CARAMIDA,c);k.cut(a,.62,12,.285,.35,.285,S.TENCUIALA,[1.1,1.1,1.05])}for(const a of[-48,-38,34,45]){k.cut(a,.62,10.4,.9,.04,.22,S.VOPSEA,[.32,.18,.1]);for(const e of[-.7,.7])k.cut(a+e,.45,10.4,.05,.15,.18,S.VOPSEA,NEG)}
@@ -201,6 +201,4 @@ export const SPECIALE={zidPictat,lalele,vedea16,statii,taluz,energie,iesiri,esta
 function imparte(g,mat,scene){const p=g.attributes.position,I=g.index.array,M=new Map();for(let i=0;i<I.length;i+=3){const k=Math.floor(p.getX(I[i])/160)+','+Math.floor(p.getZ(I[i])/160);let L=M.get(k);if(!L)M.set(k,L=[]);L.push(I[i],I[i+1],I[i+2])}
   const v=new THREE.Vector3(),R=[];for(const L of M.values()){const e=new THREE.BufferGeometry();for(const n in g.attributes)e.setAttribute(n,g.attributes[n]);e.setIndex(L);const b=new THREE.Box3();for(const i of L)b.expandByPoint(v.fromBufferAttribute(p,i));e.boundingSphere=b.getBoundingSphere(new THREE.Sphere());const m=new THREE.Mesh(e,mat);m.castShadow=m.receiveShadow=true;m.matrixAutoUpdate=false;scene.add(m);R.push(m)}return R}
 export function repere(oras,scene,mat){const z=new Zidar(),d=new Zidar();for(const k in SPECIALE)SPECIALE[k](z,d,oras);for(const [r,w] of oras.D.pod||[])pod(z,d,r,w/10,oras);monument(z);
-  // castelul de apă de la gară
-  {z.strung(-389,461,[[3.1,0],[2.9,9]],14,S.CARAMIDA,[1.15,.8,.7],{fatetat:1});z.strung(-389,461,[[3.5,9],[3.7,14],[.3,17.2],[0,17.4]],14,S.CARAMIDA,[1.05,.72,.62],{fatetat:1})}
   oras.speciale=SPECIALE;return[z,d].flatMap(q=>q.i.length?imparte(q.gata(1),mat,scene):[])}
