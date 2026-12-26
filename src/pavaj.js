@@ -17,7 +17,7 @@ export const NODURI=[[19.3,'g',18.7],[43.1,'g'],[67.3,'g',66.7],[133.5,'r',132.8
 const MARI=[[31.4,4.4],[55.2,4.6]];
 // inele simple și discuri pline: [s, q, raza, 'i' inel roșu | 'd' disc roșu cu inel cenușiu]
 const INELE=[[434.8,-2.15,1.45,'d'],[476.2,-2.2,1.5,'d'],[524.7,-3.1,1.6,'d'],[676.7,-1.8,1.45,'i'],[693,-1.7,1.65,'i'],[717.6,-2.2,1.6,'i'],[730.4,-2.4,2.6,'i'],[745.6,-2.4,1.55,'i'],[764.9,-2.3,1.7,'i'],[787,-2.1,1.4,'i'],[808,-2,1.45,'i']];
-export const FANTANA=[495.7,0],LUNG=128,PM=16,RAND=7,Q_JOS=-12,Q_SUS=7;const LAT=Q_SUS-Q_JOS+1;
+export const FANTANA=[496,-2.5],LUNG=128,PM=16,RAND=7,Q_JOS=-12,Q_SUS=7;const LAT=Q_SUS-Q_JOS+1;
 // medalioanele: [s, q din joc, felul]
 export const MEDALIOANE=[[17.5,3.3],[43.3,3.8],[66.8,3.9],[131.9,4.4],[293.4,3.4],[538.2,-2.9],[591.4,-2.4]].map(([s,q],i)=>[s,q+dep(s),i]);
 export const TIGLA=3.4;
@@ -45,7 +45,7 @@ export function hartaPavaj(){const W=LUNG*PM,H=RAND*LAT*PM,cv=()=>{const c=docum
   // în jurul rozetei și al spicelor nu se mai vede brâul de sub ele
   for(const [s,q,r,f] of INELE){const y=q+dep(s);if(f==='d'){plin(MOZ,cerc(s,y,r));plin('#ff0000',cerc(s,y,r-.25),B);trage(GRI,cerc(s,y,r-.12),.26)}else trage(ROS,cerc(s,y,r-.12),.26)}
   // fântâna: dale de beton între rondouri
-  plin(BET,cerc(FANTANA[0],FANTANA[1],5.4));plin(BET,poli([[490,-8],[501,-8],[501,-3],[490,-3]]));
+  plin(BET,cerc(FANTANA[0],FANTANA[1],7.6));plin(BET,poli([[485.6,-3.8],[490,-3.8],[490,-.6],[485.6,-.6]]));
   const a=A.getImageData(0,0,W,H).data,b=B.getImageData(0,0,W,H).data;for(let i=0;i<a.length;i+=4)a[i+3]=b[i];
   const t=new THREE.DataTexture(new Uint8Array(a.buffer),W,H,THREE.RGBAFormat);t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=8;t.needsUpdate=true;return t}
 // cele șapte medalioane, fiecare într-o țiglă de 3,4 m: rozeta, spicele, floarea-soarelui, rombul țesut, porumbul, roza vânturilor, discul gol
