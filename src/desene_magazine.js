@@ -52,3 +52,8 @@ Object.assign(D,{
 // plăcuța albastră de la intrarea școlii și drapelul pe lance scurtă
 D.firma_liceu=(x,w,h)=>{r(x,0,0,w,h,'#e6e9ec');r(x,.03,.03,w-.06,h-.06,'#1f4f8c');txt(x,'ROMÂNIA',w/2,h*.2,h*.12,w*.8,'#fff');txt(x,'ȘCOALA',w/2,h*.48,h*.24,w*.86,'#fff');txt(x,'ALEXANDRIA',w/2,h*.76,h*.15,w*.86,'#fff')};
 D.steag_ro=(x,w,h)=>{x.save();x.transform(1,.28,0,1,0,0);['#17368f','#f3c51c','#c3202b'].forEach((c,i)=>r(x,i*w*.31,.02,w*.31+.01,h*.62,c));x.restore()};
+
+// plasă verde de umbrire de pe șantierul stadionului, cu pliuri, rupturi și ochiuri
+D.plasa_verde=(x,w,h,{k=0})=>{const q=alea(k*17+3),n=Math.round(w/.05);for(let i=0;i<n;i++){const v=.5+.5*Math.sin(i*.17+Math.sin(i*.05+k)*2+q()*.5);r(x,i*w/n,.02+Math.sin(i/n*Math.PI)*.10,w/n+.01,h,`rgb(${5+v*12|0},${22+v*20|0},${17+v*14|0})`)}
+  // prin ochiuri se ghicesc pământul și buruienile din curte
+  for(let i=0;i<60;i++){x.globalAlpha=.045;cerc(x,q()*w,h*(.45+q()*.4),.15+q()*.55,q()<.6?'#a08c62':'#7c8450',.4)}x.globalAlpha=.22;for(let u=0;u<w;u+=.05)r(x,u,.1,.012,h,'#7fa08a');for(let v=.12;v<h;v+=.05)r(x,0,v,w,.010,'#0a1c16');x.globalAlpha=1;r(x,0,.05,w,.03,'#2c5a48');};

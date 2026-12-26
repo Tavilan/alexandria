@@ -1,6 +1,6 @@
 // Reperele orașului, modelate după fotografii reale.
 import * as THREE from 'three';import {S} from './materiale.js';import {Zidar,turla,cruce,patruApe,CUL} from './oras.js';
-import {clopotnite} from './biserici.js';import {catedrala} from './catedrala.js';import {primaria,prefectura,finante} from './centru.js';
+import {clopotnite} from './biserici.js';import {stadion} from './stadion.js';import {catedrala} from './catedrala.js';import {primaria,prefectura,finante} from './centru.js';
 const V3=THREE.Vector3;
 const ALB=[.97,.93,.82],ALBA=[.46,.55,.66],PIA=[.88,.84,.76];
 // cadru local: a = în lungul axei, h = sus, b = lateral (dreapta, privind în lungul axei)
@@ -59,21 +59,6 @@ function sfApostoli(z){ // intrarea e spre apus, spre stradă: două turnuri cu 
 export function monument(z){const k=new Cadru(z,-108,8,-.757);{const p=k.P(0,0,0),r=[];for(let i=0;i<8;i++){const a=i/8*6.283+.39;r.push([p.x+13*Math.cos(a),p.z-13*Math.sin(a)])}z.plan([r],.19,S.MOZAIC,[1.08,1.02,.96]);for(let i=0;i<8;i++){const a=r[i],b=r[(i+1)%8];z.perete(a[0],a[1],b[0],b[1],0,.19,S.BETON,[1,1,1],[9,0,0,0])}}k.cut(0,.2,0,3.4,.2,3.4,S.PIATRA,PIA);k.cut(0,.55,0,2.6,.2,2.6,S.PIATRA,PIA);k.cut(0,1.3,0,1.7,.65,1.7,S.PIATRA,PIA);k.strung(0,0,[[1.6,1.9],[1.25,2.6],[1.05,5.1],[1.35,5.4],[1.35,5.75],[0,5.75]],4,S.PIATRA,[.98,.95,.88],{a0:Math.PI/4,fatetat:1});k.cut(-1.12,3.6,0,.07,.5,.6,S.VOPSEA,[.22,.2,.15])}
 // totemul comun al magazinelor de la intrarea spre Kaufland; numele vin din data/locuri.json
 function totem(z){{const q=new Cadru(z,1332,1176,2.64);q.cut(0,8.2,0,.34,8.2,.34,S.VOPSEA,[.75,.05,.05]);q.cut(0,.25,0,1.2,.25,1.2,S.BETON,[.9,.88,.85]);q.cut(0,17.7,0,2.35,2.45,2.35,S.VOPSEA,[.72,.035,.05],{jos:1});q.cut(0,15.1,0,1.5,.16,1.5,S.VOPSEA,[.60,.03,.04],{jos:1})}}
-// Stadionul Municipal, în șantier: tribuna nouă spre Ghica, cu grinzi în V și copertină în consolă
-function tribuna(z,d){const k=new Cadru(z,571,-600,Math.atan2(-.657,.754)),q=new Cadru(d,571,-600,k.ang),bet=[1.0,.99,.95],plan=(pts,y,L,c)=>z.plan([pts.map(([a,b])=>{const p=k.P(a,0,b);return[p.x,p.z]}).reverse()],y,L,c);
-  const oval=(hx,r)=>{const o=[];for(const [cx,a0] of[[hx,-Math.PI/2],[-hx,Math.PI/2]])for(let i=0;i<=14;i++){const a=a0+i/14*Math.PI;o.push([cx+Math.cos(a)*r,Math.sin(a)*r])}return o};
-  // terenul e săpat: pământ, balast, moloz și materiale
-  plan(oval(40,44),.075,S.PIETRIS,[.66,.55,.42]);plan(oval(30,17),.095,S.PIETRIS,[1.1,1.0,.84]);for(let i=0;i<9;i++){const a=-46+i*11.3,b=Math.sin(i*2.4)*24,p=k.P(a,0,b),r=2.2+i%3;z.strung(p.x,p.z,[[r,0],[r*.72,r*.28],[r*.3,r*.5],[0,r*.55]],11,i%3?S.PIETRIS:S.CURTE,i%3?[.95,.88,.76]:[.8,.6,.45])}
-  for(const [a,b,q] of[[-30,22,0],[-26,24,1],[18,-20,0],[36,14,1]])for(let i=0;i<4;i++)q?k.cut(a,.12+i*.24,b,1.4,.1,1.1,S.CARAMIDA,[1.1,.9,.8]):k.cut(a+i%2*.3,.1+i*.18,b,3,.08,.5,S.BETON,[1,.98,.94]);k.cut(-8,1.25,30,3,1.25,1.2,S.TABLA,[.5,.62,.8]);k.cut(-1,1.25,30,3,1.25,1.2,S.TABLA,[1.2,1.2,1.2]);
-  // două tribune noi pe schelet de beton, față în față; numai cea dinspre Ghica are copertina pusă
-  for(const v of[1,-1]){const cut=(a,y,b,...r)=>k.cut(a,y,b*v,...r);for(let i=0;i<16;i++)cut(0,.7+i*.3,44.6+i*.78,38,.7+i*.3,.4,S.TENCUIALA,i%2?bet:[.94,.93,.89]);for(const y of v>0?[3.7,7.3,10.9]:[3.7,7.3])cut(0,y,57.6,38.4,.2,2.4,S.TENCUIALA,bet,{jos:1});
-  const V=(a,h,b)=>k.P(a,h,b),grinda=(a0,h0,a1,h1,b,t=.28)=>{b*=v;const c=[[a0-t,h0],[a0+t,h0],[a1+t,h1],[a1-t,h1]],f=c.map(([a,h])=>V(a,h,b+t)),g=c.map(([a,h])=>V(a,h,b-t));z.quad(f[0],f[1],f[2],f[3],S.TENCUIALA,bet);z.quad(g[1],g[0],g[3],g[2],S.TENCUIALA,bet);z.quad(f[1],g[1],g[2],f[2],S.TENCUIALA,bet);z.quad(g[0],f[0],f[3],g[3],S.TENCUIALA,bet)};
-  for(let i=-6;i<=6;i++){const a=i*6;for(const s of[-1,1]){grinda(a,0,a+s*2.6,7.2,59.8);if(v>0)grinda(a+s*2.6,7.4,a+s*2.6,13.4,59.8,.2)}const h=v>0?6.6:4.6;cut(a,h,55.6,.25,h,.3,S.TENCUIALA,bet)}for(const s of[-1,1])cut(s*38.2,3.6,52.5,.2,3.6,6,S.TENCUIALA,bet)}
-  k.cut(0,13.9,52,39,.12,9.5,S.TABLA,[1.25,1.27,1.3],{jos:1});for(let i=-9;i<=9;i++){const a=i*4.2;k.cut(a,13.4,52,.07,.07,9.2,S.VOPSEA,[.75,.77,.8]);k.cut(a,12.6,54.5,.06,.06,6.4,S.VOPSEA,[.75,.77,.8]);for(let j=0;j<5;j++)k.cut(a,13,49.2+j*2.6,.05,.42,.05,S.VOPSEA,[.75,.77,.8])}
-  // plasa verde de șantier, pe stâlpi de lemn
-  k.cut(0,1.05,62.4,47,.95,.02,S.VOPSEA,[.03,.22,.09]);for(let i=0;i<=24;i++)k.cut(-47+i*3.92,1.1,62.5,.05,1.1,.05,S.VOPSEA,[.35,.24,.14]);
-  // stâlpii de nocturnă
-  for(const a of[-56,56])for(const b of[-46,46]){const p=k.P(a,0,b);z.strung(p.x,p.z,[[.35,0],[.22,24],[0,24.1]],10,S.VOPSEA,[.7,.72,.74]);k.cut(a,24.4,b,1.8,1,.2,S.VOPSEA,[.85,.86,.88])}}
 // poarta de pe Dunării, spre blocurile I: două capete rotunjite, cărămizii, în oglindă
 function poarta(z){const H=23.7,R=[.38,.145,.08],n=16;for(const [x,q,a] of[[-485.2,-407.2,0],[-525.6,-368.8,.4]]){z.strung(x,q,[[5.4,0],[5.4,3.9]],n,S.PIATRA,[.62,.6,.57],{fatetat:1,a0:a});z.strung(x,q,[[5.4,3.9],[5.4,H]],n,S.TENCUIALA,R,{fatetat:1,f:[2,7,0,.37],a0:a});for(let e=1;e<7;e++)z.strung(x,q,[[5.4,3.72+e*2.85],[5.52,3.74+e*2.85],[5.52,3.98+e*2.85],[5.4,4+e*2.85]],n,S.TENCUIALA,ALB,{a0:a});z.strung(x,q,[[5.4,H],[5.75,H+.05],[5.75,H+.75],[5.3,H+.75],[5.3,H+.2],[0,H+.2]],n,S.TENCUIALA,ALB,{a0:a})}}
 // pod: trotuar îngust, parapet metalic gri, glisieră și borduri roșu cu alb
@@ -167,7 +152,7 @@ function zidFiride(z,oras,A,B,of){const L=Math.hypot(B[0]-A[0],B[1]-A[1]),ux=(B[
     if(i%3===0){casa(-.35,.55,[.95,.90,.80],[.62,.12,.06]);pom(.6,.75,[.75,.15,.10]);om(.2,[.95,.95,.9],[.55,.05,.05]);om(.42,[.95,.95,.9],[.08,.08,.25])}
     else if(i%3===1){/* biserică */q(-.3,.3,.35,.75,[.95,.93,.88],.008);q(-.12,.75,.16,1.15,[.95,.93,.88],.009);t([-.2,1.15],[.24,1.15],[.02,1.5],[.10,.25,.45],.010);q(.012,1.48,.03,1.64,[.85,.65,.1],.011);q(-.03,.3,.07,.52,[.3,.15,.05],.012);pom(-.7,.55,[.10,.45,.12]);pom(.72,.6,[.85,.55,.08]);om(.52,[.1,.3,.6],[.9,.85,.8])}
     else{casa(.4,.42,[.35,.60,.80],[.80,.35,.10]);casa(-.45,.36,[.95,.78,.30],[.45,.08,.06]);for(let j=0;j<8;j++){const a=j/8*6.283,b=(j+1)/8*6.283;t([-.45,1.3],[-.45+Math.cos(a)*.17,1.3+Math.sin(a)*.14],[-.45+Math.cos(b)*.17,1.3+Math.sin(b)*.14],[1.0,.75,.05],.010)}om(-.02,[.95,.95,.92],[.65,.08,.12]);om(-.8,[.15,.4,.2],[.95,.9,.8])}}}
-export const SPECIALE={zidPictat,lalele,vedea16,statii,taluz,energie,iesiri,estacada,bariere,chioscuri,petromar,catedrala,gara,poarta,totem,tribuna,garaje,clopotnite,dedeman,casa_marin:casaMarin,sf_apostoli:sfApostoli,prefectura,primaria,finante};
+export const SPECIALE={zidPictat,lalele,vedea16,statii,taluz,energie,iesiri,estacada,bariere,chioscuri,petromar,catedrala,gara,poarta,totem,tribuna:stadion,garaje,clopotnite,dedeman,casa_marin:casaMarin,sf_apostoli:sfApostoli,prefectura,primaria,finante};
 // reperele sunt împrăștiate prin tot orașul: se taie pe pătrate de 160 m, ca să se deseneze doar cele din față
 function imparte(g,mat,scene){const p=g.attributes.position,I=g.index.array,M=new Map();for(let i=0;i<I.length;i+=3){const k=Math.floor(p.getX(I[i])/160)+','+Math.floor(p.getZ(I[i])/160);let L=M.get(k);if(!L)M.set(k,L=[]);L.push(I[i],I[i+1],I[i+2])}
   const v=new THREE.Vector3(),R=[];for(const L of M.values()){const e=new THREE.BufferGeometry();for(const n in g.attributes)e.setAttribute(n,g.attributes[n]);e.setIndex(L);const b=new THREE.Box3();for(const i of L)b.expandByPoint(v.fromBufferAttribute(p,i));e.boundingSphere=b.getBoundingSphere(new THREE.Sphere());const m=new THREE.Mesh(e,mat);m.castShadow=m.receiveShadow=true;m.matrixAutoUpdate=false;scene.add(m);R.push(m)}return R}
