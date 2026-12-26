@@ -2,7 +2,7 @@
 // Cum se leagă în joc: vezi COORDONARE.md, „Tura de noapte: liniile de legat”.
 import * as THREE from 'three';
 import {$,el} from './ui.js';import {CS} from './oras.js';import {U} from './materiale.js';import {MODELE} from './masini.js';import {sol as solScena,scena} from './scena.js';
-import {TRASEU,PARCATE,GRUPURI,ECHIPE,BOXE,TINTA,DEPARTE,PLECARE,la,aduna} from './tura_date.js';
+import {TRASEU,PARCATE,GRUPURI,ECHIPE,BOXE,PIESE,TINTA,DEPARTE,PLECARE,la,aduna} from './tura_date.js';
 
 const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),wait=ms=>new Promise(r=>setTimeout(r,ms));
 const LUX=['lux','coupe','suvm','sedan'];
@@ -58,7 +58,7 @@ export class Tura{
     this.salvat={tg:joc.tg,t:$('#mis b').textContent,s:$('#mis span').textContent,ora:cer.ora};
     await joc.f(async()=>{const v=alegere||await ui.vorbeste([['Rareș','Ești prin centru? Hai la Pădure, e plin sus.'],{cine:'Rareș',text:'Cu ce vii?',alege:ALEGE}]);
       await ui.negru('Noaptea, pe Dunării',async()=>{await cer.pune('noapte');await this.pregateste();await this.asazaMasina(v)})});
-    this.merge=true;this.ti=0;this.ture=0;this.radio=true;this.buton.textContent='Oprește tura';j.yaw=this.masina.a+Math.PI/2;this.etapa('urca')}
+    this.merge=true;this.ti=0;this.ture=0;this.radio=true;this.piesa=0;this.buton.textContent='Oprește tura';j.yaw=this.masina.a+Math.PI/2;this.etapa('urca')}
   // o singură dată, la încărcare: traseul, locurile de parcare, cele trei mașini care fac ocolul
   pregateste(){return this.pr??=(async()=>{const {J}=this,j=J.juc,locuri=await fetch('data/padure_tura.json').then(r=>r.json()).then(d=>d.parcare).catch(()=>[]);this.tr=facTraseul(J.drum(...DEPARTE,...TRASEU.dus[0]));
       const incape=(x,z,a)=>this.incape(x,z,a),sus=PARCATE.map(p=>({...p,x:la(p.s,p.d)[0],z:la(p.s,p.d)[1]})).filter(p=>incape(p.x,p.z,p.a)),A=aduna(locuri,incape,this.cat.stau);let lum=0;
@@ -91,6 +91,8 @@ export class Tura{
     const [x,z,a]=loc||[P[k][0],P[k][1],A[k]];if(this.masina){J.scene.remove(this.masina.g);j.masini=j.masini.filter(q=>q!==this.masina)}
     this.masina=j.faMasina(m,c,x,z,a,'TR 07 TUR');j.masini.push(this.masina);
     for(const s of[1,-1]){const px=x+Math.sin(a)*2*s,pz=z+Math.cos(a)*2*s;if(s<0||!oras.ciocnire(px,pz,.4)[2]){j.x=px;j.z=pz;break}}j.om.x=j.x;j.om.z=j.z;j.a=j.om.a=Math.atan2(x-j.x,z-j.z);this.acasa=[P[k][0],P[k][1]]}
+  // la finalul unei piese începe următoarea
+  urmatoarea(){this.piesa=(this.piesa+1)%PIESE.length}
   async opreste(){const {J}=this,{joc,ui,juc:j,cer}=J,S=this.salvat;if(!this.merge||joc.ocupat||ui.inDialog)return;this.merge=false;this.buton.textContent='Tura de noapte';const tace=()=>{if(!this.merge)J.sunet.manea('masina',null,0)};tace();setTimeout(tace,1600);
     joc.tinta(S.tg?.p||null,S.t,S.s,S.tg?.f,S.tg?.txt);if(!S.t)ui.misiune('','');
     // în poveste, ora contează; după ea, noaptea rămâne
@@ -157,7 +159,7 @@ export class Tura{
 
   // ---------------------------------------------- sunetul: boxa din parcare, muzica din mașina ta, motoarele, lumea
   sunetPas(dt){const {J}=this,{juc:j,sunet:S,ui}=J,mic=ui.inDialog||J.joc.ocupat?.22:1,v=this.laVolan();let ap=0;
-    const canta=this.ora==='noapte';BOXE.forEach((b,i)=>{const k=canta?Math.max(0,1-Math.hypot(b.p[0]-j.x,b.p[1]-j.z)/80):0;ap=Math.max(ap,k);if(k>0)b.t=3;else if(!((b.t=(b.t||0)-dt)>0))return;S.manea('tura'+i,k>0?b.n:null,k*k*.75*mic*(v?.7:1),1)});if(this.merge)S.manea('masina','manea_moped',v&&this.radio?.34*mic*(1-.8*ap):0);
+    const canta=this.ora==='noapte';BOXE.forEach((b,i)=>{const k=canta?Math.max(0,1-Math.hypot(b.p[0]-j.x,b.p[1]-j.z)/80):0;ap=Math.max(ap,k);if(k>0)b.t=3;else if(!((b.t=(b.t||0)-dt)>0))return;S.manea('tura'+i,k>0?b.n:null,k*k*.75*mic*(v?.7:1),1)});if(this.merge)S.manea('masina',PIESE[this.piesa],v&&this.radio?.34*mic*(1-.8*ap):0);
     const g=!canta?99:this.echipe.reduce((m,e)=>e.g?Math.min(m,Math.hypot(e.g.x-j.x,e.g.z-j.z)):m,99),l=Math.max(0,1-g/30);if(l>0)S.bucla('multime_bucla',l*.42);
     let b=null,bd=38;for(const t of this.auto){const e=Math.hypot(t.x-j.x,t.z-j.z);if(e<bd){bd=e;b=t}}if(b||this.mot)S.bucla('motor_ralanti_bucla',b?.22*(1-bd/38)**2:0,b?.85+b.v*.06:1);this.mot=!!b}
 
