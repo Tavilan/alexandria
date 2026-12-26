@@ -1,15 +1,15 @@
 // Strada Alexandru Ghica, după fotografii: ITP Auto Papy, parcarea acoperită a hotelului, tinichigeria, Piese Auto și insula de la strada București.
 import * as THREE from 'three';import {S} from '../materiale.js';import {corp,latura} from '../fatade.js';import {DESENE,txt} from '../desene.js';import {zidGol,geam} from '../scena.js';
-const V=S.VOPSEA,T=S.TENCUIALA,AZ=131.68,SI=Math.sin(AZ*Math.PI/180),CO=Math.cos(AZ*Math.PI/180);
+const V=S.VOPSEA,T=S.TENCUIALA;export const AZ=131.68,SI=Math.sin(AZ*Math.PI/180),CO=Math.cos(AZ*Math.PI/180);
 // cadrul străzii: u înainte (spre București), v la dreapta; W dă punctul în lume
-const loc=(x,z)=>(u,v)=>[x+u*SI+v*CO,z-u*CO+v*SI],V3=(p,y)=>new THREE.Vector3(p[0],y,p[1]),ANG=Math.PI/2-AZ*Math.PI/180;
-const alea=n=>{let a=(n*2654435761)>>>0;return()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
-const inel=P=>{let x=0,y=0;return P.flatMap(p=>{const a=Math.round(p[0]*10),b=Math.round(-p[1]*10),q=[a-x,b-y];x=a;y=b;return q})};
-const dr=(a,b,c,d)=>[[a,c],[b,c],[b,d],[a,d]],sters=(x,w,h)=>x.clearRect(0,0,w,h),r_=(x,a,b,w,h,c)=>{x.fillStyle=c;x.fillRect(a,b,w,h)};
+export const loc=(x,z)=>(u,v)=>[x+u*SI+v*CO,z-u*CO+v*SI];export const V3=(p,y)=>new THREE.Vector3(p[0],y,p[1]),ANG=Math.PI/2-AZ*Math.PI/180;
+export const alea=n=>{let a=(n*2654435761)>>>0;return()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+export const inel=P=>{let x=0,y=0;return P.flatMap(p=>{const a=Math.round(p[0]*10),b=Math.round(-p[1]*10),q=[a-x,b-y];x=a;y=b;return q})};
+export const dr=(a,b,c,d)=>[[a,c],[b,c],[b,d],[a,d]],sters=(x,w,h)=>x.clearRect(0,0,w,h),r_=(x,a,b,w,h,c)=>{x.fillStyle=c;x.fillRect(a,b,w,h)};
 // placă văzută din ambele părți: materialul L sus, vopsea k2 dedesubt
-const doua=(z,a,b,c,d,L,k,k2=k.map(v=>v*.6))=>{if((b.z-a.z)*(d.x-a.x)-(b.x-a.x)*(d.z-a.z)<0)[a,b,c,d]=[d,c,b,a];z.quad(a,b,c,d,L,k);z.quad(d,c,b,a,V,k2)};
+export const doua=(z,a,b,c,d,L,k,k2=k.map(v=>v*.6))=>{if((b.z-a.z)*(d.x-a.x)-(b.x-a.x)*(d.z-a.z)<0)[a,b,c,d]=[d,c,b,a];z.quad(a,b,c,d,L,k);z.quad(d,c,b,a,V,k2)};
 // timpan: triunghiul de zid dintre streașină și coamă; vârful la vf din lățime
-const timpan=(z,K,y0,h,L,c,vf=.5,n=14)=>{for(let i=0;i<n;i++){const f=(i+.5)/n,k=f<vf?f/vf:(1-f)/(1-vf);K.pan(z,K.w*i/n,K.w*(i+1)/n,0,y0,y0+h*k,L,c,c)}};
+export const timpan=(z,K,y0,h,L,c,vf=.5,n=14)=>{for(let i=0;i<n;i++){const f=(i+.5)/n,k=f<vf?f/vf:(1-f)/(1-vf);K.pan(z,K.w*i/n,K.w*(i+1)/n,0,y0,y0+h*k,L,c,c)}};
 Object.assign(DESENE,{
   itp_papy(x,w,h){sters(x,w,h);for(const [d,c] of[[.018,'#1a2160'],[0,'#4f6cff']]){txt(x,'ITP',w*.5+h*d,h*.25+h*d,h*.36,c,{f:'se'});txt(x,'AUTO PAPY',w*.5+h*d,h*.74+h*d,h*.36,c,{f:'se',lat:w*.94})}},
   service_papy(x,w,h){r_(x,0,0,w,h,'#141416');txt(x,'SERVICE AUTO PAPY',w*.39,h*.5,h*.62,'#3550e0',{f:'se',lat:w*.66});txt(x,'- CENTRU',w*.85,h*.5,h*.62,'#c8202a',{f:'se',lat:w*.26})},
@@ -68,7 +68,7 @@ const hotel={id:'ghica_hotel',o:[273,-769],az:AZ,goleste:[dr(-9,25,-13,-.2)],far
 const N=loc(620,-454),TN=[2.6,9,9.6,19],zinc=[.60,.63,.66];
 corp[1633]=(z,det)=>{const [a,e,c,d]=TN,A=N(e,c),B=N(a,c),C=N(a,d),D=N(e,d),H=3.3,CR=[.80,.70,.50],AL=[.84,.82,.76],F=latura(A,B),{w}=F,G=[2.4,4.2,1.15,2.75,{c:'#eceae4',canat:3}];
   zidGol(z,F,0,H,T,CR,[G]);geam(z,det,F,G,CR);for(const [p,q] of[[.35,1.9],[4.55,w-.3]])F.cut(z,(p+q)/2,1.5,.01,(q-p)/2,1.3,.02,T,AL);for(const y of[2.95,3.08,3.2])F.cut(det,w/2,y,.03,w/2,.04,.04+.03*(y-2.95)/.12,T,CR);F.cut(det,.95,2.2,.05,.1,.09,.01,V,[.03,.04,.12]);
-  for(const K of[latura(B,C),latura(C,D),latura(D,A)])K.pan(z,0,K.w,0,0,H,T,CR.map(v=>v*.85),CR);const o=.6,m=1.75,q=(u,v,y)=>V3(N(u,v),y),x=(a+e)/2,TB=[.62,.26,.30];doua(z,q(e+o,c-o,H),q(a-o,c-o,H),q(x-.4,c+3.4,H+m),q(x+.4,c+3.4,H+m),S.TIGLA2,TB,[.62,.52,.36]);doua(z,q(a-o,c-o,H),q(a-o,d+o,H),q(x-.4,d-3,H+m),q(x-.4,c+3.4,H+m),S.TIGLA2,TB,[.62,.52,.36]);doua(z,q(e+o,d+o,H),q(e+o,c-o,H),q(x+.4,c+3.4,H+m),q(x+.4,d-3,H+m),S.TIGLA2,TB,[.62,.52,.36]);doua(z,q(a-o,d+o,H),q(e+o,d+o,H),q(x+.4,d-3,H+m),q(x-.4,d-3,H+m),S.TIGLA2,TB,[.62,.52,.36]);F.cut(z,w/2,H-.02,o,w/2+o,.1,.03,V,[.72,.52,.28]);for(const [u,l] of[[-.25,2.9],[w-.1,2.7]])z.strung(...F.p(u,.3),[[.09,.1],[.09,l]],10,V,zinc)};
+  for(const K of[latura(B,C),latura(C,D),latura(D,A)])K.pan(z,0,K.w,0,0,H,T,CR.map(v=>v*.85),CR);const o=.6,m=1.75,q=(u,v,y)=>V3(N(u,v),y),x=(a+e)/2,TB=[1.1,.36,.38];doua(z,q(e+o,c-o,H),q(a-o,c-o,H),q(x-.4,c+3.4,H+m),q(x+.4,c+3.4,H+m),S.TIGLA2,TB,[.62,.52,.36]);doua(z,q(a-o,c-o,H),q(a-o,d+o,H),q(x-.4,d-3,H+m),q(x-.4,c+3.4,H+m),S.TIGLA2,TB,[.62,.52,.36]);doua(z,q(e+o,d+o,H),q(e+o,c-o,H),q(x+.4,c+3.4,H+m),q(x+.4,d-3,H+m),S.TIGLA2,TB,[.62,.52,.36]);doua(z,q(a-o,d+o,H),q(e+o,d+o,H),q(x+.4,d-3,H+m),q(x-.4,d-3,H+m),S.TIGLA2,TB,[.62,.52,.36]);F.cut(z,w/2,H-.02,o,w/2+o,.1,.03,V,[.72,.52,.28]);for(const [u,l] of[[-.25,2.9],[w-.1,2.7]])z.strung(...F.p(u,.3),[[.09,.1],[.09,l]],10,V,zinc)};
 const tin={id:'ghica_tinichigiu',o:[620,-454],az:AZ,goleste:[dr(-4.5,22.5,2.6,12)],
   harta(D){D.b[1633][5]=inel([[TN[0],TN[2]],[TN[1],TN[2]],[TN[1],TN[3]],[TN[0],TN[3]]].map(p=>N(...p)))},
   sol:[{m:'asfalt_vechi',h:.14,c:'#77757a',p:dr(-4.5,22.5,6.8,9.7)},{m:'asfalt_vechi',h:.13,c:'#c3bcae',p:dr(-2.6,1.2,2.5,6.8)},{m:'asfalt_vechi',h:.13,c:'#c3bcae',p:dr(9,13,2.5,6.8)},{m:'iarba',h:.12,p:dr(1.2,9,2.6,6.8)}],

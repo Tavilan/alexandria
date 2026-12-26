@@ -200,7 +200,7 @@ void oras(inout vec3 alb){
     t.rgb*=1.-.42*smoothstep(.45,.80,vn(vec2(vU.x*1.9,vU.y*.28)+9.))*(.4+va);
     float mu=smoothstep(.50,.74,fbm(vU*vec2(.9,1.6)+40.)+.16*smoothstep(1.6,0.,vU.y)-.22*normalize(vNW).z);t.rgb=mix(t.rgb,vec3(.42,.50,.24)*ld,mu*.62);
   }
-  alb=t.rgb*vC;vec2 nxy=nr.xy*2.-1.;float rg=nr.z;float met=0.;vec3 em=vec3(0);float ns=1.;
+  alb=t.rgb*vC;vec2 nxy=nr.xy*2.-1.;float rg=nr.z;if(L==9)rg=mix(rg,.95,.75);float met=0.;vec3 em=vec3(0);float ns=1.;
   if(L==3||L==4||L==14){rg=1.;}
   float mac=fbm(vW.xz*.045+vW.y*.03);
   if(sol){alb*=.78+.44*mac;
