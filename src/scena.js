@@ -1,6 +1,6 @@
 // Locurile refăcute după fotografie: fiecare e o descriere (src/scene/*.js) în cadrul lui, cu s înainte și d la dreapta, în metri.
 // De aici ies clădirile, gardurile, solul, marcajele, pomii, stâlpii cu fire, mașinile și firmele, în locul celor puse de regulile orașului.
-import * as THREE from 'three';import {S,materialSimplu} from './materiale.js';import {Zidar,CS,patruApe,dreptunghi} from './oras.js';import {latura,gol,pv,aer,corp,PELAT} from './fatade.js';import {taie} from './vitrina.js';import {deseneaza,texturaPiatra,texturaSindrila} from './desene.js';
+import * as THREE from 'three';import {S,materialSimplu} from './materiale.js';import {Zidar,CS,patruApe,dreptunghi} from './oras.js';import {latura,gol,pv,aer,corp,PELAT} from './fatade.js';import {taie} from './vitrina.js';import {deseneaza} from './desene.js';import './desene_padure.js';import {texturaPiatra,texturaSindrila} from './piatra.js';
 import {case_} from './scene/case.js';import {blocuri} from './scene/blocuri.js';import {padure} from './scene/padure.js';import {padureCladiri} from './scene/padure_cladiri.js';import {padureTeren} from './scene/padure_teren.js';
 export const SCENE=[case_,blocuri,padure,padureCladiri,padureTeren];
 const V3=(p,y)=>new THREE.Vector3(p[0],y,p[1]),cul=new Map();
@@ -22,6 +22,7 @@ export function pregateste(D){for(const q of SCENE){const K=q.K=new Cadru(q.o,q.
     for(const i of q.inloc||[]){corp[i]=()=>{};D.b[i][5]=[D.b[i][5][0],D.b[i][5][1],1,0,0,1]}for(const [i,v] of Object.entries(q.schimba||{}))Object.assign(D.b[i],v);for(const i in q.laturi||{})PELAT[i]=q.laturi[i]}
   const afara=(a,b)=>!inScena(a/10,-b/10);D.tr=D.tr.filter(t=>afara(t[0],t[1]));D.f=D.f.filter(f=>afara((f[0]+f[2])/2,(f[1]+f[3])/2));for(const n of['pk','gv','cp','fe','x','gp'])if(D[n])D[n]=D[n].filter(p=>afara(p[0],p[1]));
   for(const q of SCENE){const K=q.K;for(const [tip,s,d,mar,v] of q.pomi||[]){const [x,z]=K.la(s,d);D.tr.push([Math.round(x*10),Math.round(-z*10),tip,mar,v??0])}
+    for(const [c,s,d,y] of q.lumini||[]){const [x,z]=(c?K.sub(...c):K).la(s,d),k=dala(x,z);(MOB.get(k)||MOB.set(k,[]).get(k)).push({t:'lumina',x,z,a:0,s:1,h:0,sus:y,y:0,lot:1})}
     for(const [t,s,d,u=0,sc=1,h=0,c] of q.obiecte||[]){const [x,z]=K.la(s,d),k=dala(x,z);(MOB.get(k)||MOB.set(k,[]).get(k)).push({t,x,z,a:K.ang(u)+(AUTO.test(t)?Math.PI:0),s:sc,h,c:c?new THREE.Color(c):undefined,y:0,lot:1})}
     const mu=(k,a,b)=>mu_.push([k.la(...a),k.la(...b)]);for(const c of q.cladiri||[]){const k=c.cadru?K.sub(...c.cadru):K;c.k=k;if(c.R){const [a,b,e,f]=c.R;c.P=[[a,e],[a,f],[b,f],[b,e]]}if(!c.sus)c.P.forEach((p,i)=>mu(k,p,c.P[(i+1)%c.P.length]))}
     for(const g of q.garduri||[]){const k=g.cadru?K.sub(...g.cadru):K;g.k=k;for(let i=0;i+1<g.p.length;i++)mu(k,g.p[i],g.p[i+1])}
