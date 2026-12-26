@@ -1,5 +1,5 @@
 // Clădirile publice de pe strada Dunării, așa cum arată în 2026: Primăria, Prefectura, Finanțele.
-import * as THREE from 'three';import {S} from './materiale.js';import {Cadru} from './repere.js';
+import * as THREE from 'three';import {S} from './materiale.js';import {Cadru} from './repere.js';import {aripa} from './repere_oras.js';
 const V3=THREE.Vector3,PIA=[.88,.84,.76];
 const semn=pts=>{let A=0;pts.forEach((p,i)=>{const q=pts[(i+1)%pts.length];A+=p[0]*q[1]-q[0]*p[1]});return A>0?1:-1};
 // clădire pe conturul real: pereți cu același material pe toate laturile
@@ -21,8 +21,7 @@ export function prefectura(z){ // bloc compact: ultimul etaj iese în consolă, 
   const T=[1.06,1.02,.94],k=new Cadru(z,-120,54.2,-.757);k.cut(0,.8,0,12.6,.8,12.3,S.PIATRA,[.62,.6,.56]);k.cut(0,5.2,0,12.2,4.4,11.9,S.PIATRA,T,{f:[4,2,0,.62]});for(let i=0;i<7;i++)for(const s of[-1,1]){k.cut(-12.2+i*4.07,5.1,s*12,.3,3.6,.25,S.PIATRA,T);k.cut(s*12.3,5.1,-11.9+i*3.97,.25,3.6,.3,S.PIATRA,T)}
   k.cut(0,11.3,0,14.4,1.9,14,S.PIATRA,T,{f:[8,1,0,.4],jos:1});k.cut(0,13.9,0,14.8,.75,14.4,S.TENCUIALA,[1.12,1.11,1.07],{jos:1});k.cut(-12.9,3.9,0,2.2,.18,4,S.TENCUIALA,[1.1,1.1,1.06],{jos:1});for(let i=0;i<5;i++)k.cut(-13.2-i*.35,.62-i*.14,0,.9,.62-i*.14,4,S.PIATRA,PIA)}
 export function finante(z){ // travertin: turn la colț cu fereastră-grilă, aripi cu pilaștri
-  const R=[[-51,66],[-74,91],[-69,96],[-72,100],[-68,103],[-63,104],[-39,77],[-9,104],[-2,98],[-8,92],[-4,88],[-29,64],[-31,66],[-36,63],[-37,59],[-40,56],[-46,56],[-48,60],[-48,64]],T=[.86,.84,.79];
-  contur(z,umflat(R,.25),0,1,S.PIATRA,[.6,.58,.55]);contur(z,R,0,15.4,S.PIATRA,T,[8,4,.62]);contur(z,umflat(R,.3),14.6,16.2,S.PIATRA,T,null,{sus:S.BITUM,csus:[.8,.8,.8]});
+  const R=[[-51,66],[-74,91],[-69,96],[-72,100],[-68,103],[-63,104],[-39,77],[-9,104],[-2,98],[-8,92],[-4,88],[-29,64],[-31,66],[-36,63],[-37,59],[-40,56],[-46,56],[-48,60],[-48,64]],T=[1.12,1.08,1.0];
+  const LUNGI=[[-51,66,-74,91],[-39,77,-63,104],[-9,104,-39,77],[-4,88,-29,64]],lung=(p,q)=>LUNGI.some(e=>e[0]===p[0]&&e[1]===p[1]&&e[2]===q[0]&&e[3]===q[1]||e[2]===p[0]&&e[3]===p[1]&&e[0]===q[0]&&e[1]===q[1]);{const Q=semn(R)>0?[...R].reverse():R;Q.forEach((p,i)=>{const q=Q[(i+1)%Q.length];lung(p,q)?aripa(z,z,p,q,15.4,T):z.perete(p[0],p[1],q[0],q[1],0,15.4,S.PIATRA,T,[8,4,0,.62])})}contur(z,umflat(R,.3),14.6,16.2,S.PIATRA,T,null,{sus:S.BITUM,csus:[.8,.8,.8]});
   const k=new Cadru(z,-42.5,63.5,-.757);k.cut(0,11.5,0,6,11.5,6,S.PIATRA,T);for(const [a,b,x,y] of[[-6.05,0,.08,2.2],[0,-6.05,2.2,.08],[6.05,0,.08,2.2],[0,6.05,2.2,.08]]){k.cut(a,11,b,x,8.5,y,S.VOPSEA,[.10,.09,.08]);for(let i=-3;i<=3;i++)k.cut(a*1.012+(x>1?i*.6:0),11,b*1.012+(y>1?i*.6:0),x>1?.07:.1,8.5,y>1?.07:.1,S.PIATRA,T);for(let h=3.4;h<19.5;h+=1.6)k.cut(a*1.01,h,b*1.01,x,.07,y,S.PIATRA,T)}
-  for(const [a,b] of[[-5,-5],[5,-5],[5,5],[-5,5]])k.cut(a,24.6,b,1,1.6,1,S.PIATRA,T);k.cut(0,26.6,0,6,.5,6,S.PIATRA,T,{jos:1});
-  for(const e of[[-51,66,-74,91],[-39,77,-63,104],[-9,104,-39,77],[-4,88,-29,64]]){const w=Math.hypot(e[2]-e[0],e[3]-e[1]);for(let i=1;i<9;i++){const t=i/9;z.cutie(e[0]+(e[2]-e[0])*t,8,e[1]+(e[3]-e[1])*t,Math.atan2(-(e[3]-e[1]),e[2]-e[0]),.3,7,.45,S.PIATRA,[.95,.93,.88])}}}
+  for(const [a,b] of[[-5,-5],[5,-5],[5,5],[-5,5]])k.cut(a,24.6,b,1,1.6,1,S.PIATRA,T);k.cut(0,26.6,0,6,.5,6,S.PIATRA,T,{jos:1});}

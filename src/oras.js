@@ -1,6 +1,6 @@
 // Construiește orașul din data/oras.json, dală cu dală (200 m), pe măsură ce te apropii.
 import * as THREE from 'three';
-import {biserica} from './biserici.js';import {S} from './materiale.js';import {ridica} from './vitrina.js';import './front.js';import {FATADE,fatada,peStrada,corp,PELAT} from './fatade.js';import {FISE,chip,fatadaCasa,timpan,invelis,fisa,pridvor,verandaInchisa,perete as zid} from './fise.js';import {latura} from './fatade.js';import {fisaBloc,latura3,streasina} from './blocuri.js';import {gard,gardImplicit,Panouri} from './garduri.js';import {special,DESCHIS,ZIDURI,legaBloc} from './special.js';
+import {cuApe} from './repere_oras.js';import {biserica} from './biserici.js';import {S} from './materiale.js';import {ridica} from './vitrina.js';import './front.js';import {FATADE,fatada,peStrada,corp,PELAT} from './fatade.js';import {FISE,chip,fatadaCasa,timpan,invelis,fisa,pridvor,verandaInchisa,perete as zid} from './fise.js';import {latura} from './fatade.js';import {fisaBloc,latura3,streasina} from './blocuri.js';import {gard,gardImplicit,Panouri} from './garduri.js';import {special,DESCHIS,ZIDURI,legaBloc} from './special.js';
 export const rnd=s=>{let a=s*2654435761>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
 const V3=THREE.Vector3;
 export class Zidar{ // acumulator de geometrie
@@ -149,3 +149,4 @@ export class Oras{
     while(this.coada.length&&performance.now()-t0<buget){const k=this.coada.shift()[1];const d=this.dala(k);this.dale.set(k,d);this.treapta(d,x,z)}return this.coada.length}
   treapta(d,x,z){const e=Math.hypot(d.cx-x,d.cz-z)<330,e2=Math.hypot(d.cx-x,d.cz-z)<250;for(const m of d.m)if(m.userData.aproape)m.visible=e2;else if(m.userData.fin)m.visible=Math.hypot(d.cx-x,d.cz-z)<170;else if(m.userData.mare)m.geometry.setDrawRange(0,e?Infinity:m.userData.mare)}
 }
+cuApe(patruApe);
