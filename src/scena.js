@@ -6,6 +6,7 @@ export const SCENE=[case_,blocuri,padure,padureCladiri,padureTeren,centru,magazi
 import {spital} from './scene/spital.js';SCENE.push(spital);
 import {iesire} from './scene/iesire.js';SCENE.push(iesire);
 import {cimitir,insula} from './scene/cimitir.js';SCENE.push(cimitir,insula);
+import {petromar,spalatorie} from './scene/dunarii_sud.js';SCENE.push(petromar,spalatorie);
 const V3=(p,y)=>new THREE.Vector3(p[0],y,p[1]),cul=new Map();
 export const hex=h=>{if(typeof h!=='string')return h;let c=cul.get(h);if(!c){const q=new THREE.Color(h);cul.set(h,c=[q.r,q.g,q.b])}return c};
 const m=(c,k)=>hex(c).map(v=>v*k),inP=(P,x,y)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++)if((P[i][1]>y)!==(P[j][1]>y)&&x<(P[j][0]-P[i][0])*(y-P[i][1])/(P[j][1]-P[i][1])+P[i][0])c=!c;return c};

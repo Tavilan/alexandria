@@ -7,7 +7,8 @@ from shapely.ops import unary_union
 from shapely.strtree import STRtree
 F='data/oras.json';D=json.load(open(F));CS=200
 # stradă, clase, lățimea trotuarului pavat (0 = rămâne cum e), până unde merge grădina, capetele pe x, speciile (indici din natura.js), adaos de mărime
-STRAZI=[('Strada București',(0,),3.2,14.6,(540,1075),[0]*4+[12]*3+[5]*2+[6,6,4,4,14,15,2,3],0),('Strada București',(3,),0,13.4,(200,390),[14,14,14,0,12,5,6],22)]
+STRAZI=[('Strada București',(0,),3.2,14.6,(540,1075),[0]*4+[12]*3+[5]*2+[6,6,4,4,14,15,2,3],0),('Strada București',(3,),0,13.4,(200,390),[14,14,14,0,12,5,6],22),
+ ('Strada Dunării',(0,),4.0,15.4,(-1525,-430),[12]*5+[0]*3+[5,8,14,4,6,15],6),('Strada Dunării',(0,),4.0,15.4,(520,900),[0]*4+[12]*2+[5,5,8,4,6],0),('Strada Dunării',(0,),4.0,19,(1312,1372),[12]*3+[5,4,0],4)]
 def dec(q):
     R=[]
     for r in q:
@@ -25,10 +26,10 @@ def linie(e):
     a,b=D['n'][e[0]],D['n'][e[1]];return LineString([(q[0]/10,q[1]/10) for q in [a]+[e[4][k:k+2] for k in range(0,len(e[4]),2)]+[b]])
 CLAD=[dec([b[5]]) for b in D['b']];ARB=STRtree(CLAD);random.seed(13);facute=D.setdefault('gradini',[])
 for nume,cl,pav,cap,(xa,xb),SPECII,plus in STRAZI:
-    cheie=f'{nume}/{cl[0]}'
+    cheie=f'{nume}/{cl[0]}'+(f'/{xa}' if nume=='Strada Dunării' else '')
     if cheie in facute:continue
-    facute.append(cheie);E=[e for e in D['e'] if D['nm'][e[3]]==nume and e[2] in cl];w=E[0][5]/10 if len(E[0])>5 else 6.5
-    zona=box(xa,-2400,xb,2400);ax=unary_union([linie(e) for e in E]).intersection(zona);alt=[linie(e).buffer(e[5]/10+(3.5 if e[2]<7 else 1)) for e in D['e'] if D['nm'][e[3]]!=nume and e[2]!=10 and linie(e).distance(ax)<30];alt=unary_union(alt)
+    facute.append(cheie);zona=box(xa,-2400,xb,2400);E=[e for e in D['e'] if D['nm'][e[3]]==nume and e[2] in cl and linie(e).intersects(zona)];w=E[0][5]/10 if len(E[0])>5 else 6.5
+    ax=unary_union([linie(e) for e in E]).intersection(zona);alt=[linie(e).buffer(e[5]/10+(3.5 if e[2]<7 else 1)) for e in D['e'] if D['nm'][e[3]]!=nume and e[2]!=10 and linie(e).distance(ax)<30];alt=unary_union(alt)
     if pav:
         tot=ax.buffer(cap,cap_style='flat');tare=ax.buffer(w+pav,cap_style='flat').difference(ax.buffer(w-.3))
         x0,y0,x1,y1=tot.bounds
