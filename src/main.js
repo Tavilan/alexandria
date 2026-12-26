@@ -25,7 +25,7 @@ async function start(){
   const mat=materialOras(tex,csm),matB=materialOras(tex,csm,true),ap=materialSimplu(new THREE.MeshStandardMaterial({color:0x4b5140,roughness:.08}),csm);
   const vit=pregateste(D);pregatesteScene(D);pregatesteFise(D,fise);curata(D);const oras=new Oras(D,scene,mat,matB,ap,csm),cer=new Cer(r,scene,csm),nat=new Natura(scene,loader,csm,r,Q),str=new Strada(scene,oras,csm,loader,mat,locuri,Q.tex<1024),oameni=new Oameni(scene,loader,csm,oras,str),iarba=new Iarba(scene,oras,csm,Q),marc=new Marcaje(scene,oras,str,csm);
   for(const [a,b] of vit.zid)oras.mu(a,b);for(const [a,b] of scena.mu)oras.mu(a,b);oras.repere3d=repere(oras,scene,mat);prog('Plantez teii și văruiesc trunchiurile');await Promise.all([nat.incarca(),str.incarca(),oameni.incarca(()=>prog('Chem lumea pe centru')),cer.pregateste('zi')]);
-  str.frunze(nat);oras.laDala=(k,o,f,m)=>{nat.adauga(k,o.tr);str.dala(k,o,f,m);marc.dala(k,o,m);construiesteScena(k,scene,mat,csm,m)};oras.stergeDala=k=>{nat.scoate(k);str.scoate(k)};
+  str.frunze(nat);oras.laDala=[(k,o)=>nat.adauga(k,o.tr),(k,o,f,m)=>str.dala(k,o,f,m),(k,o,f,m)=>marc.dala(k,o,m),(k,o,f,m)=>construiesteScena(k,scene,mat,csm,m)];oras.stergeDala=k=>{nat.scoate(k);str.scoate(k)};
   const lum=new Lumina(r,oras,nat,csm);const J={lum,r,scene,cam,csm,oras,cer,nat,str,oameni,loader,U,THREE,Q,sunet:new Sunet(),ui:new UI(),mat};window.J=J;cer.peOra=()=>{lum.sch=true};
   // înălțimea solului: trotuarele sunt cu 13 cm mai sus
   const inel=(r,x,y)=>{let c=false,a=0,b=0,px,py,fx,fy;for(let i=0;i<=r.length;i+=2){if(i<r.length){a+=r[i];b+=r[i+1]}else{a=fx;b=fy}if(i){if((b>y)!==(py>y)&&x<(px-a)*(y-b)/(py-b)+a)c=!c}else{fx=a;fy=b}px=a;py=b}return c};
