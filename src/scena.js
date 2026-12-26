@@ -9,6 +9,7 @@ import {cimitir,insula} from './scene/cimitir.js';SCENE.push(cimitir,insula);
 import {petromar,spalatorie} from './scene/dunarii_sud.js';import {dunariiNord} from './scene/dunarii_nord.js';SCENE.push(petromar,spalatorie,dunariiNord);
 import {garaZona} from './scene/gara.js';SCENE.push(garaZona);
 import {autogara} from './scene/autogara.js';SCENE.push(autogara);
+import {unuMai} from './scene/unu_mai.js';import {kauflandZona} from './scene/kaufland.js';SCENE.push(unuMai,kauflandZona);
 import {peco} from './scene/peco.js';SCENE.push(peco);
 import {catedralaParc} from './scene/catedrala.js';import {capela} from './scene/capela.js';SCENE.push(catedralaParc,capela);
 import {civic} from './scene/civic.js';SCENE.push(civic);
