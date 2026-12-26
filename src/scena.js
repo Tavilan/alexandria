@@ -5,12 +5,13 @@ import {case_} from './scene/case.js';import {blocuri} from './scene/blocuri.js'
 export const SCENE=[case_,blocuri,padure,padureCladiri,padureTeren,centru,magazine1,magazine2,magazine3,dunarii1,dunarii2,liceu];
 import {spital} from './scene/spital.js';SCENE.push(spital);
 import {iesire} from './scene/iesire.js';SCENE.push(iesire);
+import {cimitir,insula} from './scene/cimitir.js';SCENE.push(cimitir,insula);
 const V3=(p,y)=>new THREE.Vector3(p[0],y,p[1]),cul=new Map();
 export const hex=h=>{if(typeof h!=='string')return h;let c=cul.get(h);if(!c){const q=new THREE.Color(h);cul.set(h,c=[q.r,q.g,q.b])}return c};
 const m=(c,k)=>hex(c).map(v=>v*k),inP=(P,x,y)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++)if((P[i][1]>y)!==(P[j][1]>y)&&x<(P[j][0]-P[i][0])*(y-P[i][1])/(P[j][1]-P[i][1])+P[i][0])c=!c;return c};
 const alea=n=>{let a=(n*2654435761)>>>0;return()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
 // culorile cerute sunt cele văzute; texturile au deja culoarea lor, așa că se împarte la media fiecăreia
-const MEDIE={[S.BETON]:[.55,.53,.49],[S.TABLA]:[.60,.60,.60],[S.TIGLA2]:[.42,.13,.06],[S.TIGLA]:[.42,.13,.06],[S.PIATRA]:[.62,.60,.56],[S.CURTE]:[.52,.42,.32],[S.ASFALT]:[.24,.24,.24]};
+const MEDIE={[S.BETON]:[.55,.53,.49],[S.TABLA]:[.60,.60,.60],[S.TIGLA2]:[.42,.13,.06],[S.TIGLA]:[.42,.13,.06],[S.PIATRA]:[.62,.60,.56],[S.CURTE]:[.52,.42,.32],[S.ASFALT]:[.24,.24,.24],[S.PIETRIS]:[.31,.20,.11]};
 export const vop=(L,c)=>{const M=MEDIE[L],h=hex(c);return M?h.map((v,i)=>Math.min(3,v/M[i])):h};
 class Cadru{constructor(o,az){const A=az*Math.PI/180;this.o=o;this.S=Math.sin(A);this.C=Math.cos(A);this.az=az}
   la(s,d){return[this.o[0]+s*this.S+d*this.C,this.o[1]-s*this.C+d*this.S]}
