@@ -1,16 +1,21 @@
 // Mobilierul de pe circuitul de la Pădure: piese repetate, desenate cu instanțe din src/strada.js. Originea e la baza piesei, y în sus.
 import {S} from './materiale.js';
 const N=[.030,.032,.034],GRI=[.40,.42,.43],VIS=[.20,.035,.040],V=S.VOPSEA;
-// de unde vine lumina noaptea: [dx, y, dz, felul (1 stradal, 2 glob), mărimea becului]
-export const LUMINI={felinar2:[[.36,3.27,0,2,1.75],[-.36,3.27,0,2,1.75]],stalp_alb:[[1.62,7.52,0,1,.8]]};
+// de unde vine lumina noaptea: [dx, y, dz, felul (3 stradal alb rece, 4 glob alb rece; vezi puneFelinare), mărimea becului]
+// la parcările de la Pădure toate lămpile dau lumină alb rece
+export const LUMINI={felinar2:[[.36,3.27,0,4,1.75],[-.36,3.27,0,4,1.75]],stalp_alb:[[1.62,7.52,0,3,.8]],lampa_rece:[[1.5,8.1,0,3,.7]],brat_rece:[[2.9,7.7,0,3,.7]],nocturna_p:[[.42,9.45,.2,3,.8],[-.42,9.45,.2,4,.8]]};
 export function mobilierPadure(nou){
   // felinar negru cu vârf ascuțit și două globuri mate
   nou('felinar2',40,q=>{q.strung(0,0,[[.15,0],[.15,.06],[.10,.10],[.085,.55],[.10,.58],[.10,.63],[.045,.70],[.036,2.92],[.06,2.95],[.06,3.02],[.03,3.06],[.028,3.40],[.045,3.43],[.02,3.50],[0,3.66]],10,V,N);
     q.cutie(0,3.0,0,0,.37,.018,.018,V,N);for(const e of[-1,1]){q.cutie(e*.17,2.93,0,0,.012,.07,.012,V,N);q.strung(e*.36,0,[[.03,2.98],[.075,3.05],[.085,3.10],[.04,3.115]],10,V,N);const g=[];for(let i=0;i<=8;i++){const t=.35+i/8*(Math.PI-.35);g.push([.16*Math.sin(t),3.265-.16*Math.cos(t)])}q.strung(e*.36,0,g,14,V,[1.02,1.01,.97])}});
   // nocturnă: stâlp gri subțire, două proiectoare dreptunghiulare
-  nou('nocturna',20,q=>{q.cutie(0,.02,0,0,.2,.02,.2,V,GRI);q.strung(0,0,[[.10,0],[.095,3.3],[.075,3.35],[.07,6.6],[.05,6.65],[.045,9.6],[0,9.62]],10,V,GRI);q.cutie(0,9.45,0,0,.62,.03,.03,V,GRI);for(const e of[-.42,.42]){q.cutie(e,9.56,.10,0,.23,.17,.07,V,[.10,.105,.11]);q.cutie(e,9.54,.175,0,.20,.14,.006,V,[.72,.76,.78]);q.cutie(e,9.44,.02,0,.02,.10,.02,V,GRI)}q.cutie(.10,1.5,0,0,.05,.16,.09,V,[.5,.51,.5])});
+  for(const n of['nocturna','nocturna_p'])nou(n,20,q=>{q.cutie(0,.02,0,0,.2,.02,.2,V,GRI);q.strung(0,0,[[.10,0],[.095,3.3],[.075,3.35],[.07,6.6],[.05,6.65],[.045,9.6],[0,9.62]],10,V,GRI);q.cutie(0,9.45,0,0,.62,.03,.03,V,GRI);for(const e of[-.42,.42]){q.cutie(e,9.56,.10,0,.23,.17,.07,V,[.10,.105,.11]);q.cutie(e,9.54,.175,0,.20,.14,.006,V,[.72,.76,.78]);q.cutie(e,9.44,.02,0,.02,.10,.02,V,GRI)}q.cutie(.10,1.5,0,0,.05,.16,.09,V,[.5,.51,.5])});
   // stâlp de beton văruit, cu braț și lampă
   nou('stalp_alb',16,q=>{const b=[1.18,1.17,1.12];q.strung(0,0,[[.21,0],[.21,1.1],[.20,1.12],[.115,8.5],[0,8.52]],4,S.BETON,b,{fatetat:1,a0:.785});q.cutie(0,8.15,0,0,.06,.05,.85,S.BETON,[.85,.84,.8]);q.cutie(0,7.75,0,0,.05,.05,.55,S.BETON,[.85,.84,.8]);for(const z of[-.8,-.4,.4,.8])q.strung(0,z,[[.045,8.2],[.06,8.26],[.03,8.34],[0,8.35]],8,V,[.12,.07,.05]);q.cutie(.75,7.60,0,0,.75,.025,.025,V,GRI);q.cutie(1.62,7.62,0,0,.30,.05,.12,V,[.42,.43,.44]);q.cutie(1.62,7.565,0,0,.22,.008,.09,V,[.95,.93,.85])});
+  // lampă stradală cu corp plat, lumină alb rece: pe stâlp gri, sau numai brațul, prins de un stâlp de beton
+  const cap=(q,y)=>{q.cutie(.72,y+.12,0,0,.72,.028,.028,V,GRI);q.cutie(1.5,y+.13,0,0,.34,.035,.13,V,[.30,.31,.32]);q.cutie(1.5,y+.085,0,0,.26,.012,.10,V,[.9,.93,.95])};
+  nou('lampa_rece',20,q=>{q.cutie(0,.02,0,0,.18,.02,.18,V,GRI);q.strung(0,0,[[.09,0],[.085,2.6],[.065,2.65],[.05,8.25],[0,8.27]],10,V,GRI);cap(q,8.1)});
+  nou('brat_rece',10,q=>{q.cutie(0,7.82,0,0,.16,.05,.2,V,GRI);for(const x of[.7,2.1])q.cutie(x,7.82,0,0,.7,.028,.028,V,GRI);q.cutie(2.9,7.83,0,0,.34,.035,.13,V,[.30,.31,.32]);q.cutie(2.9,7.785,0,0,.26,.012,.10,V,[.9,.93,.95])});
   // stâlp dublu din lemn înnegrit
   nou('stalp_negru',4,q=>{const l=[.055,.042,.034];for(const e of[-1,1])q.strung(e*.16,0,[[.13,0],[.10,7.4],[0,7.45]],9,V,l);for(const y of[1.6,4.4,6.9])q.cutie(0,y,0,0,.30,.05,.05,V,l);q.cutie(0,7.1,0,0,.06,.05,.6,V,l);for(const z of[-.5,0,.5])q.strung(0,z,[[.04,7.15],[.05,7.21],[0,7.28]],8,V,[.5,.48,.42])});
   // bancă de scânduri vișinii, cu spătar

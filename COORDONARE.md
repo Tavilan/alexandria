@@ -83,3 +83,15 @@ Schimbări în fișierele altora, deja făcute pe ramură:
 - `src/scene/padure.js`: am scos clădirile, `anume`, medalionul, `inloc`, `faraFirme` și `schimba`; panoul camionului a rămas.
 
 De știut: media reală a texturii VOPSEA e .28, iar a lui TIGLA2 (.15,.11,.08), nu cât scrie în `MEDIE` din `scena.js`; de aceea culorile din modulul meu trec prin `V()` și `tigla()`. Robotul găsește un pom pe un drum la [585,2, −992,7], din lista de pomi din `padure.js`.
+
+## Parcările și terenurile de la Pădure (ramura `padure-teren`)
+Module noi: `src/scene/padure_teren.js` (descrierea), `src/padure_teren.js` (garduri de plasă, terenuri, semne, cabane, pod, foișor), `src/padure_mobilier.js` (felinare cu globuri, nocturne, bănci), `src/scene/padure_sol.js` și `data/padure_tura.json` (scrise de `tools/10_padure.py`, nu de mână). Ce am schimbat în fișierele altora, toate deja pe ramură:
+1. `src/scena.js`, începutul lui `pregateste`: `for(const q of SCENE)q.harta?.(D);`, ca un loc să poată da altă formă dalelor hărții; iar `anume` primește și `scene,ies,csm`.
+2. `src/strada.js`, importuri: `import {mobilierPadure,LUMINI} from './padure_mobilier.js';`; după `mobilierScene(nou);`: `mobilierPadure(nou);`.
+3. `src/strada.js`, lista luminilor de noapte, după ramura `stalp`/`lampa`: `else for(const [e,y,f,t] of LUMINI[o.t]||[])F.push([o.x+e*cos+f*sin,y,o.z-e*sin+f*cos,t])`; iar înainte de `pun(this.inst[o.t+'_']…`, becurile `bec` pentru `LUMINI[o.t]`.
+4. `src/strada.js`, firele puse automat: dispare toată deschiderea dintre doi stâlpi dacă atinge un loc refăcut, nu numai bucata din el, altfel rămâneau capete în aer.
+5. `src/oras.js`: cercul în care bordura e roșu cu alb cuprinde acum toată zona, de la intrare până la lac.
+6. `src/materiale.js`: lămpile au două feluri noi, 3 (stradală alb rece) și 4 (glob alb rece), în `puneFelinare` și în shader; `src/strada.js` are becul `bec_r` pentru ele. Felurile 1 și 2 au rămas la fel. La parcările de la Pădure toate lămpile dau alb rece, cum a spus Tavi.
+7. `src/scene/padure.js`: un pom mutat cu 2 m spre nord, fiindcă stătea pe drumul de la hotel. În `padure_teren.js` nu mai e nicio mașină parcată; le pune tura.
+
+Clădirea 2102 e scoasă de aici, iar cele două cabane vișinii sunt făcute în `src/padure_teren.js`; nu mai trebuie mutată. Din rândul din mijloc al parcării de sus am scos din `parcare` locurile peste care trec benzile, la camionul de catering. Malul lacului, podul și insula nu se văd în nicio fotografie, deci forma lor e aleasă de noi.
