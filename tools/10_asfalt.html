@@ -1,0 +1,35 @@
+<!doctype html><meta charset="utf-8"><script type="module">
+// Asfaltul: stratul 00 fără fisurile care se repetau (cusut din bucățile curate ale aceleiași texturi CC0) și două straturi de uzură desenate din cod.
+// u0: R fisuri lungi, G crăpături „piele de crocodil”, B bitum turnat peste (pete zdrențuite). u1: R urme de roți, G ulei, B ciupituri.
+const rnd=s=>()=>{s=(s+0x6D2B79F5)|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const N=1024,W=(x)=>((x%N)+N)%N,cv=(w=N,h=N)=>{const c=new OffscreenCanvas(w,h);return[c,c.getContext('2d',{willReadFrequently:true})]};
+const px=async f=>{const b=await createImageBitmap(await (await fetch(f)).blob()),[c,x]=cv();x.drawImage(b,0,0,N,N);return x.getImageData(0,0,N,N).data};
+const gata=async(d,s,q)=>{const [c,x]=cv();x.putImageData(new ImageData(d,N,N),0,0);let o=c;if(s!==N){const [c2,y]=cv(s,s);y.imageSmoothingQuality='high';y.drawImage(c,0,0,s,s);o=c2}const b=new Uint8Array(await (await o.convertToBlob({type:'image/webp',quality:q})).arrayBuffer());let t='';for(let i=0;i<b.length;i+=8192)t+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(t)};
+// zgomot care se repetă la marginea plăcii
+const zg=(sem)=>{const r=rnd(sem),h=Float32Array.from({length:65536},r);return(u,v,p)=>{const i=Math.floor(u),j=Math.floor(v),a=u-i,b=v-j,s=a*a*(3-2*a),t=b*b*(3-2*b),g=(m,n)=>h[(((n%p)+p)%p)*256+((m%p)+p)%p];return(g(i,j)*(1-s)+g(i+1,j)*s)*(1-t)+(g(i,j+1)*(1-s)+g(i+1,j+1)*s)*t}};
+const fb=(z,x,y,p,o=5)=>{let a=.5,s=0,m=0;for(let k=0;k<o;k++){s+=a*z(x/N*p,y/N*p,p);m+=a;a*=.55;p*=2}return s/m};
+const blurat=(L,R)=>{const c=new Float32Array(N*N),o=new Float32Array(N*N);for(let y=0;y<N;y++){let s=0;for(let k=-R;k<=R;k++)s+=L[y*N+W(k)];for(let x=0;x<N;x++){c[y*N+x]=s/(2*R+1);s+=L[y*N+W(x+R+1)]-L[y*N+W(x-R)]}}for(let x=0;x<N;x++){let s=0;for(let k=-R;k<=R;k++)s+=c[W(k)*N+x];for(let y=0;y<N;y++){o[y*N+x]=s/(2*R+1);s+=c[W(y+R+1)*N+x]-c[W(y-R)*N+x]}}return o};
+window.strat0=async()=>{const d=await px('/tex/d00.webp'),n=await px('/tex/n00.webp'),r=rnd(77),z=zg(5),L=new Float32Array(N*N),md=[0,0,0];for(let i=0;i<N*N;i++){L[i]=(d[i*4]+d[i*4+1]+d[i*4+2])/3;for(let c=0;c<3;c++)md[c]+=d[i*4+c]/N/N}const B=blurat(L,40),M=(md[0]+md[1]+md[2])/3;
+  const D=new Uint8ClampedArray(N*N*4).fill(255),O=new Uint8ClampedArray(N*N*4).fill(255);
+  // zona curată a texturii: coloanele 17–50%, fără nicio fisură
+  const X0=175,X1=515,put=(x,y,sx,sy)=>{const i=(W(y)*N+W(x))*4,j=(W(sy)*N+sx)*4,k=M/B[j/4];for(let c=0;c<3;c++){D[i+c]=d[j+c]*(.35+.65*k);O[i+c]=n[j+c]}};
+  const plasa=(cx,cy,R)=>{const ox=X0+R+Math.floor(r()*(X1-X0-2*R)),oy=Math.floor(r()*N),q=r()*99;for(let y=-R;y<=R;y++)for(let x=-R;x<=R;x++){const a=Math.atan2(y,x),l=Math.hypot(x,y),m=R*(.72+.16*Math.sin(a*3+q)+.10*Math.sin(a*7+q*3))+18*(z((x+cx)*.35,(y+cy)*.35,256)-.5);if(l<m)put(cx+x,cy+y,ox+x,oy+y)}};
+  for(let y=0;y<N;y+=80)for(let x=0;x<N;x+=80)plasa(x+(r()*30|0),y+(r()*30|0),110);for(let k=0;k<160;k++)plasa(r()*N|0,r()*N|0,60+(r()*50|0));
+  const m2=[0,0,0];for(let i=0;i<N*N;i++)for(let c=0;c<3;c++)m2[c]+=D[i*4+c]/N/N;for(let i=0;i<N*N;i++)for(let c=0;c<3;c++)D[i*4+c]*=md[c]/m2[c];
+  return{d00:[await gata(D,N,.86),await gata(D,512,.86)],n00:[await gata(O,N,.88),await gata(O,512,.88)]}};
+// câmp de distanță față de linii: 1 pe linie, 0 la `f` pixeli
+const camp=(seg,f)=>{const o=new Float32Array(N*N);for(const [ax,ay,bx,by,g] of seg){const F=f*g,x0=Math.floor(Math.min(ax,bx)-F),x1=Math.ceil(Math.max(ax,bx)+F),y0=Math.floor(Math.min(ay,by)-F),y1=Math.ceil(Math.max(ay,by)+F),dx=bx-ax,dy=by-ay,l=dx*dx+dy*dy||1;for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const t=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/l)),v=(1-Math.hypot(x-ax-dx*t,y-ay-dy*t)/F)*Math.min(1,g);const i=W(y)*N+W(x);if(v>o[i])o[i]=v}}return o};
+window.uzura=async()=>{const r=rnd(4242),S=[],z=zg(9),z2=zg(31);
+  // fisuri: mers la întâmplare cu direcție ținută minte, frânturi scurte și ramuri tot mai subțiri
+  const fis=(x,y,a,l,g,ad=0)=>{const a0=a;while(l>0){const p=4+r()*9;a+=(r()-.5)*1.25;a+=(a0-a)*.28;const X=x+Math.cos(a)*p,Y=y+Math.sin(a)*p;S.push([x,y,X,Y,g*(.75+.5*r())]);x=X;y=Y;l-=p;if(ad<3&&r()<.045)fis(x,y,a+(r()<.5?-1:1)*(.5+r()*.8),l*(.15+.4*r()),g*.68,ad+1);if(r()<.012)break}};
+  for(let k=0;k<9;k++)fis(r()*N,r()*N,r()*6.28,220+r()*620,1);for(let k=0;k<16;k++)fis(r()*N,r()*N,r()*6.28,40+r()*140,.6);const R0=camp(S,7);
+  // piele de crocodil: celule cu rost, în pâlcuri
+  const G=60,P=[];for(let j=0;j<G;j++)for(let i=0;i<G;i++)P.push([(i+.1+.8*r())*N/G,(j+.1+.8*r())*N/G]);const C0=new Float32Array(N*N);for(let y=0;y<N;y++)for(let x=0;x<N;x++){const wx=x+12*(z(x/16,y/16,64)-.5),wy=y+12*(z2(x/16,y/16,64)-.5),i=Math.floor(wx/N*G),j=Math.floor(wy/N*G);let a=1e9,b=1e9,A,B;for(let q=-2;q<3;q++)for(let p=-2;p<3;p++){const s=P[((j+q+G)%G)*G+(i+p+G)%G],sx=s[0]+Math.floor((i+p)/G)*N,sy=s[1]+Math.floor((j+q)/G)*N,e=(sx-wx)**2+(sy-wy)**2;if(e<a){b=a;B=A;a=e;A=[sx,sy]}else if(e<b){b=e;B=[sx,sy]}}const dd=(b-a)/(2*Math.hypot(A[0]-B[0],A[1]-B[1]));C0[y*N+x]=Math.max(0,1-dd/4)}
+  const U=new Uint8ClampedArray(N*N*4).fill(255),V=new Uint8ClampedArray(N*N*4).fill(255);
+  // urme de roți: perechi de arce, unele aproape cerc întreg (derapaje), cu profilul cauciucului
+  const T=new Float32Array(N*N),pxm=N/14;const arc=(cx,cy,R,a0,a1,k,ec)=>{for(const o of[0,ec]){const Q=(R+o)*pxm,n=Math.ceil(Q*Math.abs(a1-a0)*1.5),lt=.085*pxm;for(let i=0;i<n;i++){const t=i/n,a=a0+(a1-a0)*t,f=Math.sin(Math.PI*Math.min(1,t*1.02))**.6*k*(.55+.45*Math.sin(t*9+cx));for(let w=-lt;w<=lt;w+=.6){const x=Math.round(cx+Math.cos(a)*(Q+w)),y=Math.round(cy+Math.sin(a)*(Q+w)),pr=(.55+.45*Math.cos(w/lt*9.4))*(1-(w/lt)**4),q=W(y)*N+W(x);T[q]=Math.max(T[q],f*pr)}}}};
+  arc(330,360,3.0,.3,6.3,.9,1.45);arc(355,340,3.4,2.2,6.9,.6,1.45);arc(780,800,2.6,1.0,5.6,.75,1.4);arc(100,900,9,-.9,.1,.8,1.5);arc(900,100,14,2.0,2.7,.7,1.5);arc(600,500,11,.6,1.2,.5,1.5);arc(700,250,6,3.2,4.4,.6,1.45);const Tb=blurat(T,1);
+  const ul=new Float32Array(N*N);for(let k=0;k<70;k++){const cx=r()*N,cy=r()*N,R=(r()<.2?14+16*r():2+6*r()),q=r()*9,f=.4+.6*r();for(let y=-R*1.5|0;y<R*1.5;y++)for(let x=-R*1.5|0;x<R*1.5;x++){const a=Math.atan2(y,x),l=Math.hypot(x,y)/(R*(1+.10*Math.sin(a*2+q)+.07*Math.sin(a*5+q*3)));if(l<1){const i=W(cy+y|0)*N+W(cx+x|0);ul[i]=Math.max(ul[i],f*(1-l*l))}}}
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x;U[i*4]=R0[i]*255;U[i*4+1]=C0[i]*255;const f=fb(z,x,y,4,7),g=fb(z2,x,y,40,3);U[i*4+2]=255*Math.max(0,Math.min(1,.5+(f-.5)*2.4+(g-.5)*.45));V[i*4]=Tb[i]*255;V[i*4+1]=ul[i]*255;const c=z(x/5,y/5,205)*.6+z2(x/2.5,y/2.5,204)*.4;V[i*4+2]=255*Math.max(0,Math.min(1,(c-.70)*6))}
+  return{u0:[await gata(U,N,.95),await gata(U,512,.9)],u1:[await gata(V,N,.88),await gata(V,512,.88)]}};
+window.OK=1;</script>
