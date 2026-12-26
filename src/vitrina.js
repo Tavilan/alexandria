@@ -7,7 +7,7 @@ const CS=200,BUCATI=[[-2,328],[349,642],[662,816]],Q0=-20,Q1=13.6;export const F
 export const inVitrina=(x,z)=>{const [s,q]=peAx(x,z);return Math.abs(q)<14&&BUCATI.some(b=>s>b[0]&&s<b[1])};
 const alea=n=>{let a=(n*2654435761)>>>0;return()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
 // taie un poligon convex la marginile unei dale și îl scrie ca în oras.json: decimetri, diferențe, y = -z
-function taie(P,i,j){for(const [k,m,sg] of[[0,i*CS,1],[0,(i+1)*CS,-1],[1,-(j+1)*CS,1],[1,-j*CS,-1]]){const O=[];P.forEach((a,n)=>{const b=P[(n+1)%P.length],u=(a[k]-m)*sg,v=(b[k]-m)*sg;if(u>=0)O.push(a);if(u*v<0){const t=u/(u-v);O.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t])}});P=O;if(P.length<3)return null}
+export function taie(P,i,j){for(const [k,m,sg] of[[0,i*CS,1],[0,(i+1)*CS,-1],[1,-(j+1)*CS,1],[1,-j*CS,-1]]){const O=[];P.forEach((a,n)=>{const b=P[(n+1)%P.length],u=(a[k]-m)*sg,v=(b[k]-m)*sg;if(u>=0)O.push(a);if(u*v<0){const t=u/(u-v);O.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t])}});P=O;if(P.length<3)return null}
   let x=0,y=0;const r=[];for(const p of P){const a=Math.round(p[0]*10),b=Math.round(-p[1]*10);r.push(a-x,b-y);x=a;y=b}return r}
 const peDale=(P,f)=>{const X=P.map(p=>p[0]),Z=P.map(p=>p[1]);for(let i=Math.floor(Math.min(...X)/CS);i<=Math.floor(Math.max(...X)/CS);i++)for(let j=Math.floor(-Math.max(...Z)/CS);j<=Math.floor(-Math.min(...Z)/CS);j++){const r=taie(P,i,j);if(r)f(i+','+j,r)}};
 const colturi=(s0,s1,q0,q1,t)=>[[s0+t,q1],[s1-t,q1],[s1,q1-t],[s1,q0+t],[s1-t,q0],[s0+t,q0],[s0,q0+t],[s0,q1-t]];

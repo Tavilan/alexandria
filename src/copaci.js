@@ -4,6 +4,13 @@ import * as THREE from 'three';
 const V3=THREE.Vector3;
 // H înălțimea, R raza coroanei, jos unde începe, n rămurele, m mărimea lor, bul bulgări, f forma pe înălțime (0 jos, 1 sus)
 export const SPECII={
+  // cei din locurile refăcute după fotografie: puiet cu frunza abia ieșită, paulownia în floare, pom golaș, arțar, stejar înalt și subțire, mesteacăn
+  tanar:{tx:'tei',H:7.2,R:3.0,jos:2.2,n:2200,m:.15,bul:22,tr:.085,f:t=>Math.pow(Math.sin(Math.PI*Math.pow(t*.94+.05,.80)),.7)},
+  paulownia:{tx:'prun',H:5.2,R:2.3,jos:1.9,n:1100,m:.26,bul:15,tr:.09,f:t=>Math.pow(Math.sin(Math.PI*Math.pow(t*.93+.05,.80)),.6)},
+  golas:{tx:'prun',H:4.6,R:1.9,jos:1.3,n:130,m:.07,bul:20,tr:.075,f:t=>Math.pow(Math.sin(Math.PI*Math.pow(t*.93+.05,.95)),.7)},
+  artar:{tx:'castan',H:11,R:3.7,jos:3.5,n:2600,m:.70,bul:26,tr:.17,f:t=>Math.pow(Math.sin(Math.PI*Math.pow(t*.94+.05,.80)),.58)},
+  stejar:{tx:'nuc',H:16.5,R:3.7,jos:3.6,n:3200,m:.70,bul:32,tr:.32,f:t=>Math.pow(Math.sin(Math.PI*Math.pow(t*.94+.04,.92)),.55)},
+  mesteacan:{tx:'salcie',H:12.5,R:3.1,jos:3.2,n:1300,m:1.0,bul:20,tr:.13,f:t=>Math.pow(Math.sin(Math.PI*Math.pow(t*.94+.05,.85)),.65)},
   tei:{tx:'tei',H:9.2,R:3.5,jos:2.7,n:2300,m:1.08,bul:26,tr:.21,f:t=>Math.pow(Math.sin(Math.PI*Math.pow(t*.94+.05,.80)),.62)},
   tei2:{tx:'tei',H:10.2,R:4.1,jos:2.7,n:2800,m:1.12,bul:30,tr:.25,f:t=>Math.pow(Math.sin(Math.PI*Math.pow(t*.94+.05,.72)),.58)},
   salcie:{tx:'salcie',H:8.8,R:4.0,jos:1.7,n:2300,m:1.15,bul:20,tr:.27,plang:1,f:t=>Math.pow(Math.sin(Math.PI*Math.pow(t*.92+.07,.72)),.5)},
