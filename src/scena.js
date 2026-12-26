@@ -43,6 +43,7 @@ import {pompieri} from './scene/pompieri.js';SCENE.push(pompieri);
 import {carpati_bloc} from './scene/carpati_bloc.js';SCENE.push(carpati_bloc);
 import {burnas} from './scene/burnas.js';SCENE.push(burnas);
 import {venus_fata} from './scene/venus_fata.js';SCENE.push(venus_fata);
+import {careu_est} from './scene/careu_est.js';SCENE.push(careu_est);
 import {careu_sud} from './scene/careu_sud.js';SCENE.push(careu_sud);
 import {careu} from './scene/careu.js';SCENE.push(careu);
 import {venus_spate} from './scene/venus_spate.js';SCENE.push(venus_spate);
