@@ -1,6 +1,6 @@
 // Materialul orașului: o singură suprafață PBR cu 18 straturi fotografiate, ferestre cu adâncime reală,
 // camere vizibile prin geam (interior mapping), bălți și ceață atmosferică. Un singur draw call pe dală.
-import * as THREE from 'three';import {FIGURI,RAZA_DISC,texDesene} from './pavaj.js';import {CSMShader} from 'three/addons/csm/CSMShader.js';
+import * as THREE from 'three';import {FIGURI,RAZA_DISC,texDesene} from './pavaj.js';import {DRUM,PARS as PARS_ASFALT,ASFALT} from './asfalt.js';import {CSMShader} from 'three/addons/csm/CSMShader.js';
 export const S={ASFALT:0,PAVELE:1,GRANIT:2,IARBA:3,CURTE:4,TENCUIALA:5,BETON:6,CARAMIDA:7,TIGLA:8,TABLA:9,BITUM:10,PIETRIS:11,PIATRA:12,VOPSEA:13,FRUNZE:14,ASFALT2:15,DALE:16,TIGLA2:17,MOZAIC:18};
 const SCALE=[3.2,1.7,2.6,2.4,4,3,3.2,1.5,2.2,2.4,4,2,2.6,2.2,2.6,4,2.4,2.4,3.4];
 export const U={tDesen:{value:null},uTimp:{value:0},uCadru:{value:0},uMed:{value:[...Array(19)].map(()=>new THREE.Vector3(.2,.2,.2))},uNoapte:{value:0},uUd:{value:.35},uPloaie:{value:0},uSoare:{value:new THREE.Vector3(0,1,0)},uCeataSoare:{value:new THREE.Color(1,.8,.6)},uAmbient:{value:new THREE.Color(.5,.55,.6)},tVis:{value:null},tInt:{value:null},uVis:{value:new THREE.Vector4(0,0,0,0)},uSolLum:{value:new THREE.Color(0,0,0)},uFel:{value:new THREE.Vector4(0,0,0,0)},tFel:{value:null},uFar:{value:[...Array(5)].map(()=>new THREE.Vector4())},uFarD:{value:[...Array(5)].map(()=>new THREE.Vector3(0,0,1))}};
@@ -14,14 +14,15 @@ export function puneFelinare(L,cx,cz){const N=FEL_N,NN=N*N,m=FEL_M,ox=(Math.floo
       for(let p=NL-1;p>q;p--){const a=k+p*NN,b=a-NN;felR[a]=felR[b];felD.copyWithin(a*4,b*4,b*4+4)}const a=k+q*NN;felR[a]=e;felD[a*4]=x;felD[a*4+1]=y;felD[a*4+2]=z;felD[a*4+3]=t}}
   U.uFel.value.set(ox,oz,1/(N*m),1);U.tFel.value.needsUpdate=true}
 export async function incarcaStraturi(size,progress){
-  const N=SCALE.length,D=new Uint8Array(size*size*4*N),M=new Uint8Array(size*size*4*N);
+  const N=SCALE.length,D=new Uint8Array(size*size*4*N),M=new Uint8Array(size*size*4*(N+2));
   const cv=document.createElement('canvas');cv.width=cv.height=size;const cx=cv.getContext('2d',{willReadFrequently:true});
   const get=async f=>{for(let k=0;;k++)try{return await createImageBitmap(await (await fetch(f,k?{cache:'reload'}:{})).blob(),{colorSpaceConversion:'none'})}catch(e){if(k>4)throw e;await new Promise(q=>setTimeout(q,300*2**k))}};
-  const im=await Promise.all([...Array(N*2)].map(async(_,i)=>{const b=await get(`tex/${size<=512?'m/':''}${i<N?'d':'n'}${String(i%N).padStart(2,'0')}.webp`);progress?.();return b}));
-  im.forEach((b,i)=>{cx.drawImage(b,0,0,size,size);b.close();(i<N?D:M).set(cx.getImageData(0,0,size,size).data,(i%N)*size*size*4)});
+  // după normale vin încă două straturi: uzura asfaltului (tools/10_asfalt.html)
+  const im=await Promise.all([...Array(N*2+2)].map(async(_,i)=>{const b=await get(`tex/${size<=512?'m/':''}${i>=2*N?'u'+(i-2*N):(i<N?'d':'n')+String(i%N).padStart(2,'0')}.webp`);progress?.();return b}));
+  im.forEach((b,i)=>{cx.drawImage(b,0,0,size,size);b.close();(i<N?D:M).set(cx.getImageData(0,0,size,size).data,(i<N?i:i-N)*size*size*4)});
   // culoarea medie a fiecărui strat, ca materialul să n-o mai citească din textură la fiecare pixel
   const li=v=>(v/=255)<=.04045?v/12.92:((v+.055)/1.055)**2.4;for(let k=0;k<N;k++){const m=[0,0,0];let n=0;for(let i=k*size*size*4,e=i+size*size*4;i<e;i+=4*61,n++)for(let c=0;c<3;c++)m[c]+=li(D[i+c]);U.uMed.value[k].set(...m.map(v=>v/n))}
-  const mk=(d,srgb)=>{const t=new THREE.DataArrayTexture(d,size,size,N);t.format=THREE.RGBAFormat;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.generateMipmaps=true;t.anisotropy=4;if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.needsUpdate=true;return t};
+  const mk=(d,srgb)=>{const t=new THREE.DataArrayTexture(d,size,size,srgb?N:N+2);t.format=THREE.RGBAFormat;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.generateMipmaps=true;t.anisotropy=4;if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.needsUpdate=true;return t};
   return{d:mk(D,true),n:mk(M,false)};
 }
 // zgomotul vine din două texturi calculate la pornire: o citire în loc de zeci de operații pe pixel
@@ -120,7 +121,7 @@ export function materialOras(tex,csm,bare=false){
   const [tZ,tF]=zg??=texZgomot();U.tDesen.value??=texDesene();const m=new THREE.MeshStandardMaterial({roughness:1,metalness:0,envMapIntensity:1,side:bare?THREE.DoubleSide:THREE.FrontSide});
   csm.setupMaterial(m);const f=m.onBeforeCompile;
   m.onBeforeCompile=function(s,r){f.call(this,s,r);cuCeata(s);
-    Object.assign(s.uniforms,{tDesen:U.tDesen,tD:{value:tex.d},tN:{value:tex.n},tZ:{value:tZ},tF:{value:tF},uMed:U.uMed,uTimp:U.uTimp,uNoapte:U.uNoapte,uUd:U.uUd,uPloaie:U.uPloaie,uAmbient:U.uAmbient});
+    Object.assign(s.uniforms,{tDesen:U.tDesen,tD:{value:tex.d},tN:{value:tex.n},tZ:{value:tZ},tF:{value:tF},uMed:U.uMed,uTimp:U.uTimp,uNoapte:U.uNoapte,uUd:U.uUd,uPloaie:U.uPloaie,uAmbient:U.uAmbient,...DRUM});
     s.vertexShader=s.vertexShader.replace('#include <common>',`#include <common>
 attribute vec2 aUv;attribute float aL;attribute vec3 aC;attribute vec4 aF;varying vec2 vU;varying vec3 vC;varying vec4 vF;varying float vL;varying vec3 vW;varying vec3 vNW;flat varying float vS;`)
      .replace('#include <begin_vertex>',`#include <begin_vertex>
@@ -131,7 +132,7 @@ const vec4 FG[${FIGURI.length}]=vec4[${FIGURI.length}](${FIGURI.map(f=>`vec4(${f
 uniform sampler2DArray tD,tN;uniform vec3 uMed[19];uniform float uTimp,uNoapte,uUd,uPloaie;uniform vec3 uAmbient;
 varying vec2 vU;varying vec3 vC;varying vec4 vF;varying float vL;varying vec3 vW;varying vec3 vNW;flat varying float vS;
 const float SC[19]=float[19](${SCALE.map(v=>v.toFixed(2)).join(',')});${NOISE}
-vec3 gN;float gR;vec3 gE;float gM;
+${PARS_ASFALT}vec3 gN;float gR;vec3 gE;float gM;
 // cameră văzută prin geam: rază într-o cutie
 vec3 camera(vec2 q,vec3 d,vec2 mn,vec2 mx,float id,out float lum){
   vec3 p=vec3(q,0.);float D=3.6+h12(vec2(id,2.))*1.4;vec3 iv=1./(d+1e-5);
@@ -156,9 +157,9 @@ void oras(inout vec3 alb){
     vec2 q=uv;float h=ADH(q),pr=h,ad0=0.;for(int i=0;i<9;i++){if(ad0>=h)break;pr=h-ad0;q+=pas;ad0+=1./9.;h=ADH(q);}float dp=ad0-h;q-=pas*clamp(dp/(dp+max(pr,1e-3)),0.,1.);uv=q;cav=mix(1.,1.12-.62*ADH(q),kf);}
   vec4 t=textureGrad(tD,vec3(uv,vL),gx,gy);vec3 nr=textureGrad(tN,vec3(uv,vL),gx,gy).xyz;t.rgb*=cav;
   // granulație fină când ești aproape: aceeași textură, la altă scară, doar ca variație
-  if(dist<11.&&L!=13&&L!=14&&L!=16&&L!=18){float kd=smoothstep(11.,3.5,dist);vec2 ud=(abs(N.y)<.3?uv*vec2(5.3,4.7):mat2(.86,.5,-.5,.86)*uv*5.7)+.37;vec3 md=max(uMed[L],.02);float vd=dot(texture(tD,vec3(ud,vL)).rgb,vec3(.33))/dot(md,vec3(.33));t.rgb*=mix(1.,clamp(vd,.55,1.5),.55*kd);nr.xy=mix(nr.xy,nr.xy+(texture(tN,vec3(ud,vL)).xy-.5)*.75,kd);}
+  if(dist<11.&&L!=13&&L!=14&&L!=16&&L!=18){float kd=smoothstep(11.,3.5,dist);vec2 ud=(abs(N.y)<.3?uv*vec2(5.3,4.7):mat2(.86,.5,-.5,.86)*uv*5.7)+.37;vec3 md=max(uMed[L],.02);float vd=dot(texture(tD,vec3(ud,vL)).rgb,vec3(.33))/dot(md,vec3(.33));t.rgb*=mix(1.,clamp(vd,.55,1.5),.55*kd);if(L!=0)nr.xy=mix(nr.xy,nr.xy+(texture(tN,vec3(ud,vL)).xy-.5)*.75,kd);}
   bool sol=N.y>.8&&L!=8&&L!=9&&L!=10&&L!=17;
-  if(sol&&L!=16&&dist>9.){ // a doua scară rupe repetiția vizibilă de la distanță
+  if(sol&&L!=16&&L!=0&&dist>9.){ // a doua scară rupe repetiția vizibilă de la distanță
     float k=smoothstep(9.,45.,dist)*.55;mat2 r=mat2(.8,.6,-.6,.8);t.rgb=mix(t.rgb,texture(tD,vec3(r*uv*.37,vL)).rgb,k);}
   if(L==16&&sol){ // pietonala veche: medalioane octogonale din marmură spartă, brâu roșcat, beton turnat pe margini
     vec2 g=vW.xz-vec2(-109.4,-216.2);float s=dot(g,vec2(.7431,.6692)),q=dot(g,vec2(-.6692,.7431));bool ax=s>-4.&&s<834.&&abs(q)<30.;
@@ -205,13 +206,7 @@ void oras(inout vec3 alb){
   if(L==3||L==4||L==14){rg=1.;}
   float mac=fbm(vW.xz*.045+vW.y*.03);
   if(sol){alb*=.78+.44*mac;
-    if(L==0||L==15){ // asfalt: petice, fisuri, bălți
-      vec2 g=vW.xz;{vec3 md=uMed[L]*vC;float lm=dot(alb,vec3(.33))/max(.01,dot(md,vec3(.33))*(.78+.44*mac));alb*=lm<.72?mix(.72,.60,smoothstep(.72,.2,lm))/max(lm,.08):1.;}
-      {vec2 ce=floor(g/13.),q=fract(g/13.)-.5;float h=h12(ce+3.);if(h>.62){float an=h*40.;q=mat2(cos(an),-sin(an),sin(an),cos(an))*q*13.;vec2 hs=vec2(.6+2.2*fract(h*17.),.5+1.3*fract(h*31.));float d=max(abs(q.x)-hs.x,abs(q.y)-hs.y);d+=.03*vn(g*7.);if(d<.06){float inp=smoothstep(.02,-.02,d);vec3 fi=textureGrad(tD,vec3(uv*1.7+.3,vL),gx*1.7,gy*1.7).rgb;alb=mix(alb,fi*vec3(.50,.50,.52)*vC*(.85+.3*vn(g*3.)),inp*.85);alb*=1.-.55*smoothstep(.055,.03,abs(d+.02))*step(.3,vn(g*2.));}}}
-      float cr=abs(vn(g*.55+vn(g*1.7)*1.2)-.5);alb*=mix(1.,mix(.55,1.,smoothstep(.0,.014,cr+.012*vn(g*6.))),smoothstep(.35,.65,vn(g*.09+5.)));
-      alb*=.86+.28*fbm(g*.6);
-      float b=smoothstep(.56,.70,fbm(g*.21+13.)+.10*vn(g*2.3)-(1.-uUd)*.34);float um=max(uUd*smoothstep(.2,.7,fbm(g*.08))*.7,uPloaie*.62);
-      alb*=mix(1.,.5,max(b,um));rg=mix(mix(rg,.45,um),.035,b);ns=mix(1.,.04,b);
+    if(L==0||L==15){${ASFALT}
     }else if(L==1||L==2||L==16){float um=max(uUd*smoothstep(.35,.75,fbm(vW.xz*.12+4.)),uPloaie*(.7+.3*vn(vW.xz*.6)));alb*=mix(1.,.62,um);rg=mix(rg,mix(.32,.14,uPloaie),um*.85);
       alb*=.9+.2*vn(vW.xz*1.3);}
     else if(L==11&&vW.y<.01){float ie=smoothstep(.47,.60,fbm(vW.xz*.05)+.12*vn(vW.xz*.9));alb=mix(alb*(.8+.4*vn(vW.xz*.4)),texture(tD,vec3(vU/2.4,3.)).rgb*vec3(1.0,.92,.70),ie*.9);}
