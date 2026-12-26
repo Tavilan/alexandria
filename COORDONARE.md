@@ -209,3 +209,8 @@ Tabla din `src/materiale.js` e mată: culorile de acoperiș din fișe se văd ac
 ## Frații Golești (`src/scene/golesti.js`, `tools/25_golesti.py`)
 - `fg_colt` (`corp[816]`, `corp[812]`), `fg_arcade` (`corp[805]`), `fg_rosie` (în locul 738), `fg_ocru` (`corp[705]`), `fg_zid` (`corp[1086]`), `fg_lei` (`corp[1155]`, `corp[1153]`, `corp[1111]`), `fg_buxus` (`corp[1078]`, `corp[1079]`), `fg_carport` (`corp[8752]`, `corp[8753]`), `fg_inchiriat` (`corp[8754]`), `fg_vile` (`corp[8732]`, `corp[8730]`, `corp[8728]`), `fg_caramida` (`corp[8741]`, `corp[8714]`), `fg_beton` (`corp[8663]`), `fg_siloz` (`corp[8170]`).
 - Casele de la intersecția cu Cuza Vodă, în afară de zidul cu olane, rămân cele din `cuza.js`. Din `case.js` au plecat un gard și un pom care stăteau în fața casei ocru.
+
+## Mihăiță Filipescu (`src/scene/filipescu.js`, `tools/26_filipescu.py`)
+- De la nord la sud: `mf_rosu` (`corp[2019]`), `mf_uluci` (`corp[2009]`), `mf_bca` (`corp[1904]`), `mf_mansarda` (`corp[1916]`, `corp[1918]`), `mf_germino` (`corp[1945]`, `corp[1946]`, `corp[1954]`), `mf_spal` (`corp[1666]`), `mf_frizerie` (parterul blocului 1665 și clădirea în lucru, care lipsește din hartă), `mf_stalpi` (`corp[1691]`), `mf_scoala` (`corp[1554]`), `mf_farmacie` (`corp[1493]`), `mf_firide`, apoi, după centru, `mf_conac` (`corp[7561]`, `corp[7562]`), `mf_garaj` (`corp[7396]`, `corp[7382]`, `corp[7380]`), `mf_nuci` (`corp[7369]`, `corp[7371]`) și `mf_gaspeco` (`corp[7348]`, `corp[7347]`, benzinăria în locul 7349, 7350 și 7352).
+- La `firme`, `y` este marginea de jos a firmei, nu mijlocul.
+- Clădirea 2021 (ITP Auto-Moto-ATV) lipsește, fiindcă în poză colțul e un schelet de hală fără acoperiș. Din `negru_voda.js` a plecat zidul alb care tăia trotuarul în fața casei 7562.
