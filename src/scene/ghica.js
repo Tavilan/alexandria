@@ -9,7 +9,7 @@ export const dr=(a,b,c,d)=>[[a,c],[b,c],[b,d],[a,d]],sters=(x,w,h)=>x.clearRect(
 // placă văzută din ambele părți: materialul L sus, vopsea k2 dedesubt
 export const doua=(z,a,b,c,d,L,k,k2=k.map(v=>v*.6))=>{if((b.z-a.z)*(d.x-a.x)-(b.x-a.x)*(d.z-a.z)<0)[a,b,c,d]=[d,c,b,a];z.quad(a,b,c,d,L,k);z.quad(d,c,b,a,V,k2)};
 // timpan: triunghiul de zid dintre streașină și coamă; vârful la vf din lățime
-export const timpan=(z,K,y0,h,L,c,vf=.5,n=14)=>{for(let i=0;i<n;i++){const f=(i+.5)/n,k=f<vf?f/vf:(1-f)/(1-vf);K.pan(z,K.w*i/n,K.w*(i+1)/n,0,y0,y0+h*k,L,c,c)}};
+export const timpan=(z,K,y0,h,L,c,vf=.5)=>{const w=K.w,p=(u,y)=>V3(K.p(u,0),y);z.tri(p(0,y0),p(w,y0),p(w*vf,y0+h),L,c,[0,0],[w/2,0],[w*vf/2,h/2])};
 Object.assign(DESENE,{
   itp_papy(x,w,h){sters(x,w,h);for(const [d,c] of[[.018,'#1a2160'],[0,'#4f6cff']]){txt(x,'ITP',w*.5+h*d,h*.25+h*d,h*.36,c,{f:'se'});txt(x,'AUTO PAPY',w*.5+h*d,h*.74+h*d,h*.36,c,{f:'se',lat:w*.94})}},
   service_papy(x,w,h){r_(x,0,0,w,h,'#141416');txt(x,'SERVICE AUTO PAPY',w*.39,h*.5,h*.62,'#3550e0',{f:'se',lat:w*.66});txt(x,'- CENTRU',w*.85,h*.5,h*.62,'#c8202a',{f:'se',lat:w*.26})},

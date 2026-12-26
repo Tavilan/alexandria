@@ -18,6 +18,7 @@ import {horea} from './scene/horea.js';SCENE.push(...horea);
 import {agricultori} from './scene/agricultori.js';SCENE.push(...agricultori);
 import {creanga} from './scene/creanga.js';SCENE.push(...creanga);
 import {o1907} from './scene/o1907.js';SCENE.push(...o1907);
+import {tudor} from './scene/tudor.js';SCENE.push(...tudor);
 import {peco} from './scene/peco.js';SCENE.push(peco);
 import {catedralaParc} from './scene/catedrala.js';import {capela} from './scene/capela.js';SCENE.push(catedralaParc,capela);
 import {civic} from './scene/civic.js';SCENE.push(civic);
@@ -27,6 +28,7 @@ import {dunarii_a,dunarii_b,dunarii_c,dunarii_d} from './scene/dunarii_centru.js
 import {dunarii_e,dunarii_f} from './scene/dunarii_parc.js';SCENE.push(dunarii_e,dunarii_f);
 import {telecom} from './scene/telecom.js';SCENE.push(telecom);
 import {manastire} from './scene/manastire.js';import {scoala} from './scene/scoala.js';SCENE.push(manastire,scoala);
+import {curte} from './scene/curte.js';SCENE.push(curte);
 import {stadionScena} from './scene/stadion.js';SCENE.push(stadionScena);
 const V3=(p,y)=>new THREE.Vector3(p[0],y,p[1]),cul=new Map();
 export const hex=h=>{if(typeof h!=='string')return h;let c=cul.get(h);if(!c){const q=new THREE.Color(h);cul.set(h,c=[q.r,q.g,q.b])}return c};
