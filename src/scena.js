@@ -13,6 +13,7 @@ import {unuMai} from './scene/unu_mai.js';import {kauflandZona} from './scene/ka
 import {peco} from './scene/peco.js';SCENE.push(peco);
 import {catedralaParc} from './scene/catedrala.js';import {capela} from './scene/capela.js';SCENE.push(catedralaParc,capela);
 import {civic} from './scene/civic.js';SCENE.push(civic);
+import {finante} from './scene/finante.js';SCENE.push(finante);
 import {stadionScena} from './scene/stadion.js';SCENE.push(stadionScena);
 const V3=(p,y)=>new THREE.Vector3(p[0],y,p[1]),cul=new Map();
 export const hex=h=>{if(typeof h!=='string')return h;let c=cul.get(h);if(!c){const q=new THREE.Color(h);cul.set(h,c=[q.r,q.g,q.b])}return c};
