@@ -196,3 +196,8 @@ Tabla din `src/materiale.js` e mată: culorile de acoperiș din fișe se văd ac
 ## Agricultori (`src/scene/agricultori.js`, `tools/22_agricultori.py`)
 - `ag_colt` (casa albă, `corp[431]`), `ag_poarta` (`corp[582]`), `ag_libertatii` (gardul bisericii și `corp[8977]`), `ag_caramida` (`corp[8992]`, `corp[9006]`, `corp[8994]`), `ag_umbra` (pomii mari de lângă bloc), `ag_magazie` (`corp[9017]`), `ag_curte` (`corp[8847]`), `ag_vila` (`corp[9124]`), `ag_roz`, `ag_siloz`, `ag_camp0..1` (stuful uscat de la capăt).
 - În fotografiile de aici casele apar cu 1–4 m mai spre nord-est decât în hartă, deci unele contururi sunt mutate în `harta`.
+
+## Ion Creangă (`src/scene/creanga.js`) și 1907 (`src/scene/o1907.js`), `tools/23_creanga_1907.py`
+- `cr_pista0..11`: pista de biciclete de pe partea de răsărit, de la Alexandru Ghica la Dunării, întreruptă la intersecții. `cr_colt` (`corp[5076]`), `cr_rosu` (`corp[5482]`, `corp[5483]` și gardul roșu), `cr_vila` (`corp[6705]`, care înlocuiește varianta din `repere_oras.js`), `cr_sticla` (clădirea de sticlă, care lipsește din `data/oras.json`), `cr_zid0..1` (zidul școlii), `cr_terasa` (`corp[6806]`, magazinul mixt, poarta primăriei, clopotele de reciclare).
+- `o_placi`, `o_tabla` (`corp[4540]`), `o_balcon` (`corp[3259]`), `o_crem` (`corp[3223]`), `o_atelier` (`corp[2755]`), `o_cauciuc`.
+- La funcția `lat`, fața dinspre stradă este 3 pentru casele cu u negativ și 1 pentru cele cu u pozitiv.
