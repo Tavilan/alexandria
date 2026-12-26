@@ -183,3 +183,8 @@ Tabla din `src/materiale.js` e mată: culorile de acoperiș din fișe se văd ac
 - Turnu Măgurele: scena `tm_crang` (pomi și gard viu mărit pe stânga șoselei, x -2070..-1670), `corp[3654]` (clădirea nouă cu lamele, în locul halei de sticlă), `tm_santier` (clădirea albă joasă, care lipsește din hartă), `tm_curte` (gardul maro).
 - Negru Vodă: `corp` pentru 3549, 6754, 7563, 7843, 6889, 9308, 9335, 9286, 8805. Zidul pictat al școlii rămâne în `src/repere.js`; capătul dinspre Ion Creangă e mutat după poză.
 - Scriptul 19 pune treceri de pietoni, micșorează pomii de pe Negru Vodă în afara x 60..460, z -60..460 și coboară 3533 și 3550 la un nivel.
+
+## Mircea cel Bătrân și Viitorului (`src/scene/mircea.js`, `tools/20_mircea.py`)
+- Mircea cel Bătrân: magazia cu fronton de OSB (`corp[2623]`), câmpul uscat dintre stradă și calea ferată (`mb_camp0..4`), depozitul cu rampă și spălătoria roșie (`corp[8311]`, `corp[8310]`), depozitul de legume (`corp[8288]`) și casa neterminată de vizavi (`corp[8290]`).
+- Viitorului: hala albastră cu curtea de marmură (`corp[2618]`), halele gri (`corp[2616]`), centrala termică (`corp[6416]`), casa portocalie cu turn (`corp[6061]`), vila albă și casa cu romburi (`corp[4904]`, `corp[4906]`).
+- Scriptul 20 (o dată, după 19) rărește și micșorează pomii celor două străzi. Felul și mărimea pomilor de stradă vin și din `data/fise.json`, cheia `s`.
