@@ -39,3 +39,12 @@ corp[9525]=(z,det,b)=>{const P=contur(b),H=7,BE=[.62,.60,.56],CA=[1.55,.95,.72],
   patruApe(z,R,H,2.6,S.TABLA,[.30,.32,.36],.7);
   // frontonul, în trepte subțiri de zidărie, cu tablă pe margini
   for(let i=0;i<9;i++){const h=(c-a)/2+.2-(i+.5)*((c-a)/18+.02);if(h>0)F.cut(z,k,7.2+i*.22+.11,1.0,h,.11,.9,S.CARAMIDA,CA);if(h>0)for(const s of[-1,1])F.cut(z,k+s*(h+.2),7.2+i*.22+.13,1.05,.34,.07,1.1,S.TABLA,[.30,.32,.36],{jos:1})}};
+// vila albă de peste drum: corp văruit, ferestre în arc, brâu, balcoane și turn rotund, sub țiglă roșcată
+corp[9524]=(z,det,b)=>{const P=contur(b),H=6.9,ALBV=[1.12,1.11,1.08],TI=[.50,.17,.10];P.forEach((p,i)=>{const K=latura(p,P[(i+1)%P.length]),{w}=K;if(w<3){K.pan(z,0,w,0,0,H,S.TENCUIALA,ALBV,ALBV);return}
+    const n=Math.max(1,Math.round(w/3.5)),l=w/n;for(let e=0;e<2;e++){const y=e*3.45,ya=y+.75,yb=y+2.7,g=.72;for(let j=0;j<n;j++){const u=(j+.5)*l;K.pan(z,j*l,u-g,0,y,y+3.45,S.TENCUIALA,ALBV,ALBV);K.pan(z,u+g,(j+1)*l,0,y,y+3.45,S.TENCUIALA,ALBV,ALBV);K.pan(z,u-g,u+g,0,y,ya,S.TENCUIALA,ALBV,ALBV);K.pan(z,u-g,u+g,0,yb,y+3.45,S.TENCUIALA,ALBV,ALBV);gol(z,det,K,u-g,u+g,ya,yb,0,ALBV,()=>.12,{pervaz:0});
+        // arcul: colțurile de sus ale golului, închise în trepte
+        for(const s of[-1,1])for(let q=0;q<5;q++){const t=(q+.5)/5,h=g*(1-Math.sqrt(1-t*t));K.cut(z,u+s*g*t,yb-h/2,-.03,g/10+.004,h/2+.01,.05,S.TENCUIALA,ALBV)}
+        for(const t of[-1,0,1])K.cut(det,u+t*g*.95,(ya+yb)/2,-.1,.035,(yb-ya)/2,.03,V,[.16,.07,.04]);K.cut(det,u,ya-.05,.06,g+.12,.05,.1,V,[.80,.78,.73])}
+      K.cut(z,w/2,y+3.42,.04,w/2+.05,.09,.08,S.TENCUIALA,[.99,.98,.95])}
+    K.pan(z,0,w,.03,0,.5,S.PIATRA,[.62,.56,.48],[.62,.56,.48]);if(w>8){K.cut(z,w/2,3.45,.7,w*.3,.09,.75,S.BETON,[.9,.88,.84],{jos:1});for(let u=-w*.3;u<=w*.3;u+=.16)K.cut(det,w/2+u,4.0,1.38,.03,.45,.03,V,[.92,.91,.88]);K.cut(det,w/2,4.47,1.38,w*.3,.05,.06,V,[.92,.91,.88])}});
+z.plan([[...P].reverse()],H,S.BITUM,[1,1,1]);for(const [q,h] of[[[[1106.5,1086.1],[1094.4,1100],[1086.3,1093],[1098.4,1079.1]],2.2],[[[1094,1088.8],[1084,1080.1],[1077.6,1087.4],[1087.6,1096.1]],1.9]])patruApe(z,dreptunghi(q),H,h,S.TIGLA2,TI.map(v=>v*2),.75);const c=[1093,1085.4];z.strung(c[0],c[1],[[2.3,0],[2.3,8.7],[2.65,8.75],[2.65,8.95]],16,S.TENCUIALA,ALBV);z.strung(c[0],c[1],[[2.95,8.95],[.05,10.7]],16,S.TIGLA2,TI.map(v=>v*2));for(let i=0;i<9;i++){const a=i/9*6.283;for(const y of[2.0,5.4,7.9])det.cutie(c[0]+Math.sin(a)*2.27,y,c[1]+Math.cos(a)*2.27,a,.34,y>7?.4:.95,.06,V,[.05,.06,.08])}};

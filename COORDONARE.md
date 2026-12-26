@@ -154,3 +154,8 @@ Verificare: `lucru/teste/centru.mjs` merge pe ax și caută dacă se ajunge la n
 - Mașinile parcate țin cont de `masini` din fișa străzii. Pe străzile înguste stau cu două roți pe bordură, iar traficul merge mai aproape de ax, deci `in_drum` din robot crește mult, intenționat; de urmărit rămâne `drum_blocat`.
 - Fâșia de la bordură (`verge`) e pământ cu petice de iarbă în tot orașul.
 - `src/scene/cimitir.js`: zidul, capelele (`corp` la anexele din cimitir), mormintele; tot acolo, insula cu pietriș de la Penny.
+
+## Strada Dunării, în afara centrului, după fotografii (ramura `orasul-dupa-poze`)
+- Ordinea scripturilor care schimbă `data/oras.json` pe loc: `13_gradini.py`, `14_strazi_case.py`, `15_dunarii.py` (acesta schimbă și `data/fise.json`: 10057 e bloc P+4). Fiecare ține minte în cheia `gradini` ce a făcut.
+- `gv` are un al patrulea câmp opțional: 1 = plasă joasă cu stâlpi albi (`plasuta`) în loc de gard viu.
+- `src/scene/dunarii_sud.js`: Petromar, vulcanizarea, spălătoria, vilele `corp[9524]` și `corp[9525]`. `src/scene/dunarii_nord.js`: locul de joacă, panourile, chioșcul, farmacia din colț. Semnele: `src/desene_dunarii.js`.
