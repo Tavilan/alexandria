@@ -4,6 +4,7 @@ import {uita} from './memorie.js';import * as THREE from 'three';import {S,mater
 import {case_} from './scene/case.js';import {blocuri} from './scene/blocuri.js';import {padure} from './scene/padure.js';import {padureCladiri} from './scene/padure_cladiri.js';import {padureTeren} from './scene/padure_teren.js';import {centru} from './scene/centru.js';import {magazine1,magazine2,magazine3} from './scene/magazine.js';import {dunarii1,dunarii2} from './scene/dunarii.js';import {liceu} from './scene/liceu.js';import './desene_magazine.js';
 export const SCENE=[case_,blocuri,padure,padureCladiri,padureTeren,centru,magazine1,magazine2,magazine3,dunarii1,dunarii2,liceu];
 import {spital} from './scene/spital.js';SCENE.push(spital);
+import {iesire} from './scene/iesire.js';SCENE.push(iesire);
 const V3=(p,y)=>new THREE.Vector3(p[0],y,p[1]),cul=new Map();
 export const hex=h=>{if(typeof h!=='string')return h;let c=cul.get(h);if(!c){const q=new THREE.Color(h);cul.set(h,c=[q.r,q.g,q.b])}return c};
 const m=(c,k)=>hex(c).map(v=>v*k),inP=(P,x,y)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++)if((P[i][1]>y)!==(P[j][1]>y)&&x<(P[j][0]-P[i][0])*(y-P[i][1])/(P[j][1]-P[i][1])+P[i][0])c=!c;return c};
