@@ -31,8 +31,9 @@ export function balcon(z,det,K,u,hw,y,h,n,O,r,tr){const G=1.12,D=.055,P=tr===2?[
 const PAR=3.96;// fața de sus a parterului
 // parterul: vitrine retrase în rame de aluminiu, stâlpi scurți și un brâu gros de beton pătat, pe care stau firmele
 export function parterul(z,det,K,O,r){const {w}=K,n=Math.max(1,Math.round(w/3.7)),bw=w/n,cb=O.brau||BET,cs=O.stalp||[.74,.71,.64],yb=O.yb??3.0,ad=.55;
-  for(let j=0;j<=n;j++){const u=Math.min(w-.19,Math.max(.19,j*bw));K.cut(z,u,yb/2,-.27,.19,yb/2,.33,O.Lst??S.PIATRA,m(cs,.85+r()*.2),{farasus:1})}
-  for(let j=0;j<n;j++){const a=j*bw+.19,b=(j+1)*bw-.19,sd=r();if(b-a<.4)continue;K.pan(z,a,b,-ad+.06,.10,.36,S.PIATRA,[.30,.29,.27],[.48,.46,.42]);K.pan(z,a,b,-ad,.08,yb,S.VOPSEA,[.62,.62,.60],[.62,.62,.60],[3,33,0,sd]);
+  const scris=u=>O.fara?.some(([a,b])=>u>a-.25&&u<b+.25);
+  for(let j=0;j<=n;j++){const u=Math.min(w-.19,Math.max(.19,j*bw));if(!scris(u))K.cut(z,u,yb/2,-.27,.19,yb/2,.33,O.Lst??S.PIATRA,m(cs,.85+r()*.2),{farasus:1})}
+  for(let j=0;j<n;j++){const a=j*bw+.19,b=(j+1)*bw-.19,sd=r();if(b-a<.4||scris((a+b)/2))continue;K.pan(z,a,b,-ad+.06,.10,.36,S.PIATRA,[.30,.29,.27],[.48,.46,.42]);K.pan(z,a,b,-ad,.08,yb,S.VOPSEA,[.62,.62,.60],[.62,.62,.60],[3,33,0,sd]);
     if(sd<.62||j%3===1){const u=a+(b-a)*(j%2?.27:.73);K.cut(z,u,1.32,-ad+.05,.50,1.18,.03,S.VOPSEA,[.72,.72,.70]);K.cut(z,u,1.42,-ad+.085,.42,1.02,.012,S.VOPSEA,[.03,.04,.045]);K.cut(det,u+.36,1.25,-ad+.13,.014,.22,.02,S.VOPSEA,[.55,.55,.54]);K.cut(z,u,.12,.10,.85,.10,.42,S.BETON,[.70,.68,.63]);K.cut(z,u,.07,.42,1.0,.07,.36,S.BETON,[.62,.60,.56])}
     if(r()<.22){const c=[[.42,.05,.04],[.05,.14,.30],[.60,.42,.08],[.08,.26,.14]][r()*4|0],y=yb-.12,q=(u,e,h)=>V3(K.p(u,e),h),k=8;for(let i=0;i<k;i++){const u0=a+(b-a)*i/k,u1=a+(b-a)*(i+1)/k,cc=i%2?[.80,.78,.72]:c;z.quad(q(u0,1.05,y-.55),q(u1,1.05,y-.55),q(u1,.02,y),q(u0,.02,y),S.TENCUIALA,cc);z.quad(q(u1,1.05,y-.56),q(u0,1.05,y-.56),q(u0,.02,y-.01),q(u1,.02,y-.01),S.TENCUIALA,m(cc,.55));z.quad(q(u0,1.06,y-.74),q(u1,1.06,y-.74),q(u1,1.05,y-.55),q(u0,1.05,y-.55),S.TENCUIALA,cc)}}}
   {const q=(u,e)=>V3(K.p(u,e),yb);z.quad(q(w,-ad),q(w,0),q(0,0),q(0,-ad),S.TENCUIALA,[.42,.41,.38])}

@@ -201,7 +201,6 @@ export const SPECIALE={zidPictat,lalele,vedea16,statii,taluz,energie,iesiri,esta
 function imparte(g,mat,scene){const p=g.attributes.position,I=g.index.array,M=new Map();for(let i=0;i<I.length;i+=3){const k=Math.floor(p.getX(I[i])/160)+','+Math.floor(p.getZ(I[i])/160);let L=M.get(k);if(!L)M.set(k,L=[]);L.push(I[i],I[i+1],I[i+2])}
   const v=new THREE.Vector3(),R=[];for(const L of M.values()){const e=new THREE.BufferGeometry();for(const n in g.attributes)e.setAttribute(n,g.attributes[n]);e.setIndex(L);const b=new THREE.Box3();for(const i of L)b.expandByPoint(v.fromBufferAttribute(p,i));e.boundingSphere=b.getBoundingSphere(new THREE.Sphere());const m=new THREE.Mesh(e,mat);m.castShadow=m.receiveShadow=true;m.matrixAutoUpdate=false;scene.add(m);R.push(m)}return R}
 export function repere(oras,scene,mat){const z=new Zidar(),d=new Zidar();for(const k in SPECIALE)SPECIALE[k](z,d,oras);for(const [r,w] of oras.D.pod||[])pod(z,d,r,w/10,oras);monument(z);
-  // turnul rotund, cărămiziu, din fața blocului de lângă Crinul Vechi și castelul de apă de la gară
-  {const c=[.62,.26,.18];z.strung(212.7,53.7,[[2.7,.1],[2.7,2.9]],20,S.CARAMIDA,[1.2,.72,.62]);z.strung(212.7,53.7,[[2.62,2.9],[2.62,3.9]],20,S.VOPSEA,[.10,.30,.20]);z.strung(212.7,53.7,[[2.75,3.9],[2.75,9.2],[2.5,9.2],[2.5,8.9],[0,8.9]],20,S.TENCUIALA,c);
-   z.strung(-389,461,[[3.1,0],[2.9,9]],14,S.CARAMIDA,[1.15,.8,.7],{fatetat:1});z.strung(-389,461,[[3.5,9],[3.7,14],[.3,17.2],[0,17.4]],14,S.CARAMIDA,[1.05,.72,.62],{fatetat:1})}
+  // castelul de apă de la gară
+  {z.strung(-389,461,[[3.1,0],[2.9,9]],14,S.CARAMIDA,[1.15,.8,.7],{fatetat:1});z.strung(-389,461,[[3.5,9],[3.7,14],[.3,17.2],[0,17.4]],14,S.CARAMIDA,[1.05,.72,.62],{fatetat:1})}
   oras.speciale=SPECIALE;return[z,d].flatMap(q=>q.i.length?imparte(q.gata(),mat,scene):[])}
