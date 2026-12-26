@@ -124,3 +124,9 @@ Sistemul de coordonate: `loc(s,q)` din `src/vitrina.js`; s de la Ion Creangă (0
 
 Schimbat în fișiere comune: `materiale.js` (figurile din pavaj vin din `tPavaj`; felul 2 de lampă are 105 în loc de 60), `oras.js` (importă `front.js`, `corp[i]` înainte de `special`), `fatade.js` (travee noi r, o, P; opțiunea `centuri`; contururi rotunjite la balcoane), `crinuri.js` (exportă `geam`, `curge`; fără `corp[7649]`), `joc.js` (`LOC.gica`, `LOC.penny`), `iarba.js` (iarba din rondouri e mai scurtă).
 Verificare: `lucru/teste/centru.mjs` merge pe ax și caută dacă se ajunge la nea Gică, Penny și fântână.
+
+## Restul orașului (`refacere`)
+- `data/fise.json` se face din fișele pe clădire: `python3 tools/11_fise.py <folderul comun>/date/fise`, apoi **obligatoriu** `python3 tools/12_garduri.py` (gardurile din golurile dintre case). Id-ul e indicele din `data/oras.json`.
+- `src/fise.js` leagă fișele de hartă (tip, etaje, garduri, pomi) și ridică fațadele caselor; `src/blocuri.js` ridică blocurile; `src/garduri.js` desenează gardurile. O clădire fără fișă ia aspectul de la vecinii la cel mult 260 m.
+- Chei în plus la blocuri: `acc` parapete sub ferestre, `bal` parapetul balcoanelor, `pet` izolații pe apartamente, `car` cărămidă, `cap` capătul, `dungi` brâie, `eav` streașină, `soc` parter, `romb`. La `fel: bloc`, `et` numără etajele de deasupra parterului; la celelalte, nivelurile cu tot cu parter.
+- Ordinea la desenat: `corp[id]` (centrul), apoi clădirile speciale, apoi fișele.
