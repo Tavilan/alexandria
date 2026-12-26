@@ -172,5 +172,9 @@ Verificare: `lucru/teste/centru.mjs` merge pe ax și caută dacă se ajunge la n
 - `src/scene/kaufland.js`: reclamele, easybox-ul, casa 230, steagul Rompetrol. Halele din `src/special.js` au vitrine numai pe fața cu firma; Kaufland e tablă gri culcată.
 - `fete()` din `src/scene/iesire.js` pune o firmă pe ambele fețe ale unui totem, citibilă din amândouă; `dublu` singur o arată în oglindă pe spate.
 
-## Strada Alexandru Ghica (gata)
+## Strada Alexandru Ghica (firul orașului)
 `src/scene/ghica.js`: ITP Auto Papy, parcarea acoperită a hotelului Red Comfort cu spălătoria Jet-On, tinichigeria, Piese Auto cu Cuptorul și insula de la strada București. `tools/17_ghica.py` (o dată, după 16) așază pomii străzii: deși și mijlocii până la strada București, deloc după ea și deloc în fața Sălii Polivalente.
+
+## Strada Cuza Vodă (firul orașului)
+`src/scene/cuza.js`: terasa de la Horea (`corp[6125]`), clădirea galbenă și cea veche cu gratii de la Brâncoveanu (1384, 1385), casa cu turnulețe (1092, 1094), vila albă (1087), vila cu arcade (630, 631), casa din colțul cu 1 Decembrie (5947). `tools/18_cuza.py` (o dată, după 17): trecerile de pietoni și pomii mijlocii. Uneltele de cadru al străzii (`loc`, `doua`, `timpan`, `inel`) se importă din `src/scene/ghica.js`.
+Tabla din `src/materiale.js` e mată: culorile de acoperiș din fișe se văd acum cum sunt scrise.
