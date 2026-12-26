@@ -80,7 +80,7 @@ export class Tura{
     if(!j.obst.includes(this.obst[0]))j.obst=[...j.obst.filter(o=>!this.obst.includes(o)),...this.obst]}
   scoate(k,L){const {str,oras}=this.J;for(let i=L.length-1;i>=0;i--)if(L[i].tura)L.splice(i,1);const C=str.cm.get(k)||[];for(let i=C.length-1;i>=0;i--){const [q,v]=C[i];if(!v.tura)continue;const g=oras.grM.get(q),n=g?g.indexOf(v):-1;if(n>=0)g.splice(n,1);C.splice(i,1)}str.sch=1}
   // un loc e bun dacă mașina nu stă pe bandă și nu dă peste ce e pus deja acolo
-  incape(x,z,a){const c=Math.cos(a),s=Math.sin(a),lat=(X,Z)=>Math.hypot(Math.max(0,Math.abs((X-x)*c-(Z-z)*s)-2.45),Math.max(0,Math.abs((X-x)*s+(Z-z)*c)-.94));for(const p of this.tr.P)if(Math.abs(p[0]-x)<5&&Math.abs(p[1]-z)<5&&lat(p[0],p[1])<1.3)return false;
+  incape(x,z,a){const c=Math.cos(a),s=Math.sin(a),lat=(X,Z)=>Math.hypot(Math.max(0,Math.abs((X-x)*c-(Z-z)*s)-2.45),Math.max(0,Math.abs((X-x)*s+(Z-z)*c)-.94));for(const p of this.tr.P)if(Math.abs(p[0]-x)<5&&Math.abs(p[1]-z)<5&&lat(p[0],p[1])<1.75)return false;
     for(const L of scena.mob.values())for(const o of L)if(Math.abs(o.x-x)<6&&Math.abs(o.z-z)<6&&lat(o.x,o.z)<(MODELE[o.t]?1.6:.35))return false;
     for(const [A,B] of scena.mu){const ex=B[0]-A[0],ez=B[1]-A[1],n=Math.max(1,Math.ceil(Math.hypot(ex,ez)));if(Math.hypot(A[0]-x,A[1]-z)>n+6)continue;for(let i=0;i<=n;i++)if(lat(A[0]+ex*i/n,A[1]+ez*i/n)<.15)return false}return true}
   async asazaMasina({m,c}){const {J}=this,{juc:j,oras,Q}=J,[X,Z]=PLECARE;j.x=X;j.z=Z;oras.ux=null;while(oras.actualizeaza(X,Z,Q.vedere,30))await wait(0);
