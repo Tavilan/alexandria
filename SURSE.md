@@ -8,7 +8,7 @@
 - **Oameni și animații**: Microsoft Rocketbox (MIT).
 - **Copaci**: generați cu ez-tree (MIT).
 - **Motor**: three.js (MIT), N8AO (CC0). **Fonturi**: Archivo (OFL).
-- **Manelele** („Mopedul ruginit”, „Alexandrie, inima mea”, „Grătar la Pădure”): versuri originale scrise pentru joc, muzică și voce generate cu Suno, planul Pro.
+- **Manelele** („Mopedul ruginit”, „Alexandrie, inima mea”, „Grătar la Pădure”, „Drept înainte”, „Fata de la Crinul Vechi”, „Tura la Pădure”): versuri originale scrise pentru joc, muzică și voce generate cu Suno, planul Pro.
 - **Sunet de oraș**: „City”, gezortenplotz, freesound.org/s/44796, CC BY, modificat. Celelalte sunete sunt CC0 sau domeniu public: [lista completă](sunete/SURSE.md).
 
 Personajele și întâmplările sunt inventate. Numele magazinelor apar doar ca repere; jocul nu are nicio legătură cu firmele.
