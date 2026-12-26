@@ -43,7 +43,7 @@ const PARS=THREE.ShaderChunk.lights_physical_pars_fragment;const inl=PARS.replac
 if(inl===PARS)throw new Error('frunze: formula luminii s-a schimbat');
 // frunzele mici se topesc în mipmap-uri: alfa crește cu nivelul citit, ca o coroană rară să rămână la fel de plină și de departe
 export const ACOPERIRE=`#include <map_fragment>
-{vec2 tz=vec2(textureSize(map,0)),qa=dFdx(vMapUv)*tz,qb=dFdy(vMapUv)*tz;diffuseColor.a*=1.+.13*clamp(.5*log2(max(dot(qa,qa),dot(qb,qb))),0.,5.);}`;
+{vec2 tz=vec2(textureSize(map,0)),qa=dFdx(vMapUv)*tz,qb=dFdy(vMapUv)*tz;diffuseColor.a*=1.+.13*clamp(.5*log2(max(dot(qa,qa),dot(qb,qb))),0.,5.);diffuseColor.rgb*=vec3(.50,.52,.64);}`;
 export function shaderFrunze(s,tn){s.uniforms.tFn={value:tn};
   s.vertexShader='varying float vAo;\n'+s.vertexShader.replace('#include <beginnormal_vertex>','#include <beginnormal_vertex>\nvAo=clamp(length(objectNormal),0.,1.);objectNormal=normalize(objectNormal);');
   s.fragmentShader='varying float vAo;uniform sampler2D tFn;\n'+s.fragmentShader.replace('#include <normal_fragment_begin>',`vec3 normal=normalize(vNormal);{vec3 nt=texture2D(tFn,vMapUv).xyz*2.-1.;vec3 q0=dFdx(-vViewPosition),q1=dFdy(-vViewPosition);vec2 s0=dFdx(vMapUv),s1=dFdy(vMapUv);vec3 G=normalize(cross(q0,q1)),a=cross(q1,G),b=cross(G,q0);vec3 Tx=a*s0.x+b*s1.x,By=a*s0.y+b*s1.y;float iv=inversesqrt(max(max(dot(Tx,Tx),dot(By,By)),1e-12));float sf=dot(G,normal)<0.?-1.:1.;normal=normalize(normal*.95+(Tx*nt.x+By*nt.y)*iv*1.5+G*sf*.35);float mu=abs(dot(G,normalize(vViewPosition)));float pr0=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));if(mu<.31+.08*pr0)discard;}vec3 nonPerturbedNormal=normal;float faceDirection=1.;`)
