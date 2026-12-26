@@ -192,3 +192,7 @@ Tabla din `src/materiale.js` e mată: culorile de acoperiș din fișe se văd ac
 ## Horea, Cloșca și Crișan (`src/scene/horea.js`, `tools/21_horea.py`)
 - Scenele `ho_capat` (casa de BCA și câmpul), `ho_rosu` (vila cu acoperiș frânt), `ho_portocalie`, `ho_sala` (sala galbenă, vila albă, iedera), `ho_gri` (clădirea gri, garajul, parcarea blocului), `ho_colt` (colțurile de la Negru Vodă), `ho_dantela` (casa cu pridvor). `corp`: 4739, 4281, 6102, 6259, 6261, 6289, 6288, 3100, 2911, 2869.
 - Gardurile din `data/fise.json`, cheia `f`, se adaugă după ce scenele și-au golit locul, deci `goleste` nu le scoate; scriptul 21 le șterge din fișier.
+
+## Agricultori (`src/scene/agricultori.js`, `tools/22_agricultori.py`)
+- `ag_colt` (casa albă, `corp[431]`), `ag_poarta` (`corp[582]`), `ag_libertatii` (gardul bisericii și `corp[8977]`), `ag_caramida` (`corp[8992]`, `corp[9006]`, `corp[8994]`), `ag_umbra` (pomii mari de lângă bloc), `ag_magazie` (`corp[9017]`), `ag_curte` (`corp[8847]`), `ag_vila` (`corp[9124]`), `ag_roz`, `ag_siloz`, `ag_camp0..1` (stuful uscat de la capăt).
+- În fotografiile de aici casele apar cu 1–4 m mai spre nord-est decât în hartă, deci unele contururi sunt mutate în `harta`.
