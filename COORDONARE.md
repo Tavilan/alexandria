@@ -166,3 +166,8 @@ Verificare: `lucru/teste/centru.mjs` merge pe ax și caută dacă se ajunge la n
 - `src/scene/peco.js`: `corp[3340]` (aprozar, haine), `corp[3442]` (vila neterminată), țarcul de reciclare, parcarea de la Turnu Măgurele.
 - `tools/16_blocuri.py`: pomi, gard viu și plasă joasă în jurul blocurilor din cartiere; se rulează după 15.
 - Piese comune schimbate: salcia (`src/copaci.js`) are șuvițe care atârnă; copertina de parcare (`src/strada.js`) e înclinată și mai înaltă; pomii puși de scene își păstrează specia (`src/scena.js`).
+
+## 1 Mai și Kaufland–Lidl (firul orașului)
+- `src/scene/unu_mai.js`: clinica din colț, `corp[1306]` și `corp[1311]` (Market 1 Mai, fast-food), Non Stop, clădirea de birouri cu oftalmologia, DNK, `corp[8709]` (garajele). Clădirea 8712 devine bloc P+4 în `harta`.
+- `src/scene/kaufland.js`: reclamele, easybox-ul, casa 230, steagul Rompetrol. Halele din `src/special.js` au vitrine numai pe fața cu firma; Kaufland e tablă gri culcată.
+- `fete()` din `src/scene/iesire.js` pune o firmă pe ambele fețe ale unui totem, citibilă din amândouă; `dublu` singur o arată în oglindă pe spate.
