@@ -10,11 +10,11 @@ export const SPECII={
   golas:{tx:'prun',H:4.6,R:1.9,jos:1.3,n:130,m:.07,bul:20,tr:.075,f:t=>Math.pow(Math.sin(Math.PI*Math.pow(t*.93+.05,.95)),.7)},
   artar:{tx:'castan',H:11,R:3.7,jos:3.5,n:2600,m:.70,bul:26,tr:.17,f:t=>Math.pow(Math.sin(Math.PI*Math.pow(t*.94+.05,.80)),.58)},
   stejar:{tx:'nuc',H:16.5,R:3.7,jos:3.6,n:3200,m:.70,bul:32,tr:.32,f:t=>Math.pow(Math.sin(Math.PI*Math.pow(t*.94+.04,.92)),.55)},
-  mesteacan:{tx:'salcie',H:12.5,R:3.1,jos:3.2,n:1300,m:1.0,bul:20,tr:.13,f:t=>Math.pow(Math.sin(Math.PI*Math.pow(t*.94+.05,.85)),.65)},
-  tei:{tx:'tei',H:9.2,R:3.5,jos:2.7,n:2300,m:1.08,bul:26,tr:.21,f:t=>Math.pow(Math.sin(Math.PI*Math.pow(t*.94+.05,.80)),.62)},
-  tei2:{tx:'tei',H:10.2,R:4.1,jos:2.7,n:2800,m:1.12,bul:30,tr:.25,f:t=>Math.pow(Math.sin(Math.PI*Math.pow(t*.94+.05,.72)),.58)},
-  salcie:{tx:'salcie',H:8.8,R:4.0,jos:1.7,n:2300,m:1.15,bul:20,tr:.27,plang:1,f:t=>Math.pow(Math.sin(Math.PI*Math.pow(t*.92+.07,.72)),.5)},
-  plop:{tx:'plop',H:16,R:3.6,jos:4.4,n:2900,m:1.20,bul:34,tr:.30,f:t=>Math.pow(Math.sin(Math.PI*Math.pow(t*.95+.04,.85)),.75)},
+  mesteacan:{tx:'salcie',H:12.5,R:3.1,jos:3.2,n:1950,m:0.82,bul:20,tr:.13,f:t=>Math.pow(Math.sin(Math.PI*Math.pow(t*.94+.05,.85)),.65)},
+  tei:{tx:'tei',H:9.2,R:3.5,jos:2.7,n:3450,m:0.89,bul:26,tr:.21,f:t=>Math.pow(Math.sin(Math.PI*Math.pow(t*.94+.05,.80)),.62)},
+  tei2:{tx:'tei',H:10.2,R:4.1,jos:2.7,n:4200,m:0.92,bul:30,tr:.25,f:t=>Math.pow(Math.sin(Math.PI*Math.pow(t*.94+.05,.72)),.58)},
+  salcie:{tx:'salcie',H:8.8,R:4.0,jos:1.7,n:3450,m:0.94,bul:20,tr:.27,plang:1,f:t=>Math.pow(Math.sin(Math.PI*Math.pow(t*.92+.07,.72)),.5)},
+  plop:{tx:'plop',H:16,R:3.6,jos:4.4,n:4350,m:0.98,bul:34,tr:.30,f:t=>Math.pow(Math.sin(Math.PI*Math.pow(t*.95+.04,.85)),.75)},
   pom:{tx:'prun',H:5,R:2.0,jos:1.75,n:850,m:.86,bul:13,tr:.10,f:t=>Math.pow(Math.sin(Math.PI*Math.pow(t*.93+.05,.85)),.6)},
   prun:{tx:'prunr',H:4.9,R:1.95,jos:1.75,n:900,m:.86,bul:13,tr:.10,f:t=>Math.pow(Math.sin(Math.PI*Math.pow(t*.93+.05,.85)),.6)},
   nuc:{tx:'nuc',H:11.4,R:5.6,jos:2.7,n:3500,m:1.25,bul:34,tr:.33,f:t=>Math.pow(Math.sin(Math.PI*Math.pow(t*.93+.05,.72)),.55)},
@@ -42,14 +42,19 @@ export function creste(nume){const S=SPECII[nume];let u=nume.split('').reduce((a
   // cartonașele se amestecă, ca varianta rară de la distanță să rămână uniformă
   const K=p.length/12,o=[...Array(K).keys()];for(let i=K-1;i>0;i--){const j=r()*(i+1)|0;[o[i],o[j]]=[o[j],o[i]]}const p2=[],n2=[],t2=[];for(const i of o){p2.push(...p.slice(i*12,i*12+12));n2.push(...n.slice(i*12,i*12+12));t2.push(...t.slice(i*8,i*8+8))}
   return[lemn,g(p2,n2,t2,ix)]}
+// de aproape rămurica nu e plată: cartonașul se frânge la mijloc, iar jumătatea dinspre vârf se lasă în jos sau se ridică
+export function indoaie(g){const p=g.attributes.position,n=g.attributes.normal,t=g.attributes.uv,K=p.count/4,P=[],N=[],T=[],I=[],a=[0,1,2,3].map(()=>new V3()),e=new V3(),f=new V3(),c=new V3();for(let i=0;i<K;i++){for(let j=0;j<4;j++)a[j].fromBufferAttribute(p,i*4+j);const h=a[3].distanceTo(a[0]);c.crossVectors(e.subVectors(a[1],a[0]),f.subVectors(a[3],a[0])).normalize();if(c.y<0)c.negate();const s=((i*7919)%97)/97,k=h*(.10+.10*s),v=(i%3?-1:1)*h*(.10+.12*(1-s)),B=P.length/3;
+    const M=[a[0],a[1],a[1].clone().lerp(a[2],.5).addScaledVector(c,k),a[0].clone().lerp(a[3],.5).addScaledVector(c,k),a[2].clone().addScaledVector(c,v),a[3].clone().addScaledVector(c,v)],W=[[0],[1],[1,2],[0,3],[2],[3]];M.forEach((q,j)=>{P.push(q.x,q.y,q.z);for(const [A,o,z] of[[n,N,3],[t,T,2]])for(let l=0;l<z;l++){let x=0;for(const w of W[j])x+=A.getComponent(i*4+w,l);o.push(x/W[j].length)}});I.push(B,B+1,B+2,B,B+2,B+3,B+3,B+2,B+4,B+3,B+4,B+5)}
+  const o=new THREE.BufferGeometry();o.setAttribute('position',new THREE.Float32BufferAttribute(P,3));o.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));o.setAttribute('uv',new THREE.Float32BufferAttribute(T,2));o.setIndex(I);return o}
 // materialul frunzelor: umbra din coroană, relieful rămuricii și lumina care trece prin frunză
 const PARS=THREE.ShaderChunk.lights_physical_pars_fragment;const inl=PARS.replace('reflectedLight.directDiffuse += irradiance * BRDF_Lambert( material.diffuseColor );','reflectedLight.directDiffuse += irradiance * BRDF_Lambert( material.diffuseColor );{float bk=clamp(dot(-geometryNormal,directLight.direction)*.75+.25,0.,1.),pr=pow(clamp(dot(-geometryViewDir,directLight.direction),0.,1.),4.);reflectedLight.directDiffuse+=directLight.color*BRDF_Lambert(material.diffuseColor*vec3(1.12,1.18,.42))*(bk*.55+pr*.65)*vAo;}');
 if(inl===PARS)throw new Error('frunze: formula luminii s-a schimbat');
 // frunzele mici se topesc în mipmap-uri: alfa crește cu nivelul citit, ca o coroană rară să rămână la fel de plină și de departe
 export const ACOPERIRE=`#include <map_fragment>
-{vec2 tz=vec2(textureSize(map,0)),qa=dFdx(vMapUv)*tz,qb=dFdy(vMapUv)*tz;diffuseColor.a*=1.+.13*clamp(.5*log2(max(dot(qa,qa),dot(qb,qb))),0.,5.);diffuseColor.rgb*=vec3(.50,.52,.64);}`;
+{vec2 tz=vec2(textureSize(map,0)),qa=dFdx(vMapUv)*tz,qb=dFdy(vMapUv)*tz;diffuseColor.a*=1.+.13*clamp(.5*log2(max(dot(qa,qa),dot(qb,qb))),0.,5.);diffuseColor.rgb*=vec3(.50,.52,.64);
+apr=smoothstep(15.,4.,length(vViewPosition));if(apr>0.){vec3 lu=vec3(.3,.6,.1);diffuseColor.rgb*=mix(1.,clamp(pow(dot(texture2D(map,vMapUv).rgb,lu)/max(dot(textureLod(map,vMapUv,6.).rgb,lu),.01),.65),.45,1.9),apr);}}`;
 export function shaderFrunze(s,tn){s.uniforms.tFn={value:tn};
   s.vertexShader='varying float vAo;\n'+s.vertexShader.replace('#include <beginnormal_vertex>','#include <beginnormal_vertex>\nvAo=clamp(length(objectNormal),0.,1.);objectNormal=normalize(objectNormal);');
-  s.fragmentShader='varying float vAo;uniform sampler2D tFn;\n'+s.fragmentShader.replace('#include <normal_fragment_begin>',`vec3 normal=normalize(vNormal);{vec3 nt=texture2D(tFn,vMapUv).xyz*2.-1.;vec3 q0=dFdx(-vViewPosition),q1=dFdy(-vViewPosition);vec2 s0=dFdx(vMapUv),s1=dFdy(vMapUv);vec3 G=normalize(cross(q0,q1)),a=cross(q1,G),b=cross(G,q0);vec3 Tx=a*s0.x+b*s1.x,By=a*s0.y+b*s1.y;float iv=inversesqrt(max(max(dot(Tx,Tx),dot(By,By)),1e-12));float sf=dot(G,normal)<0.?-1.:1.;normal=normalize(normal*.95+(Tx*nt.x+By*nt.y)*iv*1.5+G*sf*.35);float mu=abs(dot(G,normalize(vViewPosition)));float pr0=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));if(mu<.31+.08*pr0)discard;}vec3 nonPerturbedNormal=normal;float faceDirection=1.;`)
-   .replace('#include <lights_physical_pars_fragment>',inl).replace('#include <lights_physical_fragment>','#include <lights_physical_fragment>\nmaterial.specularColor*=.45;')
+  s.fragmentShader='varying float vAo;uniform sampler2D tFn;float apr=0.;\n'+s.fragmentShader.replace('#include <normal_fragment_begin>',`vec3 normal=normalize(vNormal);{vec3 nt=texture2D(tFn,vMapUv).xyz*2.-1.;vec3 q0=dFdx(-vViewPosition),q1=dFdy(-vViewPosition);vec2 s0=dFdx(vMapUv),s1=dFdy(vMapUv);vec3 G=normalize(cross(q0,q1)),a=cross(q1,G),b=cross(G,q0);vec3 Tx=a*s0.x+b*s1.x,By=a*s0.y+b*s1.y;float iv=inversesqrt(max(max(dot(Tx,Tx),dot(By,By)),1e-12));float sf=dot(G,normal)<0.?-1.:1.;normal=normalize(normal*mix(.95,.60,apr)+(Tx*nt.x+By*nt.y)*iv*mix(1.5,2.1,apr)+G*sf*mix(.35,.62,apr));float mu=abs(dot(G,normalize(vViewPosition)));float pr0=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));if(mu<.31+.08*pr0)discard;}vec3 nonPerturbedNormal=normal;float faceDirection=1.;`)
+   .replace('#include <lights_physical_pars_fragment>',inl).replace('#include <lights_physical_fragment>','#include <lights_physical_fragment>\nmaterial.specularColor*=mix(.45,.62,apr);material.roughness=mix(material.roughness,.60,apr);')
    .replace('#include <map_fragment>',ACOPERIRE).replace('vec3 totalDiffuse =','reflectedLight.indirectDiffuse*=vAo;reflectedLight.indirectSpecular*=vAo*vAo;reflectedLight.directDiffuse*=mix(.6,1.,vAo);reflectedLight.directSpecular*=vAo;\nvec3 totalDiffuse =')}

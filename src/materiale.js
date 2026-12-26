@@ -1,7 +1,7 @@
 // Materialul orașului: o singură suprafață PBR cu 18 straturi fotografiate, ferestre cu adâncime reală,
 // camere vizibile prin geam (interior mapping), bălți și ceață atmosferică. Un singur draw call pe dală.
 import * as THREE from 'three';import {MEDALIOANE,TIGLA,LUNG,RAND,Q_JOS,Q_SUS,hartaPavaj,texDesene} from './pavaj.js';import {DRUM,PARS as PARS_ASFALT,ASFALT} from './asfalt.js';import {CSMShader} from 'three/addons/csm/CSMShader.js';
-export const S={ASFALT:0,PAVELE:1,GRANIT:2,IARBA:3,CURTE:4,TENCUIALA:5,BETON:6,CARAMIDA:7,TIGLA:8,TABLA:9,BITUM:10,PIETRIS:11,PIATRA:12,VOPSEA:13,FRUNZE:14,ASFALT2:15,DALE:16,TIGLA2:17,MOZAIC:18};
+export const S={ASFALT:0,PAVELE:1,GRANIT:2,IARBA:3,CURTE:4,TENCUIALA:5,BETON:6,CARAMIDA:7,TIGLA:8,TABLA:9,BITUM:10,PIETRIS:11,PIATRA:12,VOPSEA:13,FRUNZE:14,ASFALT2:15,DALE:16,TIGLA2:17,MOZAIC:18,TIGLA_V:17.25};// TIGLA_V: stratul 17, cu vechime; culoarea dată e cea văzută, în medie
 const SCALE=[3.2,1.7,2.6,2.4,4,3,3.2,1.5,2.2,2.4,4,2,2.6,2.2,2.6,4,2.4,2.4,3.4];
 export const U={tDesen:{value:null},tPavaj:{value:null},uTimp:{value:0},uCadru:{value:0},uMed:{value:[...Array(19)].map(()=>new THREE.Vector3(.2,.2,.2))},uNoapte:{value:0},uUd:{value:.35},uPloaie:{value:0},uSoare:{value:new THREE.Vector3(0,1,0)},uCeataSoare:{value:new THREE.Color(1,.8,.6)},uAmbient:{value:new THREE.Color(.5,.55,.6)},tVis:{value:null},tInt:{value:null},uVis:{value:new THREE.Vector4(0,0,0,0)},uSolLum:{value:new THREE.Color(0,0,0)},uFel:{value:new THREE.Vector4(0,0,0,0)},tFel:{value:null},uFar:{value:[...Array(5)].map(()=>new THREE.Vector4())},uFarD:{value:[...Array(5)].map(()=>new THREE.Vector3(0,0,1))}};
 // Felinarele: o hartă din jurul jucătorului ține, la fiecare 3 m, cele mai puternice trei lămpi. Orice suprafață le citește și e luminată de ele,
@@ -191,6 +191,14 @@ void oras(inout vec3 alb){
     }
     // crăpături și petice de ciment
     float pc=h12(floor(vW.xz/vec2(7.,5.)));vec2 pf=fract(vW.xz/vec2(7.,5.))-.5;if(ax&&pc>.88)t.rgb*=mix(1.,.72,smoothstep(.02,-.02,length(pf*vec2(7.,5.))-1.1-.35*sin(atan(pf.y,pf.x)*5.+pc*40.)));
+  }
+  bool vech=vL>17.1&&vL<17.4;if(vech){ // țiglă veche: fiecare rând cu umbra lui, licheni, funingine în dâre, olane schimbate, mușchi jos și pe fața umbrită
+    vec3 d=t.rgb/max(uMed[17],.02);float ld=dot(d,vec3(.30,.42,.28)),va=fbm(vW.xz*.055+3.),li=fbm(vU*1.15+vW.zx*.02),fin=vn(vU*vec2(4.6,2.6)+5.);
+    ld=mix(ld,pow(clamp(ld,.05,2.6),1.35),.8);t.rgb=mix(vec3(ld),d*ld/max(dot(d,vec3(.30,.42,.28)),.05),.75)*(.80+.40*fin);
+    t.rgb=mix(t.rgb,t.rgb*vec3(1.55,1.10,.86),smoothstep(.60,.78,vn(vU*vec2(2.3,2.6)+17.))*.75);
+    float gri=smoothstep(.40,.66,li)*(.35+.9*va);t.rgb=mix(t.rgb,vec3(ld)*vec3(.98,1.02,.98)*1.12,clamp(gri,0.,.72));
+    t.rgb*=1.-.42*smoothstep(.45,.80,vn(vec2(vU.x*1.9,vU.y*.28)+9.))*(.4+va);
+    float mu=smoothstep(.50,.74,fbm(vU*vec2(.9,1.6)+40.)+.16*smoothstep(1.6,0.,vU.y)-.22*normalize(vNW).z);t.rgb=mix(t.rgb,vec3(.42,.50,.24)*ld,mu*.62);
   }
   alb=t.rgb*vC;vec2 nxy=nr.xy*2.-1.;float rg=nr.z;float met=0.;vec3 em=vec3(0);float ns=1.;
   if(L==3||L==4||L==14){rg=1.;}

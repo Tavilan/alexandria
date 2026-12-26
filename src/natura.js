@@ -1,5 +1,5 @@
 // Copaci: modele cu frunze reale aproape, variante rărite la mijloc, imagini randate din același model departe. Iarbă în jurul jucătorului.
-import * as THREE from 'three';import {materialSimplu,cuCeata,U} from './materiale.js';import {rnd} from './oras.js';import {creste,shaderFrunze,SPECII} from './copaci.js';
+import * as THREE from 'three';import {materialSimplu,cuCeata,U} from './materiale.js';import {rnd} from './oras.js';import {creste,indoaie,shaderFrunze,SPECII} from './copaci.js';
 const TIP=[['tei','tei2'],['salcie'],['brad'],['plop'],['pom'],['nuc','tei2'],['prun'],['castan','nuc'],['carpen'],['tanar'],['paulownia'],['golas'],['artar'],['stejar'],['mesteacan'],['tuia'],['tuiac'],['pin']];const NM=['tanar','paulownia','golas','artar','stejar','mesteacan','tei','tei2','salcie','brad','plop','pom','nuc','prun','castan','carpen','tuia','tuiac','pin'];
 // nuanța fiecărei specii peste textură și culoarea medie a frunzei, pentru imaginile de departe
 const CULF={tanar:[2.9,1.75,1.0],paulownia:[8.5,3.5,17],golas:[2.6,2.0,1.2],artar:[1.35,1.38,1.2],stejar:[1.75,1.95,1.25],mesteacan:[1.95,2.05,1.7],tei:[1.45,1.50,1.35],tei2:[1.38,1.42,1.28],salcie:[2.2,2.2,1.9],brad:[.32,.42,.28],plop:[2.1,2.1,1.8],pom:[2.3,2.2,1.8],nuc:[1.5,1.55,1.35],prun:[2.3,1.9,1.9],castan:[1.42,1.55,1.32],carpen:[1.7,1.78,1.5],tuia:[.84,.95,.52],tuiac:[.72,.92,.58],pin:[.95,1.2,1.0]};
@@ -36,7 +36,7 @@ export class Natura{
       mb.userData.extra=v(0);mf.userData.extra=v(1);materialSimplu(mb,this.csm);materialSimplu(mf,this.csm);
       const dep=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map:mf.map,alphaTest:.45,side:2});
       const mk=(ge,m,c,cast)=>{const i=new THREE.InstancedMesh(ge,m,c);i.count=0;i.frustumCulled=false;i.castShadow=cast;i.receiveShadow=true;i.instanceMatrix.setUsage(THREE.DynamicDrawUsage);this.scene.add(i);return i};
-      const near=[mk(b[0],mb,this.max.near,true),mk(f[0],mf,this.max.near,true)];near[1].customDepthMaterial=dep;const mid=[mk(simplifica(b[0],.13),mb,this.max.mid,false),mk(rareste(f[0],3,sp?1.62:1.75),mf,this.max.mid,true)];mid[1].customDepthMaterial=dep;
+      const near=[mk(b[0],mb,this.max.near,true),mk(sp&&this.q.distAproape>18?indoaie(f[0]):f[0],mf,this.max.near,true)];near[1].customDepthMaterial=dep;near[1].plat=f[0];const mid=[mk(simplifica(b[0],.13),mb,this.max.mid,false),mk(rareste(f[0],3,sp?1.62:1.75),mf,this.max.mid,true)];mid[1].customDepthMaterial=dep;
       f[0].computeBoundingBox();const H=f[0].boundingBox.max.y,W=Math.max(f[0].boundingBox.max.x-f[0].boundingBox.min.x,f[0].boundingBox.max.z-f[0].boundingBox.min.z);
       const far=this.impostor(b[0],f[0],mb.map,mf.map,CULF[n],H,W,sp&&MEDIE[sp.tx]);this.tipuri[n]={H,W,near,mid,far,nN:0,nM:0,nF:0}}}
   // imaginile de departe: culoarea și normalele se coc separat, iar lumina se calculează la fiecare cadru, la fel ca pe copacii de aproape
