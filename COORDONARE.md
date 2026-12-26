@@ -178,3 +178,8 @@ Verificare: `lucru/teste/centru.mjs` merge pe ax și caută dacă se ajunge la n
 ## Strada Cuza Vodă (firul orașului)
 `src/scene/cuza.js`: terasa de la Horea (`corp[6125]`), clădirea galbenă și cea veche cu gratii de la Brâncoveanu (1384, 1385), casa cu turnulețe (1092, 1094), vila albă (1087), vila cu arcade (630, 631), casa din colțul cu 1 Decembrie (5947). `tools/18_cuza.py` (o dată, după 17): trecerile de pietoni și pomii mijlocii. Uneltele de cadru al străzii (`loc`, `doua`, `timpan`, `inel`) se importă din `src/scene/ghica.js`.
 Tabla din `src/materiale.js` e mată: culorile de acoperiș din fișe se văd acum cum sunt scrise.
+
+## Negru Vodă și Turnu Măgurele (`src/scene/negru_voda.js`, `tools/19_negru_voda.py`)
+- Turnu Măgurele: scena `tm_crang` (pomi și gard viu mărit pe stânga șoselei, x -2070..-1670), `corp[3654]` (clădirea nouă cu lamele, în locul halei de sticlă), `tm_santier` (clădirea albă joasă, care lipsește din hartă), `tm_curte` (gardul maro).
+- Negru Vodă: `corp` pentru 3549, 6754, 7563, 7843, 6889, 9308, 9335, 9286, 8805. Zidul pictat al școlii rămâne în `src/repere.js`; capătul dinspre Ion Creangă e mutat după poză.
+- Scriptul 19 pune treceri de pietoni, micșorează pomii de pe Negru Vodă în afara x 60..460, z -60..460 și coboară 3533 și 3550 la un nivel.
