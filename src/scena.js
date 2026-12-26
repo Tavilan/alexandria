@@ -22,6 +22,7 @@ import {tudor} from './scene/tudor.js';SCENE.push(...tudor);
 import {golesti} from './scene/golesti.js';SCENE.push(...golesti);
 import {filipescu} from './scene/filipescu.js';SCENE.push(...filipescu);
 import {balcescu} from './scene/balcescu.js';SCENE.push(...balcescu);
+import {antonescu} from './scene/antonescu.js';SCENE.push(...antonescu);
 import {peco} from './scene/peco.js';SCENE.push(peco);
 import {catedralaParc} from './scene/catedrala.js';import {capela} from './scene/capela.js';SCENE.push(catedralaParc,capela);
 import {civic} from './scene/civic.js';SCENE.push(civic);
@@ -68,6 +69,8 @@ export function pregateste(D){for(const q of SCENE)q.harta?.(D);for(const q of S
   return scena}
 // în scenele cu `faraFise`, gardurile din fișe nu se mai pun: sunt desenate în scenă
 export const faraFise=(x,z)=>SCENE.some(q=>q.faraFise&&q.Pg?.some(P=>inP(P,x,z)));
+// scenele cu `faraStalpi:[d0,d1]` își pun singure stâlpii între cele două capete de stradă, unde sunt în fotografii
+export const faraStalpi=(x,z)=>SCENE.some(q=>{if(!q.faraStalpi||!q.K||Math.hypot(x-q.o[0],z-q.o[1])>40)return false;const [a,b]=q.faraStalpi;q.Ps??=[[-9,a],[12,a],[12,b],[-9,b]].map(p=>q.K.la(...p));return inP(q.Ps,x,z)});
 export const mascaSol=(k,f)=>{for(const q of SCENE)for(const g of q.solPe.get(k)||[])f(g.W,g.m==='iarba'?'#a00':'#000')};
 // înălțimea la care se calcă pe solul schimbat
 export function sol(x,z){let h;for(const q of SCENE)if(Math.hypot(x-q.o[0],z-q.o[1])<q.R&&q.Pg.some(P=>inP(P,x,z)))for(const g of q.sol||[])if(inP(g.W,x,z))h=g.h;return h}

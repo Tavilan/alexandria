@@ -224,3 +224,8 @@ Tabla din `src/materiale.js` e mată: culorile de acoperiș din fișe se văd ac
 - `zona()` trece cu 0,6 m dincolo de linia gardului: altfel gardurile din hartă, care stau exact pe linie, rămân peste cele din scenă.
 - Acoperișurile de tablă folosesc `S.TABLA` prin `tabla()`; cu `S.TIGLA2` griul iese maroniu.
 
+
+## Strada Victor Antonescu (ramura `orasul-dupa-poze`)
+- `src/scene/antonescu.js`: 16 scene `va_*`, de la Alexandru Ghica (x 1540 z 548) la calea ferată (x 726 z 1469), plus hala părăsită 8419; datele se schimbă cu `tools/28_antonescu.py`.
+- Opțiune nouă de scenă: `faraStalpi:[d0,d1]`, stâlpii automați ai străzii lipsesc între cele două capete, iar scena îi pune unde sunt în fotografii.
+- `benzi` din `balcescu.js` stă acum cu 1–2 cm peste trotuarul din hartă, altfel iarba rămânea ascunsă sub pavele.
