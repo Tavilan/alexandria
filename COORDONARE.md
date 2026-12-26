@@ -4,8 +4,10 @@ Ramura curentă este `refacere` (de la commitul `cb451d1` în sus: mașinile noi
 
 | Parte | Ramura | Fișiere care îi aparțin |
 |---|---|---|
-| Mașini, condus, zona Pădure, reclame, publicare | `refacere` | `src/caroserie.js`, `src/planse.js`, `src/masini.js`, `src/jucator.js`, `src/moped.js`, `src/strada.js`, `src/scena.js`, `src/desene.js`, `src/blocuri_fisa.js`, `src/scene/*`, `src/main.js`, `src/joc.js` |
+| Mașini, condus, reclame, adunare și publicare | `refacere` | `src/caroserie.js`, `src/planse.js`, `src/masini.js`, `src/jucator.js`, `src/moped.js`, `src/strada.js`, `src/scena.js`, `src/desene.js`, `src/blocuri_fisa.js`, `src/scene/case.js`, `blocuri.js`, `padure.js`, `src/main.js`, `src/joc.js` |
 | Pomi și asfalt | `pomi-asfalt` | `src/copaci.js`, `src/natura.js`, `src/iarba.js` (cu `Marcaje`), `src/materiale.js`, `tex/frunze`, texturile noi, module noi (ex. `src/asfalt.js`) |
+| Clădirile de la Pădure | `padure-cladiri` | `src/scene/padure_cladiri.js`, plus restaurantul de piatră din `src/scene/padure.js` (doar `cladiri`, `anume`, `firme`), `src/desene_padure.js` pentru firme |
+| Parcările și terenurile de la Pădure | `padure-teren` | `src/scene/padure_teren.js`, module noi de mobilier |
 | Tura de noapte | `tura-noapte` | module noi (`src/tura.js` și altele), sunetele noi, `src/oameni.js` dacă e nevoie |
 
 Dacă aveți nevoie de o schimbare într-un fișier al altcuiva, scrieți în josul acestui fișier, pe ramura voastră, exact ce linie trebuie adăugată; o pun eu la adunare.
@@ -25,6 +27,16 @@ Dacă aveți nevoie de o schimbare într-un fișier al altcuiva, scrieți în jo
 - Pomii din locurile refăcute sunt tipurile 9–14 (`tanar paulownia golas artar stejar mesteacan`); păstrați indicii și numele speciilor.
 - Tufele (`tufis`, `tufis_alb`, `glicina`) sunt în `src/strada.js`; dacă le vreți altfel, dați-mi doar noua listă de carduri.
 - Solul locurilor refăcute folosește stratul `ASFALT` cu culoare de vârf și stă la +0,125 m; peticele și urmele trebuie să apară și acolo, deci cel mai bine în shader, după poziția din lume.
+
+## Descrierile de loc (`src/scene/*.js`)
+Fiecare fișier exportă un obiect citit de `src/scena.js`; exemple complete: `case.js`, `blocuri.js`, `padure.js`. Coordonate locale `s` (înainte) și `d` (dreapta) față de `o`, cu azimutul `az`. Pentru cele două fișiere noi `az` e 0, deci s = nord, d = est: `x=571.1+d`, `z=-965.3-s`.
+- `goleste`: poligoane din care dispar pomii, gardurile, mașinile, trecerile și marcajele puse automat. Obligatorii și pentru ca `sol` să se simtă la mers.
+- `inloc`: indici din `data/oras.json` câmpul `b` care nu se mai ridică automat; `schimba:{index:{câmp:valoare}}` doar îi modifică.
+- `cladiri`: `{id, R:[s0,s1,d0,d1] sau P:[[s,d]…], cadru:[s,d,grade], H, per:[material,culoare], soclu, acop:[{t:'4'|'2'|'tesit'|'sopron'|'terasa', ax:'s'|'d', mat, c, h, ov}], lat:{0..3:{goluri:[[u0,u1,y0,y1,{c,canat,ad,arc,vit},'u' pentru ușă]], cutii, per, fara}}}`. Cu `R`, latura 0 privește spre −s, 1 spre +d, 2 spre +s, 3 spre −d. Poligonul `P` se dă în același sens ca `[(s0,d0),(s0,d1),(s1,d1),(s1,d0)]`.
+- `sol`: `{m:'asfalt'|'asfalt_vechi'|'beton'|'pamant'|'iarba'|'pavele'|'pietris', h, p, bord, c}`; `h` în metri peste zero, drumul orașului e la 0, trotuarele la 0,13. Suprafețele suprapuse trebuie să difere cu cel puțin 1 cm.
+- `linii`: `[s0,d0,s1,d1,lățime,culoare,înălțime]`; `hl` e înălțimea implicită.
+- `garduri`, `pomi`, `obiecte`, `fire`, `firme`, `anume({z,det,Z,K,S,…})` pentru geometrie proprie: vezi exemplele.
+- Mașinile parcate din zona Pădure le pune tura de noapte seara; ziua lăsați câteva în `obiecte`.
 
 ## Teste
 `?test=1` nu pornește bucla; `J.cadru(dt)` desenează un cadru, `J.poza(ora,x,y,z,yaw,pitch,fov)` pune camera. `?loc=case|blocuri|padure` te lasă direct acolo. Viteza pe Mac o măsoară câte un singur fir odată; ordinea: pomi și asfalt, apoi tura, apoi eu, pe varianta adunată.

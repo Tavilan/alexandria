@@ -1,8 +1,8 @@
 // Locurile refăcute după fotografie: fiecare e o descriere (src/scene/*.js) în cadrul lui, cu s înainte și d la dreapta, în metri.
 // De aici ies clădirile, gardurile, solul, marcajele, pomii, stâlpii cu fire, mașinile și firmele, în locul celor puse de regulile orașului.
 import * as THREE from 'three';import {S,materialSimplu} from './materiale.js';import {Zidar,CS,patruApe,dreptunghi} from './oras.js';import {latura,gol,pv,aer,corp,PELAT} from './fatade.js';import {taie} from './vitrina.js';import {deseneaza,texturaPiatra,texturaSindrila} from './desene.js';
-import {case_} from './scene/case.js';import {blocuri} from './scene/blocuri.js';import {padure} from './scene/padure.js';
-export const SCENE=[case_,blocuri,padure];
+import {case_} from './scene/case.js';import {blocuri} from './scene/blocuri.js';import {padure} from './scene/padure.js';import {padureCladiri} from './scene/padure_cladiri.js';import {padureTeren} from './scene/padure_teren.js';
+export const SCENE=[case_,blocuri,padure,padureCladiri,padureTeren];
 const V3=(p,y)=>new THREE.Vector3(p[0],y,p[1]),cul=new Map();
 export const hex=h=>{if(typeof h!=='string')return h;let c=cul.get(h);if(!c){const q=new THREE.Color(h);cul.set(h,c=[q.r,q.g,q.b])}return c};
 const m=(c,k)=>hex(c).map(v=>v*k),inP=(P,x,y)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++)if((P[i][1]>y)!==(P[j][1]>y)&&x<(P[j][0]-P[i][0])*(y-P[i][1])/(P[j][1]-P[i][1])+P[i][0])c=!c;return c};
@@ -30,7 +30,7 @@ export function pregateste(D){for(const q of SCENE){const K=q.K=new Cadru(q.o,q.
   return scena}
 export const mascaSol=(k,f)=>{for(const q of SCENE)for(const g of q.solPe.get(k)||[])f(g.W,g.m==='iarba'?'#a00':'#000')};
 // înălțimea la care se calcă pe solul schimbat
-export function sol(x,z){const q=inScena(x,z);if(!q)return;let h;for(const g of q.sol||[])if(inP(g.W,x,z))h=g.h;return h}
+export function sol(x,z){let h;for(const q of SCENE)if(Math.hypot(x-q.o[0],z-q.o[1])<q.R&&q.Pg.some(P=>inP(P,x,z)))for(const g of q.sol||[])if(inP(g.W,x,z))h=g.h;return h}
 // ------------------------------------------------ piesele
 const SOL={asfalt:[S.ASFALT,'#77757a'],asfalt_vechi:[S.ASFALT,'#85807a'],beton:[S.BETON,'#b9b6ae'],pamant:[S.CURTE,'#64594f'],iarba:[S.IARBA,null],pavele:[S.PAVELE,null],pietris:[S.PIETRIS,null]};
 // perete cu goluri: fiecare fâșie dintre două margini de gol se umple numai unde e zid
