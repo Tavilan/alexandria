@@ -47,3 +47,18 @@ Fiecare fișier exportă un obiect citit de `src/scena.js`; exemple complete: `c
 
 ## Datele circuitului
 `tools/fise/padure.json`: `circuit` (axa, dus, intoarcere, intors), `obiecte`, `marcaje`, `parcari`, `terenuri`, `vegetatie`, `garduri`, `cladiri_detaliu`, în metri, coordonatele jocului. Clădirea 2102 trebuie mutată de la [450,-856] la [445,-842]: o face ramura `padure-cladiri`.
+
+## Tura de noapte: liniile de legat (ramura `tura-noapte`)
+Module noi: `src/tura.js` (clasa `Tura`) și `src/tura_date.js` (benzile, mașinile parcate, grupurile de tineri). Nu am schimbat niciun fișier al altcuiva. În `src/main.js`:
+1. la importuri: `import {Tura} from './tura.js';`
+2. imediat după `const joc=J.joc=new Joc(J);`: `J.tura=new Tura(J);`
+3. în `cadru`, imediat după `if(J.pornit)joc.pas(dt);`: `J.tura.pas(dt);` (după `J.punTrafic()`, fiindcă citește ce faruri sunt deja date)
+4. în `go.onclick`: `await joc.porneste(!!q||P.has('tura'));if(P.has('tura'))J.tura.porneste();` (linkul `?tura=1` pornește direct tura)
+5. în `traficPas`, ca traficul obișnuit să nu intre în mașinile din tură: în lista `ob`, după `...T.filter(…).map(…)`, adaugă `,...J.masiniVii.map(o=>[o.x,o.z,2.5])`
+
+Ce face: butonul „Tura de noapte” din bara de jos trece jocul în noapte, îți dă o mașină la alegere pe Dunării și pune ținta pe rând sus la Pădure și înapoi în oraș. `J.masiniVii` e umplut de tură cât merge și golit la `opreste()`. H claxonează, R oprește muzica din mașină.
+
+De știut la adunare:
+- Benzile din parcarea de sus (`TRASEU` în `tura_date.js`) ocolesc șase locuri din rândul din mijloc (s de la 10 la −6,5 în cadrul din `padure.js`), camionul și restaurantul. Dacă se mută ceva acolo, ele se schimbă în `tura_date.js`.
+- Mașinile parcate la întâmplare care intră pe bandă sunt împinse cu două roți pe trotuar (`elibereaza`), pentru că pe Ion Creangă traficul trecea prin ele.
+- Clădirea 2102 stă pe sensul de întoarcere până o mută ramura `padure-cladiri`.
