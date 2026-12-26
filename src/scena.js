@@ -40,6 +40,7 @@ import {colt_br} from './scene/colt_br.js';SCENE.push(colt_br);
 import {colt_dom} from './scene/colt_dom.js';SCENE.push(colt_dom);
 import {pompieri} from './scene/pompieri.js';SCENE.push(pompieri);
 import {carpati_bloc} from './scene/carpati_bloc.js';SCENE.push(carpati_bloc);
+import {venus_spate} from './scene/venus_spate.js';SCENE.push(venus_spate);
 import {bloc_lung} from './scene/bloc_lung.js';SCENE.push(bloc_lung);
 import {stadionScena} from './scene/stadion.js';SCENE.push(stadionScena);
 const V3=(p,y)=>new THREE.Vector3(p[0],y,p[1]),cul=new Map();

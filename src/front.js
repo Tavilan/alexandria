@@ -41,8 +41,8 @@ corp[5492]=(z,det)=>{galerie(z,det,26,66,-16,{st:[26.4,31.4,37.6,43.8,49.8,56.7,
 corp[7649]=(z,det)=>{galerie(z,det,84,137,-17,{st:[84.3,93.9,102.2,107.7,113.4,119.3,125.2,131.1,136.7],out:1.2,fata:1,deschis:[0,1],H:10.6,gros:.34,ad:9});
   // capătul deschis: placă în consolă pe un picior de cărămidă, cu scara la vedere
   {const K=lat(137,152,-17);K.cut(z,6.5,9.6,-1.2,7,.9,4.2,S.BETON,BET,{jos:1});K.cut(z,6.4,4.3,-1.6,6.4,.32,3.2,S.BETON,ALB,{jos:1});K.cut(z,6.4,5.1,1.55,6.4,.55,.08,S.TENCUIALA,ALB);K.cut(z,9.8,4.4,-1.8,1.3,4.4,1.2,S.CARAMIDA,[2.1,1.6,1.05]);K.cut(z,.3,4.4,1.2,.32,4.4,.3,S.TENCUIALA,ALB);scara(z,K,13.4,7.5,.4,.13,4.6)}
-  bloc(z,det,84,107,-21.5,13,26,7,'BrwwPwlwb',{c:CREM,par2:ROSU,y0:5.4,yl:0,streasina:0});bloc(z,det,107,138,-21.8,13,25.6,7,'wtwwWwwtwwl',{c:hex('#ddd0b4'),y0:5.2,yl:0,streasina:[.30,.25,.22]});
-  bloc(z,det,138,167,-24.5,11,25.4,6,'wWwlwWwWwlW',{y0:8,yl:0,streasina:[.30,.25,.22]});bloc(z,det,167,201,-25,10,24.6,6,'wWwWlwWwWwWlww',{y0:8,yl:0});
+  bloc(z,det,84,107,-21.5,5,26,7,'BrwwPwlwb',{c:CREM,par2:ROSU,y0:5.4,yl:0,streasina:0});bloc(z,det,107,138,-21.8,4.6,25.6,7,'wtwwWwwtwwl',{c:hex('#ddd0b4'),y0:5.2,yl:0,streasina:[.30,.25,.22]});
+  bloc(z,det,138,167,-24.5,2.2,25.4,6,'wWwlwWwWwlW',{y0:8,yl:0,streasina:[.30,.25,.22]});bloc(z,det,167,201,-25,3.6,24.6,6,'wWwWlwWwWwWlww',{y0:8,yl:0});
   // porticul de sub blocuri
   {const K=lat(152,201,-20.4),r=alea(8);geam(z,det,K,.2,K.w-.2,-2.4,.12,6.2,1.7,[.72,.72,.70],[.05,.07,.08],[3.1,3.5]);K.pan(z,0,K.w,-2.36,3.1,3.75,S.TENCUIALA,m(ALB,.72));for(let u=.5;u<K.w;u+=5.6){const p=K.p(u,.1);z.strung(p[0],p[1],[[.27,.1],[.27,6.3]],14,S.TENCUIALA,m(ALB,.85))}K.cut(z,K.w/2,7.1,-1.6,K.w/2+.2,.78,2.3,S.BETON,BET,{jos:1});curge(det,K,.71,7.88,r,BET,1);z.plan([[[152,-19.7],[201,-19.7],[201,-26],[152,-26]].map(p=>loc(...p)).reverse()],7.9,S.BITUM,[1.2,1.2,1.2])}
   jos(z,det,201,242,-17,12,5.2,{c:hex('#cfc8ba'),cop:3.9});bloc(z,det,201,228,-19.6,14,25.8,8,'blwwWwwtwb',{y0:3.96,yl:0});bloc(z,det,228,242,-27,12,22,6,'wtwlw',{y0:5,yl:0});bloc(z,det,241,250.6,-25,16,23,6,'oWW',{c:CREM,y0:7.4,yl:0,rot:1});jos(z,det,242,250.6,-18.5,12,7.4,{c:ALB});colt(z,det)};
