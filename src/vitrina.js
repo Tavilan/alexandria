@@ -31,7 +31,7 @@ export const vitrina={insule:[],mob:new Map(),locuri:[],zid:[],fant:null};
 // pavajul nou, rondourile și mobilierul; se cheamă înainte de a ridica orașul
 export function pregateste(DD){const V=vitrina,mob=(t,s,q,a=0,h=0,sc=1,c)=>{const [x,z]=loc(s,q),k=Math.floor(x/CS)+','+Math.floor(-z/CS);(V.mob.get(k)||V.mob.set(k,[]).get(k)).push([t,x,z,UNGHI+a,sc,h,c])},pom=(tip,s,q,m)=>{const [x,z]=loc(s,q);DD.tr.push([Math.round(x*10),Math.round(-z*10),tip,m,1,1])};
   // complexul Burnas: peretele e la 16 m de ax pe toată lungimea, iar copertina pe stâlpi rămâne deschisă pe dedesubt
-  DD.b[5492][5]=inel([[66,-41],[61,-41],[61,-60],[17,-60],[17,-38],[11,-38],[11,-16],[66,-16]]);
+  DD.b[5492][5]=inel([[66.2,-34],[12,-34],[12,-10],[66.2,-10]]);
   for(const b of DD.b){let x=0,y=0;const P=[];for(let k=0;k<b[5].length;k+=2){x+=b[5][k];y+=b[5][k+1];P.push(peAx(x/10,-y/10))}if(P.some(p=>p[0]>-10&&p[0]<830&&Math.abs(p[1])<30))POL.push(P)}
   for(const [a,b] of BUCATI)peDale([[a,Q1],[b,Q1],[b,Q0],[a,Q0]].map(p=>loc(...p)),(k,r)=>{const T=DD.t[k]??={};(T.vit??=[]).push([r])});
   DD.tr=DD.tr.filter(t=>{const [s,q]=peAx(t[0]/10,-t[1]/10);return!(q>Q0&&q<Q1&&BUCATI.some(b=>s>b[0]-3&&s<b[1]+3)||s>640&&s<664&&Math.abs(q)<62||s>-15&&s<9&&q>-60&&q<62)});
