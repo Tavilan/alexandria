@@ -116,3 +116,11 @@ Clădirea 2102 e scoasă de aici, iar cele două cabane vișinii sunt făcute î
 
 **Cât a durat Pădurea.** 26 decembrie, 02:08–03:00 UTC, cam 50 de minute de la cerere la publicare, cu cinci fire în paralel; în timpul acesta s-au făcut și mașinile, condusul, pomii și asfaltul, care nu se mai repetă.
 
+
+## Centrul pietonal vechi (`centru-pietonal`)
+Sistemul de coordonate: `loc(s,q)` din `src/vitrina.js`; s de la Ion Creangă (0) la capătul dinspre București (830), q>0 spre Dunării, q<0 spre blocuri. Planul e măsurat din fotografii îndreptate; nu s-a preluat nicio textură din ele.
+- `src/pavaj.js`: planul mozaicului (lanțuri, noduri, medalioane), copt într-o singură textură. `src/vitrina.js`: rondouri, pergole, bănci, felinare, fântâna în ax.
+- `src/front.js` (nou): fațadele. `corp[id]` are întâietate față de fișe și de `special`: 5492, 7643, 7649, 7653, 7679, 7770, 7774, 7775, 7776, 1358. Nu li se fac fișe.
+
+Schimbat în fișiere comune: `materiale.js` (figurile din pavaj vin din `tPavaj`; felul 2 de lampă are 105 în loc de 60), `oras.js` (importă `front.js`, `corp[i]` înainte de `special`), `fatade.js` (travee noi r, o, P; opțiunea `centuri`; contururi rotunjite la balcoane), `crinuri.js` (exportă `geam`, `curge`; fără `corp[7649]`), `joc.js` (`LOC.gica`, `LOC.penny`), `iarba.js` (iarba din rondouri e mai scurtă).
+Verificare: `lucru/teste/centru.mjs` merge pe ax și caută dacă se ajunge la nea Gică, Penny și fântână.
