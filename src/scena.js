@@ -15,7 +15,7 @@ class Cadru{constructor(o,az){const A=az*Math.PI/180;this.o=o;this.S=Math.sin(A)
   // direcția u (grade, spre dreapta față de înainte) ca rotație three.js pentru un obiect lung pe x
   ang(u=0){return(90-this.az-u)*Math.PI/180}
   sub(s,d,g){return new Cadru(this.la(s,d),this.az+g)}}
-const AUTO=/^(logan|hatch|suv|break_|c1310|matiz|furgon)$/,MOB=new Map(),mu_=[];export const scena={mu:mu_,mob:MOB,fara:new Set()};
+const AUTO=/^(logan|hatch|clio|suv|suvm|break_|sedan|lux|coupe|c1310|matiz|furgon|duba|camion)$/,MOB=new Map(),mu_=[];export const scena={mu:mu_,mob:MOB,fara:new Set()};
 const dala=(x,z)=>Math.floor(x/CS)+','+Math.floor(-z/CS);
 export const inScena=(x,z)=>{for(const q of SCENE)if(Math.hypot(x-q.o[0],z-q.o[1])<q.R)for(const P of q.Pg)if(inP(P,x,z))return q;return null};
 export function pregateste(D){for(const q of SCENE){const K=q.K=new Cadru(q.o,q.az);q.Pg=q.goleste.map(P=>P.map(p=>K.la(...p)));q.R=Math.max(...q.Pg.flat().map(p=>Math.hypot(p[0]-q.o[0],p[1]-q.o[1])))+5;for(const f of q.faraFirme||[])scena.fara.add(f);
