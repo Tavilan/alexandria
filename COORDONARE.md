@@ -138,3 +138,8 @@ Verificare: `lucru/teste/centru.mjs` merge pe ax și caută dacă se ajunge la n
 - Frunze: `indoaie()` din `copaci.js` frânge cartonașele numai la treapta apropiată. Cine are nevoie de geometria plată (tufe, garduri vii) ia `nat.tipuri[n].near[1].plat`, nu `.geometry`.
 
 - Terenuri goale: `TEREN_GOL` din `src/fise.js` scoate 16 case din hartă pe care fotografiile le arată ca teren gol. Rămâne gardul din fișă și, unde se văd, câțiva pomi. Rămase neatinse: 7669 (parcul de distracții de la Dunării, spre centru) și cele unde casa poate fi ascunsă de copaci.
+
+## Strada București după fotografii (ramura `orasul-dupa-poze`)
+- `tools/13_gradini.py` schimbă `data/oras.json` pe loc: trotuar lipit de bordură, gard viu și pomi deși până la fațada blocurilor. Alte străzi se adaugă în lista `STRAZI`; cele făcute stau în cheia `gradini`. După o regenerare cu `2_harta_in_oras.py` se rulează din nou.
+- `src/scene/iesire.js`, `src/desene_iesire.js`: parapetele de pe dig, clădirea neterminată, totemurile. `src/peco_magazin.js`: `corp[218]` și `corp[204]`, benzinăria Rompetrol.
+- Totemul vechi de la Kaufland a ieșit din `repere.js` și `special.js`. Mașinile parcate de pe București sunt în `src/strada.js`.
