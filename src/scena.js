@@ -7,6 +7,7 @@ import {spital} from './scene/spital.js';SCENE.push(spital);
 import {iesire} from './scene/iesire.js';SCENE.push(iesire);
 import {cimitir,insula} from './scene/cimitir.js';SCENE.push(cimitir,insula);
 import {petromar,spalatorie} from './scene/dunarii_sud.js';import {dunariiNord} from './scene/dunarii_nord.js';SCENE.push(petromar,spalatorie,dunariiNord);
+import {catedralaParc} from './scene/catedrala.js';import {capela} from './scene/capela.js';SCENE.push(catedralaParc,capela);
 const V3=(p,y)=>new THREE.Vector3(p[0],y,p[1]),cul=new Map();
 export const hex=h=>{if(typeof h!=='string')return h;let c=cul.get(h);if(!c){const q=new THREE.Color(h);cul.set(h,c=[q.r,q.g,q.b])}return c};
 const m=(c,k)=>hex(c).map(v=>v*k),inP=(P,x,y)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++)if((P[i][1]>y)!==(P[j][1]>y)&&x<(P[j][0]-P[i][0])*(y-P[i][1])/(P[j][1]-P[i][1])+P[i][0])c=!c;return c};
@@ -25,7 +26,7 @@ export const inScena=(x,z)=>{for(const q of SCENE)if(Math.hypot(x-q.o[0],z-q.o[1
 export function pregateste(D){for(const q of SCENE)q.harta?.(D);for(const q of SCENE){const K=q.K=new Cadru(q.o,q.az);q.Pg=q.goleste.map(P=>P.map(p=>K.la(...p)));q.R=Math.max(...q.Pg.flat().map(p=>Math.hypot(p[0]-q.o[0],p[1]-q.o[1])))+5;for(const f of q.faraFirme||[])scena.fara.add(f);
     for(const i of q.inloc||[]){corp[i]=()=>{};D.b[i][5]=[D.b[i][5][0],D.b[i][5][1],1,0,0,1]}for(const [i,v] of Object.entries(q.schimba||{}))Object.assign(D.b[i],v);for(const i in q.laturi||{})PELAT[i]=q.laturi[i]}
   const afara=(a,b)=>!inScena(a/10,-b/10);D.tr=D.tr.filter(t=>afara(t[0],t[1]));D.f=D.f.filter(f=>afara((f[0]+f[2])/2,(f[1]+f[3])/2));for(const n of['pk','gv','cp','fe','x','gp'])if(D[n])D[n]=D[n].filter(p=>afara(p[0],p[1]));
-  for(const q of SCENE){const K=q.K;for(const [tip,s,d,mar,v] of q.pomi||[]){const [x,z]=K.la(s,d);D.tr.push([Math.round(x*10),Math.round(-z*10),tip,mar,v??0])}
+  for(const q of SCENE){const K=q.K;for(const [tip,s,d,mar,v] of q.pomi||[]){const [x,z]=K.la(s,d);D.tr.push([Math.round(x*10),Math.round(-z*10),tip,mar,v??0,1])}
     for(const [c,s,d,y] of q.lumini||[]){const [x,z]=(c?K.sub(...c):K).la(s,d),k=dala(x,z);(MOB.get(k)||MOB.set(k,[]).get(k)).push({t:'lumina',x,z,a:0,s:1,h:0,sus:y,y:0,lot:1})}
     for(const [t,s,d,u=0,sc=1,h=0,c] of q.obiecte||[]){const [x,z]=K.la(s,d),k=dala(x,z);(MOB.get(k)||MOB.set(k,[]).get(k)).push({t,x,z,a:K.ang(u)+(AUTO.test(t)?Math.PI:0),s:sc,h,c:c?new THREE.Color(c):undefined,y:0,lot:1})}
     const mu=(k,a,b)=>mu_.push([k.la(...a),k.la(...b)]);for(const c of q.cladiri||[]){const k=c.cadru?K.sub(...c.cadru):K;c.k=k;if(c.R){const [a,b,e,f]=c.R;c.P=[[a,e],[a,f],[b,f],[b,e]]}if(!c.sus)c.P.forEach((p,i)=>mu(k,p,c.P[(i+1)%c.P.length]))}
