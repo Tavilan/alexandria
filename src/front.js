@@ -8,7 +8,7 @@ const ALB=[1.0,.985,.94],BET=[.86,.84,.78],CREM=hex('#d8ccb2'),GRI=hex('#b9b0a0'
 const lat=(a,b,q)=>latura(loc(a,q),loc(b,q));
 // bloc: fața spre pietonală din travee măsurate, laturile cu ferestre, spatele simplu
 function bloc(z,det,a,b,q,ad,H,fl,pat,o={}){const O={fara:acoperite(a,b,q),c:CREM,nerv:1,centuri:1,pat,parter:0,y0:3.96,...o},P=[[a,q],[b,q],[b,q-ad],[a,q-ad]].map(p=>loc(...p)),sm=Math.round(a*3+7);fatada(z,det,P[0],P[1],H,fl,O,sm);
-  const c=O.cl||O.c,yl=O.yl??O.y0;[[1,2],[2,3],[3,0]].forEach(([i,j],k)=>{const w=Math.hypot(P[j][0]-P[i][0],P[j][1]-P[i][1]);if(yl>0){pv(z,P[i],P[j],0,.9,S.BETON,[.42,.41,.38],[.56,.54,.50]);pv(z,P[i],P[j],.9,yl,S.TENCUIALA,m(c,.75),m(c,.9))}z.perete(P[i][0],P[i][1],P[j][0],P[j][1],yl,H,S.TENCUIALA,m(c,.92),[w>5?2:0,fl,0,(sm*.137+k*.31)%1],0);pv(z,P[i],P[j],H,H+.8,S.BETON,m(BET,.9),m(BET,.62))});
+  const c=O.cl||O.c,yl=O.yl??O.y0;[[1,2],[2,3],[3,0]].forEach(([i,j],k)=>{const lt=k===0?O.lat1:k===2?O.lat0:0;if(lt){fatada(z,det,P[i],P[j],H,fl,{...O,fara:undefined,...lt},sm+k+1);return}const w=Math.hypot(P[j][0]-P[i][0],P[j][1]-P[i][1]);if(yl>0){pv(z,P[i],P[j],0,.9,S.BETON,[.42,.41,.38],[.56,.54,.50]);pv(z,P[i],P[j],.9,yl,S.TENCUIALA,m(c,.75),m(c,.9))}z.perete(P[i][0],P[i][1],P[j][0],P[j][1],yl,H,S.TENCUIALA,m(c,.92),[w>5?2:0,fl,0,(sm*.137+k*.31)%1],0);pv(z,P[i],P[j],H,H+.8,S.BETON,m(BET,.9),m(BET,.62))});
   z.plan([P.slice().reverse()],H+.02,S.BITUM,[1.2,1.2,1.2]);P.forEach((p,i)=>pv(z,P[(i+1)%4],p,H,H+.8,S.BETON,m(BET,.7)));
   // streașina de tablă închisă de pe blocurile reparate
   if(O.streasina){const K=latura(P[0],P[1]);K.cut(z,K.w/2,H+.95,.35,K.w/2+.4,.09,.75,S.TABLA,O.streasina,{jos:1})}
@@ -63,9 +63,9 @@ corp[7770]=(z,det)=>{bloc(z,det,505,532,-23.8,16,26.4,8,'WtWttWwB',{c:hex('#c4b7
   // sala cu nervuri de beton, apoi corpul galben
   const sala=(a,b,q,c,H,o)=>{fatada(z,det,loc(a,q),loc(b,q),H,1,{c,corp:nervuri,...o},a|0);const P=[[a,q],[b,q],[b,q-12],[a,q-12]].map(p=>loc(...p));for(const [i,j] of[[1,2],[2,3],[3,0]])pv(z,P[i],P[j],0,H+.3,S.BETON,m(c,.7),m(c,.86));z.plan([P.reverse()],H+.2,S.BITUM,[1.2,1.2,1.2])};
   sala(532,582,-18.8,[.90,.83,.68],8.4,{brau:[.88,.78,.54],stalp:[.90,.84,.68]});sala(582,596,-24.4,[.95,.66,.27],8,{brau:[.92,.74,.40],stalp:[.92,.80,.55]});
-  bloc(z,det,596,621,-24.4,14,24.6,6,'rPwwlPwl',{c:hex('#cdbfa6'),par2:PORT,parter:1,atic:[.42,.50,.40]});bloc(z,det,621,641,-20.8,30,28.6,8,'orro',{c:hex('#bfb6a6'),rot:1,parter:1})};
+  bloc(z,det,596,621,-24.4,14,24.6,6,'rPwwlPwl',{c:hex('#cdbfa6'),par2:PORT,parter:1,atic:[.42,.50,.40]});bloc(z,det,621,641,-20.8,30,28.6,8,'orro',{c:hex('#bfb6a6'),rot:1,parter:1,lat1:{pat:'wWbwllwwt',rot:0,centuri:1,brau:[.66,.62,.55],inchis:.75}})};
 corp[7774]=()=>{};corp[7776]=()=>{};
-corp[7775]=(z,det)=>{bloc(z,det,663.4,677,-14.6,30,27,8,'wwro',{c:hex('#dcd9d2'),rot:1,parter:1,brau:[.80,.10,.09],dungi:[.55,.16,.13]});bloc(z,det,677,707.6,-12.9,20,25.6,7,'wwWwwWwrWW',{c:hex('#cbbfa9'),parter:1,brau:[.86,.84,.80]})};
+corp[7775]=(z,det)=>{bloc(z,det,663.4,677,-14.6,30,27,8,'wwro',{c:hex('#dcd9d2'),rot:1,parter:1,brau:[.80,.10,.09],dungi:[.55,.16,.13],lat0:{pat:'wwllwwrwbo',dungi:0,brau:[.62,.60,.56],inchis:.9}});bloc(z,det,677,707.6,-12.9,20,25.6,7,'wwWwwWwrWW',{c:hex('#cbbfa9'),parter:1,brau:[.86,.84,.80]})};
 // localul Meniu: panouri mari albe peste vitrine verzi, ferestruică lată sus și colțul de sticlă
 function meniu(z,det){const K=lat(708,740,-16),A=[.98,.98,.97],r=alea(708);K.cut(z,K.w/2,3.68,.55,K.w/2,.22,.6,S.TABLA,[.42,.44,.44],{jos:1});K.cut(z,K.w/2,5.55,.5,K.w/2,1.65,.52,S.TENCUIALA,A,{jos:1});for(let u=0;u<=K.w;u+=2.13)K.cut(det,u,5.55,1.025,.014,1.65,.006,S.VOPSEA,[.35,.38,.38]);for(const y of[4.75,6.1])K.cut(det,K.w/2,y,1.025,K.w/2,.012,.006,S.VOPSEA,[.35,.38,.38]);geam(z,det,K,1.6,7.4,1.03,6.15,7.0,1.4,[.10,.26,.20],[.04,.07,.08]);
   const P=[[708,-16],[740,-16],[740,-34],[708,-34]].map(p=>loc(...p));for(const [i,j] of[[1,2],[2,3],[3,0]])pv(z,P[i],P[j],0,7.2,S.TENCUIALA,m(A,.7),m(A,.88));K.pan(z,0,K.w,-.3,0,3.5,S.VOPSEA,[.03,.05,.05]);z.plan([P.reverse()],7.2,S.BITUM,[1.2,1.2,1.2])}
@@ -75,16 +75,20 @@ corp[1358]=(z,det)=>{meniu(z,det);jos(z,det,740,748,-15.8,14,5,{c:hex('#d9d2c2')
   {const P=[[790.6,-14.4],[797,-14.4],[797,-32],[790.6,-32]],H=10;P.forEach((p,i)=>{const K=latura(loc(...p),loc(...P[(i+1)%4]));if(i<2){geam(z,det,K,0,K.w,.02,.4,H-.5,1.25,[.16,.18,.20],[.025,.05,.075],[3.2,6.2]);K.pan(z,0,K.w,.03,0,.4,S.PIATRA,[.2,.2,.2])}else K.pan(z,0,K.w,0,0,H,S.TENCUIALA,[.4,.4,.4]);K.cut(z,K.w/2,H-.1,.05,K.w/2+.05,.35,.12,S.VOPSEA,[.22,.24,.26])});z.plan([P.map(p=>loc(...p)).reverse()],H+.1,S.BITUM,[1.2,1.2,1.2])}
   bloc(z,det,797,815,-13.8,26,27,8,'BWrWB',{c:hex('#dedbd2'),par:[.78,.76,.70],parter:1,brau:[.55,.60,.58]})};
 // clădirea de birouri P+3 de peste drum, cum era în centrul vechi: beton cenușiu, ferestre în câmpuri adâncite, atic alb ieșit, corp mai jos cu afișe
-corp[7643]=(z,det)=>{const q=13.6,K=lat(233.4,203,q),r=alea(7643),c=hex('#bdb29d'),L=19.6,n=7,bw=(L-.5)/n,H=14.8,A=[.70,.70,.68],G=[.06,.09,.105];
+corp[7643]=(z,det)=>{const q=13.6,K=lat(233.4,203,q),r=alea(7643),c=hex('#bdb29d'),L=19.6,n=6,U0=3.1,bw=(L-U0-.15)/n,H=14.8,A=[.70,.70,.68],G=[.06,.09,.105];
   K.pan(z,0,L,0,0,1.1,S.BETON,m(c,.55),m(c,.7));
-  for(let i=0;i<n;i++){const u=.25+bw*(i+.5),j=.86;for(const y of[1.35,5.0,8.05,11.1]){geam(z,det,K,u-j,u+j,-.22,y,y+(y<2?2.3:1.65),1,A,G,y<2?[]:[y+1.15]);K.pan(z,u-bw/2,u-j,0,y,y+(y<2?2.3:1.65),S.TENCUIALA,m(c,.95));K.pan(z,u+j,u+bw/2,0,y,y+(y<2?2.3:1.65),S.TENCUIALA,m(c,.95));K.cut(z,u,y-.06,.04,j+.08,.05,.12,S.BETON,m(c,.9),{jos:1})}
-    K.pan(z,u-bw/2,u+bw/2,0,1.1,1.35,S.TENCUIALA,m(c,.7));K.pan(z,u-bw/2,u+bw/2,0,3.65,5.0,S.TENCUIALA,m(c,i<4?1.25:.9));K.pan(z,u-j,u+j,-.12,6.65,8.05,S.TENCUIALA,[.27,.27,.26]);for(const e of[-1,1])K.pan(z,Math.min(u+e*j,u+e*bw/2),Math.max(u+e*j,u+e*bw/2),0,6.65,8.05,S.TENCUIALA,m(c,.95));
+  for(let k=0;k<4;k++){const y=.9+k*3.35;K.pan(z,0,U0-.1,.02,y,y+2.85,S.CARAMIDA,[1.75,1.3,.85],[1.9,1.45,.95]);K.cut(z,(U0-.1)/2,y+3.1,.03,(U0-.1)/2,.25,.05,S.BETON,m(c,.95))}
+  for(let i=0;i<n;i++){const u=U0+bw*(i+.5),j=.86;for(const y of[1.35,5.0,8.05,11.1]){geam(z,det,K,u-j,u+j,-.22,y,y+(y<2?2.3:1.65),1,A,G,y<2?[]:[y+1.15]);K.pan(z,u-bw/2,u-j,0,y,y+(y<2?2.3:1.65),S.TENCUIALA,m(c,.95));K.pan(z,u+j,u+bw/2,0,y,y+(y<2?2.3:1.65),S.TENCUIALA,m(c,.95));K.cut(z,u,y-.06,.04,j+.08,.05,.12,S.BETON,m(c,.9),{jos:1})}
+    K.pan(z,u-bw/2,u+bw/2,0,1.1,1.35,S.TENCUIALA,m(c,.7));K.pan(z,u-bw/2,u+bw/2,0,3.65,5.0,S.TENCUIALA,m(c,.9));K.pan(z,u-j,u+j,-.12,6.65,8.05,S.TENCUIALA,[.27,.27,.26]);for(const e of[-1,1])K.pan(z,Math.min(u+e*j,u+e*bw/2),Math.max(u+e*j,u+e*bw/2),0,6.65,8.05,S.TENCUIALA,m(c,.95));
     K.pan(z,u-bw/2,u+bw/2,0,9.7,11.1,S.TENCUIALA,m(c,.92));K.pan(z,u-bw/2,u+bw/2,0,12.75,13.3,S.TENCUIALA,m(c,.8));if(r()<.55)K.cut(det,u+.5,[6.0,9.2][r()<.5?0:1],.2,.42,.29,.17,S.VOPSEA,[.88,.88,.85])}
-  for(let i=0;i<=n;i++)K.cut(z,Math.min(L-.15,.25+bw*i),8.45,.06,.17,3.65,.10,S.TENCUIALA,m(c,1.04));
+  for(let i=0;i<=n;i++)K.cut(z,Math.min(L-.15,U0+bw*i),8.45,.06,.17,3.65,.10,S.TENCUIALA,m(c,1.04));
   K.cut(z,L/2,14.05,.35,L/2+.35,.75,.5,S.TENCUIALA,m(ALB,.82),{jos:1});K.cut(z,L/2,14.88,.45,L/2+.45,.08,.65,S.TABLA,[.22,.19,.17]);curge(det,lat(233.4,233.4-L,q),.86,14.7,r,m(ALB,.82),1.0);K.cut(det,6.1,7,.14,.05,6.9,.05,S.TABLA,[.45,.46,.47]);
-  // intrarea ridicată, cu balustradă de țeavă și trepte
-  K.cut(z,4.6,.55,.95,4.4,.55,.95,S.BETON,m(c,.85));for(let i=0;i<5;i++)K.cut(z,9.2+i*.32,.5-i*.1,.95,.17,.5-i*.1,.95,S.BETON,m(c,.9));for(const y of[1.45,1.75,2.05])K.cut(det,4.6,y,1.82,4.35,.02,.02,S.VOPSEA,[.8,.8,.8]);for(let u=.4;u<9;u+=1.4)K.cut(det,u,1.6,1.82,.025,.5,.025,S.VOPSEA,[.8,.8,.8]);
-  for(const u of[1.6,7.1])K.cut(z,u,2.35,.05,.55,1.2,.05,S.VOPSEA,[.80,.80,.78]);
+  // intrarea ridicată: platformă de beton, scară la fiecare capăt, balustradă de țeavă, copertina albă din trei casete de beton
+  const TV=[.80,.81,.82],tv=(u0,y0,u1,y1,N)=>{const M=14;for(let i=0;i<M;i++){const t=(i+.5)/M;K.cut(det,u0+(u1-u0)*t,y0+(y1-y0)*t,N,Math.abs(u1-u0)/M/2+.012,Math.abs(y1-y0)/M/2+.018,.02,S.VOPSEA,TV)}};
+  K.cut(z,8.6,1.06,1.0,5,.14,1.0,S.BETON,m(c,.95),{jos:1});K.cut(z,8.6,.46,.5,4.9,.46,.5,S.BETON,m(c,.45));for(const [u0,sg] of[[3.6,-1],[13.6,1]])for(let i=0;i<7;i++){const h=(1.2-i*.165)/2;K.cut(z,u0+sg*(i+.5)*.36,h,1.0,.18,h,.95,S.PIATRA,[.66,.52,.46])}
+  for(const N of[1.95]){for(const h of[.45,.72,1.0]){tv(3.6,1.2+h,13.6,1.2+h,N);tv(3.6,1.2+h,1.1,.1+h,N);tv(13.6,1.2+h,16.1,.1+h,N)}for(let u=3.6;u<13.7;u+=1.25)K.cut(det,u,1.7,N,.022,.5,.022,S.VOPSEA,TV);for(const u of[1.1,16.1])K.cut(det,u,.6,N,.022,.5,.022,S.VOPSEA,TV)}
+  for(let i=0;i<3;i++){const u=5+i*3.85;K.cut(z,u,4.45,.85,1.86,.42,.86,S.TENCUIALA,m(ALB,.88),{jos:1});for(const e of[-1.25,0,1.25])K.cut(z,u+e,3.85,.8,.36,.2,.75,S.TENCUIALA,m(ALB,.74),{jos:1});curge(det,lat(233.4-u+1.86,233.4-u-1.86,q),1.72,4.86,r,m(ALB,.88),.7)}
+  for(const u of[4.6,10.2]){K.cut(z,u,2.4,.05,.75,1.2,.05,S.VOPSEA,[.86,.86,.85]);for(const e of[-.36,.36])K.cut(z,u+e,2.45,.09,.3,1.05,.03,S.VOPSEA,[.05,.07,.08])}
   // corpul mai jos, cu panoul de afișe
   const w=K.w,Q=.9,P=[K.p(L,Q),K.p(w,Q),K.p(w,-13),K.p(L,-13)],h=9.4;pv(z,P[0],P[1],0,3.1,S.TENCUIALA,[.62,.44,.28],[.72,.52,.34]);pv(z,P[0],P[1],3.1,h,S.TENCUIALA,m(c,1.0),m(c,1.1));pv(z,P[3],P[0],0,h,S.TENCUIALA,m(c,.8),c);pv(z,P[1],P[2],0,h,S.TENCUIALA,m(c,.75),m(c,.95));K.cut(z,(L+w)/2,h+.12,-6,(w-L)/2+.25,.12,7.1,S.TABLA,[.42,.38,.33],{jos:1});curge(det,lat(233.4-L,203,q-Q),.01,h,r,c,1.1);
   for(let i=0;i<9;i++){const u=L+.8+r()*(w-L-1.6),y=1.1+r()*1.4,k=.3+r()*.35;K.cut(det,u,y,Q+.02,k*.72,k,.008,S.VOPSEA,[[.8,.78,.74],[.7,.35,.42],[.62,.70,.78],[.8,.72,.4]][r()*4|0])}

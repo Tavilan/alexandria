@@ -203,4 +203,4 @@ function imparte(g,mat,scene){const p=g.attributes.position,I=g.index.array,M=ne
 export function repere(oras,scene,mat){const z=new Zidar(),d=new Zidar();for(const k in SPECIALE)SPECIALE[k](z,d,oras);for(const [r,w] of oras.D.pod||[])pod(z,d,r,w/10,oras);monument(z);
   // castelul de apă de la gară
   {z.strung(-389,461,[[3.1,0],[2.9,9]],14,S.CARAMIDA,[1.15,.8,.7],{fatetat:1});z.strung(-389,461,[[3.5,9],[3.7,14],[.3,17.2],[0,17.4]],14,S.CARAMIDA,[1.05,.72,.62],{fatetat:1})}
-  oras.speciale=SPECIALE;return[z,d].flatMap(q=>q.i.length?imparte(q.gata(),mat,scene):[])}
+  oras.speciale=SPECIALE;return[z,d].flatMap(q=>q.i.length?imparte(q.gata(1),mat,scene):[])}

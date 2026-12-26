@@ -1,6 +1,6 @@
 // Materialul orașului: o singură suprafață PBR cu 18 straturi fotografiate, ferestre cu adâncime reală,
 // camere vizibile prin geam (interior mapping), bălți și ceață atmosferică. Un singur draw call pe dală.
-import * as THREE from 'three';import {MEDALIOANE,TIGLA,LUNG,RAND,Q_JOS,Q_SUS,hartaPavaj,texDesene} from './pavaj.js';import {DRUM,PARS as PARS_ASFALT,ASFALT} from './asfalt.js';import {CSMShader} from 'three/addons/csm/CSMShader.js';
+import {uita} from './memorie.js';import * as THREE from 'three';import {MEDALIOANE,TIGLA,LUNG,RAND,Q_JOS,Q_SUS,hartaPavaj,texDesene} from './pavaj.js';import {DRUM,PARS as PARS_ASFALT,ASFALT} from './asfalt.js';import {CSMShader} from 'three/addons/csm/CSMShader.js';
 export const S={ASFALT:0,PAVELE:1,GRANIT:2,IARBA:3,CURTE:4,TENCUIALA:5,BETON:6,CARAMIDA:7,TIGLA:8,TABLA:9,BITUM:10,PIETRIS:11,PIATRA:12,VOPSEA:13,FRUNZE:14,ASFALT2:15,DALE:16,TIGLA2:17,MOZAIC:18,TIGLA_V:17.25};// TIGLA_V: stratul 17, cu vechime; culoarea dată e cea văzută, în medie
 const SCALE=[3.2,1.7,2.6,2.4,4,3,3.2,1.5,2.2,2.4,4,2,2.6,2.2,2.6,4,2.4,2.4,3.4];
 export const U={tDesen:{value:null},tPavaj:{value:null},uTimp:{value:0},uCadru:{value:0},uMed:{value:[...Array(19)].map(()=>new THREE.Vector3(.2,.2,.2))},uNoapte:{value:0},uUd:{value:.35},uPloaie:{value:0},uSoare:{value:new THREE.Vector3(0,1,0)},uCeataSoare:{value:new THREE.Color(1,.8,.6)},uAmbient:{value:new THREE.Color(.5,.55,.6)},tVis:{value:null},tInt:{value:null},uVis:{value:new THREE.Vector4(0,0,0,0)},uSolLum:{value:new THREE.Color(0,0,0)},uFel:{value:new THREE.Vector4(0,0,0,0)},tFel:{value:null},uFar:{value:[...Array(5)].map(()=>new THREE.Vector4())},uFarD:{value:[...Array(5)].map(()=>new THREE.Vector3(0,0,1))}};
@@ -23,7 +23,7 @@ export async function incarcaStraturi(size,progress){
   im.forEach((b,i)=>{cx.drawImage(b,0,0,size,size);b.close();(i<N?D:M).set(cx.getImageData(0,0,size,size).data,(i<N?i:i-N)*size*size*4)});
   // culoarea medie a fiecărui strat, ca materialul să n-o mai citească din textură la fiecare pixel
   const li=v=>(v/=255)<=.04045?v/12.92:((v+.055)/1.055)**2.4;for(let k=0;k<N;k++){const m=[0,0,0];let n=0;for(let i=k*size*size*4,e=i+size*size*4;i<e;i+=4*61,n++)for(let c=0;c<3;c++)m[c]+=li(D[i+c]);U.uMed.value[k].set(...m.map(v=>v/n))}
-  const mk=(d,srgb)=>{const t=new THREE.DataArrayTexture(d,size,size,srgb?N:N+2);t.format=THREE.RGBAFormat;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.generateMipmaps=true;t.anisotropy=4;if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.needsUpdate=true;return t};
+  const mk=(d,srgb)=>{const t=new THREE.DataArrayTexture(d,size,size,srgb?N:N+2);t.format=THREE.RGBAFormat;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.generateMipmaps=true;t.anisotropy=4;if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.needsUpdate=true;return uita(t)};
   return{d:mk(D,true),n:mk(M,false)};
 }
 // zgomotul vine din două texturi calculate la pornire: o citire în loc de zeci de operații pe pixel

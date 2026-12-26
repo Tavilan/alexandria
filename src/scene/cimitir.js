@@ -28,5 +28,5 @@ export const cimitir={id:'cimitir',o:O,az:0,
       z.cutie(x,.17,q,an,.62,.17,1.12,S.PIATRA,c);det.cutie(x,.355,q,an,.48,.02,.95,V,t<.5?[.13,.09,.06]:c.map(e=>e*.9));const X=x+nx*1.0,Q=q+nz*1.0;if(t<.62){z.cutie(X,.95,Q,an,.065,.62,.05,V,c);z.cutie(X,1.18,Q,an,.33,.065,.05,V,c)}else z.cutie(X,.72,Q,an,.42,.42,.07,S.PIATRA,c)}}}};
 // insula triunghiulară dintre Libertății și Dunării: pietriș deschis cu tufe rare, fără pom
 const P0=[1298,1226],N=(x,z)=>[P0[1]-z,x-P0[0]],INS=[[1303.2,1221.2],[1301.9,1236.6],[1289.4,1227.2]];
-export const insula={id:'insula_penny',o:P0,az:0,goleste:[[[1304.6,1219.4],[1303.4,1239],[1287.4,1227.4]].map(p=>N(...p))],sol:[{m:'pietris',h:.17,c:'#e6dcd6',bord:'#b8b4ac',p:INS.map(p=>N(...p))}],
+export const insula={id:'insula_penny',o:P0,az:0,goleste:[[[1304.6,1219.4],[1303.4,1239],[1287.4,1227.4]].map(p=>N(...p))],sol:[{m:'pietris',h:.17,c:'#c9c0c0',bord:'#b8b4ac',p:INS.map(p=>N(...p))}],
   obiecte:[[1299,1226,.35],[1296,1228,.3],[1301,1231,.35],[1293.5,1227.6,.25]].map(([x,z,k],i)=>['tufa',...N(x,z),i*70,k,.15]),anume(){}};

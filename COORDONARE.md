@@ -143,3 +143,14 @@ Verificare: `lucru/teste/centru.mjs` merge pe ax și caută dacă se ajunge la n
 - `tools/13_gradini.py` schimbă `data/oras.json` pe loc: trotuar lipit de bordură, gard viu și pomi deși până la fațada blocurilor. Alte străzi se adaugă în lista `STRAZI`; cele făcute stau în cheia `gradini`. După o regenerare cu `2_harta_in_oras.py` se rulează din nou.
 - `src/scene/iesire.js`, `src/desene_iesire.js`: parapetele de pe dig, clădirea neterminată, totemurile. `src/peco_magazin.js`: `corp[218]` și `corp[204]`, benzinăria Rompetrol.
 - Totemul vechi de la Kaufland a ieșit din `repere.js` și `special.js`. Mașinile parcate de pe București sunt în `src/strada.js`.
+
+## Memoria pe telefon și intersecția de la piață
+- Pe telefon (`globalThis.USOR`, nivelul `mic`) pânzele și datele se eliberează după ce ajung în placa video: texturile noi trec prin `uita()` din `src/memorie.js`, iar plasele orașului prin `gata(1)`. Cine citește geometria în teste deschide jocul cu `&pastreaza=1`.
+- `localStorage.stadiu` ține pasul încărcării; dacă pagina a murit la jumătate, `usor` pornește varianta ușoară.
+- Intersecția Libertății cu Brâncoveanu: `corp[7772]` (P+2 cu lamele roșii), `latPiata` în `src/dunarii.js`, `lat0`/`lat1` la `bloc()` din `src/front.js` (laturi cu travee), mașinile parcate în `src/vitrina.js`. Pinul are textura lui, făcută de `tools/14_ace_pin.py`.
+
+## Strada Libertății după fotografii (ramura `orasul-dupa-poze`)
+- `tools/14_strazi_case.py` schimbă `data/oras.json` pe loc, după `13_gradini.py`: pomi mai deși pe străzile de case după `copaci.des` din fișă și parter locuit la 48 de blocuri fără niciun magazin cunoscut lângă ele (plus 1195 și 6513, schimbate de mână după poze).
+- Mașinile parcate țin cont de `masini` din fișa străzii. Pe străzile înguste stau cu două roți pe bordură, iar traficul merge mai aproape de ax, deci `in_drum` din robot crește mult, intenționat; de urmărit rămâne `drum_blocat`.
+- Fâșia de la bordură (`verge`) e pământ cu petice de iarbă în tot orașul.
+- `src/scene/cimitir.js`: zidul, capelele (`corp` la anexele din cimitir), mormintele; tot acolo, insula cu pietriș de la Penny.

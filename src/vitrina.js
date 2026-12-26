@@ -29,12 +29,12 @@ const inauntru=(P,s,q)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++)i
 const zidit=(s0,s1,q0,q1)=>{for(let s=s0;s<=s1+.01;s+=1)for(let q=q0;q<=q1+.01;q+=.8)if(POL.some(P=>inauntru(P,s,q)))return true;return false};
 export const vitrina={insule:[],mob:new Map(),locuri:[],zid:[],fant:null};
 // pavajul nou, rondourile și mobilierul; se cheamă înainte de a ridica orașul
-export function pregateste(DD){const V=vitrina,mob=(t,s,q,a=0,h=0,sc=1)=>{const [x,z]=loc(s,q),k=Math.floor(x/CS)+','+Math.floor(-z/CS);(V.mob.get(k)||V.mob.set(k,[]).get(k)).push([t,x,z,UNGHI+a,sc,h])},pom=(tip,s,q,m)=>{const [x,z]=loc(s,q);DD.tr.push([Math.round(x*10),Math.round(-z*10),tip,m,1,1])};
+export function pregateste(DD){const V=vitrina,mob=(t,s,q,a=0,h=0,sc=1,c)=>{const [x,z]=loc(s,q),k=Math.floor(x/CS)+','+Math.floor(-z/CS);(V.mob.get(k)||V.mob.set(k,[]).get(k)).push([t,x,z,UNGHI+a,sc,h,c])},pom=(tip,s,q,m)=>{const [x,z]=loc(s,q);DD.tr.push([Math.round(x*10),Math.round(-z*10),tip,m,1,1])};
   // complexul Burnas: peretele e la 16 m de ax pe toată lungimea, iar copertina pe stâlpi rămâne deschisă pe dedesubt
   DD.b[5492][5]=inel([[66,-41],[61,-41],[61,-60],[17,-60],[17,-38],[11,-38],[11,-16],[66,-16]]);
   for(const b of DD.b){let x=0,y=0;const P=[];for(let k=0;k<b[5].length;k+=2){x+=b[5][k];y+=b[5][k+1];P.push(peAx(x/10,-y/10))}if(P.some(p=>p[0]>-10&&p[0]<830&&Math.abs(p[1])<30))POL.push(P)}
   for(const [a,b] of BUCATI)peDale([[a,Q1],[b,Q1],[b,Q0],[a,Q0]].map(p=>loc(...p)),(k,r)=>{const T=DD.t[k]??={};(T.vit??=[]).push([r])});
-  DD.tr=DD.tr.filter(t=>{const [s,q]=peAx(t[0]/10,-t[1]/10);return!(q>Q0&&q<Q1&&BUCATI.some(b=>s>b[0]-3&&s<b[1]+3))});
+  DD.tr=DD.tr.filter(t=>{const [s,q]=peAx(t[0]/10,-t[1]/10);return!(q>Q0&&q<Q1&&BUCATI.some(b=>s>b[0]-3&&s<b[1]+3)||s>640&&s<664&&Math.abs(q)<62)});
   // locurile unde stă lumea: pe bănci, câte unul sau doi, și la povești în picioare
   const sade=alea(515),loc_=(s,q,a,k)=>{const [x,z]=loc(s,q);V.locuri.push({x,z,a:UNGHI+a,k})},banca=(s,q,a,dl=0)=>{mob('banca',s,q,a,0,1.05);const t=sade();if(t>.62)return;const U=dl?[0,1]:[1,0],n=t<.3?[-.42,.42]:[sade()<.5?-.4:.35];for(const e of n)loc_(s+U[0]*e,q+U[1]*e,a,'sit_chair_idle_neutral')},sfat=(s,q,a)=>{const x=Math.cos(a)*.5,y=Math.sin(a)*.5;loc_(s+x,q+y,-a-Math.PI/2,'gestic_talk_neutral');loc_(s-x,q-y,-a+Math.PI/2,sade()<.5?'idle_neutral':'gestic_talk_neutral')};
   let nr=0;const arie=P=>P.reduce((A,p,i)=>{const q=P[(i+1)%P.length];return A+p[0]*q[1]-q[0]*p[1]},0);
@@ -56,10 +56,14 @@ export function pregateste(DD){const V=vitrina,mob=(t,s,q,a=0,h=0,sc=1)=>{const 
       const l=s0+7.9*sd;if(!zidit(l-.3,l+.3,c+sd*5.9-.3,c+sd*5.9+.3)){mob('felinar',l,c+sd*5.9,.4);mob('podoaba',l,c+sd*5.9)}mob('cos',s0-7.2*sd,c+sd*5.4,rot);if(sade()<.45)sfat(s0+(sade()-.5)*3,c+sd*2.4,sade()*6.28)}}
   // felinarele și băncile dintre noduri, pe betonul de lângă mozaic
   const intr=(s,q)=>V.insule.some(I=>inauntru(I.P,s,q))||V.insule.some(I=>s>I.s0-.7&&s<I.s1+.7&&q>I.q0-.6&&q<I.q1+.6)||Math.hypot(s-FANTANA[0],q-FANTANA[1])<6||NODURI.some(n=>Math.abs(n[0]-s)<9);
-  let al=0;for(let s=9;s<818;s+=11.5){if(s>324&&s<350||s>640&&s<664)continue;al++;const sd=al%2?1:-1,c=axa(s);for(const v of[6.6,5.9,5.2,4.6]){const q=c+sd*v;if(intr(s,q)||zidit(s-.5,s+.5,q-.6,q+.6))continue;if(al%4<2){mob('felinar',s,q,.4);mob('podoaba',s,q)}else if(Math.abs(s-55)>5||sd<0){banca(s,q,sd>0?Math.PI:0);mob('cos',s+1.7,q,sd>0?Math.PI:0);if(sade()<.3)sfat(s-1,c+sd*2.6,sade()*6.28)}break}}
+  let al=0;for(let s=9;s<818;s+=11.5){if(s>324&&s<350||s>640&&s<669)continue;al++;const sd=al%2?1:-1,c=axa(s);for(const v of[6.6,5.9,5.2,4.6]){const q=c+sd*v;if(intr(s,q)||zidit(s-.5,s+.5,q-.6,q+.6))continue;if(al%4<2){mob('felinar',s,q,.4);mob('podoaba',s,q)}else if(Math.abs(s-55)>5||sd<0){banca(s,q,sd>0?Math.PI:0);mob('cos',s+1.7,q,sd>0?Math.PI:0);if(sade()<.3)sfat(s-1,c+sd*2.6,sade()*6.28)}break}}
   mob('cos_l',57.2,6.2,0);// aici stă nea Gică
   for(const [s,q,R,f] of ROTUNDE){const P=[...Array(8)].map((_,i)=>[s+Math.cos((i+.5)*Math.PI/4)*R,q+Math.sin((i+.5)*Math.PI/4)*R]);rond(P,[P],f==='f'?.40:.28,0,(I,r,h)=>{if(f==='f')for(let i=0;i<4;i++)mob(i%2?'roze':'iris',s+Math.cos(i*1.57)*R*.4,q+Math.sin(i*1.57)*R*.4,i,h,.7);else for(let v=-R+.7;v<R-.4;v+=1.05){const l=Math.sqrt(R*R-v*v)*2-.8;if(l>1)mob('gardviu',s,q+v,0,h-.52,l/2.92)}})}
-  mob('pergola',423,9.2,Math.PI);for(const [s,q,f,mr] of POMI_LIBERI)pom(TIP_POM[f],s,q+(s<322?dep(s)*.4:0),mr);
+  mob('pergola',423,9.2,Math.PI);
+  // pergolele cu bancă de la intrarea dinspre piață
+  for(const [q,sd] of[[3.6,1],[-6.1,-1]]){const a=sd>0?Math.PI:0;mob('pergola',665.6,q,a);banca(665.6,q+sd*.45,a);for(const e of[-1,1])mob('jardin_r',665.6+e*2.35,q-sd*.5,Math.PI/2)}
+  // parcările de o parte și de alta a străzii Constantin Brâncoveanu, pline ca în fotografii: [s, de la q, la q, înclinarea]
+  {const r=alea(663),FEL=['logan','logan','hatch','clio','sedan','sedan','break_','c1310','matiz','suv','furgon'];for(const [s,a,b,u] of[[660.4,8.6,66,.95],[645.9,14,48,2.2],[660.4,-62,-9.4,2.2],[645.9,-60,-19,.95]])for(let q=a;q<b;q+=2.95)if(r()<.9)mob(FEL[r()*FEL.length|0],s,q,u+(r()-.5)*.08+(r()<.25?Math.PI:0),0,1,r()*16|0)}for(const [s,q,f,mr] of POMI_LIBERI)pom(TIP_POM[f],s,q+(s<322?dep(s)*.4:0),mr);
   // fântâna: bazinul oprește mersul
   const F=FANTANA,k=16,R=4.15;for(let i=0;i<k;i++){const p=i=>loc(F[0]+Math.cos(i/k*6.2832)*R,F[1]+Math.sin(i/k*6.2832)*R);V.zid.push([p(i),p(i+1)])}mob('felinar',491.8,-12.2,.4);mob('felinar',500,6.4,.4);mob('felinar',482.8,4.6,.4);banca(492.6,-9,0);banca(488.9,1.1,Math.PI/2,1);banca(503.4,-4.6,-Math.PI/2,1);
   return V}
