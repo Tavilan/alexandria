@@ -1,0 +1,102 @@
+# Cine lucrează la ce
+
+Ramura curentă este `refacere` (de la commitul `cb451d1` în sus: mașinile noi sunt aici, încă nepublicate pe `main`). Lucrați pe ramuri proprii pornite din ea și nu împingeți pe `main`; adunarea, verificarea și publicarea le face firul mașinilor și al zonei Pădure.
+
+| Parte | Ramura | Fișiere care îi aparțin |
+|---|---|---|
+| Mașini, condus, reclame, adunare și publicare | `refacere` | `src/caroserie.js`, `src/planse.js`, `src/masini.js`, `src/jucator.js`, `src/moped.js`, `src/strada.js`, `src/scena.js`, `src/desene.js`, `src/blocuri_fisa.js`, `src/scene/case.js`, `blocuri.js`, `padure.js`, `src/main.js`, `src/joc.js` |
+| Pomi și asfalt | `pomi-asfalt` | `src/copaci.js`, `src/natura.js`, `src/iarba.js` (cu `Marcaje`), `src/materiale.js`, `tex/frunze`, texturile noi, module noi (ex. `src/asfalt.js`) |
+| Clădirile de la Pădure | `padure-cladiri` | `src/scene/padure_cladiri.js`, plus restaurantul de piatră din `src/scene/padure.js` (doar `cladiri`, `anume`, `firme`), `src/desene_padure.js` pentru firme |
+| Parcările și terenurile de la Pădure | `padure-teren` | `src/scene/padure_teren.js`, module noi de mobilier |
+| Tura de noapte | `tura-noapte` | module noi (`src/tura.js` și altele), sunetele noi, `src/oameni.js` dacă e nevoie |
+
+Dacă aveți nevoie de o schimbare într-un fișier al altcuiva, scrieți în josul acestui fișier, pe ramura voastră, exact ce linie trebuie adăugată; o pun eu la adunare.
+
+## Mașinile
+- Modele (`MODELE`, `NUME` din `src/masini.js`; `L` lungime, `w` semilățime, `ax` osii, `r` roata): `logan hatch clio suv suvm break_ sedan lux coupe c1310 matiz furgon duba camion`. De lux: `lux` (berlină lungă), `coupe`, `suvm` (SUV mare), `sedan`.
+- Fața mașinii este spre −x local. Mersul înainte pentru unghiul `a` este `(-cos a, +sin a)` în (x, z), ca la trafic.
+- O mașină mutată în fiecare cadru: `J.juc.faMasina(nume, '#culoare', x, z, a, 'TR 01 ABC')` întoarce `{g,x,z,a,v,L}`; după ce schimbi `x,z,a` chemi `J.juc.pune(m)`.
+- Multe mașini deodată (trafic): `J.tm[nume]` sunt instanțele de aproape, `J.tm[nume+'~']`, `'_'`, `'-'` cele tot mai simple; vezi `traficPas` din `src/main.js`.
+- **Lumini, o mașină făcută cu `faMasina`**: `J.juc.lumini(m, 0)` stinse, `1` faruri și stopuri aprinse, `2` aprinse și frână. Mașina condusă de jucător le pune singură și luminează drumul.
+- **Mașini multe, mișcate de voi**: puneți în `J.masiniVii` obiecte `{vie:1, m:'lux', x, z, y, a, cul:new THREE.Color('#101114'), frana:false, stins:false}` și schimbați-le `x, z, a, y, frana` în fiecare cadru. Le desenează `J.punTrafic` prin aceleași instanțe `J.tm` (cel mult 40 în plus, pe toate modelele). Noaptea au farurile aprinse singure, stopurile după `frana`, iar cele mai apropiate patru mașini din tot orașul luminează și asfaltul. `stins:true` le ține stinse. Jucătorul se lovește de ele fără să faceți nimic.
+- Culoarea cu lumini, dacă folosiți instanțe proprii: `cuLumini(culoare, 0|1|2)` din `src/masini.js`, dată la `setColorAt`.
+- Fizica de condus: `conduce(m, dt, volan, gaz, frânaDeMână, oras, obstacole)` din `src/condus.js`; merge și pentru o mașină condusă de calculator, dacă `m` are `{n:'lux', x, z, a}`.
+- Mașini parcate: `obiecte` într-o descriere din `src/scene/`: `[nume, s, d, unghi, scară, înălțime, '#culoare']`.
+- Condusul: `J.juc.urca(m)`, `J.juc.coboara()`, `J.juc.masina` (null pe jos), `J.juc.masini` (cele la care te poți urca). Fizica și camera de condus le lucrez eu; numele rămân acestea.
+
+## Tura de noapte: cum o leg
+`src/tura.js` să exporte `class Tura{constructor(J){…} pas(dt){…} porneste(){…} opreste(){…}}`. Eu o creez după `J.joc` în `main.js`, chem `J.tura.pas(dt)` în `cadru`, iar `J.sol(x,z)` dă înălțimea solului și `J.cer.pune('noapte')` pune noaptea. Traseul: lista de puncte în `date/padure_tura.json` sau în modul, în metri, coordonatele jocului (x spre est, z spre sud).
+
+## Pomi și asfalt
+- Pomii din locurile refăcute sunt tipurile 9–14 (`tanar paulownia golas artar stejar mesteacan`); păstrați indicii și numele speciilor.
+- Tufele (`tufis`, `tufis_alb`, `glicina`) sunt în `src/strada.js`; dacă le vreți altfel, dați-mi doar noua listă de carduri.
+- Solul locurilor refăcute folosește stratul `ASFALT` cu culoare de vârf și stă la +0,125 m; peticele și urmele trebuie să apară și acolo, deci cel mai bine în shader, după poziția din lume.
+
+## Descrierile de loc (`src/scene/*.js`)
+Fiecare fișier exportă un obiect citit de `src/scena.js`; exemple complete: `case.js`, `blocuri.js`, `padure.js`. Coordonate locale `s` (înainte) și `d` (dreapta) față de `o`, cu azimutul `az`. Pentru cele două fișiere noi `az` e 0, deci s = nord, d = est: `x=571.1+d`, `z=-965.3-s`.
+- `goleste`: poligoane din care dispar pomii, gardurile, mașinile, trecerile și marcajele puse automat. Obligatorii și pentru ca `sol` să se simtă la mers.
+- `inloc`: indici din `data/oras.json` câmpul `b` care nu se mai ridică automat; `schimba:{index:{câmp:valoare}}` doar îi modifică.
+- `cladiri`: `{id, R:[s0,s1,d0,d1] sau P:[[s,d]…], cadru:[s,d,grade], H, per:[material,culoare], soclu, acop:[{t:'4'|'2'|'tesit'|'sopron'|'terasa', ax:'s'|'d', mat, c, h, ov}], lat:{0..3:{goluri:[[u0,u1,y0,y1,{c,canat,ad,arc,vit},'u' pentru ușă]], cutii, per, fara}}}`. Cu `R`, latura 0 privește spre −s, 1 spre +d, 2 spre +s, 3 spre −d. Poligonul `P` se dă în același sens ca `[(s0,d0),(s0,d1),(s1,d1),(s1,d0)]`.
+- `sol`: `{m:'asfalt'|'asfalt_vechi'|'beton'|'pamant'|'iarba'|'pavele'|'pietris', h, p, bord, c}`; `h` în metri peste zero, drumul orașului e la 0, trotuarele la 0,13. Suprafețele suprapuse trebuie să difere cu cel puțin 1 cm.
+- `linii`: `[s0,d0,s1,d1,lățime,culoare,înălțime]`; `hl` e înălțimea implicită.
+- `garduri`, `pomi`, `obiecte`, `fire`, `firme`, `anume({z,det,Z,K,S,…})` pentru geometrie proprie: vezi exemplele.
+- Mașinile parcate din zona Pădure le pune tura de noapte seara; ziua lăsați câteva în `obiecte`.
+
+## Teste
+`?test=1` nu pornește bucla; `J.cadru(dt)` desenează un cadru, `J.poza(ora,x,y,z,yaw,pitch,fov)` pune camera. `?loc=case|blocuri|padure` te lasă direct acolo. Viteza pe Mac o măsoară câte un singur fir odată; ordinea: pomi și asfalt, apoi tura, apoi eu, pe varianta adunată.
+
+## Datele circuitului
+`tools/fise/padure.json`: `circuit` (axa, dus, intoarcere, intors), `obiecte`, `marcaje`, `parcari`, `terenuri`, `vegetatie`, `garduri`, `cladiri_detaliu`, în metri, coordonatele jocului. Clădirea 2102 e scoasă din carosabil pe ramura `padure-teren`, care ridică și cele două cabane vișinii ([445,-842.3] și [463,-839.9]); `padure-cladiri` nu le mai face.
+
+## Tura de noapte: liniile de legat (ramura `tura-noapte`)
+Module noi: `src/tura.js` (clasa `Tura`) și `src/tura_date.js` (benzile, mașinile parcate, grupurile de tineri). Nu am schimbat niciun fișier al altcuiva. În `src/main.js`:
+1. la importuri: `import {Tura} from './tura.js';`
+2. imediat după `const joc=J.joc=new Joc(J);`: `J.tura=new Tura(J);`
+3. în `cadru`, imediat după `if(J.pornit)joc.pas(dt);`: `J.tura.pas(dt);` (după `J.punTrafic()`, fiindcă citește ce faruri sunt deja date)
+4. în `go.onclick`: `await joc.porneste(!!q||P.has('tura'));if(P.has('tura'))J.tura.porneste();` (linkul `?tura=1` pornește direct tura)
+5. în `traficPas`, ca traficul obișnuit să nu intre în mașinile din tură: în lista `ob`, după `...T.filter(…).map(…)`, adaugă `,...J.masiniVii.map(o=>[o.x,o.z,2.5])`
+
+Ce face: butonul „Tura de noapte” din bara de jos trece jocul în noapte, îți dă o mașină la alegere pe Dunării și pune ținta pe rând sus la Pădure și înapoi în oraș. `J.masiniVii` ține cele 0–3 mașini de pe ocol și, noaptea, pe cele parcate cu farurile aprinse; nu se mai golește la `opreste()`. H claxonează, R oprește muzica din mașină.
+
+De știut la adunare:
+- Benzile din parcarea de sus (`TRASEU` în `tura_date.js`) ocolesc șase locuri din rândul din mijloc (s de la 10 la −6,5 în cadrul din `padure.js`), camionul și restaurantul. Dacă se mută ceva acolo, ele se schimbă în `tura_date.js`.
+- Mașinile parcate la întâmplare care intră pe bandă sunt împinse cu două roți pe trotuar (`elibereaza`), pentru că pe Ion Creangă traficul trecea prin ele.
+- Clădirea 2102 e rezolvată pe ramura `padure-teren`.
+
+## Predare: pomi și asfalt (`pomi-asfalt`)
+- `src/asfalt.js` (nou) + ramura de asfalt din `src/materiale.js`: bitum turnat peste, făgașe de roți pe fiecare bandă, dâră de ulei, petice și tăieturi așezate în lungul străzii, fisuri, „piele de crocodil”, urme de derapaj în parcări. Lucrează după poziția din lume, deci apar și pe solul scenelor, și pe tot orașul. O hartă de 384 m din jurul camerei ține drumul cel mai apropiat; o cheamă `Iarba.actualizeaza`, iar `Marcaje` o pregătește. Nimic de adăugat în `main.js` sau `scena.js`.
+- Texturi noi: `tex/u0`, `tex/u1` (și în `tex/m`), refăcute `d00`, `n00`, toate în afară de `buxus` din `tex/frunze`. Se coc cu `tools/10_asfalt.html` și `tools/9_frunze.html`, deschise de pe serverul local.
+- Pomii: aceleași nume și indici; coroane mai rare, cu goluri și crengi vizibile.
+- Opțional în `main.js`: `TOT=98` → `TOT=100` (sunt două texturi în plus la încărcare).
+- Viteză pe Mac (Chrome fără fereastră, 1440×810 la 1,6, față de `29a43a3`): parcare, drum, pădure, stradă, blocuri la fel, în marja măsurătorii; privind drept în asfalt, cam +1 ms pe cadru.
+
+- Clădirea 2102 stă pe sensul de întoarcere până o mută ramura `padure-cladiri`.
+
+## Clădirile de la Pădure (ramura `padure-cladiri`)
+Module noi: `src/scene/padure_cladiri.js` (toate clădirile, gardurile și firmele lipite de ele), `src/padure_piese.js` (învelitori curbe, contraforturi, lambriu, franjuri), `src/desene_padure.js` (firme), `src/piatra.js` și `tex/padure/` (piatră, bolovani, șindrilă, făcute de `tools/10_piatra.py`).
+
+Schimbări în fișierele altora, deja făcute pe ramură:
+- `src/desene.js`: `txt` e exportată, plus `export const DESENE=D;`.
+- `src/scena.js`: importă `desene_padure.js` și ia piatra și șindrila din `piatra.js`; câmpul nou `lumini` dintr-o descriere aprinde lumini noaptea; `sem` la o fereastră îi alege camera (`.503`, `.663` sunt luminate).
+- `src/strada.js`: obiectul `lumina` intră la lumini și nu se desenează.
+- `src/materiale.js`: ferestrele de scenă între 1,2 și 1,3 m lățime au și ele cameră în spate.
+- `src/scene/padure.js`: am scos clădirile, `anume`, medalionul, `inloc`, `faraFirme` și `schimba`; panoul camionului a rămas.
+
+De știut: media reală a texturii VOPSEA e .28, iar a lui TIGLA2 (.15,.11,.08), nu cât scrie în `MEDIE` din `scena.js`; de aceea culorile din modulul meu trec prin `V()` și `tigla()`. Robotul găsește un pom pe un drum la [585,2, −992,7], din lista de pomi din `padure.js`.
+
+## Parcările și terenurile de la Pădure (ramura `padure-teren`)
+Module noi: `src/scene/padure_teren.js` (descrierea), `src/padure_teren.js` (garduri de plasă, terenuri, semne, cabane, pod, foișor), `src/padure_mobilier.js` (felinare cu globuri, nocturne, bănci), `src/scene/padure_sol.js` și `data/padure_tura.json` (scrise de `tools/10_padure.py`, nu de mână). Ce am schimbat în fișierele altora, toate deja pe ramură:
+1. `src/scena.js`, începutul lui `pregateste`: `for(const q of SCENE)q.harta?.(D);`, ca un loc să poată da altă formă dalelor hărții; iar `anume` primește și `scene,ies,csm`.
+2. `src/strada.js`, importuri: `import {mobilierPadure,LUMINI} from './padure_mobilier.js';`; după `mobilierScene(nou);`: `mobilierPadure(nou);`.
+3. `src/strada.js`, lista luminilor de noapte, după ramura `stalp`/`lampa`: `else for(const [e,y,f,t] of LUMINI[o.t]||[])F.push([o.x+e*cos+f*sin,y,o.z-e*sin+f*cos,t])`; iar înainte de `pun(this.inst[o.t+'_']…`, becurile `bec` pentru `LUMINI[o.t]`.
+4. `src/strada.js`, firele puse automat: dispare toată deschiderea dintre doi stâlpi dacă atinge un loc refăcut, nu numai bucata din el, altfel rămâneau capete în aer.
+5. `src/oras.js`: cercul în care bordura e roșu cu alb cuprinde acum toată zona, de la intrare până la lac.
+6. `src/materiale.js`: lămpile au două feluri noi, 3 (stradală alb rece) și 4 (glob alb rece), în `puneFelinare` și în shader; `src/strada.js` are becul `bec_r` pentru ele. Felurile 1 și 2 au rămas la fel. La parcările de la Pădure toate lămpile dau alb rece, cum a spus Tavi.
+7. `src/scene/padure.js`: un pom mutat cu 2 m spre nord, fiindcă stătea pe drumul de la hotel. În `padure_teren.js` nu mai e nicio mașină parcată; le pune tura.
+
+Clădirea 2102 e scoasă de aici, iar cele două cabane vișinii sunt făcute în `src/padure_teren.js`; nu mai trebuie mutată. Din rândul din mijloc al parcării de sus am scos din `parcare` locurile peste care trec benzile, la camionul de catering. Malul lacului, podul și insula nu se văd în nicio fotografie, deci forma lor e aleasă de noi.
+
+## Pădure: mașinile, după oră (`tura-noapte`)
+- Toate mașinile parcate vin din `src/tura.js`, prin `str.pe` (desen, umbre și ciocniri ca la orice mașină parcată): ziua 8, la apus 40%, noaptea toate locurile din `data/padure_tura.json` care nu ating circuitul sau alt obiect. Merge și fără tura pornită; la fel tinerii și boxele, noaptea.
+- 0–3 mașini fac ocolul întreg mereu, zi și noapte, în locul celor 13 de dinainte. Două mașini care se așteaptă una pe alta: după 4 s trece pe lângă, după 10 s merge oricum.
+- Un test care vrea parcările goale pune `J.tura.stari.noapte=[]`, `J.tura.aprinse=[]`, `J.tura.ora=''`.
