@@ -63,7 +63,7 @@ corp[7770]=(z,det)=>{bloc(z,det,505,532,-23.8,16,26.4,8,'WtWttWwB',{c:hex('#c4b7
   // sala cu nervuri de beton, apoi corpul galben
   const sala=(a,b,q,c,H,o)=>{fatada(z,det,loc(a,q),loc(b,q),H,1,{c,corp:nervuri,...o},a|0);const P=[[a,q],[b,q],[b,q-12],[a,q-12]].map(p=>loc(...p));for(const [i,j] of[[1,2],[2,3],[3,0]])pv(z,P[i],P[j],0,H+.3,S.BETON,m(c,.7),m(c,.86));z.plan([P.reverse()],H+.2,S.BITUM,[1.2,1.2,1.2])};
   sala(532,582,-18.8,[.90,.83,.68],8.4,{brau:[.88,.78,.54],stalp:[.90,.84,.68]});sala(582,596,-24.4,[.95,.66,.27],8,{brau:[.92,.74,.40],stalp:[.92,.80,.55]});
-  bloc(z,det,596,621,-24.4,14,24.6,6,'rPwwlPwl',{c:hex('#cdbfa6'),par2:PORT,parter:1,atic:[.42,.50,.40]});bloc(z,det,621,641,-20.8,30,28.6,8,'orro',{c:hex('#bfb6a6'),rot:1,parter:1,lat1:{pat:'wWbwllwwt',rot:0,centuri:1,brau:[.66,.62,.55],inchis:.75}})};
+  bloc(z,det,596,621,-24.4,14,24.6,6,'rPwwlPwl',{c:hex('#cdbfa6'),par2:PORT,parter:1,atic:[.42,.50,.40]});bloc(z,det,621,641,-20.8,17,28.6,8,'orro',{c:hex('#bfb6a6'),rot:1,parter:1,lat1:{pat:'lll',rot:0,centuri:0,c:hex('#d6cdb9'),brau:[.66,.62,.55],inchis:.75}})};
 corp[7774]=()=>{};corp[7776]=()=>{};
 corp[7775]=(z,det)=>{bloc(z,det,663.4,677,-14.6,30,27,8,'wwro',{c:hex('#dcd9d2'),rot:1,parter:1,brau:[.80,.10,.09],dungi:[.55,.16,.13],lat0:{pat:'wwllwwrwbo',dungi:0,brau:[.62,.60,.56],inchis:.9}});bloc(z,det,677,707.6,-12.9,20,25.6,7,'wwWwwWwrWW',{c:hex('#cbbfa9'),parter:1,brau:[.86,.84,.80]})};
 // localul Meniu: podium cu trepte la mijloc și rampă, geam verde înalt, marchiză albă din panouri cu burta teșită
