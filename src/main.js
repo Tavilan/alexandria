@@ -9,7 +9,7 @@ const MC=new MessageChannel(),cedeaza=()=>new Promise(q=>{MC.port1.onmessage=q;M
 const CAL={inalt:{tex:1024,vedere:900,copaciAproape:60,copaciMediu:260,copaciDeparte:7000,distAproape:25,distMediu:80,umbra:2048,casc:3,maxFar:240,pr:1.6,taa:1,ao:'Performance',bloom:1,smaa:1,pietoni:26,trafic:18,iarba:13000,iarbaR:32},
  mediu:{tex:512,vedere:620,copaciAproape:24,copaciMediu:150,copaciDeparte:3600,distAproape:19,distMediu:66,umbra:1536,casc:2,maxFar:130,pr:1.15,taa:1,ao:'Performance',bloom:1,smaa:1,pietoni:14,trafic:12,iarba:7000,iarbaR:22},
  mic:{tex:512,vedere:430,copaciAproape:10,copaciMediu:80,copaciDeparte:1300,distAproape:14,distMediu:60,umbra:1024,casc:2,maxFar:80,pr:1,ao:null,bloom:0,smaa:0,pietoni:8,trafic:8,iarba:2200,iarbaR:12}};
-if(mobil)document.body.classList.add('mobil');const nivel=P.get('grafica')||(mobil?'mic':'inalt');const Q=CAL[nivel]||CAL.inalt;document.body.dataset.grafica=nivel;globalThis.USOR=nivel==='mic';/* telefonul are puțină memorie: Safari închide pagina care trece de limită */
+if(mobil)document.body.classList.add('mobil');const nivel=P.get('grafica')||(mobil?'mic':'inalt');const Q=CAL[nivel]||CAL.inalt;document.body.dataset.grafica=nivel;globalThis.USOR=nivel==='mic'&&!P.get('pastreaza');/* telefonul are puțină memorie: Safari închide pagina care trece de limită */
 // Dacă Safari a închis pagina data trecută (fără niciun mesaj), aici rămâne scris pasul la care era; atunci pornește o variantă mai ușoară
 const mem=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{return null}};
 const cazut=mobil&&!TEST&&mem('stadiu');if(cazut){mem('usor','1');mem('cazut-la',cazut)}const usor=mobil&&!TEST&&!P.has('grafica')&&mem('usor');
