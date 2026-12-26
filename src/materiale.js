@@ -8,8 +8,9 @@ export const U={tDesen:{value:null},uTimp:{value:0},uCadru:{value:0},uMed:{value
 // oricâte ar fi pe stradă, cu trei citiri de textură pe pixel.
 export const FEL_N=256,FEL_M=3;
 const NL=3,felD=new Float32Array(FEL_N*FEL_N*NL*4),felR=new Float32Array(FEL_N*FEL_N*NL);U.tFel.value=new THREE.DataTexture(felD,FEL_N,FEL_N*NL,THREE.RGBAFormat,THREE.FloatType);
+// felul lămpii: 1 stradală cu sodiu, 2 glob cald, 3 stradală alb rece, 4 glob alb rece
 export function puneFelinare(L,cx,cz){const N=FEL_N,NN=N*N,m=FEL_M,ox=(Math.floor(cx/m)-N/2)*m,oz=(Math.floor(cz/m)-N/2)*m,R=27;felD.fill(0);felR.fill(0);
-  for(const [x,y,z,t] of L){const I=t===1?520:60,i0=Math.max(0,Math.floor((x-R-ox)/m)),i1=Math.min(N-1,Math.ceil((x+R-ox)/m)),j0=Math.max(0,Math.floor((z-R-oz)/m)),j1=Math.min(N-1,Math.ceil((z+R-oz)/m));
+  for(const [x,y,z,t] of L){const I=t%2?520:60,i0=Math.max(0,Math.floor((x-R-ox)/m)),i1=Math.min(N-1,Math.ceil((x+R-ox)/m)),j0=Math.max(0,Math.floor((z-R-oz)/m)),j1=Math.min(N-1,Math.ceil((z+R-oz)/m));
     for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const D=(ox+(i+.5)*m-x)**2+(oz+(j+.5)*m-z)**2+y*y*.6;if(D>R*R)continue;const e=I*(1-D/(R*R))**2/(D+1.5),k=j*N+i;let q=0;while(q<NL&&felR[k+q*NN]>=e)q++;if(q===NL)continue;
       for(let p=NL-1;p>q;p--){const a=k+p*NN,b=a-NN;felR[a]=felR[b];felD.copyWithin(a*4,b*4,b*4+4)}const a=k+q*NN;felR[a]=e;felD[a*4]=x;felD[a*4+1]=y;felD[a*4+2]=z;felD[a*4+3]=t}}
   U.uFel.value.set(ox,oz,1/(N*m),1);U.tFel.value.needsUpdate=true}
@@ -78,8 +79,8 @@ if(uVis.w>.5){vec3 vn=inverseTransformDirection(geometryNormal,viewMatrix);vec2 
 if(uFel.w>.01){vec2 fu=(vFogW.xz-uFel.xy)*uFel.z;IncidentLight fL;fL.visible=true;
  if(fu.x>0.&&fu.y>0.&&fu.x<1.&&fu.y<1.)for(int k=0;k<3;k++){vec4 q=textureLod(tFel,vec2(fu.x,(fu.y+float(k))/3.),0.);if(q.w<.5)break;
   vec3 l=q.xyz-vFogW;float d=length(l);l/=d;float r=clamp(1.-pow(d/27.,2.),0.,1.);r*=r;
-  float e=q.w<1.5?520.*smoothstep(-.02,.55,l.y):60.;
-  fL.color=(q.w<1.5?vec3(1.,.66,.34):vec3(1.,.80,.55))*e*r/(d*d+1.5)*uFel.w;
+  bool st=q.w<1.5||abs(q.w-3.)<.5;float e=st?520.*smoothstep(-.02,.55,l.y):60.;
+  fL.color=(q.w>2.5?vec3(.80,.93,1.):st?vec3(1.,.66,.34):vec3(1.,.80,.55))*e*r/(d*d+1.5)*uFel.w;
   fL.direction=normalize((viewMatrix*vec4(l,0.)).xyz);RE_Direct(fL,geometryPosition,geometryNormal,geometryViewDir,geometryClearcoatNormal,material,reflectedLight);}
  for(int k=0;k<5;k++){if(uFar[k].w<.01)continue;vec3 l=uFar[k].xyz-vFogW;float d=length(l);if(d>48.)continue;l/=d;float c=dot(-l,uFarD[k]);if(c<.55)continue;
   fL.color=(k==0&&uFar[0].w<1.2?vec3(1.,.86,.62):vec3(1.,.95,.86))*uFar[k].w*(smoothstep(.80,.985,c)*420.+smoothstep(.55,.9,c)*30.)*clamp(1.-d/48.,0.,1.)/(d*d+14.);
@@ -237,7 +238,7 @@ void oras(inout vec3 alb){
     else {bay=1.6;fh=3.5;y0=.6;ww=1.3;wh=2.5;sill=.5;ad=.45;}               // 8 ritm vertical (prefectura)
     float nb=max(1.,floor((W-(tip>5.5&&tip<6.5?.05:.5))/bay+.35));float bw=W/nb;if(tip>2.5&&tip<3.5||tip>5.5&&tip<6.5)ww=bw-(tip<3.5?.35:.07);
     float ci=floor(p.x/bw),fi=floor((p.y-y0)/fh);vec2 c=vec2((ci+.5)*bw,y0+fi*fh+sill+wh*.5);
-    bool ok=fi>=0.&&fi<fl&&W>bw*.6&&W>1.3;float id=h12(vec2(ci*7.3+seed*91.,fi*3.1+seed*17.));
+    bool ok=fi>=0.&&fi<fl&&W>bw*.6&&(W>1.3||tip>5.5&&tip<6.5&&W>1.2);float id=h12(vec2(ci*7.3+seed*91.,fi*3.1+seed*17.));
     if(tip<1.5&&id<.12)ok=false;
     if(pet>.5&&tip>1.5&&tip<2.5&&fi>=0.&&fi<fl){ // fiecare apartament și-a izolat bucata lui
       float ap=2.+step(.55,fract(seed*7.7)),of=floor(seed*5.),ai=floor((ci+of)/ap);float h=h12(vec2(ai*5.3+seed*61.,fi*2.9+seed*23.)),u=h12(vec2(ai*3.1+seed*19.,floor(fi*.5)*4.7+seed*41.));
