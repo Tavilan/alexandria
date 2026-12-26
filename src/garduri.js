@@ -1,6 +1,6 @@
 // Gardurile de la stradă ale caselor: panouri desenate o dată într-un atlas (fier forjat, plăci de beton traforat, tablă, scânduri, plasă)
 // și colorate pe vârf, între stâlpi și pe soclu adevărat; poarta mare și portița au desenul lor. Un singur material pentru tot orașul.
-import * as THREE from 'three';import {S,materialSimplu} from './materiale.js';import {latura} from './fatade.js';
+import {uita} from './memorie.js';import * as THREE from 'three';import {S,materialSimplu} from './materiale.js';import {latura} from './fatade.js';
 const m=(c,k)=>c.map(v=>v*k),hex=h=>{const c=new THREE.Color(h),l=c.r*.3+c.g*.55+c.b*.15;return[c.r,c.g,c.b].map(v=>(l+(v-l)*.84)*.9)};
 const alea=n=>{let a=(n*2654435761)>>>0;return()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
 // desenele sunt în metri, cu y în jos; griul de bază e .45, ca vârfurile și muchiile să poată ieși mai deschise decât vopseaua
@@ -26,7 +26,7 @@ const DES={
   aluzii:[2.4,1.5,(x,w,h)=>{x.fillStyle=G;x.fillRect(0,0,w,.06);x.fillRect(0,h-.06,w,.06);for(let u=.03;u<w;u+=.105){x.fillStyle='#7a7a7a';x.fillRect(u,.03,.062,h);x.fillStyle='#949494';x.fillRect(u+.008,.05,.01,h)}}]};
 let MT=null;const N=2048;
 function material(csm){const cv=document.createElement('canvas');cv.width=cv.height=N;const x=cv.getContext('2d'),P=205,E={};let X=4,Y=4,r=0;for(const n in DES){const [w,h,f]=DES[n],pw=w*P,ph=h*P;if(X+pw>N-4){X=4;Y+=r+8;r=0}x.save();x.beginPath();x.rect(X,Y,pw,ph);x.clip();x.translate(X,Y);x.scale(P,P);f(x,w,h);x.restore();E[n]=[(X+1)/N,1-(Y+ph-1)/N,(X+pw-1)/N,1-(Y+1)/N,w,h];X+=pw+8;r=Math.max(r,ph)}
-  const t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.NoColorSpace;t.anisotropy=8;const M=materialSimplu(new THREE.MeshStandardMaterial({map:t,alphaTest:.36,roughness:.52,metalness:.08,side:2,vertexColors:true}),csm);MT={M,E,dep:new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map:t,alphaTest:.36,side:2})};if(Y+r>N)console.error('atlasul gardurilor nu încape');return MT}
+  const t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.NoColorSpace;t.anisotropy=8;uita(t);const M=materialSimplu(new THREE.MeshStandardMaterial({map:t,alphaTest:.36,roughness:.52,metalness:.08,side:2,vertexColors:true}),csm);MT={M,E,dep:new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map:t,alphaTest:.36,side:2})};if(Y+r>N)console.error('atlasul gardurilor nu încape');return MT}
 export class Panouri{constructor(){this.p=[];this.n=[];this.u=[];this.c=[];this.i=[];this.L=[]}
   pune(K,des,u0,u1,y0,y1,n,c){this.L.push([des,K.p(u0,n),K.p(u1,n),y0,y1,c,u1<u0])}
   gata(scene,csm,ies){if(!this.L.length)return;const {M,E,dep}=MT||material(csm);for(const [d,a,b,y0,y1,c] of this.L){const [U0,V0,U1,V1]=E[d],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,nx=-(b[1]-a[1])/l,nz=(b[0]-a[0])/l,B=this.p.length/3;this.p.push(a[0],y0,a[1],b[0],y0,b[1],b[0],y1,b[1],a[0],y1,a[1]);this.u.push(U0,V0,U1,V0,U1,V1,U0,V1);for(let i=0;i<4;i++){this.n.push(nx,0,nz);this.c.push(c[0]*2.2,c[1]*2.2,c[2]*2.2)}this.i.push(B,B+1,B+2,B,B+2,B+3)}

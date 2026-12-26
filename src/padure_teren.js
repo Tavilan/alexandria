@@ -1,6 +1,6 @@
 // Geometria proprie a parcărilor și terenurilor de la Pădure: garduri de plasă, terenul de baschet, porțile, fileurile, rondoul, semnele, zidul pictat, lacul.
 // Se cheamă din src/scene/padure_teren.js; tot ce e opac intră în aceleași două plase ca restul locului, iar plasa de sârmă și planșa cu semne au câte una.
-import * as THREE from 'three';import {Zidar} from './oras.js';import {materialSimplu,U} from './materiale.js';
+import {uita} from './memorie.js';import * as THREE from 'three';import {Zidar} from './oras.js';import {materialSimplu,U} from './materiale.js';
 const TEVI=[.40,.42,.43];
 // ------------------------------------------------ plasa de sârmă: o textură cu ochiuri, repetată; departe se rărește prin zgomot, nu dispare
 let mPlasa;
@@ -38,7 +38,7 @@ const D={
 let planse;
 function atlas(csm){if(planse)return planse;const NEV={mural:[4096,218]},W=4096,H=1024,E={},M={stop:[60,60],zece:[60,60],semafor:[70,62],spate:[20,20],pizza:[300,200],info:[240,150],alb:[180,120],depozit:[500,80],cafea:[90,200],racoritoare:[100,190],biciclete:[180,50],rezervata:[420,180],sageata:[90,300],mural:[2700,144]};
   const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');let X=4,Y=4,rand=0;for(const n of Object.keys(M).sort((a,b)=>M[b][1]-M[a][1])){const [w,h]=M[n],k=NEV[n]?(W-8)/w:n==='sageata'?.9:1.55,pw=Math.floor(w*k),ph=Math.floor(h*k);if(X+pw+4>W){X=4;Y+=rand+6;rand=0}x.save();x.beginPath();x.rect(X,Y,pw,ph);x.clip();x.translate(X,Y);x.scale(k,k);D[n](x,w,h);x.restore();E[n]=[(X+.6)/W,1-(Y+ph-.6)/H,(X+pw-.6)/W,1-(Y+.6)/H];X+=pw+6;rand=Math.max(rand,ph)}
-  if(Y+rand>H)console.warn('planșa de la Pădure nu încape');const t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;const mk=o=>materialSimplu(new THREE.MeshStandardMaterial({map:t,alphaTest:.3,roughness:.6,...o}),csm);
+  if(Y+rand>H)console.warn('planșa de la Pădure nu încape');const t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;uita(t);const mk=o=>materialSimplu(new THREE.MeshStandardMaterial({map:t,alphaTest:.3,roughness:.6,...o}),csm);
   return planse={E,m:mk({}),lum:mk({emissiveMap:t,emissive:0xffffff,emissiveIntensity:0}),jos:mk({polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4})}}
 class Afise{constructor(E){this.E=E;this.p=[];this.u=[];this.n=[];this.i=[]}
   pune(n,A,B,C,Q){const [u0,v0,u1,v1]=this.E[n],b=this.p.length/3,N=new THREE.Vector3().subVectors(B,A).cross(new THREE.Vector3().subVectors(Q,A)).normalize();for(const v of[A,B,C,Q]){this.p.push(v.x,v.y,v.z);this.n.push(N.x,N.y,N.z)}this.u.push(u0,v0,u1,v0,u1,v1,u0,v1);this.i.push(b,b+1,b+2,b,b+2,b+3)}
@@ -97,5 +97,5 @@ export function construiestePadurea(c,date){const {z,det,K,S,hex,vop,latura,V3,s
     const T0=[-2.35,1.36,-2],T1=[.6,.22,-2],v=(p,q)=>new THREE.Vector3(o[0]+p[0],p[1]+.1,o[1]+p[2]+q);z.quad(v(T0,.28),v(T1,.28),v(T1,-.28),v(T0,-.28),V,ro);z.quad(v(T0,-.28),v(T1,-.28),v(T1,.28),v(T0,.28),V,ro);for(const e of[-.28,.28]){const u=q=>q.clone().setY(q.y+.18),a=v(T0,e),b=v(T1,e);z.quad(a,b,u(b),u(a),V,ro);z.quad(b,a,u(a),u(b),V,ro)}
     for(const e of[-1.6,1.6])for(const f of[-.5,.5])C(4.2+f*.5,1.15,-3.5+e,0,.045,1.15,.045,al);C(4.2,2.3,-3.5,Math.PI/2,1.7,.045,.045,al);for(const e of[-.75,.75]){C(4.2,.5,-3.5+e,0,.10,.02,.24,ro);for(const f of[-.2,.2])C(4.2,1.4,-3.5+e+f,0,.006,.88,.006,[.3,.3,.3])}}
   // ---- plasele proprii
-  const pune=(g,m,o={})=>{if(!g.i.length)return;const e=new THREE.Mesh(g.gata(),m);e.receiveShadow=true;e.castShadow=!!o.umbra;e.matrixAutoUpdate=false;e.userData.aproape=true;scene.add(e);ies.push(e);return e};
+  const pune=(g,m,o={})=>{if(!g.i.length)return;const e=new THREE.Mesh(g.gata(1),m);e.receiveShadow=true;e.castShadow=!!o.umbra;e.matrixAutoUpdate=false;e.userData.aproape=true;scene.add(e);ies.push(e);return e};
   pune(pl,materialPlasa(csm));pune(af,at.m,{umbra:1});pune(pj,at.jos);const l=pune(lu,at.lum);if(l)l.onBeforeRender=()=>{at.lum.emissiveIntensity=U.uNoapte.value*.75}}

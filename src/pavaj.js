@@ -1,6 +1,6 @@
 // Mozaicul de pe pietonala veche, măsurat din fotografii: planul fiecărei figuri pe axul străzii și cele șapte medalioane făcute din bucăți.
 // s = metri pe ax, de la Ion Creangă spre București; q > 0 spre Dunării. Planul e în coordonatele fotografiilor, dep(s) le aduce la clădirile din hartă.
-import * as THREE from 'three';
+import {uita} from './memorie.js';import * as THREE from 'three';
 export const dep=s=>s<322?-3.6:s>346?0:-3.6*(346-s)/24;
 // mijlocul covorului, din fotografii
 const AX=[[0,3.8],[140,3.9],[148,4.35],[167,4.35],[180,3.95],[277,3.9],[302,3.5],[318,3.4],[346,-1.2],[359,-2.7],[395,-2.8],[432,-2.2],[480,-2.2],[524,-3.1],[550,-2.6],[640,-2.4],[660,-1.8],[703,-1.8],[716,-2.1],[770,-2.3],[794,-2.1],[830,-2]];
@@ -46,8 +46,8 @@ export function hartaPavaj(){const W=LUNG*PM,H=RAND*LAT*PM,cv=()=>{const c=docum
   for(const [s,q,r,f] of INELE){const y=q+dep(s);if(f==='d'){plin(MOZ,cerc(s,y,r));plin('#ff0000',cerc(s,y,r-.25),B);trage(GRI,cerc(s,y,r-.12),.26)}else trage(ROS,cerc(s,y,r-.12),.26)}
   // fântâna: dale de beton între rondouri
   plin(BET,cerc(FANTANA[0],FANTANA[1],7.6));plin(BET,poli([[485.6,-3.8],[490,-3.8],[490,-.6],[485.6,-.6]]));
-  const a=A.getImageData(0,0,W,H).data,b=B.getImageData(0,0,W,H).data;for(let i=0;i<a.length;i+=4)a[i+3]=b[i];
-  const t=new THREE.DataTexture(new Uint8Array(a.buffer),W,H,THREE.RGBAFormat);t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=8;t.needsUpdate=true;return t}
+  const a=A.getImageData(0,0,W,H).data,b=B.getImageData(0,0,W,H).data;for(let i=0;i<a.length;i+=4)a[i+3]=b[i];for(const q of[A,B])q.canvas.width=q.canvas.height=1;
+  const t=new THREE.DataTexture(new Uint8Array(a.buffer),W,H,THREE.RGBAFormat);t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=8;t.needsUpdate=true;return uita(t)}
 // cele șapte medalioane, fiecare într-o țiglă de 3,4 m: rozeta, spicele, floarea-soarelui, rombul țesut, porumbul, roza vânturilor, discul gol
 export function texDesene(){const N=512,c=document.createElement('canvas');c.width=N*4;c.height=N*2;const x=c.getContext('2d');let s=4711;const r=()=>(s=(s*16807)%2147483647)/2147483647,pix=N/TIGLA;
   const nu=(R,G,B,d)=>()=>{const v=1-d+r()*2*d;return`rgb(${R*v},${G*v},${B*v})`},alb=nu(214,208,198,.1),gri=nu(104,110,114,.13),ros=nu(142,82,72,.17),crem=nu(206,188,158,.09),roz=nu(188,142,124,.12),visiniu=nu(128,74,78,.1),mov=nu(122,112,118,.1),negru=nu(52,54,60,.2);
@@ -69,4 +69,4 @@ export function texDesene(){const N=512,c=document.createElement('canvas');c.wid
   D.forEach((f,i)=>{x.save();x.translate((i%4+.5)*N,((i>>2)+.5)*N);f();x.restore()});
   // uzură: pete și fisuri peste desen, fără să atingă marginile transparente
   x.globalCompositeOperation='source-atop';for(let i=0;i<70;i++){const a=r()*N*4,b=r()*N*2,q=20+r()*90,g=x.createRadialGradient(a,b,0,a,b,q);g.addColorStop(0,`rgba(60,56,48,${.05+r()*.12})`);g.addColorStop(1,'rgba(60,56,48,0)');x.fillStyle=g;x.fillRect(a-q,b-q,2*q,2*q)}x.strokeStyle='rgba(34,31,28,.5)';for(let i=0;i<12;i++){let a=r()*N*4,b=r()*N*2,d=r()*6.28;x.lineWidth=.7+r();x.beginPath();x.moveTo(a,b);for(let k=0;k<12;k++){d+=(r()-.5)*.9;a+=Math.cos(d)*16;b+=Math.sin(d)*16;x.lineTo(a,b)}x.stroke()}
-  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.flipY=false;return t}
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.flipY=false;return uita(t)}
