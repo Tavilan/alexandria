@@ -56,7 +56,7 @@ Module noi: `src/tura.js` (clasa `Tura`) și `src/tura_date.js` (benzile, mașin
 4. în `go.onclick`: `await joc.porneste(!!q||P.has('tura'));if(P.has('tura'))J.tura.porneste();` (linkul `?tura=1` pornește direct tura)
 5. în `traficPas`, ca traficul obișnuit să nu intre în mașinile din tură: în lista `ob`, după `...T.filter(…).map(…)`, adaugă `,...J.masiniVii.map(o=>[o.x,o.z,2.5])`
 
-Ce face: butonul „Tura de noapte” din bara de jos trece jocul în noapte, îți dă o mașină la alegere pe Dunării și pune ținta pe rând sus la Pădure și înapoi în oraș. `J.masiniVii` e umplut de tură cât merge și golit la `opreste()`. H claxonează, R oprește muzica din mașină.
+Ce face: butonul „Tura de noapte” din bara de jos trece jocul în noapte, îți dă o mașină la alegere pe Dunării și pune ținta pe rând sus la Pădure și înapoi în oraș. `J.masiniVii` ține cele 0–3 mașini de pe ocol și, noaptea, pe cele parcate cu farurile aprinse; nu se mai golește la `opreste()`. H claxonează, R oprește muzica din mașină.
 
 De știut la adunare:
 - Benzile din parcarea de sus (`TRASEU` în `tura_date.js`) ocolesc șase locuri din rândul din mijloc (s de la 10 la −6,5 în cadrul din `padure.js`), camionul și restaurantul. Dacă se mută ceva acolo, ele se schimbă în `tura_date.js`.
@@ -95,3 +95,8 @@ Module noi: `src/scene/padure_teren.js` (descrierea), `src/padure_teren.js` (gar
 7. `src/scene/padure.js`: un pom mutat cu 2 m spre nord, fiindcă stătea pe drumul de la hotel. În `padure_teren.js` nu mai e nicio mașină parcată; le pune tura.
 
 Clădirea 2102 e scoasă de aici, iar cele două cabane vișinii sunt făcute în `src/padure_teren.js`; nu mai trebuie mutată. Din rândul din mijloc al parcării de sus am scos din `parcare` locurile peste care trec benzile, la camionul de catering. Malul lacului, podul și insula nu se văd în nicio fotografie, deci forma lor e aleasă de noi.
+
+## Pădure: mașinile, după oră (`tura-noapte`)
+- Toate mașinile parcate vin din `src/tura.js`, prin `str.pe` (desen, umbre și ciocniri ca la orice mașină parcată): ziua 8, la apus 40%, noaptea toate locurile din `data/padure_tura.json` care nu ating circuitul sau alt obiect. Merge și fără tura pornită; la fel tinerii și boxele, noaptea.
+- 0–3 mașini fac ocolul întreg mereu, zi și noapte, în locul celor 13 de dinainte. Două mașini care se așteaptă una pe alta: după 4 s trece pe lângă, după 10 s merge oricum.
+- Un test care vrea parcările goale pune `J.tura.stari.noapte=[]`, `J.tura.aprinse=[]`, `J.tura.ora=''`.
