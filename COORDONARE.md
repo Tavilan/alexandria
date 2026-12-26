@@ -188,3 +188,7 @@ Tabla din `src/materiale.js` e mată: culorile de acoperiș din fișe se văd ac
 - Mircea cel Bătrân: magazia cu fronton de OSB (`corp[2623]`), câmpul uscat dintre stradă și calea ferată (`mb_camp0..4`), depozitul cu rampă și spălătoria roșie (`corp[8311]`, `corp[8310]`), depozitul de legume (`corp[8288]`) și casa neterminată de vizavi (`corp[8290]`).
 - Viitorului: hala albastră cu curtea de marmură (`corp[2618]`), halele gri (`corp[2616]`), centrala termică (`corp[6416]`), casa portocalie cu turn (`corp[6061]`), vila albă și casa cu romburi (`corp[4904]`, `corp[4906]`).
 - Scriptul 20 (o dată, după 19) rărește și micșorează pomii celor două străzi. Felul și mărimea pomilor de stradă vin și din `data/fise.json`, cheia `s`.
+
+## Horea, Cloșca și Crișan (`src/scene/horea.js`, `tools/21_horea.py`)
+- Scenele `ho_capat` (casa de BCA și câmpul), `ho_rosu` (vila cu acoperiș frânt), `ho_portocalie`, `ho_sala` (sala galbenă, vila albă, iedera), `ho_gri` (clădirea gri, garajul, parcarea blocului), `ho_colt` (colțurile de la Negru Vodă), `ho_dantela` (casa cu pridvor). `corp`: 4739, 4281, 6102, 6259, 6261, 6289, 6288, 3100, 2911, 2869.
+- Gardurile din `data/fise.json`, cheia `f`, se adaugă după ce scenele și-au golit locul, deci `goleste` nu le scoate; scriptul 21 le șterge din fișier.

@@ -14,6 +14,7 @@ import {ghica} from './scene/ghica.js';SCENE.push(...ghica);
 import {cuza} from './scene/cuza.js';SCENE.push(...cuza);
 import {negruVoda} from './scene/negru_voda.js';SCENE.push(...negruVoda);
 import {mircea} from './scene/mircea.js';SCENE.push(...mircea);
+import {horea} from './scene/horea.js';SCENE.push(...horea);
 import {peco} from './scene/peco.js';SCENE.push(peco);
 import {catedralaParc} from './scene/catedrala.js';import {capela} from './scene/capela.js';SCENE.push(catedralaParc,capela);
 import {civic} from './scene/civic.js';SCENE.push(civic);

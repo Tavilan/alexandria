@@ -2,13 +2,13 @@
 // depozitul de legume, curtea cu marmură, halele gri, centrala termică, casa portocalie cu turn, vila albă cu streașină roșie și casa cu romburi.
 import {S} from '../materiale.js';import {corp,latura,aer} from '../fatade.js';import {zidGol,geam} from '../scena.js';import {DESENE,txt} from '../desene.js';
 import {loc,alea,inel,dr,doua,V3,ANG,AZ} from './ghica.js';import {V,T,m,lat,ape,coama,casa,sir,col} from './negru_voda.js';
-const cont=(Q,[a,b,c,d])=>inel([[a,c],[b,c],[b,d],[a,d]].map(p=>Q(...p))),r_=(x,a,b,w,h,c)=>{x.fillStyle=c;x.fillRect(a,b,w,h)};
+export const cont=(Q,[a,b,c,d])=>inel([[a,c],[b,c],[b,d],[a,d]].map(p=>Q(...p))),r_=(x,a,b,w,h,c)=>{x.fillStyle=c;x.fillRect(a,b,w,h)};
 // tablă cutată pe un perete, cu goluri [u0,u1,y0,y1]
-const cutat=(z,K,H,c,G=[],pas=.4,y0=0)=>{const n=Math.round(K.w/pas),l=K.w/n;for(let i=0;i<n;i++){const u=(i+.5)*l,g=G.filter(q=>u>q[0]&&u<q[1]).sort((a,b)=>a[2]-b[2]),e=i%2?.03:0,k=m(c,i%2?1.06:.86);let y=y0;for(const q of [...g,[0,0,H,H]]){if(q[2]-y>.03)K.cut(z,u,(y+q[2])/2,e-.03,l/2+.004,(q[2]-y)/2,.03,V,k);y=q[3]}}};
-const rulou=(z,K,[a,b,y0,y1],c)=>{K.pan(z,a,b,-.1,y0,y1,V,m(c,.8),c);for(let y=y0+.2;y<y1;y+=.24)K.cut(z,(a+b)/2,y,-.08,(b-a)/2,.018,.02,V,m(c,.6))};
+export const cutat=(z,K,H,c,G=[],pas=.4,y0=0)=>{const n=Math.round(K.w/pas),l=K.w/n;for(let i=0;i<n;i++){const u=(i+.5)*l,g=G.filter(q=>u>q[0]&&u<q[1]).sort((a,b)=>a[2]-b[2]),e=i%2?.03:0,k=m(c,i%2?1.06:.86);let y=y0;for(const q of [...g,[0,0,H,H]]){if(q[2]-y>.03)K.cut(z,u,(y+q[2])/2,e-.03,l/2+.004,(q[2]-y)/2,.03,V,k);y=q[3]}}};
+export const rulou=(z,K,[a,b,y0,y1],c)=>{K.pan(z,a,b,-.1,y0,y1,V,m(c,.8),c);for(let y=y0+.2;y<y1;y+=.24)K.cut(z,(a+b)/2,y,-.08,(b-a)/2,.018,.02,V,m(c,.6))};
 const grila=(z,det,K,[a,b,y0,y1],nu,ny,c)=>{K.pan(z,a,b,-.1,y0,y1,V,[.10,.13,.16],[.20,.27,.33]);for(let i=0;i<=nu;i++)K.cut(det,a+(b-a)*i/nu,(y0+y1)/2,-.06,.045,(y1-y0)/2,.04,V,c);for(let i=0;i<=ny;i++)K.cut(det,(a+b)/2,y0+(y1-y0)*i/ny,-.06,(b-a)/2,.045,.04,V,c)};
 // smocuri de iarbă uscată, înalte până la brâu
-const fan=(z,Q,P,r)=>{for(const [u,v,k] of P){const c=[[.86,.64,.32],[.95,.74,.40],[.70,.50,.24],[.46,.47,.18]][r()*4|0];for(let i=0;i<9;i++){const a=r()*6.28,l=.10+r()*.6,x=u+Math.cos(a)*l*k,y=v+Math.sin(a)*l*k,b=r()*6.28,w=.012+r()*.022,h=(.45+r()*.6)*k,t=[Math.cos(a)*.22*k,Math.sin(a)*.22*k],p=(s,e,o)=>V3(Q(x+Math.cos(b)*w*s+t[0]*e,y+Math.sin(b)*w*s+t[1]*e),.1+o),A=p(-1,0,0),B=p(1,0,0),C=p(.35,1,h),D=p(-.35,1,h);z.quad(A,B,C,D,V,c);}}};
+export const fan=(z,Q,P,r)=>{for(const [u,v,k] of P){const c=[[.86,.64,.32],[.95,.74,.40],[.70,.50,.24],[.46,.47,.18]][r()*4|0];for(let i=0;i<9;i++){const a=r()*6.28,l=.10+r()*.6,x=u+Math.cos(a)*l*k,y=v+Math.sin(a)*l*k,b=r()*6.28,w=.012+r()*.022,h=(.45+r()*.6)*k,t=[Math.cos(a)*.22*k,Math.sin(a)*.22*k],p=(s,e,o)=>V3(Q(x+Math.cos(b)*w*s+t[0]*e,y+Math.sin(b)*w*s+t[1]*e),.1+o),A=p(-1,0,0),B=p(1,0,0),C=p(.35,1,h),D=p(-.35,1,h);z.quad(A,B,C,D,V,c);}}};
 const paleti=(z,p,n,a=ANG,c=[.55,.38,.20])=>{for(let i=0;i<n;i++){const y=.14+i*.15;for(const e of[-.42,-.21,0,.21,.42])z.cutie(p[0]-Math.sin(a)*e,y+.05,p[1]-Math.cos(a)*e,a,.6,.012,.07,V,m(c,.85+((i*7+e*10)%3)*.1));for(const e of[-.5,0,.5])z.cutie(p[0]+Math.cos(a)*e,y,p[1]-Math.sin(a)*e,a,.045,.045,.48,V,m(c,.7))}};
 Object.assign(DESENE,{
   depozit_a(x,w,h){leg(x,w,h);txt(x,'DEPOZITUL',w*.46,h*.36,h*.30,'#c2562e',{lat:w*.62});txt(x,'DE LEGUME ȘI FRUCTE',w*.46,h*.62,h*.15,'#5a5a56',{lat:w*.58});viva(x,w*.87,h*.36,h*.3)},
