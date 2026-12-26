@@ -1,11 +1,9 @@
 // Drumul, parcările, terenurile de sport, gardurile, pomii și felinarele de pe circuitul de la Pădure. s spre nord, d spre est, în metri, de la punctul (571.1, −965.3) din joc: x=571.1+d, z=−965.3−s.
 // Asfaltul și insulele vin din dalele hărții (padure_sol.js, scris de tools/10_padure.py), la înălțimea 0; geometria proprie e în src/padure_teren.js.
-import {DALE_PADURE,LINII_PARCARE,LOCURI,AX_PADURE} from './padure_sol.js';import {construiestePadurea,liniiBaschet} from '../padure_teren.js';
+import {DALE_PADURE,LINII_PARCARE,AX_PADURE} from './padure_sol.js';import {construiestePadurea,liniiBaschet} from '../padure_teren.js';
 const O=[571.1,-965.3],M=(x,z)=>[O[1]-z,x-O[0]],L=P=>P.map(p=>M(...p)),ob=(t,x,z,a=0,s=1,h=0,c)=>[t,...M(x,z),a,s,h,c];
 // un obiect rotit cu unghiul a față de est, în grade (z local privește spre (sin a, cos a))
 const rot=(t,x,z,a,s=1,h=0)=>ob(t,x,z,90-a,s,h);
-// o mașină în locul de parcare cel mai apropiat de punct
-const parcat=(t,x,z,c,intoarsa)=>{const [s,d]=M(x,z);let b=1e9,q;for(const l of LOCURI){const e=(l[0]-s)**2+(l[1]-d)**2;if(e<b){b=e;q=l}}return[t,q[0],q[1],q[2]+(intoarsa?180:0),1,0,c]};
 // pomii: tipul din src/natura.js, mărimea în sutimi, 1 = trunchi văruit
 const pom=(t,x,z,m=100,v=0)=>[t,...M(x,z),m,v],SALCIE=1,PLOP=3,POM=4,PRUN=6,TANAR=9,PAULOWNIA=10,ARTAR=12,STEJAR=13,MESTEACAN=14,BRAD=2,CARPEN=8;
 const cercP=(x,z,r)=>[...Array(32)].map((_,i)=>M(x+Math.cos(i/32*6.2832)*r,z+Math.sin(i/32*6.2832)*r));
@@ -75,9 +73,7 @@ const FEL=[[386,-805.6],[400,-812.6],[411.2,-826],[421.6,-842.8],[432.2,-859.8],
   // gardul viu și tufele
   ...[0,1,2].map(i=>rot('gardviu',431.8+i*3,-801.4,0,1,-.05)),...[0,1,2,3,4,5,6].map(i=>rot('gardviu',453+i*3,-800.4,0,1,-.05)),
   ...[-836,-830,-828,-823.4,-821.5,-814,-812.6].map(z=>ob('tufis',445,z,z*7,.72)),...[-833.4,-828.8,-826,-821,-819,-812.4].map(z=>ob('tufis',463,z,z*5,.74)),...[[427.9,-817.4],[431.4,-812],[434,-811]].map(([x,z])=>ob('tufis',x,z,x,.8)),
-  ...[...Array(20)].map((_,i)=>ob('roze',467+i*4.6,-869.6-i*.235,87,1,-.02)),...[[478,-869.8],[514,-871.7],[552,-873.8]].map(([x,z])=>ob('iris',x,z,87,1,-.02)),
-  // ziua parcările sunt aproape goale; mașinile de noapte le aduce src/tura.js
-  parcat('logan',428.9,-842.4,'#e9e9e6'),parcat('clio',441.5,-831.3,'#a8181c'),parcat('duba',477.2,-815.4,'#eeeeec'),parcat('hatch',491.4,-840.9,'#1c2f86'),parcat('sedan',538.7,-867.3,'#9fa5a9'),parcat('break_',618.6,-877.2,'#30353a')];
+  ...[...Array(20)].map((_,i)=>ob('roze',467+i*4.6,-869.6-i*.235,87,1,-.02)),...[[478,-869.8],[514,-871.7],[552,-873.8]].map(([x,z])=>ob('iris',x,z,87,1,-.02))];
 {const c=['vis','por','alb','roz','var'];pomi.slice(0,17).forEach((p,i)=>obiecte.push(['trunchi_'+c[(i*3+(i>>2))%5],p[1],p[2],0,p[3]*.0122,0]))}
 // stâlpișorii de pe trotuarul de la intrare
 {const A=[[331.8,-721.6],[340.6,-735.8],[347.4,-751.6],[351.8,-764.8]];let r=0;for(let i=0;i<3;i++){const [a,b]=[A[i],A[i+1]],n=Math.hypot(b[0]-a[0],b[1]-a[1]);for(;r<n;r+=1.7)obiecte.push(ob('stalpisor_n',a[0]+(b[0]-a[0])*r/n-.5,a[1]+(b[1]-a[1])*r/n));r-=n}}
