@@ -100,3 +100,19 @@ Clădirea 2102 e scoasă de aici, iar cele două cabane vișinii sunt făcute î
 - Toate mașinile parcate vin din `src/tura.js`, prin `str.pe` (desen, umbre și ciocniri ca la orice mașină parcată): ziua 8, la apus 40%, noaptea toate locurile din `data/padure_tura.json` care nu ating circuitul sau alt obiect. Merge și fără tura pornită; la fel tinerii și boxele, noaptea.
 - 0–3 mașini fac ocolul întreg mereu, zi și noapte, în locul celor 13 de dinainte. Două mașini care se așteaptă una pe alta: după 4 s trece pe lângă, după 10 s merge oricum.
 - Un test care vrea parcările goale pune `J.tura.stari.noapte=[]`, `J.tura.aprinse=[]`, `J.tura.ora=''`.
+
+## Predare pentru restul orașului (citește întâi asta)
+**Ce există.** Motorul de locuri `src/scena.js` ridică din descrieri (`src/scene/*.js`) clădiri cu goluri, garduri, suprafețe, marcaje, firme, coliziuni și înălțimi la mers. Mașinile (`caroserie.js`, `planse.js`), condusul (`condus.js`), pomii și asfaltul (`copaci.js`, `asfalt.js`) sunt gata pentru tot orașul și nu se refac pe stradă.
+
+**Cum se adaugă o stradă.**
+1. O fișă JSON: clădiri după id-ul din `data/oras.json`, cu etaje, acoperiș, culori, goluri pe laturi, garduri, firme, pomi. Pozele se privesc, nu se copiază; distanțele vin din hartă.
+2. `src/scene/<strada>.js` după modelul `case.js`, plus importul și intrarea în `SCENE` din `scena.js`. Id-urile refăcute merg în `inloc`.
+3. Firme noi într-un `src/desene_<zona>.js`; piese noi într-un modul propriu. Un fir, o ramură, fișierele lui.
+4. Fiecare fir aduce `refacere` în ramura lui înainte de predare și scrie aici, în jos, doar ce a schimbat în fișierele altora.
+
+**Ce verifică roboții** (`lucru/teste`, folderul comun): `robot.mjs` pomi, garduri și clădiri pe drum, repere acoperite; `ciocn.mjs` pereții; `circuit.mjs` și `tura.mjs` conduc un traseu și spun unde se lovesc și de ce; `joaca2.mjs` povestea cap-coadă (`FARA=1` fără capturi). `J.traficPas(dt)` și `J.tura.pas(dt)` mișcă lumea fără să deseneze.
+
+**Viteza pe Mac.** Se măsoară pe versiunea publicată într-un subfolder `proba/` de pe `main`, care dispare la publicarea următoare.
+
+**Cât a durat Pădurea.** 26 decembrie, 02:08–03:00 UTC, cam 50 de minute de la cerere la publicare, cu cinci fire în paralel; în timpul acesta s-au făcut și mașinile, condusul, pomii și asfaltul, care nu se mai repetă.
+
