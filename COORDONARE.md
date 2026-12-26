@@ -201,3 +201,7 @@ Tabla din `src/materiale.js` e mată: culorile de acoperiș din fișe se văd ac
 - `cr_pista0..11`: pista de biciclete de pe partea de răsărit, de la Alexandru Ghica la Dunării, întreruptă la intersecții. `cr_colt` (`corp[5076]`), `cr_rosu` (`corp[5482]`, `corp[5483]` și gardul roșu), `cr_vila` (`corp[6705]`, care înlocuiește varianta din `repere_oras.js`), `cr_sticla` (clădirea de sticlă, care lipsește din `data/oras.json`), `cr_zid0..1` (zidul școlii), `cr_terasa` (`corp[6806]`, magazinul mixt, poarta primăriei, clopotele de reciclare).
 - `o_placi`, `o_tabla` (`corp[4540]`), `o_balcon` (`corp[3259]`), `o_crem` (`corp[3223]`), `o_atelier` (`corp[2755]`), `o_cauciuc`.
 - La funcția `lat`, fața dinspre stradă este 3 pentru casele cu u negativ și 1 pentru cele cu u pozitiv.
+
+## Tudor Vladimirescu (`src/scene/tudor.js`, `tools/24_tudor.py`)
+- `tv_metal` (Metallic Group, în locul 5022 și 5028), `tv_rosie` (`corp[5003]`), `tv_fronton` (`corp[5035]`, `corp[5679]`), `tv_placi` (`corp[5554]`, `corp[5553]`, `corp[5572]`, `corp[5564]`), `tv_alb`, `tv_bovindou` (`corp[6651]`), `tv_galbena` (`corp[6506]`), `tv_habibi` (Habibi DNS, `corp[6684]`, `corp[6685]`), `tv_bloc` (parterul blocului 6513), `tv_curte`, `tv_gri` (`corp[6852]`, `corp[6851]`), `tv_alba` (`corp[6917]`, `corp[6862]`), `tv_hala` (`corp[7042]`).
+- `timpan` din `ghica.js` desenează acum un singur triunghi; înainte făcea trepte care se vedeau sub streașină, la toate casele cu acoperiș în două ape.
