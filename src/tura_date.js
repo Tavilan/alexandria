@@ -9,7 +9,7 @@ export const TRASEU={
   intors:[[559.6,-963],[562.6,-954],[566.8,-946],[571.2,-938],[574.2,-931.5],[576.6,-925.3],[578.2,-919.8],[579.2,-914],[579.7,-908.2],[579.6,-902.3],[579,-896.5],[577.8,-890.8],[576.2,-885.1],[574.3,-879.6],[571.7,-874.4],[568.5,-869.8],[564.3,-866.3],[559.2,-864],[553.6,-863.1],[547.6,-862.8],[541.6,-862.3],[535.7,-861.9],[529.7,-861.5],[523.7,-861.1],[517.7,-860.7],[511.8,-860.3],[505.8,-859.9],[499.8,-859.5],[493.8,-859.1],[487.8,-858.7],[481.8,-858.2],[475.8,-857.6],[469.9,-856.9],[463.9,-856.1],[457.9,-855.1],[452,-853.9],[446,-852.3],[440.3,-849],[436.3,-844.1],[432.9,-839.2],[429.6,-834],[426.4,-829],[423,-824.2],[419.3,-819.8],[415.1,-815.9],[410.2,-812.8],[404.9,-810.1],[399.6,-807.6],[394.1,-805.4],[388.5,-803.5],[382.7,-801.6],[377.1,-798.8],[372,-795.3],[367.3,-791.3],[363.3,-786.4],[360.3,-780.9],[358,-775.3],[355.8,-769.7],[353.9,-763.9],[352.2,-758.2],[350.3,-752.6],[348.1,-747.1],[345.7,-741.6],[343.3,-736.1],[340.6,-730.9],[337.6,-725.8],[334.5,-720.7],[332.9,-718.1]]};
 export const TINTA=[13.6,-6.6];
 // boxele: una în fiecare parcare, cu piesa ei
-export const BOXE=[{p:la(5.9,-7.1),n:'manea_alexandrie'},{p:[454,-824],n:'manea_gratar'},{p:[606,-882],n:'manea_moped'}];
+export const BOXE=[{p:la(5.9,-7.1),n:'manea_crinul'},{p:[454,-824],n:'manea_gratar'},{p:[606,-882],n:'manea_moped'}];
 // mașinile adunate: rândul din mijloc, lângă restaurant și la nord; pe celelalte locuri le împarte aduna(). a: 0 cu fața spre vest, π spre est, π/2 spre sud
 const mij=(i,m,c,o)=>{const s=8.6-2.75*i;return{s,d:-6.3-.13*s,a:(o.vest?0:Math.PI)-.13,m,c,...o}},P=Math.PI/2;
 export const PARCATE=[mij(0,'lux','#0b0c0f',{}),mij(1,'coupe','#6d1013',{vest:1,neon:4}),mij(3,'suvm','#1a1b1e',{}),mij(5,'coupe','#e6e6e2',{neon:1}),
@@ -28,3 +28,5 @@ export function aduna(parcare,liber,max){const r=n=>{const v=Math.sin(n*127.1+3.
   for(const p of [...L].sort((a,b)=>r(a.i)-r(b.i)))if(p.ok&&!M.has(p.i)&&vecin(p,1)&&vecin(p,-1)&&G.length<16&&G.every(g=>Math.hypot(g.x-p.x,g.z-p.z)>15)){G.push({x:p.x,z:p.z,r:1,rot:r(p.i+9)*6.28});M.set(p.i,null);for(const k of[1,-1])M.set(p.i+k,L[p.i+k])}
   for(const p of [...L].sort((a,b)=>r(a.i+500)-r(b.i+500))){if([...M.values()].filter(Boolean).length>=max)break;if(p.ok&&!M.has(p.i))M.set(p.i,p)}
   return{grupuri:G,masini:[...M.values()].filter(Boolean).sort((a,b)=>r(a.i+500)-r(b.i+500)).slice(0,max).map(p=>({x:p.x,z:p.z,a:p.a+(r(p.i+40)<.45?Math.PI:0)+(r(p.i+60)-.5)*.05,m:LUXE[r(p.i+70)*LUXE.length|0],c:CUL[r(p.i+80)*CUL.length|0],lum:r(p.i+90)<.07?1:0,neon:r(p.i+100)<.1?1+(r(p.i+110)*4|0):0}))}}
+// ce cântă în mașina ta, pe rând; boxele din parcări au piesele lor
+export const PIESE=['manea_tura','manea_moped','manea_drept'];
