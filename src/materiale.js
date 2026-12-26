@@ -10,7 +10,7 @@ export const FEL_N=256,FEL_M=3;
 const NL=3,felD=new Float32Array(FEL_N*FEL_N*NL*4),felR=new Float32Array(FEL_N*FEL_N*NL);U.tFel.value=new THREE.DataTexture(felD,FEL_N,FEL_N*NL,THREE.RGBAFormat,THREE.FloatType);
 // felul lămpii: 1 stradală cu sodiu, 2 glob cald, 3 stradală alb rece, 4 glob alb rece
 export function puneFelinare(L,cx,cz){const N=FEL_N,NN=N*N,m=FEL_M,ox=(Math.floor(cx/m)-N/2)*m,oz=(Math.floor(cz/m)-N/2)*m,R=27;felD.fill(0);felR.fill(0);
-  for(const [x,y,z,t] of L){const I=t%2?520:60,i0=Math.max(0,Math.floor((x-R-ox)/m)),i1=Math.min(N-1,Math.ceil((x+R-ox)/m)),j0=Math.max(0,Math.floor((z-R-oz)/m)),j1=Math.min(N-1,Math.ceil((z+R-oz)/m));
+  for(const [x,y,z,t] of L){const I=t%2?520:t===2?105:60,i0=Math.max(0,Math.floor((x-R-ox)/m)),i1=Math.min(N-1,Math.ceil((x+R-ox)/m)),j0=Math.max(0,Math.floor((z-R-oz)/m)),j1=Math.min(N-1,Math.ceil((z+R-oz)/m));
     for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const D=(ox+(i+.5)*m-x)**2+(oz+(j+.5)*m-z)**2+y*y*.6;if(D>R*R)continue;const e=I*(1-D/(R*R))**2/(D+1.5),k=j*N+i;let q=0;while(q<NL&&felR[k+q*NN]>=e)q++;if(q===NL)continue;
       for(let p=NL-1;p>q;p--){const a=k+p*NN,b=a-NN;felR[a]=felR[b];felD.copyWithin(a*4,b*4,b*4+4)}const a=k+q*NN;felR[a]=e;felD[a*4]=x;felD[a*4+1]=y;felD[a*4+2]=z;felD[a*4+3]=t}}
   U.uFel.value.set(ox,oz,1/(N*m),1);U.tFel.value.needsUpdate=true}
@@ -79,7 +79,7 @@ if(uVis.w>.5){vec3 vn=inverseTransformDirection(geometryNormal,viewMatrix);vec2 
 if(uFel.w>.01){vec2 fu=(vFogW.xz-uFel.xy)*uFel.z;IncidentLight fL;fL.visible=true;
  if(fu.x>0.&&fu.y>0.&&fu.x<1.&&fu.y<1.)for(int k=0;k<3;k++){vec4 q=textureLod(tFel,vec2(fu.x,(fu.y+float(k))/3.),0.);if(q.w<.5)break;
   vec3 l=q.xyz-vFogW;float d=length(l);l/=d;float r=clamp(1.-pow(d/27.,2.),0.,1.);r*=r;
-  bool st=q.w<1.5||abs(q.w-3.)<.5;float e=st?520.*smoothstep(-.02,.55,l.y):60.;
+  bool st=q.w<1.5||abs(q.w-3.)<.5;float e=st?520.*smoothstep(-.02,.55,l.y):q.w<2.5?105.:60.;
   fL.color=(q.w>2.5?vec3(.80,.93,1.):st?vec3(1.,.66,.34):vec3(1.,.80,.55))*e*r/(d*d+1.5)*uFel.w;
   fL.direction=normalize((viewMatrix*vec4(l,0.)).xyz);RE_Direct(fL,geometryPosition,geometryNormal,geometryViewDir,geometryClearcoatNormal,material,reflectedLight);}
  for(int k=0;k<5;k++){if(uFar[k].w<.01)continue;vec3 l=uFar[k].xyz-vFogW;float d=length(l);if(d>48.)continue;l/=d;float c=dot(-l,uFarD[k]);if(c<.55)continue;
@@ -165,7 +165,7 @@ void oras(inout vec3 alb){
   if(L==16&&sol){ // pietonala veche: medalioane octogonale din marmură spartă, brâu roșcat, beton turnat pe margini
     vec2 g=vW.xz-vec2(-109.4,-216.2);float s=dot(g,vec2(.7431,.6692)),q=dot(g,vec2(-.6692,.7431));bool ax=s>-4.&&s<834.&&abs(q)<30.;
     vec4 be=texture(tD,vec3(vW.xz/3.7,15.))*1.5;vec3 ben=texture(tN,vec3(vW.xz/3.7,15.)).xyz;vec2 ro=vec2(abs(fract(s/3.05)-.5),abs(fract(q/3.05+.5)-.5))*3.05;float rost=smoothstep(1.512,1.50,max(ro.x,ro.y));float ton=h12(floor(vec2(s/3.05,q/3.05+.5)));
-    t.rgb=mix(vec3(.05),be.rgb*(.60+.18*ton),rost);nr=ben;
+    t.rgb=mix(vec3(.105,.10,.092),be.rgb*(.60+.18*ton),rost);nr=ben;
     #define LIN(e,g) smoothstep(.02,-.02,abs(e)-(g))
     if(ax&&q>${Q_JOS.toFixed(1)}&&q<${Q_SUS.toFixed(1)}&&s>0.&&s<${(LUNG*RAND).toFixed(1)}){
       // harta măsurată din fotografii (pavaj.js): ce piatră stă în fiecare loc; marginile brâielor se rup după conturul spărturilor
@@ -174,10 +174,10 @@ void oras(inout vec3 alb){
       vec4 hp=textureGrad(tPavaj,vec2(cp.x-rd*${LUNG.toFixed(1)},rd*lt+.5+cp.y-(${Q_JOS.toFixed(1)}))*mk,dsx*mk,dsy*mk);vec2 pas=vec2(.5-clamp(dist*.012,0.,.42),.5+clamp(dist*.012,0.,.42));
       float moz=smoothstep(pas.x,pas.y,hp.r),ngr=smoothstep(pas.x,pas.y,hp.b),ros=smoothstep(pas.x,pas.y,hp.g)*(1.-ngr),brun=smoothstep(.66,.84,hp.a),roz=clamp(hp.a*2.,0.,1.)*(1.-brun);
       vec2 w=vec2(1e3);float k=-1.;if(dist<140.)for(int i=0;i<${MEDALIOANE.length};i++){vec2 v=cp-MED[i];if(abs(v.x)<1.7&&abs(v.y)<1.7){w=vec2(s,q)-MED[i];k=float(i);}}
-      if(moz>0.){float br=clamp(max(max(ros,ngr),brun*.8),0.,1.),fin=step(.5,br);float dc=mix(4.9,8.8,fin);vec2 pc=vW.xz*dc+vn(vW.xz*1.1)*.5;float fw=max(length(dFdx(vW.xz)),length(dFdy(vW.xz)))*dc,av=smoothstep(.45,1.3,fw);
+      if(moz>0.){float br=clamp(max(max(ros,ngr),brun*.8),0.,1.),fin=step(.5,br);float dc=mix(8.2,11.5,fin);vec2 pc=vW.xz*dc+vn(vW.xz*1.1)*.5;float fw=max(length(dFdx(vW.xz)),length(dFdy(vW.xz)))*dc,av=smoothstep(.45,1.3,fw);
         // spărturile: cele mai multe albe-crem, câteva roz sau piersică, rar câte una cenușie
         vec3 mo;float ro2=0.;vec3 med=vec3(.475,.452,.415);med=mix(med,vec3(.43,.335,.29),roz);med=mix(med,vec3(.245,.115,.088),clamp(ros,0.,1.));med=mix(med,vec3(.10,.115,.122),clamp(ngr,0.,1.)*(1.-ros));med=mix(med,vec3(.175,.088,.066),brun);
-        if(av<1.){vec4 sp=spart(pc);float c0=sp.y,c1=sp.z;float l=.024+.018*c1;ro2=smoothstep(l+fw*.5,l-fw*.5,sp.x);vec3 al=c0<.87-roz*.55?mix(vec3(.50,.485,.45),vec3(.64,.615,.565),c1):c0<.95?mix(vec3(.54,.375,.29),vec3(.60,.46,.36),c1):c0<.98?vec3(.52,.44,.33):vec3(.30,.31,.31);
+        if(av<1.){vec4 sp=spart(pc);float c0=sp.y,c1=sp.z;float l=.024+.018*c1;ro2=smoothstep(l+fw*.5,l-fw*.5,sp.x);vec3 al=c0<.90-roz*.55?mix(vec3(.50,.485,.45),vec3(.64,.615,.565),c1):c0<.965?mix(vec3(.52,.40,.33),vec3(.58,.48,.40),c1):c0<.98?vec3(.52,.44,.33):vec3(.30,.31,.31);
           al=mix(al,mix(vec3(.21,.095,.075),vec3(.40,.235,.185),c0*.6+c1*.4),clamp(ros,0.,1.));al=mix(al,mix(vec3(.07,.082,.09),vec3(.155,.17,.178),c0),clamp(ngr,0.,1.)*(1.-ros));al=mix(al,mix(vec3(.15,.062,.045),vec3(.30,.15,.11),c0*.5+c1*.5),brun);
           al*=.80+.34*c1;{vec2 um=mat2(cos(c0*40.),-sin(c0*40.),sin(c0*40.),cos(c0*40.))*vW.xz*.55+c1*9.;vec3 pm=textureGrad(tD,vec3(um,12.),dFdx(vW.xz)*.55,dFdy(vW.xz)*.55).rgb/uMed[12];al*=mix(vec3(1.),clamp(pm,.35,1.7),.85);}al*=.80+.2*smoothstep(.0,.13,sp.x);float gol=smoothstep(.52,.70,vn(vW.xz*.55+3.));mo=mix(al,mix(vec3(.27,.26,.238),vec3(.062,.058,.05),gol),ro2);mo=mix(mo,med,av);}else mo=med;
         float ros1=fbm(vW.xz*.42);mo*=(.46+.40*ros1)*(.86+.28*vn(vW.xz*.23+40.));

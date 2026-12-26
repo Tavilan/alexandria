@@ -4,9 +4,9 @@ const V3=(p,y)=>new THREE.Vector3(p[0],y,p[1]),m=(c,k)=>c.map(v=>v*k),hex=h=>{co
 const alea=n=>{let a=(n*2654435761)>>>0;return()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
 const ALB=[1.0,.985,.95],BET=[.86,.84,.78],BLEU=[.035,.055,.16],CARO=[3.1,1.62,.86];
 const lat=(P,f)=>P.forEach((p,i)=>f(latura(loc(...p),loc(...P[(i+1)%P.length])),i));
-const curge=(det,K,n,y,r,c,d=.5,w=K.w)=>{for(let u=.3;u<w-.3;u+=.4+r()*1.4){const l=.04+r()*.14;K.pan(det,u,u+l,n,y-d*(.3+r()*.7),y,S.BETON,m(c,.86),m(c,.46+r()*.16))}};
+export const curge=(det,K,n,y,r,c,d=.5,w=K.w)=>{for(let u=.3;u<w-.3;u+=.4+r()*1.4){const l=.04+r()*.14;K.pan(det,u,u+l,n,y-d*(.3+r()*.7),y,S.BETON,m(c,.86),m(c,.46+r()*.16))}};
 // tâmplărie de aluminiu cu ochiuri egale
-const geam=(z,det,K,u0,u1,n,y0,y1,pas,ram,g=[.03,.045,.05],oriz=[])=>{K.pan(z,u0,u1,n,y0,y1,S.VOPSEA,g);const k=Math.max(1,Math.round((u1-u0)/pas));for(let i=0;i<=k;i++)K.cut(z,u0+(u1-u0)*i/k,(y0+y1)/2,n+.03,.03,(y1-y0)/2,.035,S.VOPSEA,ram);for(const y of[y0+.03,y1-.03,...oriz])K.cut(z,(u0+u1)/2,y,n+.03,(u1-u0)/2,.03,.035,S.VOPSEA,ram)};
+export const geam=(z,det,K,u0,u1,n,y0,y1,pas,ram,g=[.03,.045,.05],oriz=[])=>{K.pan(z,u0,u1,n,y0,y1,S.VOPSEA,g);const k=Math.max(1,Math.round((u1-u0)/pas));for(let i=0;i<=k;i++)K.cut(z,u0+(u1-u0)*i/k,(y0+y1)/2,n+.03,.03,(y1-y0)/2,.035,S.VOPSEA,ram);for(const y of[y0+.03,y1-.03,...oriz])K.cut(z,(u0+u1)/2,y,n+.03,(u1-u0)/2,.03,.035,S.VOPSEA,ram)};
 export function crinulVechi(z,det){const P=[[477.5,17.5],[428.4,17.5],[428.4,55],[477.5,55]],r=alea(77),H=9.55;
   lat(P,(K,i)=>{const {w}=K,fata=i===0;
     if(fata)parterul(z,det,K,{c:ALB,brau:[.95,.92,.86],stalp:[1.0,.98,.94],Lst:S.TENCUIALA,yb:3.25},r);else{K.pan(z,0,w,0,0,.7,S.PIATRA,[.4,.39,.36],[.6,.58,.54]);K.pan(z,0,w,0,.7,3.96,S.TENCUIALA,m(ALB,.78),m(ALB,.92),[w>4&&i<3?3:0,33,0,.3+i*.2])}
@@ -54,4 +54,3 @@ export const colt=(z,det)=>{const c=[1.05,1.04,1.0],[x,y]=loc(246.4,-13.2),r=ale
   const N=22,R=4.35;for(let i=0;i<N;i++){const p=j=>[x+Math.cos(j/N*6.2832)*R,y-Math.sin(j/N*6.2832)*R],a=p(i),b=p(i+1);const K=latura(a,b);K.pan(z,0,K.w,0,.1,3.58,S.VOPSEA,[.012,.015,.018]);K.pan(z,0,K.w,0,4.1,7.1,S.VOPSEA,[.012,.015,.018]);for(const h of[[.1,3.5],[4.1,3.0]])K.cut(z,0,h[0]+h[1]/2,.01,.022,h[1]/2,.02,S.VOPSEA,[.30,.30,.30]);K.cut(z,K.w/2,2.45,.01,K.w/2,.02,.02,S.VOPSEA,[.30,.30,.30])}
   for(let i=0;i<9;i++){const a=UNGHI+(i/9)*6.2832;z.strung(x+Math.cos(a)*4.85,y-Math.sin(a)*4.85,[[.21,.1],[.21,7.06]],16,S.TENCUIALA,c)}
   const [sx,sy]=loc(254.2,-14.6);z.strung(sx,sy,[[.16,.1],[.16,4.6],[0,4.62]],14,S.TENCUIALA,c);const n=20,V=(a,R,h)=>new THREE.Vector3(sx+Math.cos(a)*R,h,sy-Math.sin(a)*R);for(let i=0;i<n;i++){const a=2.1+i*.29,b=a+.32,h=.3+i*.18;z.quad(V(a,.14,h),V(a,1.45,h),V(b,1.45,h),V(b,.14,h),S.TENCUIALA,c);z.quad(V(b,.14,h-.07),V(b,1.45,h-.07),V(a,1.45,h-.07),V(a,.14,h-.07),S.TENCUIALA,m(c,.7));z.quad(V(a,1.45,h-.07),V(b,1.45,h-.07+.18),V(b,1.45,h+1.08),V(a,1.45,h+.9),S.TENCUIALA,c);z.quad(V(b,1.42,h-.07+.18),V(a,1.42,h-.07),V(a,1.42,h+.9),V(b,1.42,h+1.08),S.TENCUIALA,m(c,.85))}};
-corp[7649]=(z,det,b,i)=>{corp.f(z,det,Object.assign([...b],{vit:1}),i);colt(z,det)};

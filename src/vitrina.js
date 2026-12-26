@@ -1,7 +1,7 @@
 // Pietonala veche, bucată cu bucată: rondourile cu borduri de beton, castanii văruiți, băncile, pergolele și fântâna.
 // Rondourile și nodurile cu pergole au locul și mărimea măsurate din fotografii (la fel ca mozaicul din pavaj.js).
 // Coordonate pe ax: s crește de la Ion Creangă spre București, q > 0 e spre Dunării, q < 0 spre blocuri.
-import * as THREE from 'three';import {S} from './materiale.js';import {FANTANA,NODURI,axa,dep} from './pavaj.js';
+import * as THREE from 'three';import {S} from './materiale.js';import {inel} from './fatade.js';import {FANTANA,NODURI,axa,dep} from './pavaj.js';
 const X0=-109.4,Z0=-216.2,C=.7431,D=.6692;export const UNGHI=Math.atan2(-D,C);
 export const loc=(s,q)=>[X0+s*C-q*D,Z0+s*D+q*C],peAx=(x,z)=>[(x-X0)*C+(z-Z0)*D,-(x-X0)*D+(z-Z0)*C];
 const CS=200,BUCATI=[[-2,328],[349,642],[662,816]],Q0=-20,Q1=13.6;export {FANTANA};
@@ -30,6 +30,8 @@ const zidit=(s0,s1,q0,q1)=>{for(let s=s0;s<=s1+.01;s+=1)for(let q=q0;q<=q1+.01;q
 export const vitrina={insule:[],mob:new Map(),locuri:[],zid:[],fant:null};
 // pavajul nou, rondourile și mobilierul; se cheamă înainte de a ridica orașul
 export function pregateste(DD){const V=vitrina,mob=(t,s,q,a=0,h=0,sc=1)=>{const [x,z]=loc(s,q),k=Math.floor(x/CS)+','+Math.floor(-z/CS);(V.mob.get(k)||V.mob.set(k,[]).get(k)).push([t,x,z,UNGHI+a,sc,h])},pom=(tip,s,q,m)=>{const [x,z]=loc(s,q);DD.tr.push([Math.round(x*10),Math.round(-z*10),tip,m,1])};
+  // complexul Burnas: peretele e la 16 m de ax pe toată lungimea, iar copertina pe stâlpi rămâne deschisă pe dedesubt
+  DD.b[5492][5]=inel([[66,-41],[61,-41],[61,-60],[17,-60],[17,-38],[11,-38],[11,-16],[66,-16]]);
   for(const b of DD.b){let x=0,y=0;const P=[];for(let k=0;k<b[5].length;k+=2){x+=b[5][k];y+=b[5][k+1];P.push(peAx(x/10,-y/10))}if(P.some(p=>p[0]>-10&&p[0]<830&&Math.abs(p[1])<30))POL.push(P)}
   for(const [a,b] of BUCATI)peDale([[a,Q1],[b,Q1],[b,Q0],[a,Q0]].map(p=>loc(...p)),(k,r)=>{const T=DD.t[k]??={};(T.vit??=[]).push([r])});
   DD.tr=DD.tr.filter(t=>{const [s,q]=peAx(t[0]/10,-t[1]/10);return!(q>Q0&&q<Q1&&BUCATI.some(b=>s>b[0]-3&&s<b[1]+3))});
