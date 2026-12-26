@@ -18,7 +18,7 @@ class Cadru{constructor(o,az){const A=az*Math.PI/180;this.o=o;this.S=Math.sin(A)
 const AUTO=/^(logan|hatch|clio|suv|suvm|break_|sedan|lux|coupe|c1310|matiz|furgon|duba|camion)$/,MOB=new Map(),mu_=[];export const scena={mu:mu_,mob:MOB,fara:new Set()};
 const dala=(x,z)=>Math.floor(x/CS)+','+Math.floor(-z/CS);
 export const inScena=(x,z)=>{for(const q of SCENE)if(Math.hypot(x-q.o[0],z-q.o[1])<q.R)for(const P of q.Pg)if(inP(P,x,z))return q;return null};
-export function pregateste(D){for(const q of SCENE){const K=q.K=new Cadru(q.o,q.az);q.Pg=q.goleste.map(P=>P.map(p=>K.la(...p)));q.R=Math.max(...q.Pg.flat().map(p=>Math.hypot(p[0]-q.o[0],p[1]-q.o[1])))+5;for(const f of q.faraFirme||[])scena.fara.add(f);
+export function pregateste(D){for(const q of SCENE)q.harta?.(D);for(const q of SCENE){const K=q.K=new Cadru(q.o,q.az);q.Pg=q.goleste.map(P=>P.map(p=>K.la(...p)));q.R=Math.max(...q.Pg.flat().map(p=>Math.hypot(p[0]-q.o[0],p[1]-q.o[1])))+5;for(const f of q.faraFirme||[])scena.fara.add(f);
     for(const i of q.inloc||[]){corp[i]=()=>{};D.b[i][5]=[D.b[i][5][0],D.b[i][5][1],1,0,0,1]}for(const [i,v] of Object.entries(q.schimba||{}))Object.assign(D.b[i],v);for(const i in q.laturi||{})PELAT[i]=q.laturi[i]}
   const afara=(a,b)=>!inScena(a/10,-b/10);D.tr=D.tr.filter(t=>afara(t[0],t[1]));D.f=D.f.filter(f=>afara((f[0]+f[2])/2,(f[1]+f[3])/2));for(const n of['pk','gv','cp','fe','x','gp'])if(D[n])D[n]=D[n].filter(p=>afara(p[0],p[1]));
   for(const q of SCENE){const K=q.K;for(const [tip,s,d,mar,v] of q.pomi||[]){const [x,z]=K.la(s,d);D.tr.push([Math.round(x*10),Math.round(-z*10),tip,mar,v??0])}
