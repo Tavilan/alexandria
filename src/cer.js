@@ -1,9 +1,10 @@
 // Cerul: fotografii HDR reale (Poly Haven), soarele găsit în imagine, lumina de mediu cu reflexie de la sol.
 import * as THREE from 'three';import {HDRLoader} from 'three/addons/loaders/HDRLoader.js';import {U} from './materiale.js';
+// rot e ales ca soarele să stea ca în realitate: dimineața la răsărit, ziua spre sud, seara la apus (x e estul, z e sudul)
 export const ORE={
-  dimineata:{f:'dupa',rot:2.2,sol:[1,.86,.66],put:7.2,elev:.42,amb:1.0,ceata:[.70,.78,.90],dens:.00055,glow:[.42,.27,.12],exp:1.3,ud:.55,noapte:0},
-  zi:{f:'zi',rot:.6,sol:[1,.93,.80],put:9.4,elev:.95,amb:1.15,ceata:[.66,.78,.92],dens:.0005,glow:[.2,.16,.1],exp:1.08,ud:.12,noapte:0},
-  apus:{f:'apus',rot:0,sol:[1,.58,.28],put:8.0,elev:.17,amb:.95,ceata:[.80,.62,.56],dens:.00105,glow:[1.0,.46,.16],exp:1.15,ud:.35,noapte:.35},
+  dimineata:{f:'dupa',rot:.82,sol:[1,.86,.66],put:7.2,elev:.42,amb:1.0,ceata:[.70,.78,.90],dens:.00055,glow:[.42,.27,.12],exp:1.3,ud:.55,noapte:0},
+  zi:{f:'zi',rot:-1.145,sol:[1,.93,.80],put:8.3,elev:.95,amb:1.15,ceata:[.66,.78,.92],dens:.0005,glow:[.2,.16,.1],exp:1.08,ud:.12,noapte:0},
+  apus:{f:'apus',rot:-2.32,sol:[1,.58,.28],put:8.0,elev:.17,amb:.95,ceata:[.80,.62,.56],dens:.00105,glow:[1.0,.46,.16],exp:1.15,ud:.35,noapte:.35},
   ploaie:{f:'dupa',rot:2.2,sol:[.86,.92,1],put:.7,elev:.9,amb:1.25,k:.55,gri:.85,ceata:[.50,.55,.60],dens:.0019,glow:[.0,.0,.0],exp:2.0,ud:1,noapte:0,ploaie:1},
   noapte:{f:'noapte',rot:0,sol:[.55,.68,1],put:.6,elev:.8,amb:4.2,k:.026,ceata:[.026,.036,.062],dens:.0009,glow:[.006,.009,.016],exp:2.1,ud:.7,noapte:1}};
 export class Cer{

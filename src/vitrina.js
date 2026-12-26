@@ -1,7 +1,7 @@
 // Pietonala veche, bucată cu bucată: rondourile cu borduri de beton, castanii văruiți, băncile, pergolele și fântâna.
 // Rondourile și nodurile cu pergole au locul și mărimea măsurate din fotografii (la fel ca mozaicul din pavaj.js).
 // Coordonate pe ax: s crește de la Ion Creangă spre București, q > 0 e spre Dunării, q < 0 spre blocuri.
-import * as THREE from 'three';import {S} from './materiale.js';import {inel} from './fatade.js';import {FANTANA,NODURI,axa,dep} from './pavaj.js';
+import * as THREE from 'three';import {S} from './materiale.js';import {inel} from './fatade.js';import {FANTANA,NODURI,axa,dep} from './pavaj.js';import {TIP_POM,POMI,POMI_NOD,POMI_LIBERI} from './pomi_centru.js';
 const X0=-109.4,Z0=-216.2,C=.7431,D=.6692;export const UNGHI=Math.atan2(-D,C);
 export const loc=(s,q)=>[X0+s*C-q*D,Z0+s*D+q*C],peAx=(x,z)=>[(x-X0)*C+(z-Z0)*D,-(x-X0)*D+(z-Z0)*C];
 const CS=200,BUCATI=[[-2,328],[349,642],[662,816]],Q0=-20,Q1=13.6;export {FANTANA};
@@ -29,7 +29,7 @@ const inauntru=(P,s,q)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++)i
 const zidit=(s0,s1,q0,q1)=>{for(let s=s0;s<=s1+.01;s+=1)for(let q=q0;q<=q1+.01;q+=.8)if(POL.some(P=>inauntru(P,s,q)))return true;return false};
 export const vitrina={insule:[],mob:new Map(),locuri:[],zid:[],fant:null};
 // pavajul nou, rondourile și mobilierul; se cheamă înainte de a ridica orașul
-export function pregateste(DD){const V=vitrina,mob=(t,s,q,a=0,h=0,sc=1)=>{const [x,z]=loc(s,q),k=Math.floor(x/CS)+','+Math.floor(-z/CS);(V.mob.get(k)||V.mob.set(k,[]).get(k)).push([t,x,z,UNGHI+a,sc,h])},pom=(tip,s,q,m)=>{const [x,z]=loc(s,q);DD.tr.push([Math.round(x*10),Math.round(-z*10),tip,m,1])};
+export function pregateste(DD){const V=vitrina,mob=(t,s,q,a=0,h=0,sc=1)=>{const [x,z]=loc(s,q),k=Math.floor(x/CS)+','+Math.floor(-z/CS);(V.mob.get(k)||V.mob.set(k,[]).get(k)).push([t,x,z,UNGHI+a,sc,h])},pom=(tip,s,q,m)=>{const [x,z]=loc(s,q);DD.tr.push([Math.round(x*10),Math.round(-z*10),tip,m,1,1])};
   // complexul Burnas: peretele e la 16 m de ax pe toată lungimea, iar copertina pe stâlpi rămâne deschisă pe dedesubt
   DD.b[5492][5]=inel([[66,-41],[61,-41],[61,-60],[17,-60],[17,-38],[11,-38],[11,-16],[66,-16]]);
   for(const b of DD.b){let x=0,y=0;const P=[];for(let k=0;k<b[5].length;k+=2){x+=b[5][k];y+=b[5][k+1];P.push(peAx(x/10,-y/10))}if(P.some(p=>p[0]>-10&&p[0]<830&&Math.abs(p[1])<30))POL.push(P)}
@@ -38,20 +38,20 @@ export function pregateste(DD){const V=vitrina,mob=(t,s,q,a=0,h=0,sc=1)=>{const 
   // locurile unde stă lumea: pe bănci, câte unul sau doi, și la povești în picioare
   const sade=alea(515),loc_=(s,q,a,k)=>{const [x,z]=loc(s,q);V.locuri.push({x,z,a:UNGHI+a,k})},banca=(s,q,a,dl=0)=>{mob('banca',s,q,a,0,1.05);const t=sade();if(t>.62)return;const U=dl?[0,1]:[1,0],n=t<.3?[-.42,.42]:[sade()<.5?-.4:.35];for(const e of n)loc_(s+U[0]*e,q+U[1]*e,a,'sit_chair_idle_neutral')},sfat=(s,q,a)=>{const x=Math.cos(a)*.5,y=Math.sin(a)*.5;loc_(s+x,q+y,-a-Math.PI/2,'gestic_talk_neutral');loc_(s-x,q-y,-a+Math.PI/2,sade()<.5?'idle_neutral':'gestic_talk_neutral')};
   let nr=0;const arie=P=>P.reduce((A,p,i)=>{const q=P[(i+1)%P.length];return A+p[0]*q[1]-q[0]*p[1]},0);
-  const rond=(P,bucati,h,tip,verde)=>{if(arie(P)>0)P=P.slice().reverse();const S_=P.map(p=>p[0]),Q_=P.map(p=>p[1]),I={P,s0:Math.min(...S_),s1:Math.max(...S_),q0:Math.min(...Q_),q1:Math.max(...Q_),n:++nr,h,tip};V.insule.push(I);for(const B of bucati)peDale(B.map(p=>loc(...p)),(k,e)=>{(DD.t[k].ins??=[]).push([e])});P.forEach((p,i)=>V.zid.push([loc(...p),loc(...P[(i+1)%P.length])]));verde(I,alea(nr*7+3),h-.09)};
+  const rond=(P,bucati,h,tip,verde,pam=0)=>{if(arie(P)>0)P=P.slice().reverse();const S_=P.map(p=>p[0]),Q_=P.map(p=>p[1]),I={P,s0:Math.min(...S_),s1:Math.max(...S_),q0:Math.min(...Q_),q1:Math.max(...Q_),n:++nr,h,tip,pam};V.insule.push(I);for(const B of bucati)peDale(B.map(p=>loc(...p)),(k,e)=>{(DD.t[k][pam?'pam':'ins']??=[]).push([e])});P.forEach((p,i)=>V.zid.push([loc(...p),loc(...P[(i+1)%P.length])]));verde(I,alea(nr*7+3),h-.09)};
   const sir=(t,a,b,pas,q,h,sc=1,un=0)=>{const n=Math.max(1,Math.round((b-a)/pas));for(let i=0;i<n;i++)mob(t,a+(i+.5)*(b-a)/n,q,un,h,sc*(b-a)/n/pas)},stat=(t,q0,q1,pas,s,h)=>{const n=Math.max(1,Math.round((q1-q0)/pas));for(let i=0;i<n;i++)mob(t,s,q0+(i+.5)*(q1-q0)/n,Math.PI/2,h,(q1-q0)/n/pas)};
   // rondourile obișnuite, cu bordură joasă de beton
   for(const [s0,s1,a,b,fel,pg] of RONDOURI){let qa=a+dep((s0+s1)/2),qb=b+dep((s0+s1)/2);const sd=Math.sign(b-a);while(Math.abs(qb-qa)>3&&zidit(s0-.4,s1+.4,Math.min(qa,qb)-.7,Math.max(qa,qb)+.7))qb-=sd*.5;if(Math.abs(qb-qa)<=3)continue;const q0=Math.min(qa,qb),q1=Math.max(qa,qb),t=Math.min(1.6,(s1-s0)*.27,(q1-q0)*.3),cut=s0>725||s0>358&&s0<412&&a>0?.25:t,m=(s0+s1)/2,c=(q0+q1)/2;
     const una=(a0,a1)=>{const P=colturi(a0,a1,q0,q1,Math.min(cut,(a1-a0)*.3));rond(P,[P],.34,0,(I,r,h)=>{const L=a1-a0,W=q1-q0,x0=a0+cut*.8,x1=a1-cut*.8;
       if(fel==='g'||fel==='t'||fel==='h'){sir('gardviu',x0,x1,2.75,q0+.75,h);sir('gardviu',x0,x1,2.75,q1-.75,h);if(W>4.4){stat('gardviu',q0+1.4,q1-1.4,2.75,a0+.75,h);stat('gardviu',q0+1.4,q1-1.4,2.75,a1-.75,h)}if(fel==='t')for(let q=q0+2;q<q1-1.7;q+=1.25)sir('gardviu',a0+1.2,a1-1.2,2.75,q,h)}
       else for(let s=a0+1.5;s<a1-1.2;s+=3.4)if(r()<.45)mob(r()<.6?'roze':'iris',s,sd>0?q0+.8:q1-.8,0,h);
-      if(fel==='h'){for(const e of[-.6,.6])mob('gardviu',(a0+a1)/2,c+e,0,h-.05,.75);return}const n=Math.max(1,Math.round(L/(fel==='p'?6.2:8.5)));for(let i=0;i<n;i++){const s=a0+(i+.5)*L/n+(r()-.5),q=c+(r()-.5)*Math.max(0,W-4);const tu=fel==='p'?r()<.55:r()<.16;pom(tu?2:r()<.6?7:r()<.5?0:8,s,q,tu?48+r()*22:sd>0&&s>424&&s<482?62+r()*8:84+r()*24);if(tu&&fel==='p')pom(2,s+1.6,q+.8,40+r()*16)}})};
+      if(fel==='h'){for(const e of[-.6,.6])mob('gardviu',(a0+a1)/2,c+e,0,h-.05,.75);return}for(const [s,f,mr,dq=0] of POMI[s0+(sd>0?'d':'b')]||[])if(s>a0+.4&&s<a1-.4)pom(TIP_POM[f],s,c+Math.max(-W/2+1,Math.min(W/2-1,dq)),mr)},(sd>0?s0>245&&s0<640&&fel!=='h':[431.5,549,567.6].includes(s0))?1:0)};
     if(pg){una(s0,pg-2.1);una(pg+2.1,s1);if(pg-2.1-s0<1.5)V.insule.pop();mob('pergola',pg,sd>0?q0+2.2:q1-2.2,sd>0?Math.PI:0);for(const e of[-1,1])mob('jardin_r',pg+e*1.75,(sd>0?q0:q1)-sd*.2,Math.PI/2)}else una(s0,s1)}
   // nodurile: zidul alb frânt în unghi, bancă sau pergolă în mijloc, plante argintii și tuia în spate
   for(const [s0] of NODURI){const c=axa(s0);for(const sd of[1,-1]){const cu=LANGA[s0][sd>0?0:1]==='p',m=p=>[s0+p[0],c+sd*p[1]];let sp=8.7;while(sp>6.6&&zidit(s0-6,s0+6,Math.min(c+sd*5,c+sd*(sp+.6)),Math.max(c+sd*5,c+sd*(sp+.6))))sp-=.4;
       for(const e of cu?[-1,1]:[0]){const st=e?[[1.95,4.95],[3.1,4.95],[4.4,3.65],[6.35,5.6],[4.8,sp],[1.95,sp]].map(([u,v])=>[u*e,v]):[[-6.35,5.6],[-4.4,3.65],[-3.1,4.95],[3.1,4.95],[4.4,3.65],[6.35,5.6],[4.8,sp],[-4.8,sp]];
         const B=e?[[[1.95,4.95],[3.1,4.95],[4.4,3.65],[6.35,5.6],[4.8,sp],[1.95,sp]].map(([u,v])=>[u*e,v])]:[[[-6.35,5.6],[-4.4,3.65],[-3.1,4.95],[-3.1,sp],[-4.8,sp]],[[-3.1,4.95],[3.1,4.95],[3.1,sp],[-3.1,sp]],[[3.1,4.95],[4.4,3.65],[6.35,5.6],[4.8,sp],[3.1,sp]]];
-        rond(st.map(m),B.map(P=>P.map(m)),.50,1,(I,r,h)=>{for(const k of e?[e]:[-1,1]){for(const [u,v] of[[4.5,4.75],[3.5,5.7],[5.2,5.7]])mob(r()<.75?'covor':'roze',...m([u*k,v]),k*sd*.6+(r()-.5)*.5,h,.55+r()*.12);pom(2,...m([k*(3.9+r()*.5),6.9]),s0>200&&s0<240?52+r()*14:30+r()*14);mob('iris',...m([k*2.9,6.6]),0,h)}if(!e){for(const u of[-2,0,2])mob(r()<.6?'covor':'roze',...m([u,5.7]),0,h,.8);sir('gardviu',s0-2.6,s0+2.6,2.75,c+sd*7.3,h)}})}
+        rond(st.map(m),B.map(P=>P.map(m)),.50,1,(I,r,h)=>{for(const k of e?[e]:[-1,1]){for(const [u,v] of[[4.5,4.75],[3.5,5.7],[5.2,5.7]])mob(r()<.75?'covor':'roze',...m([u*k,v]),k*sd*.6+(r()-.5)*.5,h,.55+r()*.12);for(const [d,u,f,mr] of POMI_NOD[s0]||[])if(d===sd&&Math.sign(u)===k)pom(TIP_POM[f],s0+u,c+sd*Math.min(sp-.9,6.9),mr);mob('iris',...m([k*2.9,6.6]),0,h)}if(!e){for(const u of[-2,0,2])mob(r()<.6?'covor':'roze',...m([u,5.7]),0,h,.8);sir('gardviu',s0-2.6,s0+2.6,2.75,c+sd*7.3,h)}},s0>500?1:0)}
       const rot=sd>0?Math.PI:0;if(cu){mob('pergola',s0,c+sd*6.7,rot);for(const e of[-1,1])mob('jardin_r',s0+e*1.95,c+sd*4.55,Math.PI/2)}banca(s0-(cu?0:1.1),c+sd*(cu?5.6:4.35),rot);if(!cu)banca(s0+1.3,c+sd*4.35,rot);
       const l=s0+7.9*sd;if(!zidit(l-.3,l+.3,c+sd*5.9-.3,c+sd*5.9+.3)){mob('felinar',l,c+sd*5.9,.4);mob('podoaba',l,c+sd*5.9)}mob('cos',s0-7.2*sd,c+sd*5.4,rot);if(sade()<.45)sfat(s0+(sade()-.5)*3,c+sd*2.4,sade()*6.28)}}
   // felinarele și băncile dintre noduri, pe betonul de lângă mozaic
@@ -59,7 +59,7 @@ export function pregateste(DD){const V=vitrina,mob=(t,s,q,a=0,h=0,sc=1)=>{const 
   let al=0;for(let s=9;s<818;s+=11.5){if(s>324&&s<350||s>640&&s<664)continue;al++;const sd=al%2?1:-1,c=axa(s);for(const v of[6.6,5.9,5.2,4.6]){const q=c+sd*v;if(intr(s,q)||zidit(s-.5,s+.5,q-.6,q+.6))continue;if(al%4<2){mob('felinar',s,q,.4);mob('podoaba',s,q)}else if(Math.abs(s-55)>5||sd<0){banca(s,q,sd>0?Math.PI:0);mob('cos',s+1.7,q,sd>0?Math.PI:0);if(sade()<.3)sfat(s-1,c+sd*2.6,sade()*6.28)}break}}
   mob('cos_l',57.2,6.2,0);// aici stă nea Gică
   for(const [s,q,R,f] of ROTUNDE){const P=[...Array(8)].map((_,i)=>[s+Math.cos((i+.5)*Math.PI/4)*R,q+Math.sin((i+.5)*Math.PI/4)*R]);rond(P,[P],f==='f'?.40:.28,0,(I,r,h)=>{if(f==='f')for(let i=0;i<4;i++)mob(i%2?'roze':'iris',s+Math.cos(i*1.57)*R*.4,q+Math.sin(i*1.57)*R*.4,i,h,.7);else for(let v=-R+.7;v<R-.4;v+=1.05){const l=Math.sqrt(R*R-v*v)*2-.8;if(l>1)mob('gardviu',s,q+v,0,h-.52,l/2.92)}})}
-  mob('pergola',423,9.2,Math.PI);
+  mob('pergola',423,9.2,Math.PI);for(const [s,q,f,mr] of POMI_LIBERI)pom(TIP_POM[f],s,q+(s<322?dep(s)*.4:0),mr);
   // fântâna: bazinul oprește mersul
   const F=FANTANA,k=16,R=4.15;for(let i=0;i<k;i++){const p=i=>loc(F[0]+Math.cos(i/k*6.2832)*R,F[1]+Math.sin(i/k*6.2832)*R);V.zid.push([p(i),p(i+1)])}mob('felinar',491.8,-12.2,.4);mob('felinar',500,6.4,.4);mob('felinar',482.8,4.6,.4);banca(492.6,-9,0);banca(488.9,1.1,Math.PI/2,1);banca(503.4,-4.6,-Math.PI/2,1);
   return V}
@@ -72,7 +72,7 @@ export function ridica(k,z,det){const acasa=(s,q)=>{const [x,y]=loc(s,q);return 
         // șanțuri orizontale, ca la travertin, și rostul dintre bucăți
         const mx=(a0[0]+a1[0])/2,mz=(a0[1]+a1[1])/2,an=Math.atan2(-(a1[1]-a0[1]),a1[0]-a0[0]),l=Math.hypot(a1[0]-a0[0],a1[1]-a0[1])/2;if(I.tip)for(const y of[.21,.285,.36,.43])det.cutie(mx,y,mz,an,l*(.86+r()*.12),.007+r()*.004,.004,S.VOPSEA,[.26,.23,.18]);det.cutie(a1[0],(b+h)/2,a1[1],an,.009,(h-b)/2,.006,S.VOPSEA,[.12,.105,.085]);
         if(r()<.16){const q=r(),x=a0[0]+(a1[0]-a0[0])*q,w=a0[1]+(a1[1]-a0[1])*q;det.cutie(x,h-.022+dy,w,an+.2,.05+r()*.09,.028,.012,S.BETON,[.42,.39,.34])}}});
-    z.plan([E.map(pt)],h-.06,S.CURTE,[.62,.50,.38])}
+    z.plan([E.map(pt)],h-.06,S.CURTE,I.pam?[.42,.33,.26]:[.50,.42,.31],I.pam?[13,0,0,0]:undefined)}
   const [fs,fq]=FANTANA;if(acasa(fs,fq)){const [x,y]=loc(fs,fq),N=40,ALB=[.86,.86,.82],AB=[.07,.23,.44],P=(R,a)=>[x+Math.cos(a)*R,y-Math.sin(a)*R];
     z.strung(x,y,[[4.10,.05],[4.10,.17],[4.0,.18,S.TENCUIALA,ALB],[4.0,.60,S.TENCUIALA,ALB],[4.14,.62,S.TENCUIALA,ALB],[4.16,.72,S.TENCUIALA,ALB],[4.12,.76,S.TENCUIALA,[.93,.93,.90]],[3.60,.76,S.TENCUIALA,ALB],[3.56,.73],[3.54,.20]],N,S.VOPSEA,AB);// plăci albe, buză lată, bazin vopsit albastru
     {const c=[...Array(N)].map((_,i)=>{const a=-i/N*6.2832;return[x+Math.cos(a)*3.56,y+Math.sin(a)*3.56]});z.plan([c],.50,S.VOPSEA,[.09,.17,.18])}
