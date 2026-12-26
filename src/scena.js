@@ -11,6 +11,7 @@ import {garaZona} from './scene/gara.js';SCENE.push(garaZona);
 import {autogara} from './scene/autogara.js';SCENE.push(autogara);
 import {peco} from './scene/peco.js';SCENE.push(peco);
 import {catedralaParc} from './scene/catedrala.js';import {capela} from './scene/capela.js';SCENE.push(catedralaParc,capela);
+import {civic} from './scene/civic.js';SCENE.push(civic);
 import {stadionScena} from './scene/stadion.js';SCENE.push(stadionScena);
 const V3=(p,y)=>new THREE.Vector3(p[0],y,p[1]),cul=new Map();
 export const hex=h=>{if(typeof h!=='string')return h;let c=cul.get(h);if(!c){const q=new THREE.Color(h);cul.set(h,c=[q.r,q.g,q.b])}return c};
@@ -44,7 +45,7 @@ export const mascaSol=(k,f)=>{for(const q of SCENE)for(const g of q.solPe.get(k)
 // înălțimea la care se calcă pe solul schimbat
 export function sol(x,z){let h;for(const q of SCENE)if(Math.hypot(x-q.o[0],z-q.o[1])<q.R&&q.Pg.some(P=>inP(P,x,z)))for(const g of q.sol||[])if(inP(g.W,x,z))h=g.h;return h}
 // ------------------------------------------------ piesele
-const SOL={asfalt:[S.ASFALT,'#77757a'],asfalt_vechi:[S.ASFALT,'#85807a'],beton:[S.BETON,'#b9b6ae'],pamant:[S.CURTE,'#64594f'],iarba:[S.IARBA,null],pavele:[S.PAVELE,null],pietris:[S.PIETRIS,null]};
+const SOL={asfalt:[S.ASFALT,'#77757a'],asfalt_vechi:[S.ASFALT,'#85807a'],beton:[S.BETON,'#b9b6ae'],pamant:[S.CURTE,'#64594f'],iarba:[S.IARBA,null],pavele:[S.PAVELE,null],romb:[S.PAVELE,null],pietris:[S.PIETRIS,null]};
 // perete cu goluri: fiecare fâșie dintre două margini de gol se umple numai unde e zid
 export function zidGol(z,K,y0,y1,L,c,G,u0=0,u1=K.w,n=0){const X=[u0,u1];for(const g of G)for(const u of[g[0],g[1]])if(u>u0&&u<u1)X.push(u);X.sort((a,b)=>a-b);const cj=m(c,.86),mij=Math.min(y1,y0+1.1);const pl=(a,b,ya,yb)=>{if(yb-ya<.01)return;if(ya<mij&&yb>mij){K.pan(z,a,b,n,ya,mij,L,cj,c,undefined,ya);K.pan(z,a,b,n,mij,yb,L,c,c,undefined,mij)}else K.pan(z,a,b,n,ya,yb,L,ya<mij?cj:c,c,undefined,ya)};
   for(let i=0;i<X.length-1;i++){const a=X[i],b=X[i+1];if(b-a<.004)continue;const q=(a+b)/2,V=G.filter(g=>g[0]<q&&g[1]>q).sort((p,r)=>p[2]-r[2]);let y=y0;for(const g of V){pl(a,b,y,Math.max(y,g[2]));y=Math.max(y,g[3])}pl(a,b,y,y1)}}

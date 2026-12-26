@@ -1,6 +1,6 @@
 // Reperele orașului, modelate după fotografii reale.
 import * as THREE from 'three';import {S} from './materiale.js';import {Zidar,turla,cruce,patruApe,CUL} from './oras.js';
-import {clopotnite} from './biserici.js';import {stadion} from './stadion.js';import {catedrala} from './catedrala.js';import {primaria,prefectura,finante} from './centru.js';
+import {clopotnite} from './biserici.js';import {stadion} from './stadion.js';import {catedrala} from './catedrala.js';import {finante} from './centru.js';
 const V3=THREE.Vector3;
 const ALB=[.97,.93,.82],ALBA=[.46,.55,.66],PIA=[.88,.84,.76];
 // cadru local: a = în lungul axei, h = sus, b = lateral (dreapta, privind în lungul axei)
@@ -56,7 +56,6 @@ function sfApostoli(z){ // intrarea e spre apus, spre stradă: două turnuri cu 
   k.fatada(arce(4.6,6.6,1,2.7,3.9,{y0:.5}),12.6,.5,S.TENCUIALA,c);for(const s of[-1,1]){k.cut(11.9,3.4,s*2.1,.9,2.9,.2,S.TENCUIALA,c);for(const e of[1.55,2.15])k.strung(13.0,s*e,[[.3,.5],[.3,.85],[.2,.95],[.19,3.5],[.32,3.75],[.32,3.95]],14,S.TENCUIALA,A)}k.cut(12,6.7,0,1.2,.13,2.5,S.TENCUIALA,A);
   {const t=new THREE.Shape([[-2.55,6.8],[2.55,6.8],[0,8.5]].map(p=>new THREE.Vector2(...p)));k.fatada(t,11.2,1.9,S.TENCUIALA,A);cruce(z,...(p=>[p.x,8.4,p.z])(P(12.9,0)),.5,k.ang+1.57)}k.cut(10.85,2.2,0,.06,1.75,1.15,S.VOPSEA,[.20,.08,.05]);for(const b of[-.58,.58])for(const h of[1.4,2.9])k.cut(10.93,h,b,.03,.55,.42,S.VOPSEA,[.27,.12,.08]);
   for(let i=0;i<4;i++)k.cut(13.2+i*.4,.5-i*.12-.06,0,.3+(i?0:.6),.5-i*.12,2.7,S.PIATRA,PIA)}
-export function monument(z){const k=new Cadru(z,-108,8,-.757);{const p=k.P(0,0,0),r=[];for(let i=0;i<8;i++){const a=i/8*6.283+.39;r.push([p.x+13*Math.cos(a),p.z-13*Math.sin(a)])}z.plan([r],.19,S.MOZAIC,[1.08,1.02,.96]);for(let i=0;i<8;i++){const a=r[i],b=r[(i+1)%8];z.perete(a[0],a[1],b[0],b[1],0,.19,S.BETON,[1,1,1],[9,0,0,0])}}k.cut(0,.2,0,3.4,.2,3.4,S.PIATRA,PIA);k.cut(0,.55,0,2.6,.2,2.6,S.PIATRA,PIA);k.cut(0,1.3,0,1.7,.65,1.7,S.PIATRA,PIA);k.strung(0,0,[[1.6,1.9],[1.25,2.6],[1.05,5.1],[1.35,5.4],[1.35,5.75],[0,5.75]],4,S.PIATRA,[.98,.95,.88],{a0:Math.PI/4,fatetat:1});k.cut(-1.12,3.6,0,.07,.5,.6,S.VOPSEA,[.22,.2,.15])}
 // totemul comun al magazinelor de la intrarea spre Kaufland; numele vin din data/locuri.json
 function totem(z){{const q=new Cadru(z,1332,1176,2.64);q.cut(0,8.2,0,.34,8.2,.34,S.VOPSEA,[.75,.05,.05]);q.cut(0,.25,0,1.2,.25,1.2,S.BETON,[.9,.88,.85]);q.cut(0,17.7,0,2.35,2.45,2.35,S.VOPSEA,[.72,.035,.05],{jos:1});q.cut(0,15.1,0,1.5,.16,1.5,S.VOPSEA,[.60,.03,.04],{jos:1})}}
 // poarta de pe Dunării, spre blocurile I: două capete rotunjite, cărămizii, în oglindă
@@ -152,9 +151,9 @@ function zidFiride(z,oras,A,B,of){const L=Math.hypot(B[0]-A[0],B[1]-A[1]),ux=(B[
     if(i%3===0){casa(-.35,.55,[.95,.90,.80],[.62,.12,.06]);pom(.6,.75,[.75,.15,.10]);om(.2,[.95,.95,.9],[.55,.05,.05]);om(.42,[.95,.95,.9],[.08,.08,.25])}
     else if(i%3===1){/* biserică */q(-.3,.3,.35,.75,[.95,.93,.88],.008);q(-.12,.75,.16,1.15,[.95,.93,.88],.009);t([-.2,1.15],[.24,1.15],[.02,1.5],[.10,.25,.45],.010);q(.012,1.48,.03,1.64,[.85,.65,.1],.011);q(-.03,.3,.07,.52,[.3,.15,.05],.012);pom(-.7,.55,[.10,.45,.12]);pom(.72,.6,[.85,.55,.08]);om(.52,[.1,.3,.6],[.9,.85,.8])}
     else{casa(.4,.42,[.35,.60,.80],[.80,.35,.10]);casa(-.45,.36,[.95,.78,.30],[.45,.08,.06]);for(let j=0;j<8;j++){const a=j/8*6.283,b=(j+1)/8*6.283;t([-.45,1.3],[-.45+Math.cos(a)*.17,1.3+Math.sin(a)*.14],[-.45+Math.cos(b)*.17,1.3+Math.sin(b)*.14],[1.0,.75,.05],.010)}om(-.02,[.95,.95,.92],[.65,.08,.12]);om(-.8,[.15,.4,.2],[.95,.9,.8])}}}
-export const SPECIALE={zidPictat,lalele,vedea16,statii,taluz,energie,iesiri,estacada,bariere,chioscuri,petromar,catedrala,gara,poarta,totem,tribuna:stadion,garaje,clopotnite,dedeman,casa_marin:casaMarin,sf_apostoli:sfApostoli,prefectura,primaria,finante};
+export const SPECIALE={zidPictat,lalele,vedea16,statii,taluz,energie,iesiri,estacada,bariere,chioscuri,petromar,catedrala,gara,poarta,totem,tribuna:stadion,garaje,clopotnite,dedeman,casa_marin:casaMarin,sf_apostoli:sfApostoli,finante};
 // reperele sunt împrăștiate prin tot orașul: se taie pe pătrate de 160 m, ca să se deseneze doar cele din față
 function imparte(g,mat,scene){const p=g.attributes.position,I=g.index.array,M=new Map();for(let i=0;i<I.length;i+=3){const k=Math.floor(p.getX(I[i])/160)+','+Math.floor(p.getZ(I[i])/160);let L=M.get(k);if(!L)M.set(k,L=[]);L.push(I[i],I[i+1],I[i+2])}
   const v=new THREE.Vector3(),R=[];for(const L of M.values()){const e=new THREE.BufferGeometry();for(const n in g.attributes)e.setAttribute(n,g.attributes[n]);e.setIndex(L);const b=new THREE.Box3();for(const i of L)b.expandByPoint(v.fromBufferAttribute(p,i));e.boundingSphere=b.getBoundingSphere(new THREE.Sphere());const m=new THREE.Mesh(e,mat);m.castShadow=m.receiveShadow=true;m.matrixAutoUpdate=false;scene.add(m);R.push(m)}return R}
-export function repere(oras,scene,mat){const z=new Zidar(),d=new Zidar();for(const k in SPECIALE)SPECIALE[k](z,d,oras);for(const [r,w] of oras.D.pod||[])pod(z,d,r,w/10,oras);monument(z);
+export function repere(oras,scene,mat){const z=new Zidar(),d=new Zidar();for(const k in SPECIALE)SPECIALE[k](z,d,oras);for(const [r,w] of oras.D.pod||[])pod(z,d,r,w/10,oras);
   oras.speciale=SPECIALE;return[z,d].flatMap(q=>q.i.length?imparte(q.gata(1),mat,scene):[])}
