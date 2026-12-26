@@ -44,3 +44,6 @@ Fiecare fișier exportă un obiect citit de `src/scena.js`; exemple complete: `c
 
 ## Teste
 `?test=1` nu pornește bucla; `J.cadru(dt)` desenează un cadru, `J.poza(ora,x,y,z,yaw,pitch,fov)` pune camera. `?loc=case|blocuri|padure` te lasă direct acolo. Viteza pe Mac o măsoară câte un singur fir odată; ordinea: pomi și asfalt, apoi tura, apoi eu, pe varianta adunată.
+
+## Datele circuitului
+`tools/fise/padure.json`: `circuit` (axa, dus, intoarcere, intors), `obiecte`, `marcaje`, `parcari`, `terenuri`, `vegetatie`, `garduri`, `cladiri_detaliu`, în metri, coordonatele jocului. Clădirea 2102 trebuie mutată de la [450,-856] la [445,-842]: o face ramura `padure-cladiri`.
