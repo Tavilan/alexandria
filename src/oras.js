@@ -152,7 +152,7 @@ export class Oras{
     for(const f of this.laDala||[]){yield;f(k,o,firme,m)}return{m,firme,cx:(i+.5)*CS,cz:-(j+.5)*CS}}
   actualizeaza(x,z,R,buget=5){const t0=performance.now();if(!this.ux||Math.hypot(x-this.ux,z-this.uz)>25||!this.coada){this.ux=x;this.uz=z;const c=[];for(let i=Math.floor((x-R)/CS);i<=Math.floor((x+R)/CS);i++)for(let j=Math.floor((-z-R)/CS);j<=Math.floor((-z+R)/CS);j++){const k=i+','+j;if(!this.D.t[k])continue;const d=Math.hypot((i+.5)*CS-x,-(j+.5)*CS-z);if(d<R+70&&!this.dale.has(k)&&k!==this.curs?.k)c.push([d,k])}c.sort((a,b)=>a[0]-b[0]);this.coada=c;
       for(const [k,d] of this.dale){if(Math.hypot(d.cx-x,d.cz-z)>R+450){for(const m of d.m){this.scene.remove(m);m.geometry.dispose()}this.dale.delete(k);this.stergeDala?.(k)}else this.treapta(d,x,z)}}
-    if(this.coada[0]?.[0]<220)buget=Math.max(buget,9);while((this.curs||this.coada.length)&&performance.now()-t0<buget){const q=this.curs??={k:this.coada[0][1],g:this.dala(this.coada.shift()[1])},r=q.g.next();if(!r.done)continue;this.curs=null;this.dale.set(q.k,r.value);this.treapta(r.value,x,z)}return this.coada.length+(this.curs?1:0)}
+    if(this.coada[0]?.[0]<220)buget=Math.max(buget,7);while((this.curs||this.coada.length)&&performance.now()-t0<buget){const q=this.curs??={k:this.coada[0][1],g:this.dala(this.coada.shift()[1])},r=q.g.next();if(!r.done)continue;this.curs=null;this.dale.set(q.k,r.value);this.treapta(r.value,x,z)}return this.coada.length+(this.curs?1:0)}
   treapta(d,x,z){const e=Math.hypot(d.cx-x,d.cz-z)<330,e2=Math.hypot(d.cx-x,d.cz-z)<250;for(const m of d.m)if(m.userData.aproape)m.visible=e2;else if(m.userData.fin)m.visible=Math.hypot(d.cx-x,d.cz-z)<170;else if(m.userData.mare)m.geometry.setDrawRange(0,e?Infinity:m.userData.mare)}
 }
 cuApe(patruApe);
