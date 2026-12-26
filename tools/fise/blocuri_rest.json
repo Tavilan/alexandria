@@ -14,7 +14,8 @@
 "dungi": "#a9a7a8",
 "bal": "#9a3a38",
 "eav": "#8a3030",
-"fel": "bloc"
+"fel": "bloc",
+"acc": "#a9a7a8"
 },
 {
 "id": 3675,
@@ -23,7 +24,8 @@
 "dungi": "#a9a7a8",
 "bal": "#9a3a38",
 "eav": "#8a3030",
-"fel": "bloc"
+"fel": "bloc",
+"acc": "#a9a7a8"
 },
 {
 "id": 3526,
@@ -714,14 +716,16 @@
 "c": "#dcc0b0",
 "cap": "#dcc4b0",
 "dungi": "#a8bcac",
-"fel": "bloc"
+"fel": "bloc",
+"acc": "#a8bcac"
 },
 {
 "id": 6751,
 "et": 4,
 "c": "#dcc4b4",
 "dungi": "#a4bcaa",
-"fel": "bloc"
+"fel": "bloc",
+"acc": "#a4bcaa"
 },
 {
 "id": 6714,
@@ -1382,7 +1386,8 @@
 "c": "#d8b898",
 "dungi": "#88b098",
 "eav": "#7a5a40",
-"fel": "bloc"
+"fel": "bloc",
+"acc": "#88b098"
 },
 {
 "id": 893,
@@ -1405,7 +1410,8 @@
 "et": 4,
 "c": "#d8c090",
 "dungi": "#a8b488",
-"fel": "bloc"
+"fel": "bloc",
+"acc": "#a8b488"
 },
 {
 "id": 1798,
@@ -1431,7 +1437,8 @@
 "et": 4,
 "c": "#c4bcac",
 "dungi": "#dcc888",
-"fel": "bloc"
+"fel": "bloc",
+"acc": "#dcc888"
 },
 {
 "id": 763,
