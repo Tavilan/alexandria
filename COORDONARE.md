@@ -171,3 +171,6 @@ Verificare: `lucru/teste/centru.mjs` merge pe ax și caută dacă se ajunge la n
 - `src/scene/unu_mai.js`: clinica din colț, `corp[1306]` și `corp[1311]` (Market 1 Mai, fast-food), Non Stop, clădirea de birouri cu oftalmologia, DNK, `corp[8709]` (garajele). Clădirea 8712 devine bloc P+4 în `harta`.
 - `src/scene/kaufland.js`: reclamele, easybox-ul, casa 230, steagul Rompetrol. Halele din `src/special.js` au vitrine numai pe fața cu firma; Kaufland e tablă gri culcată.
 - `fete()` din `src/scene/iesire.js` pune o firmă pe ambele fețe ale unui totem, citibilă din amândouă; `dublu` singur o arată în oglindă pe spate.
+
+## Strada Alexandru Ghica (gata)
+`src/scene/ghica.js`: ITP Auto Papy, parcarea acoperită a hotelului Red Comfort cu spălătoria Jet-On, tinichigeria, Piese Auto cu Cuptorul și insula de la strada București. `tools/17_ghica.py` (o dată, după 16) așază pomii străzii: deși și mijlocii până la strada București, deloc după ea și deloc în fața Sălii Polivalente.
