@@ -1,7 +1,7 @@
 // Strada școlii: continuarea străzii bisericii dincolo de Brâncoveanu. Spre nord-est, gardul cu stâlpi portocalii al școlii, poarta mov, casa
 // cu firma SPECIALE, clădirea galbenă cu firma albastră, grădinița în spatele gardului de șipci; peste drum, spatele blocurilor de la pietonală:
 // pictura murală, casele scărilor, postul de transformare, conductele de tablă, parcările acoperite.
-import * as THREE from 'three';import {S} from '../materiale.js';import {latura} from '../fatade.js';import {fata} from '../fata_bloc.js';import '../desene_manastire.js';import '../desene_scoala.js';
+import * as THREE from 'three';import {S} from '../materiale.js';import {latura} from '../fatade.js';import {fata} from '../fata_bloc.js';import {taieSol} from '../taie_sol.js';import '../desene_manastire.js';import '../desene_scoala.js';
 const O=[362.4,117.1],AZ=132,A_=AZ*Math.PI/180,SI=Math.sin(A_),CO=Math.cos(A_),W=(s,d)=>[O[0]+s*SI+d*CO,O[1]-s*CO+d*SI],T=S.TENCUIALA,V=S.VOPSEA,J={jos:1},sir=(n,f)=>[...Array(n)].map((_,i)=>f(i));
 const h=(a,b=0)=>{const q=Math.sin(a*12.9898+b*78.233)*43758.5453;return q-Math.floor(q)},dr=(a,b,e,f)=>[[a,e],[b,e],[b,f],[a,f]];
 const lum=(q,k=1.25)=>typeof q==='string'?[1,3,5].map(i=>k*(parseInt(q.slice(i,i+2),16)/255)**2.2):q,umb=q=>{const c=lum(q,1.95),m=(c[0]+c[1]+c[2])/3;return c.map(v=>v+(m-v)*.35)},fl=o=>fata({...o,c:typeof o.c==='function'?k=>umb(o.c(k)):umb(o.c)});
@@ -27,12 +27,10 @@ const mas=(L,d,az,p)=>L.map(([n,s,c],i)=>[n,s,d+(i%3-1)*.18,az+(i%2?2:-2)+(i%3==
 export const scoala={id:'scoala',o:O,az:AZ,faraFise:1,faraFirme:['SALON beauty sharmant','Diferit Barber Shop','M&R Beauty Salon'],inloc:[7764,7762,7763,7759,7768,7769,7773,7767],
   laturi:{7760:{2:fPort}},
   harta(D){// parcările de pe margini sunt la nivelul străzii: trotuarul și iarba din hartă se decupează până la bordurile din poze
-    const inR=(x,y)=>{const a=x/10-O[0],b=-y/10-O[1];return[a*SI-b*CO,a*CO+b*SI]},inH=(s,d)=>{const p=W(s,d);return[Math.round(p[0]*10),Math.round(-p[1]*10)]},cit=r=>{const P=[];let x=0,y=0;for(let i=0;i<r.length;i+=2){x+=r[i];y+=r[i+1];P.push(inR(x,y))}return P},scr=P=>{let a=0,b=0;const z=[];for(const q of P){const [X,Y]=inH(...q);z.push(X-a,Y-b);a=X;b=Y}return z};
-    const tai=(P,f)=>{const o=[];P.forEach((a,i)=>{const b=P[(i+1)%P.length],u=f(a),v=f(b);if(u>=0)o.push(a);if((u>=0)!==(v>=0)){const t=u/(u-v);o.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t])}});return o.length>2?o:null},arie=P=>Math.abs(P.reduce((s,a,i)=>{const b=P[(i+1)%P.length];return s+a[0]*b[1]-b[0]*a[1]},0)/2);
+    const inR=(x,y)=>{const a=x/10-O[0],b=-y/10-O[1];return[a*SI-b*CO,a*CO+b*SI]},inH=(s,d)=>{const p=W(s,d);return[Math.round(p[0]*10),Math.round(-p[1]*10)]};
     // aleea dintre parcarea acoperită și blocuri trece pe unde merg mașinile în poze
     {const e=D.e[900];if(e?.[2]===7)for(let i=0;i<e[4].length;i+=2){const [s,d]=inR(e[4][i],e[4][i+1]);if(s>-51&&s<41&&d>14)[e[4][i],e[4][i+1]]=inH(s,15.6)}}
-    for(const R of[[-69.5,45,1.05,6.8],[-57,70.5,-7.7,-1.9]])for(const k of['1,-1','2,-1']){const T_=D.t[k];for(const n of['walk','verge','ped','ground']){if(!T_?.[n])continue;T_[n]=T_[n].flatMap(p=>{const L=p.map(cit),s=L[0].map(q=>q[0]),d=L[0].map(q=>q[1]);if(Math.max(...s)<R[0]||Math.min(...s)>R[1]||Math.max(...d)<R[2]||Math.min(...d)>R[3])return[p];
-      return[[q=>q[1]-R[3]],[q=>R[2]-q[1]],[q=>R[3]-q[1],q=>q[1]-R[2],q=>R[0]-q[0]],[q=>R[3]-q[1],q=>q[1]-R[2],q=>q[0]-R[1]]].map(F=>{const M=L.map(P=>F.reduce((P,f)=>P&&tai(P,f),P));return M[0]&&arie(M[0])>.3?[scr(M[0]),...M.slice(1).filter(m=>m&&arie(m)>.3).map(scr)]:null}).filter(Boolean)})}}},
+    taieSol(D,O,AZ,[[-69.5,45,1.05,6.8],[-57,70.5,-7.7,-1.9]])},
   goleste:[dr(-70,-60,1.2,13),dr(-60,70.5,-30,-1.2),dr(-60,47,1.2,25),dr(-56,-41,20,29),dr(47,70,2.6,24),dr(-14,1,-60,-28),dr(12,32,-46,-28)],
   sol:[{m:'asfalt',h:.012,c:'#84838a',p:dr(-69.5,45,1.0,6.8)},{m:'asfalt',h:.012,c:'#84838a',p:dr(-57,70.5,-7.7,-1.8)},{m:'asfalt_vechi',h:.135,bord:'rosu',farabord:[0,1,3],p:dr(-57,70.5,-10.4,-7.7),c:'#96908a'},
     ...[[-56.6,-55.2],[-44.9,-43.4],[-29.2,-27.6],[-18.8,-17.2],[-5.4,-3],[5,6.4],[15.4,17.2],[38,44.4],[49,50.4],[62,63.4],[67.6,70]].map(([a,b])=>({m:'pamant',h:.13,bord:'rosu',p:dr(a,b,-7.7,-5.3)})),
