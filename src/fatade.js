@@ -39,7 +39,7 @@ export function parterul(z,det,K,O,r){const {w}=K,n=Math.max(1,Math.round(w/3.7)
   {const q=(u,e)=>V3(K.p(u,e),yb);z.quad(q(w,-ad),q(w,0),q(0,0),q(0,-ad),S.TENCUIALA,[.42,.41,.38])}
   K.pan(z,0,w,.06,yb,PAR,S.BETON,m(cb,.80),m(cb,.62),undefined,3);z.quad(V3(K.p(0,.06),PAR),V3(K.p(w,.06),PAR),V3(K.p(w,-.2),PAR),V3(K.p(0,-.2),PAR),S.BETON,m(cb,.55));z.quad(V3(K.p(0,-.02),yb),V3(K.p(w,-.02),yb),V3(K.p(w,.06),yb),V3(K.p(0,.06),yb),S.BETON,m(cb,.4));
   for(let u=.4;u<w-.4;u+=.5+r()*1.5){const l=.05+r()*.16,h=.25+r()*.6;K.pan(det,u,u+l,.064,PAR-h,PAR,S.BETON,m(cb,.70),m(cb,.36+r()*.14))}for(let u=2.4+r();u<w-1;u+=2.4)K.cut(det,u,(yb+PAR)/2,.062,.012,(PAR-yb)/2,.004,S.VOPSEA,[.16,.15,.14]);
-  for(let u=2+r()*5;u<w-1.5;u+=5+r()*7)aer(z,det,K,u,PAR+.42,.03,r)}
+  if(!O.faraAer)for(let u=2+r()*5;u<w-1.5;u+=5+r()*7)aer(z,det,K,u,PAR+.42,.03,r)}
 // corpul de sus, travee cu travee
 const LAT={r:6.4,o:3.3,P:3.5,w:2.75,W:2.75,l:3.5,t:3.4,F:.62,b:1.0,B:1.0,o:1.5};
 export function fatada(z,det,a,b,H,fl,O,sm){if(O.la)O=O.la(a,b)||O;const K=latura(a,b),{w}=K,r=alea(sm*13+7),c=O.c,cc=O.car||CAR;if(O.parter!==0)parterul(z,det,K,O,r);const y0=O.y0??PAR;if(O.corp){O.corp(z,det,K,y0,H,O,r);return}
