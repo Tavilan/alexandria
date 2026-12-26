@@ -205,3 +205,7 @@ Tabla din `src/materiale.js` e mată: culorile de acoperiș din fișe se văd ac
 ## Tudor Vladimirescu (`src/scene/tudor.js`, `tools/24_tudor.py`)
 - `tv_metal` (Metallic Group, în locul 5022 și 5028), `tv_rosie` (`corp[5003]`), `tv_fronton` (`corp[5035]`, `corp[5679]`), `tv_placi` (`corp[5554]`, `corp[5553]`, `corp[5572]`, `corp[5564]`), `tv_alb`, `tv_bovindou` (`corp[6651]`), `tv_galbena` (`corp[6506]`), `tv_habibi` (Habibi DNS, `corp[6684]`, `corp[6685]`), `tv_bloc` (parterul blocului 6513), `tv_curte`, `tv_gri` (`corp[6852]`, `corp[6851]`), `tv_alba` (`corp[6917]`, `corp[6862]`), `tv_hala` (`corp[7042]`).
 - `timpan` din `ghica.js` desenează acum un singur triunghi; înainte făcea trepte care se vedeau sub streașină, la toate casele cu acoperiș în două ape.
+
+## Frații Golești (`src/scene/golesti.js`, `tools/25_golesti.py`)
+- `fg_colt` (`corp[816]`, `corp[812]`), `fg_arcade` (`corp[805]`), `fg_rosie` (în locul 738), `fg_ocru` (`corp[705]`), `fg_zid` (`corp[1086]`), `fg_lei` (`corp[1155]`, `corp[1153]`, `corp[1111]`), `fg_buxus` (`corp[1078]`, `corp[1079]`), `fg_carport` (`corp[8752]`, `corp[8753]`), `fg_inchiriat` (`corp[8754]`), `fg_vile` (`corp[8732]`, `corp[8730]`, `corp[8728]`), `fg_caramida` (`corp[8741]`, `corp[8714]`), `fg_beton` (`corp[8663]`), `fg_siloz` (`corp[8170]`).
+- Casele de la intersecția cu Cuza Vodă, în afară de zidul cu olane, rămân cele din `cuza.js`. Din `case.js` au plecat un gard și un pom care stăteau în fața casei ocru.
