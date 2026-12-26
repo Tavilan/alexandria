@@ -34,6 +34,7 @@ function romb(z,K,u,y,n,q,c=RB){const P=[[u,y-q],[u+q,y],[u,y+q],[u-q,y]].map(([
 // ---- mașini, pomi
 const CULORI=['#e6e7e7','#17181b','#a9adb1','#1f2430','#d3d6d8','#5a5d61','#24416e','#c9ccce','#7c2326','#8e9296','#eceded','#2c3034'],TIP=['sedan','hatch','suv','logan','sedan','break_','hatch','suv'];
 const masini=(a,b,pas,d,u,p,sem,lipsa=.16)=>{const L=[];for(let s=a,i=0;s<=b;s+=pas,i++)if(h(i,sem)>lipsa)L.push([ales(TIP,i,sem+1),s+(h(i,sem+2)-.5)*.25,d+(h(i,sem+3)-.5)*.5,u+(h(i,sem+4)-.5)*4+(h(i,sem+5)<.3?180:0),1,p,ales(CULORI,i,sem+6)]);return L};
+export {h,dr,lum,umb,so,fl,fs,romb,grila,balc,ales,masini,sir,RB};
 const GD=80.6,PORT=lum('#c9743f',1.15),OCR=lum('#dba04e',1.15),NG=[.028,.026,.026],CRE=lum('#e2ceb0',1.15),TIG=lum('#a8513a',1.2);
 export const curte={id:'curte',o:O,az:AZ,faraFise:1,faraFirme:['Pizza Alexandria'],inloc:[7797,7526,7524,7793,7794,7795,7796,7801,7802,7800],
   harta(D){taieSol(D,O,AZ,[[-95,44.5,76.3,79.05],[-68.5,17,67.4,69.6],[-96,-76,63.8,69.6],[9.2,19,49.2,66.5]])},
