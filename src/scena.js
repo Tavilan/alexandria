@@ -18,6 +18,8 @@ import {catedralaParc} from './scene/catedrala.js';import {capela} from './scene
 import {civic} from './scene/civic.js';SCENE.push(civic);
 import {finante} from './scene/finante.js';SCENE.push(finante);
 import {brancoveanu_a,brancoveanu_b,brancoveanu_c} from './scene/brancoveanu.js';SCENE.push(brancoveanu_a,brancoveanu_b,brancoveanu_c);
+import {dunarii_a,dunarii_b,dunarii_c,dunarii_d} from './scene/dunarii_centru.js';SCENE.push(dunarii_a,dunarii_b,dunarii_c,dunarii_d);
+import {dunarii_e,dunarii_f} from './scene/dunarii_parc.js';SCENE.push(dunarii_e,dunarii_f);
 import {stadionScena} from './scene/stadion.js';SCENE.push(stadionScena);
 const V3=(p,y)=>new THREE.Vector3(p[0],y,p[1]),cul=new Map();
 export const hex=h=>{if(typeof h!=='string')return h;let c=cul.get(h);if(!c){const q=new THREE.Color(h);cul.set(h,c=[q.r,q.g,q.b])}return c};
