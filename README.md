@@ -1,4 +1,4 @@
-# Drept înainte
+# Alexandria Simulator
 
 O zi de grătar prin Alexandria, Teleorman, pe un moped ruginit. Joc 3D în orașul real, direct în browser.
 
