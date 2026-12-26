@@ -62,3 +62,15 @@ De știut la adunare:
 - Benzile din parcarea de sus (`TRASEU` în `tura_date.js`) ocolesc șase locuri din rândul din mijloc (s de la 10 la −6,5 în cadrul din `padure.js`), camionul și restaurantul. Dacă se mută ceva acolo, ele se schimbă în `tura_date.js`.
 - Mașinile parcate la întâmplare care intră pe bandă sunt împinse cu două roți pe trotuar (`elibereaza`), pentru că pe Ion Creangă traficul trecea prin ele.
 - Clădirea 2102 stă pe sensul de întoarcere până o mută ramura `padure-cladiri`.
+
+## Parcările și terenurile de la Pădure (ramura `padure-teren`)
+Module noi: `src/scene/padure_teren.js` (descrierea), `src/padure_teren.js` (garduri de plasă, terenuri, semne, cabane, pod, foișor), `src/padure_mobilier.js` (felinare cu globuri, nocturne, bănci), `src/scene/padure_sol.js` și `data/padure_tura.json` (scrise de `tools/10_padure.py`, nu de mână). Ce am schimbat în fișierele altora, toate deja pe ramură:
+1. `src/scena.js`, începutul lui `pregateste`: `for(const q of SCENE)q.harta?.(D);`, ca un loc să poată da altă formă dalelor hărții; iar `anume` primește și `scene,ies,csm`.
+2. `src/strada.js`, importuri: `import {mobilierPadure,LUMINI} from './padure_mobilier.js';`; după `mobilierScene(nou);`: `mobilierPadure(nou);`.
+3. `src/strada.js`, lista luminilor de noapte, după ramura `stalp`/`lampa`: `else for(const [e,y,f,t] of LUMINI[o.t]||[])F.push([o.x+e*cos+f*sin,y,o.z-e*sin+f*cos,t])`; iar înainte de `pun(this.inst[o.t+'_']…`, becurile `bec` pentru `LUMINI[o.t]`.
+4. `src/strada.js`, firele puse automat: dispare toată deschiderea dintre doi stâlpi dacă atinge un loc refăcut, nu numai bucata din el, altfel rămâneau capete în aer.
+5. `src/oras.js`: cercul în care bordura e roșu cu alb cuprinde acum toată zona, de la intrare până la lac.
+6. `src/materiale.js`: lămpile au două feluri noi, 3 (stradală alb rece) și 4 (glob alb rece), în `puneFelinare` și în shader; `src/strada.js` are becul `bec_r` pentru ele. Felurile 1 și 2 au rămas la fel. La parcările de la Pădure toate lămpile dau alb rece, cum a spus Tavi.
+7. `src/scene/padure.js`: ziua sunt puține mașini parcate, tot cum a spus Tavi. Rămân 11 în toată zona, fără camion.
+
+Clădirea 2102 e scoasă de aici, iar cele două cabane vișinii sunt făcute în `src/padure_teren.js`; nu mai trebuie mutată. Din rândul din mijloc al parcării de sus am scos din `parcare` locurile peste care trec benzile, la camionul de catering. Malul lacului, podul și insula nu se văd în nicio fotografie, deci forma lor e aleasă de noi.

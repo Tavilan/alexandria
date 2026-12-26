@@ -15,7 +15,7 @@ la = lambda s, d, az=1.: (O[0] + s * math.sin(math.radians(az)) + d * math.cos(m
 # ---------------------------------------------------------------- axul și benzile
 AXA = [(334.3, -717.3), (343, -731.9), (347.3, -741.3), (352.1, -752.8), (357.9, -770.6), (366, -787.4), (379.7, -798.4), (394.4, -803.8), (404.9, -808.3), (416.4, -814.9),
        (425.2, -824.4), (434.6, -838.8), (442.8, -848.9), (456.5, -853.2), (480, -856.4), (512, -858.7), (545, -861), (560, -862.6), (568.2, -867.2), (574, -875.2),
-       (579, -889), (581.3, -904), (579.8, -920), (574.6, -936), (573, -945), (572.2, -955), (571.3, -966)]
+       (579, -889), (581.3, -904), (579.6, -920), (574.4, -934), (570.2, -944), (569.3, -951), (569.3, -957), (570.6, -966)]
 BUCLA = [(572.2, -972.5), (571.4, -979.6), (568.4, -982.9), (564.6, -983), (562, -980.2), (562, -976.8), (564.4, -974.7), (567.2, -973)]
 def neted(P, pas=1.):
     """Catmull-Rom centripet, citit la pas egal."""
@@ -77,6 +77,12 @@ sus('sus, mijloc', [((s, ax(s)), (s - .7, ax(s, 4.9))) for s in (10 - i * 2.75 f
 sus('sus, la gardul sălii albe', [((s, -19.9 - .13 * s), (s - .5, -15.3 - .13 * s)) for s in (10 - i * 2.75 for i in range(13))], 0)
 sus('sus, la nord', [((25.6, d), (21, d + .4)) for d in (-14 + i * 2.6 for i in range(11))], 0)
 
+# lângă camionul de la restaurant drumul e îngust: benzile calcă rândul din mijloc, deci locurile atinse nu se dau nimănui
+def masina(q, l=2.2, w=.85):
+    x, z, a = q['x'], q['z'], q['a']; return Polygon([(x + u * math.cos(a) + v * math.sin(a), z - u * math.sin(a) + v * math.cos(a)) for u, v in ((l, w), (l, -w), (-l, -w), (-l, w))])
+benzi = unary_union([LineString(P).buffer(.95) for P in (dus, bucla, intors)])
+locuri = [q for q in locuri if q['rand'] != 'sus, mijloc' or not benzi.intersects(masina(q))]
+
 # ---------------------------------------------------------------- dalele hărții
 def inel(r):
     a = b = 0; o = []
@@ -128,8 +134,7 @@ B = [Polygon(inel(b[5])).buffer(0) for i, b in enumerate(D['b']) if i not in (21
 for n, P in (('dus', dus), ('intoarcere', bucla), ('intors', intors)):
     c = LineString(P).buffer(.95)
     for q in locuri:
-        x, z, a = q['x'], q['z'], q['a']; m = Polygon([(x + u * math.cos(a) + v * math.sin(a), z - u * math.sin(a) + v * math.cos(a)) for u, v in ((2.2, .85), (2.2, -.85), (-2.2, -.85), (-2.2, .85))])
-        if c.intersects(m): print('peste loc', n, q)
+        if c.intersects(masina(q)): print('peste loc', n, q)
     if c.intersects(insule): print('peste insulă', n, c.intersection(insule).centroid)
     for b in B:
         if c.intersects(b): print('peste clădire', n, b.centroid)
