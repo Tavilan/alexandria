@@ -35,6 +35,7 @@ import {curte2} from './scene/curte2.js';SCENE.push(curte2);
 import {scoalab} from './scene/scoalab.js';SCENE.push(scoalab);
 import {brancov} from './scene/brancov.js';SCENE.push(brancov);
 import {colt_br} from './scene/colt_br.js';SCENE.push(colt_br);
+import {colt_dom} from './scene/colt_dom.js';SCENE.push(colt_dom);
 import {stadionScena} from './scene/stadion.js';SCENE.push(stadionScena);
 const V3=(p,y)=>new THREE.Vector3(p[0],y,p[1]),cul=new Map();
 export const hex=h=>{if(typeof h!=='string')return h;let c=cul.get(h);if(!c){const q=new THREE.Color(h);cul.set(h,c=[q.r,q.g,q.b])}return c};

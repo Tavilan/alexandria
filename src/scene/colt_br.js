@@ -3,16 +3,16 @@
 import {S} from '../materiale.js';import {latura} from '../fatade.js';import '../desene_coltbr.js';
 import {h,dr,lum,sir} from './curte.js';
 const O=[422.3,170],AZ=42,T=S.TENCUIALA,V=S.VOPSEA,J={jos:1},AL='#e6e8e8',MR='#5a4030',ALB='#1f2f6a',GR='#bdb3a2',GRB='#c9c0b1',CAR=['car','#ffcfa6'],RZ='#d9a894',BT='#a39a8b',PAS=2.65,Y=k=>4.85+k*PAS;
-const cul=(a,k)=>{const r=h(a,k);return r<.12?MR:r<.2?'#3a4a72':AL};
+export const cul=(a,k)=>{const r=h(a,k);return r<.12?MR:r<.2?'#3a4a72':AL};
 // ferestrele unei coloane, etaj cu etaj; caramida = panoul din jurul lor
-const col=(u0,u1,n,k0=0,ad=.12)=>sir(n-k0,i=>[u0,u1,Y(i+k0),Y(i+k0)+1.28,{c:cul(u0,i+k0),canat:u1-u0>2?3:u1-u0>1.2?2:1,ad}]);
-const pan=(u0,u1,n,k0=0,m=CAR,y0=-.95,y1=1.42,g=.03)=>sir(n-k0,i=>[(u0+u1)/2,Y(i+k0)+(y0+y1)/2,.012,(u1-u0)/2,(y1-y0)/2,g,...m]);
+export const col=(u0,u1,n,k0=0,ad=.12)=>sir(n-k0,i=>[u0,u1,Y(i+k0),Y(i+k0)+1.28,{c:cul(u0,i+k0),canat:u1-u0>2?3:u1-u0>1.2?2:1,ad}]);
+export const pan=(u0,u1,n,k0=0,m=CAR,y0=-.95,y1=1.42,g=.03)=>sir(n-k0,i=>[(u0+u1)/2,Y(i+k0)+(y0+y1)/2,.012,(u1-u0)/2,(y1-y0)/2,g,...m]);
 const rame=(u0,u1,U0,U1,n,k0=0)=>[...pan(U0,u0-.02,n,k0),...pan(u1+.02,U1,n,k0),...pan(u0-.02,u1+.02,n,k0,CAR,-.95,-.04)];
-const braie=(w,n,c,u0=0)=>sir(n,i=>[(u0+w)/2,Y(i)-1.12,.03,(w-u0)/2,.10,.04,'ten',c]);
-const aer=(L,n)=>sir(n,i=>i).flatMap(i=>L.filter(([u,p])=>h(u,i+3)<p).map(([u])=>[u,Y(i)-.55]));
+export const braie=(w,n,c,u0=0)=>sir(n,i=>[(u0+w)/2,Y(i)-1.12,.03,(w-u0)/2,.10,.04,'ten',c]);
+export const aer=(L,n)=>sir(n,i=>i).flatMap(i=>L.filter(([u,p])=>h(u,i+3)<p).map(([u])=>[u,Y(i)-.55]));
 // o coloană de balcoane: P e conturul, fețele se închid cu geam; `des` lasă deschise unele etaje
-const stiva=(id,P,fete,n,c,des=.12,sus=1)=>{const p3=P.length>4||0,Q=P.length===4&&typeof P[0]==='number'?[[P[0],P[2]],[P[0],P[3]],[P[1],P[3]],[P[1],P[2]]]:P;return{id,sus:1,y0:3.72,P:Q,H:Y(n-1)+1.28+.75*sus,per:['ten',c],acop:[{t:'terasa',atic:.12,am:'ten',ac:c}],lat:Object.fromEntries(Q.map((a,i)=>{const b=Q[(i+1)%Q.length],w=Math.hypot(b[0]-a[0],b[1]-a[1]);if(!fete.includes(i))return[i,{fara:1}];
-  return[i,{goluri:sir(n,k=>{const o=h(id.length+Q[0][0],k*1.7)<des,m=cul(Q[0][1],k);return[w<1?.03:.08,w-(w<1?.03:.08),Y(k)-.02,Y(k)+1.32,o?{c:'#6a5f52',canat:1,ad:.9,sem:.04}:{c:m,canat:Math.max(1,Math.round(w/.78)),ad:.05,sus:k%3?.0:.42}]}),cutii:sir(n,k=>[w/2,Y(k)-1.08,.02,w/2+.02,.07,.05,'bet','#958d80'])}]}))}};
+export const stiva=(id,P,fete,n,c,des=.12,sus=1)=>{const p3=P.length>4||0,Q=P.length===4&&typeof P[0]==='number'?[[P[0],P[2]],[P[0],P[3]],[P[1],P[3]],[P[1],P[2]]]:P;return{id,sus:1,y0:3.72,P:Q,H:Y(n-1)+1.28+.75*sus,per:['ten',c],acop:[{t:'terasa',atic:.12,am:'ten',ac:c}],lat:Object.fromEntries(Q.map((a,i)=>{const b=Q[(i+1)%Q.length],w=Math.hypot(b[0]-a[0],b[1]-a[1]);if(!fete.includes(i))return[i,{fara:1}];
+  return[i,{goluri:sir(n,k=>{const o=typeof des==='function'?des(k,i):h(id.length+Q[0][0],k*1.7)<des,m=cul(Q[0][1],k);return[w<1?.03:.08,w-(w<1?.03:.08),Y(k)-.02,Y(k)+1.32,o?{c:'#6a5f52',canat:1,ad:.9,sem:.04}:{c:m,canat:Math.max(1,Math.round(w/.78)),ad:.05,sus:k%3?.0:.42}]}),cutii:sir(n,k=>[w/2,Y(k)-1.08,.02,w/2+.02,.07,.05,'bet','#958d80'])}]}))}};
 const wA=19.0,A5=s=>-14.6-s,B6=s=>-33.6-s,W1=d=>d-14.4,W2=d=>d-28.6,NA=4,NB=7,ND=6;
 const ALM={c:'#dcdfe0'};
 export const colt_br={id:'colt_br',o:O,az:AZ,faraFise:1,inloc:[7774,7775,7776],faraFirme:[],
