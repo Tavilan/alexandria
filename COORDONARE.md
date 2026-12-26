@@ -229,3 +229,8 @@ Tabla din `src/materiale.js` e mată: culorile de acoperiș din fișe se văd ac
 - `src/scene/antonescu.js`: 16 scene `va_*`, de la Alexandru Ghica (x 1540 z 548) la calea ferată (x 726 z 1469), plus hala părăsită 8419; datele se schimbă cu `tools/28_antonescu.py`.
 - Opțiune nouă de scenă: `faraStalpi:[d0,d1]`, stâlpii automați ai străzii lipsesc între cele două capete, iar scena îi pune unde sunt în fotografii.
 - `benzi` din `balcescu.js` stă acum cu 1–2 cm peste trotuarul din hartă, altfel iarba rămânea ascunsă sub pavele.
+
+## Strada 1 Decembrie, jumătatea de la câmp până la blocuri (ramura `orasul-dupa-poze`)
+- `src/scene/decembrie.js`: 15 scene `dc_*`, de la x 179 z -1116 la x -416 z -451; datele se schimbă cu `tools/29_decembrie.py`. A doua jumătate (`Strada 1 Decembrie 1918`, x -455..-856) urmează.
+- Bordura scenei stă la 3,4 m de axul străzii din hartă; mai departe rămâne o dungă de iarbă între ea și asfalt.
+- În parcări, solul de scenă trebuie să fie la 0,14, altfel iarba din hartă iese prin el.

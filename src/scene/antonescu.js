@@ -204,3 +204,4 @@ const capat={id:'va_capat',o:[726,1469],az:AZ,goleste:[zona(10.9,-9,6),dr(-16,-1
   anume({z,det}){const r=alea(2680),c=[.36,.09,.075],K=est(X0,10.9,-9,4.2);plin(z,K,1.5,c,{so:0,st:2.8,cst:m(c,.8),gs:.05,sh:1.55,pas:.13,l:.05});plin(z,latura(X0(11,4.3),X0(24,4.3)).w?latura(X0(24,4.3),X0(11,4.3)):K,1.4,m(c,.9),{so:.2});const W=vest(X0,-6.9,-9,4);cutat(z,W,.7,[.40,.115,.08],[],.2);plin(z,W,1.55,[.40,.115,.08],{so:0,st:2.6,cst:[.32,.09,.07],gs:.05,sh:1.6,pas:.12,l:.045});plin(z,latura(X0(-22,4.05),X0(-7,4.05)),1.5,[.40,.115,.08],{});
     for(let i=0;i<60;i++){const u=5.8+r()*1.2,v=4.6+r()*3;cut3(z,X0,u+(v-4.6)*.8,v-1.6,.18,.05+r()*.14,.04+r()*.08,.06+r()*.14,B,m([.52,.48,.42],.7+r()*.6))}}};
 export const antonescu=[colt,tuia,romb,gradina,tufe,ulm,placiS,magazin,stuf,bolta,salcii,vile,liliac,platani,piatraS,capat];
+export {inele,ajur,poarta,piatra,RO,BEJ,GR,ALB};
