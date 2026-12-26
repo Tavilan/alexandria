@@ -1,6 +1,6 @@
 // Fațadele din restul orașului, după fișele pe clădire (data/fise.json): goluri de fereastră adevărate, soclu, ancadramente,
 // jaluzele, gratii, firide de gaz și tencuială căzută. Ce nu scrie în fișă se alege după regulile de cartier.
-import * as THREE from 'three';import {S} from './materiale.js';import {gol,antena,aer} from './fatade.js';
+import * as THREE from 'three';import {S} from './materiale.js';import {gol,antena,aer,corp} from './fatade.js';
 export const FISE={b:{},g:new Map(),dist:{},im:{}};
 // fișele se leagă de hartă: etajele și felul clădirii intră în oras.json, iar fiecare gard primește casa din spatele lui
 export function pregateste(D,F){FISE.b=F?.b||{};if(F?.f)D.f=D.f.concat(F.f);const C=60,G=new Map(),ch=(x,z)=>Math.floor(x/C)+','+Math.floor(z/C),centru=[];
@@ -9,7 +9,13 @@ export function pregateste(D,F){FISE.b=F?.b||{};if(F?.f)D.f=D.f.concat(F.f);cons
   D.b.forEach((b,i)=>{if(b[0]!==0||typeof b[4]==='string'||b[8]===undefined)return;let x=0,y=0;const P=[];for(let k=0;k<b[5].length;k+=2){x+=b[5][k];y+=b[5][k+1];P.push([x/10,-y/10])}const a=P[b[8]],q=P[(b[8]+1)%P.length];if(!a||!q)return;const w=Math.hypot(q[0]-a[0],q[1]-a[1])||1,e={i,x:(a[0]+q[0])/2,z:(a[1]+q[1])/2,nx:-(q[1]-a[1])/w,nz:(q[0]-a[0])/w,ux:(q[0]-a[0])/w,uz:(q[1]-a[1])/w,w};centru[i]=e;const k=ch(e.x,e.z);(G.get(k)||G.set(k,[]).get(k)).push(e)});
   FISE.c=centru;for(const f of D.f){const x=(f[0]+f[2])/20,z=-(f[1]+f[3])/20,X=Math.floor(x/C),Z=Math.floor(z/C);let B=null;for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)for(const e of G.get((X+i)+','+(Z+j))||[]){const dx=x-e.x,dz=z-e.z,n=dx*e.nx+dz*e.nz,u=Math.max(0,Math.abs(dx*e.ux+dz*e.uz)-e.w/2);if(n<-3||n>34)continue;const d=u*1.6+Math.abs(n);if(!B||d<B[0])B=[d,e,n,u]}if(B&&B[0]<36){FISE.g.set(f,B[1].i);if(B[3]<4)FISE.dist[B[1].i]=Math.min(FISE.dist[B[1].i]??99,B[2])}}
   copaci(D,F?.s||{});
-  const P=FISE.pool=new Map();for(const i in FISE.b){const e=centru[i];if(!e||D.b[i][0]!==0||!FISE.b[i].c&&!FISE.b[i].acop)continue;const k=Math.floor(e.x/250)+','+Math.floor(e.z/250);(P.get(k)||P.set(k,[]).get(k)).push([e.x,e.z,FISE.b[i]])}}
+  const P=FISE.pool=new Map();for(const i in FISE.b){const e=centru[i];if(!e||D.b[i][0]!==0||!FISE.b[i].c&&!FISE.b[i].acop)continue;const k=Math.floor(e.x/250)+','+Math.floor(e.z/250);(P.get(k)||P.set(k,[]).get(k)).push([e.x,e.z,FISE.b[i]])}
+  // casa din hartă nu mai există: rămân gardul din fișă și ce a crescut pe teren
+  for(const [i,pomi] of Object.entries(TEREN_GOL)){const b=D.b[i],q=b[5];corp[i]=()=>{};let x=0,y=0,sx=0,sy=0,n=q.length/2;for(let k=0;k<q.length;k+=2){x+=q[k];y+=q[k+1];sx+=x/n;sy+=y/n}
+    for(const [dx,dz,fel,mar] of pomi)D.tr.push([Math.round(sx+dx*10),Math.round(sy-dz*10),fel,mar,0,1]);b[5]=[q[0],q[1],1,0,0,1]}}
+// clădiri din hartă pe care fotografiile le arată ca teren gol: [est, sud] față de mijlocul casei, specia (4 pom, 5 nuc), mărimea
+const TEREN_GOL={6426:[],1003:[],5213:[],7256:[[-3,-2,5,70],[2,2,4,80],[4,-3,4,65]],8160:[[-3,2,4,45],[3,-4,4,40]],7630:[],9036:[[3,-3,4,45]],5364:[],5043:[[-6,3,4,50]],3298:[[3,4,4,60],[-4,-3,4,55]],6600:[],
+  9427:[],6886:[[2,-3,5,70]],9089:[[-3,-4,4,50],[4,3,4,55]],1821:[[2,-4,4,45]],1820:[]};
 // pomii: pe străzile privite iau specia, mărimea și varul din fișă; în dreptul porților nu stă niciunul
 function copaci(D,S){const C=12,G=new Map(),ch=(x,z)=>Math.floor(x/C)+','+Math.floor(z/C),SP={tei:0,salcie:1,brad:2,plop:3,pom:4,salcam:4,nuc:5,visin:6,prun:6,castan:7};
   for(const f of D.f){if(!f[5])continue;const x=(f[0]+(f[2]-f[0])*.45)/10,z=-(f[1]+(f[3]-f[1])*.45)/10,k=ch(x,z);(G.get(k)||G.set(k,[]).get(k)).push([x,z,f])}
