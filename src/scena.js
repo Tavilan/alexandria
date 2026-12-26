@@ -1,8 +1,8 @@
 // Locurile refăcute după fotografie: fiecare e o descriere (src/scene/*.js) în cadrul lui, cu s înainte și d la dreapta, în metri.
 // De aici ies clădirile, gardurile, solul, marcajele, pomii, stâlpii cu fire, mașinile și firmele, în locul celor puse de regulile orașului.
 import * as THREE from 'three';import {S,materialSimplu} from './materiale.js';import {Zidar,CS,patruApe,dreptunghi} from './oras.js';import {latura,gol,pv,aer,corp,PELAT} from './fatade.js';import {taie} from './vitrina.js';import {deseneaza,texturaPiatra,texturaSindrila} from './desene.js';
-import {case_} from './scene/case.js';import {blocuri} from './scene/blocuri.js';import {padure} from './scene/padure.js';
-export const SCENE=[case_,blocuri,padure];
+import {case_} from './scene/case.js';import {blocuri} from './scene/blocuri.js';import {padure} from './scene/padure.js';import {padureCladiri} from './scene/padure_cladiri.js';import {padureTeren} from './scene/padure_teren.js';
+export const SCENE=[case_,blocuri,padure,padureCladiri,padureTeren];
 const V3=(p,y)=>new THREE.Vector3(p[0],y,p[1]),cul=new Map();
 export const hex=h=>{if(typeof h!=='string')return h;let c=cul.get(h);if(!c){const q=new THREE.Color(h);cul.set(h,c=[q.r,q.g,q.b])}return c};
 const m=(c,k)=>hex(c).map(v=>v*k),inP=(P,x,y)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++)if((P[i][1]>y)!==(P[j][1]>y)&&x<(P[j][0]-P[i][0])*(y-P[i][1])/(P[j][1]-P[i][1])+P[i][0])c=!c;return c};
@@ -18,7 +18,7 @@ class Cadru{constructor(o,az){const A=az*Math.PI/180;this.o=o;this.S=Math.sin(A)
 const AUTO=/^(logan|hatch|clio|suv|suvm|break_|sedan|lux|coupe|c1310|matiz|furgon|duba|camion)$/,MOB=new Map(),mu_=[];export const scena={mu:mu_,mob:MOB,fara:new Set()};
 const dala=(x,z)=>Math.floor(x/CS)+','+Math.floor(-z/CS);
 export const inScena=(x,z)=>{for(const q of SCENE)if(Math.hypot(x-q.o[0],z-q.o[1])<q.R)for(const P of q.Pg)if(inP(P,x,z))return q;return null};
-export function pregateste(D){for(const q of SCENE){const K=q.K=new Cadru(q.o,q.az);q.Pg=q.goleste.map(P=>P.map(p=>K.la(...p)));q.R=Math.max(...q.Pg.flat().map(p=>Math.hypot(p[0]-q.o[0],p[1]-q.o[1])))+5;for(const f of q.faraFirme||[])scena.fara.add(f);
+export function pregateste(D){for(const q of SCENE)q.harta?.(D);for(const q of SCENE){const K=q.K=new Cadru(q.o,q.az);q.Pg=q.goleste.map(P=>P.map(p=>K.la(...p)));q.R=Math.max(...q.Pg.flat().map(p=>Math.hypot(p[0]-q.o[0],p[1]-q.o[1])))+5;for(const f of q.faraFirme||[])scena.fara.add(f);
     for(const i of q.inloc||[]){corp[i]=()=>{};D.b[i][5]=[D.b[i][5][0],D.b[i][5][1],1,0,0,1]}for(const [i,v] of Object.entries(q.schimba||{}))Object.assign(D.b[i],v);for(const i in q.laturi||{})PELAT[i]=q.laturi[i]}
   const afara=(a,b)=>!inScena(a/10,-b/10);D.tr=D.tr.filter(t=>afara(t[0],t[1]));D.f=D.f.filter(f=>afara((f[0]+f[2])/2,(f[1]+f[3])/2));for(const n of['pk','gv','cp','fe','x','gp'])if(D[n])D[n]=D[n].filter(p=>afara(p[0],p[1]));
   for(const q of SCENE){const K=q.K;for(const [tip,s,d,mar,v] of q.pomi||[]){const [x,z]=K.la(s,d);D.tr.push([Math.round(x*10),Math.round(-z*10),tip,mar,v??0])}
@@ -30,7 +30,7 @@ export function pregateste(D){for(const q of SCENE){const K=q.K=new Cadru(q.o,q.
   return scena}
 export const mascaSol=(k,f)=>{for(const q of SCENE)for(const g of q.solPe.get(k)||[])f(g.W,g.m==='iarba'?'#a00':'#000')};
 // înălțimea la care se calcă pe solul schimbat
-export function sol(x,z){const q=inScena(x,z);if(!q)return;let h;for(const g of q.sol||[])if(inP(g.W,x,z))h=g.h;return h}
+export function sol(x,z){let h;for(const q of SCENE)if(Math.hypot(x-q.o[0],z-q.o[1])<q.R&&q.Pg.some(P=>inP(P,x,z)))for(const g of q.sol||[])if(inP(g.W,x,z))h=g.h;return h}
 // ------------------------------------------------ piesele
 const SOL={asfalt:[S.ASFALT,'#77757a'],asfalt_vechi:[S.ASFALT,'#85807a'],beton:[S.BETON,'#b9b6ae'],pamant:[S.CURTE,'#64594f'],iarba:[S.IARBA,null],pavele:[S.PAVELE,null],pietris:[S.PIETRIS,null]};
 // perete cu goluri: fiecare fâșie dintre două margini de gol se umple numai unde e zid
@@ -93,7 +93,7 @@ export function construieste(k,scene,mat,csm,ies){if(!MT)MT={tex:{piatra:textura
     // solul: placă cu muchie și, unde e cazul, bordură
     for(const g of q.solPe.get(k)||[]){const r=taie(g.W,ti,tj);if(!r)continue;let x=0,y=0;const P=[];for(let i=0;i<r.length;i+=2){x+=r[i];y+=r[i+1];P.push([x/10,-y/10])}const [L,c0]=SOL[g.m],c=g.c?vop(L,g.c):c0?vop(L,c0):[1,1,1];z.plan([P],g.h,L,c,g.m==='pamant'?[13,0,0,0]:undefined)}
     if(acasa){for(const g of q.sol||[]){const n=g.W.length;{let A=0;g.W.forEach((p,i)=>{const w=g.W[(i+1)%n];A+=p[0]*w[1]-w[0]*p[1]});for(let i=0;i<n;i++){let a=g.W[i],b=g.W[(i+1)%n];if(A>0)[a,b]=[b,a];z.perete(a[0],a[1],b[0],b[1],-.04,g.h,S.BETON,[1.1,1.08,1.03])}}for(let i=0;i<n;i++){let a=g.W[i],b=g.W[(i+1)%n];if(g.bord){if(g.farabord?.includes(i))continue;const w=Math.hypot(b[0]-a[0],b[1]-a[1]),an=Math.atan2(-(b[1]-a[1]),b[0]-a[0]),N=Math.max(1,Math.round(w/1.0)),h=g.h+(g.bs??(g.bord==='rosu'?.02:.05));for(let e=0;e<N;e++){const t=(e+.5)/N,X=a[0]+(b[0]-a[0])*t,Y=a[1]+(b[1]-a[1])*t,v=.86+((e*37+i*11)%13)/13*.2,c=g.bord==='rosu'?(e%2?[.40,.10,.08]:[.50,.49,.46]):m(vop(S.BETON,g.bord),v);z.cutie(X,h/2-.02,Y,an,w/N/2-.006,h/2+.02,.06,g.bord==='rosu'?S.VOPSEA:S.BETON,c)}}}}
-      for(const c of q.cladiri||[])cladire(c,z,det,Z);for(const g of q.garduri||[])gard(g,z,det);q.anume?.({z,det,Z,K:q.K,S,hex,m,vop,latura,V3,geam,zidGol,alea,THREE});
+      for(const c of q.cladiri||[])cladire(c,z,det,Z);for(const g of q.garduri||[])gard(g,z,det);q.anume?.({z,det,Z,K:q.K,S,hex,m,vop,latura,V3,geam,zidGol,alea,THREE,scene,ies,csm});
       // firele, întinse între stâlpi cu burtă
       const F=[];for(const [a,b,bu=.5] of q.fire||[]){const A=q.K.la(a[0],a[1]),B=q.K.la(b[0],b[1]);let p=null;for(let i=0;i<=10;i++){const t=i/10,v=[A[0]+(B[0]-A[0])*t,a[2]+(b[2]-a[2])*t-bu*4*t*(1-t),A[1]+(B[1]-A[1])*t];if(p)F.push(...p,...v);p=v}}
       if(F.length){const e=new THREE.BufferGeometry();e.setAttribute('position',new THREE.Float32BufferAttribute(F,3));const l=new THREE.LineSegments(e,MT.fir??=materialSimplu(new THREE.LineBasicMaterial({color:0x17181a}),csm));l.userData.aproape=true;scene.add(l);ies.push(l)}
