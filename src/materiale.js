@@ -81,7 +81,7 @@ if(uFel.w>.01){vec2 fu=(vFogW.xz-uFel.xy)*uFel.z;IncidentLight fL;fL.visible=tru
   fL.color=(q.w<1.5?vec3(1.,.66,.34):vec3(1.,.80,.55))*e*r/(d*d+1.5)*uFel.w;
   fL.direction=normalize((viewMatrix*vec4(l,0.)).xyz);RE_Direct(fL,geometryPosition,geometryNormal,geometryViewDir,geometryClearcoatNormal,material,reflectedLight);}
  for(int k=0;k<5;k++){if(uFar[k].w<.01)continue;vec3 l=uFar[k].xyz-vFogW;float d=length(l);if(d>48.)continue;l/=d;float c=dot(-l,uFarD[k]);if(c<.55)continue;
-  fL.color=(k==0?vec3(1.,.86,.62):vec3(1.,.95,.86))*uFar[k].w*(smoothstep(.80,.985,c)*420.+smoothstep(.55,.9,c)*30.)*clamp(1.-d/48.,0.,1.)/(d*d+14.);
+  fL.color=(k==0&&uFar[0].w<1.2?vec3(1.,.86,.62):vec3(1.,.95,.86))*uFar[k].w*(smoothstep(.80,.985,c)*420.+smoothstep(.55,.9,c)*30.)*clamp(1.-d/48.,0.,1.)/(d*d+14.);
   fL.direction=normalize((viewMatrix*vec4(l,0.)).xyz);RE_Direct(fL,geometryPosition,geometryNormal,geometryViewDir,geometryClearcoatNormal,material,reflectedLight);}}
 #endif`;
 THREE.ShaderChunk.fog_fragment=`#ifdef USE_FOG
