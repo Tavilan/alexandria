@@ -118,6 +118,8 @@ export class Strada{
       if(r()<.03)pune('capac',x+nx,z+nz,r()*6,1);if(r()<.012&&F>w+2)pune('cutie',x-nx*(F-.6),z-nz*(F-.6),a+Math.PI,1);if(cl===4&&r()<.05&&F>w+3.5)pune('banca',x-nx*(F-2.3),z-nz*(F-2.3),a,.95)}
     for(const [X,Y,A,W] of o.x){const x=X/10,z=-Y/10,ux=Math.cos(A),uz=-Math.sin(A),w=W/20+.6;for(const s of[1,-1])pune([[284,325],[559,574],[-765,-618]].some(q=>Math.hypot(x-q[0],z-q[1])<34)?'semafor':'semn_trecere',x-uz*w*s+ux*2*s,z+ux*w*s+uz*2*s,Math.atan2(-uz,ux))}
     for(const [t,x,z,a,s,h,c] of vitrina.mob.get(k)||[]){if(c!==undefined)for(let q=P.length-1;q>=0;q--)if(!P[q].fix&&(P[q].c!==undefined||P[q].t==='gardviu'||P[q].t==='tufa')&&Math.hypot(P[q].x-x,P[q].z-z)<3.4)P.splice(q,1);pune(t,x,z,a,s,c);P.at(-1).h=h;P.at(-1).fix=1}
+    // colțurile trecerilor de pe pietonală rămân libere: fără mașini și straturi de flori
+    for(let q=P.length-1;q>=0;q--){const o=P[q];if(o.fix||!(o.c!==undefined||/^(strat|roze|iris|brazda|jardiniera)$/.test(o.t)))continue;const [s,v]=peAx(o.x,o.z);if(Math.abs(v)<7.6&&(s>640&&s<669||s>-10&&s<11||s>324&&s<350))P.splice(q,1)}
     for(const [X,Z,A,c] of TAXIURI)if(Math.floor(X/CS)===i&&Math.floor(-Z/CS)===j){pune('logan',X,Z,A,1,99);P.at(-1).lot=1}
     for(const [X,Z,A,t] of FIXE)if(Math.floor(X/CS)===i&&Math.floor(-Z/CS)===j)pune(t,X,Z,A);
     for(const b of o.b){const q=this.D.b[b];if(q[0]===1){const R=q[5];let x=0,z=0;for(let v=0;v<R.length;v+=2){const x0=x,z0=z;x+=R[v];z+=R[v+1];if(v&&Math.hypot(x-x0,z-z0)>90){const n=Math.hypot(x-x0,z-z0)/10,ux=(x-x0)/n/10,uz=(z-z0)/n/10;for(let s=2;s<n-1;s+=2.4+r()*2){const X=x0/10+ux*s+uz*1.5,Z=-(z0/10+uz*s-ux*1.5);if(r()<.62)pune('tufa',X,Z,r()*6,.8+r()*.8)}}}}}

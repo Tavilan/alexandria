@@ -17,7 +17,7 @@ export const SPECII={
   plop:{tx:'plop',H:16,R:3.6,jos:4.4,n:4350,m:0.98,bul:34,tr:.30,f:t=>Math.pow(Math.sin(Math.PI*Math.pow(t*.95+.04,.85)),.75)},
   pom:{tx:'prun',H:5,R:2.0,jos:1.75,n:850,m:.86,bul:13,tr:.10,f:t=>Math.pow(Math.sin(Math.PI*Math.pow(t*.93+.05,.85)),.6)},
   prun:{tx:'prunr',H:4.9,R:1.95,jos:1.75,n:900,m:.86,bul:13,tr:.10,f:t=>Math.pow(Math.sin(Math.PI*Math.pow(t*.93+.05,.85)),.6)},
-  nuc:{tx:'nuc',H:11.4,R:5.6,jos:2.7,n:3500,m:1.25,bul:34,tr:.33,f:t=>Math.pow(Math.sin(Math.PI*Math.pow(t*.93+.05,.72)),.55)},
+  nuc:{tx:'nuc',H:12.2,R:5.7,jos:3.8,n:3100,m:1.25,bul:34,tr:.33,f:t=>Math.pow(Math.sin(Math.PI*Math.pow(t*.93+.05,.72)),.55)},
   castan:{tx:'castan',H:11.6,R:4.7,jos:2.7,n:3100,m:1.25,bul:32,tr:.30,f:t=>Math.pow(Math.sin(Math.PI*Math.pow(t*.94+.05,.75)),.6)},
   // tuia de pe centru: con des, plin până jos; cea subțire, coloană; pinul cu coroana spartă
   tuia:{tx:'salcie',H:7,R:2.0,jos:.12,n:3600,m:.44,bul:58,tr:.12,f:t=>2.3*Math.pow(t+.02,.42)*Math.pow(1-t,1.02)},

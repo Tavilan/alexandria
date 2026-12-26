@@ -45,3 +45,10 @@ export function aripa(z,det,a,b,H,c){const K=latura(a,b),n=Math.max(2,Math.round
 // locuri deschise în fața clădirilor cunoscute, unde harta punea copaci de stradă, și gardurile de fier ale bisericii
 const LIBER=[[-222,-152,17],[-207,-131,17],[-196,-122,13],[-24,58,17],[-12,72,17],[0,84,15],[-62,58,14],[-44,48,14]];
 export function curata(D){D.tr=D.tr.filter(t=>!LIBER.some(l=>Math.hypot(t[0]/10-l[0],-t[1]/10-l[1])<l[2]));for(const f of D.f)if(Math.hypot((f[0]+f[2])/20+158,-(f[1]+f[3])/20+304)<38){f[4]=6;FISE.g.delete(f)}}
+
+// clădirile publice crem de peste strada Ion Creangă: ferestre late în câmpuri adânci, nervuri de beton și cornișă
+for(const [id,fl,H] of[[5494,4,15],[5495,3,13.2]])corp[id]=(z,det,b)=>{const P=contur(b),C=[1.0,.93,.74],N=[1.05,.99,.84],fh=(H-1.9)/fl;laturi(P).forEach((K,i)=>{const {w}=K,n=Math.max(1,Math.round(w/3.1)),bw=w/n;K.pan(z,0,w,.05,0,1.0,S.PIATRA,[.44,.42,.38],[.6,.57,.52]);
+    if(w<7){K.pan(z,0,w,0,1.0,H,S.TENCUIALA,m(C,.88),C)}else travee(z,det,K,Array.from({length:n},()=>({w:bw,g:Array.from({length:fl},(_,f)=>[bw*.36,1.75+f*fh,1.75+f*fh+1.85,{ram:[.74,.74,.72],st:[.05,.07,.085],pas:1.1,oriz:[1.75+f*fh+1.3]}])})),1.0,H,S.TENCUIALA,C);
+    if(w>=7)for(let j=0;j<=n;j++)K.cut(z,Math.min(w-.16,Math.max(.16,j*bw)),(H+1)/2,.10,.17,(H-1)/2,.13,S.TENCUIALA,N);for(let f=1;f<fl;f++)K.cut(det,w/2,1.2+f*fh,.02,w/2,.09,.05,S.BETON,m(C,.8),{jos:1});
+    K.cut(z,w/2,H+.35,.18,w/2+.2,.42,.35,S.TENCUIALA,m(N,.96),{jos:1});K.cut(z,w/2,H+.82,.2,w/2+.25,.05,.38,S.TABLA,[.5,.48,.44]);for(let j=0;j<n;j++)if((i*5+j*3)%7===1)K.cut(det,(j+.5)*bw,1.4+((j*2)%fl)*fh,.2,.4,.27,.15,S.VOPSEA,[.88,.88,.85])});
+  z.plan([[...P].reverse()],H+.3,S.BITUM,[1.15,1.15,1.15])};
