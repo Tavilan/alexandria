@@ -46,7 +46,7 @@ Fiecare fișier exportă un obiect citit de `src/scena.js`; exemple complete: `c
 `?test=1` nu pornește bucla; `J.cadru(dt)` desenează un cadru, `J.poza(ora,x,y,z,yaw,pitch,fov)` pune camera. `?loc=case|blocuri|padure` te lasă direct acolo. Viteza pe Mac o măsoară câte un singur fir odată; ordinea: pomi și asfalt, apoi tura, apoi eu, pe varianta adunată.
 
 ## Datele circuitului
-`tools/fise/padure.json`: `circuit` (axa, dus, intoarcere, intors), `obiecte`, `marcaje`, `parcari`, `terenuri`, `vegetatie`, `garduri`, `cladiri_detaliu`, în metri, coordonatele jocului. Clădirea 2102 trebuie mutată de la [450,-856] la [445,-842]: o face ramura `padure-cladiri`.
+`tools/fise/padure.json`: `circuit` (axa, dus, intoarcere, intors), `obiecte`, `marcaje`, `parcari`, `terenuri`, `vegetatie`, `garduri`, `cladiri_detaliu`, în metri, coordonatele jocului. Clădirea 2102 e scoasă din carosabil pe ramura `padure-teren`, care ridică și cele două cabane vișinii ([445,-842.3] și [463,-839.9]); `padure-cladiri` nu le mai face.
 
 ## Tura de noapte: liniile de legat (ramura `tura-noapte`)
 Module noi: `src/tura.js` (clasa `Tura`) și `src/tura_date.js` (benzile, mașinile parcate, grupurile de tineri). Nu am schimbat niciun fișier al altcuiva. În `src/main.js`:
@@ -61,6 +61,15 @@ Ce face: butonul „Tura de noapte” din bara de jos trece jocul în noapte, î
 De știut la adunare:
 - Benzile din parcarea de sus (`TRASEU` în `tura_date.js`) ocolesc șase locuri din rândul din mijloc (s de la 10 la −6,5 în cadrul din `padure.js`), camionul și restaurantul. Dacă se mută ceva acolo, ele se schimbă în `tura_date.js`.
 - Mașinile parcate la întâmplare care intră pe bandă sunt împinse cu două roți pe trotuar (`elibereaza`), pentru că pe Ion Creangă traficul trecea prin ele.
+- Clădirea 2102 e rezolvată pe ramura `padure-teren`.
+
+## Predare: pomi și asfalt (`pomi-asfalt`)
+- `src/asfalt.js` (nou) + ramura de asfalt din `src/materiale.js`: bitum turnat peste, făgașe de roți pe fiecare bandă, dâră de ulei, petice și tăieturi așezate în lungul străzii, fisuri, „piele de crocodil”, urme de derapaj în parcări. Lucrează după poziția din lume, deci apar și pe solul scenelor, și pe tot orașul. O hartă de 384 m din jurul camerei ține drumul cel mai apropiat; o cheamă `Iarba.actualizeaza`, iar `Marcaje` o pregătește. Nimic de adăugat în `main.js` sau `scena.js`.
+- Texturi noi: `tex/u0`, `tex/u1` (și în `tex/m`), refăcute `d00`, `n00`, toate în afară de `buxus` din `tex/frunze`. Se coc cu `tools/10_asfalt.html` și `tools/9_frunze.html`, deschise de pe serverul local.
+- Pomii: aceleași nume și indici; coroane mai rare, cu goluri și crengi vizibile.
+- Opțional în `main.js`: `TOT=98` → `TOT=100` (sunt două texturi în plus la încărcare).
+- Viteză pe Mac (Chrome fără fereastră, 1440×810 la 1,6, față de `29a43a3`): parcare, drum, pădure, stradă, blocuri la fel, în marja măsurătorii; privind drept în asfalt, cam +1 ms pe cadru.
+
 - Clădirea 2102 stă pe sensul de întoarcere până o mută ramura `padure-cladiri`.
 
 ## Clădirile de la Pădure (ramura `padure-cladiri`)

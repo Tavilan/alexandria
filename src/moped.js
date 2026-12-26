@@ -39,7 +39,7 @@ export class Moped{
   norisor(x,y,z,k=1){const s=this.fum[this.fi=(this.fi+1)%this.fum.length];s.t=0;s.k=k;s.position.set(x,y,z);s.visible=true}
   aseaza(){const c=this.calare;this.g.position.set(this.x,this.y+(c?this.hurd||0:0),this.z);this.corp.rotation.set(this.rol,this.a,this.pit+(c?(this.pg||0)+(this.hurd||0)*.6:0));this.ghidon.rotation.y=this.st*1.15;this.rs.rotation.z=this.rf.rotation.z=this.rot;this.cric.visible=!this.calare;this.g.updateMatrixWorld(true);this.far()}
   // farul merge după ghidon și tremură puțin la turație mică
-  far(){const on=this.calare&&U.uNoapte.value>.3;this.bec.visible=on;if(!on){U.uFar.value[0].w=0;return}const a=this.a+this.st*.8,p=this.local(-.62,.93,0),k=Math.abs(this.u)<1.5?.72+.10*Math.sin(performance.now()*.031):1;U.uFar.value[0].set(p.x,p.y,p.z,k);U.uFarD.value[0].set(-Math.cos(a),-.10+this.pit*.6,Math.sin(a)).normalize()}
+  far(){const on=this.calare&&U.uNoapte.value>.3;this.bec.visible=on;if(!on){if(!this.J?.juc?.masina)U.uFar.value[0].w=0;return}const a=this.a+this.st*.8,p=this.local(-.62,.93,0),k=Math.abs(this.u)<1.5?.72+.10*Math.sin(performance.now()*.031):1;U.uFar.value[0].set(p.x,p.y,p.z,k);U.uFarD.value[0].set(-Math.cos(a),-.10+this.pit*.6,Math.sin(a)).normalize()}
   // dx: viraj, dy: gaz/frână, sp: frâna de mână pentru derapaj
   pas(dt,dx,dy,sp){const J=this.J,n=Math.max(1,Math.ceil(dt/.0084)),h=dt/n,plouat=U.uPloaie.value>.5?.74:1,fx=-Math.cos(this.a),fz=Math.sin(this.a);let lov=0;
     // solul sub fiecare roată: înălțimea spune și ce e acolo (0 asfalt, .13 trotuar, restul iarbă și pământ)
