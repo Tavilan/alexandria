@@ -15,7 +15,7 @@ const R3=[[67.1,68.4],[69.9,71.2],[77.9,79.2],[80.7,82],[84.5,85.6],[89.9,91.3],
 const R4=[97.7,100.6,106,109,112.6,118.4,121.4,125,128.4],C4=[[96.4,97.7],[99,100.6],[104.4,106],[107.3,109],[110.3,112.6],[116.8,118.4],[119.7,121.4],[122.7,125],[126.3,128.4]];
 const G1={c:'#7c4c1c',canat:1};
 const mob=(s,t,lat=1)=>({pct:[[s-lat*.62,D+.13],[s+lat*.62,D+.13]],y:4.75,w:1.24*lat,h:1.5,d:'firma',arg:{L:[[t,.5,.38,.72,'#d2602c',t==='I'?.3:.86,{f:'gros'}],[{M:'LIVRARE',O:'FĂRĂ',B:'DOBÂNDĂ',I:'ÎN RATE',L:'FĂRĂ',A:'DOBÂNDĂ'}[t],.5,.9,.15,'#c2562a',.8]]}});
-export const venus_fata={id:'venus_fata',o:O,az:AZ,faraFise:1,inloc:[],faraFirme:[],goleste:[dr(4,84,46,62.6)],
+export const venus_fata={id:'venus_fata',o:O,az:AZ,peDale:1,faraFise:1,inloc:[],faraFirme:[],goleste:[dr(4,84,46,62.6)],
   sol:[{m:'beton',h:.14,p:dr(4,84,47,62.6),c:'#bcb8ae'}],linii:[],garduri:[],ziduri:[],pomi:[],obiecte:[['tufis',9.4,60.5,0,.8,.14]],
   cladiri:[
     // miezul galeriei, în spatele vitrinelor

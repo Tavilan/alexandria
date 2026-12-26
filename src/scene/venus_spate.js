@@ -14,7 +14,7 @@ const jos=(id,s0,s1,H,g,o={})=>({id,R:[s0,s1,31,36.6],H,per:['ten',MOV],acop:[{t
 const T=(id,s,H)=>[ // casa scării ieșită în afară, cu ferestre mici, și placa de beton din vârf
   buc(id,s-2.1,s+2.1,33.6,45,H,'#d3ccbf',[[s-.6,s+.7,1,7,2,-.2,.55]],{B:1,ac:terasa}),
   {id:id+'b',sus:1,y0:H-1.2,R:[s-1.5,s+1.5,29.2,35.4],H:H+1.6,per:['bet','#a9a59c'],acop:[{t:'terasa',atic:.05,am:'bet',ac:'#8f8b83'}],lat:{0:{},1:{},2:{},3:{}}}];
-export const venus_spate={id:'venus_spate',o:O,az:AZ,faraFise:1,inloc:[],faraFirme:[],goleste:[dr(12.5,109,29,41.5),dr(24.5,58,36.5,42),dr(50,62,13,30),dr(60,131,24.2,42)],
+export const venus_spate={id:'venus_spate',o:O,az:AZ,peDale:1,faraFise:1,inloc:[],faraFirme:[],goleste:[dr(12.5,109,29,41.5),dr(24.5,58,36.5,42),dr(50,62,13,30),dr(60,131,24.2,42)],
   sol:[{m:'asfalt_vechi',h:.15,p:dr(24.2,58,29,42),c:'#8d8881'},{m:'asfalt_vechi',h:.15,p:dr(58,112,27.5,31),c:'#8d8881'},{m:'asfalt_vechi',h:.15,p:dr(108,131,31,41.5),c:'#8d8881'}],linii:[],garduri:[],ziduri:[],pomi:[],
   obiecte:[...[['sedan',33.5,'#1b1c20'],['suv',36.4,'#e6e8e8'],['logan',39.4,'#25262b'],['hatch',42.3,'#3a3b40'],['sedan',45.2,'#8a8d90'],['break_',48.1,'#17181b'],['clio',57,'#1d3a36']].map(([t,s,c],i)=>[t,s,34.4+(i%3)*.15,i%2?90:-90,1,.15,c]),...[['hatch',66.2,'#25489a'],['clio',71.6,'#c9cbcd'],['logan',77.6,'#dfe1e2'],['sedan',88,'#8f9499'],['duba',94.6,'#eceded'],['suv',103,'#202227']].map(([t,s,c],i)=>[t,s,29.5,i%2?0:180,1,.15,c])],
   cladiri:[
