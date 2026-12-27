@@ -1,7 +1,7 @@
 // Bulevardul de la biserica albă spre sud-est: chioșcurile Pepsi, blocurile P+4 cu petice de zugrăveală, blocul din colț cu magazinul DNK și,
 // după intersecție, blocurile dintre arțari. Aceeași ramă ca bulevard_sud: s crește spre sud-est, d spre sud-vest; originile sunt mutate cu „muta”.
 // Cotele sunt citite pe fațadele aduse la plan drept din fotografiile de pe bulevard.
-import {S} from '../materiale.js';
+import * as THREE from 'three';import {S} from '../materiale.js';
 import {dr,sir,h} from './curte.js';import {cul} from './colt_br.js';import {buc,balc,USA,muta} from './careu.js';
 const O=[587.4,398.7],T=S.TENCUIALA,V=S.VOPSEA,Y=k=>2.6+k*2.72,Z=k=>1.85+k*2.72,HD=16.1,HS=14.6,AL='#e2e5e5',MR='#5a3a28',NG='#2b2e31',ALB='#dfe0dc';
 const f=(P,Q,y,w,hh,bg,L,D=[])=>({pct:[P,Q],y,w,h:hh,d:'firma',arg:{bg,L,P:D}});
@@ -400,4 +400,71 @@ const est7={id:'bulevard_est7',o:O,az:132,peDale:1,faraFise:1,inloc:[8972,8973,8
     // zidul alb cu stâlpi placați cu piatră al casei din colț
     for(let s=597;s<609.4;s+=2.45){c(s,1.15,21.8,.26,1.15,.26,S.PIATRA,'#d8c8ae');if(s<606){c(s+1.22,.95,21.8,.97,.9,.09,T,'#ecebe6');c(s+1.22,.2,21.72,.97,.2,.12,S.PIATRA,'#d0c0a6')}}
     c(531,1.05,1.4,.2,1.05,.18,T,'#a05a44');c(533.6,1.05,1.4,.18,1.05,.18,T,'#c2b592')}};
-export const bulevard_est=muta(44,est1),bulevard_est2=muta(141,est2),bulevard_est3=muta(230,est3),bulevard_est4=muta(318,est4),bulevard_est5=muta(380,est5),bulevard_est6=muta(468,est6),bulevard_est7=muta(566,est7);
+// ---------- dincolo de biserică: casele bătrâne dintre arțari și nuci, clădirea albă din colț, vila crem cu coloane și vila albă cu fronton
+const lf=(a,b,c,H,o={},d=-.9)=>({p:[[a,d],[b,d]],h:H,t:'scanduri',c,...o}),rg=(a,b,c,H,o={},d=25.4)=>({p:[[a,d],[b,d]],h:H,t:'scanduri',c,...o}),SB={stalpi:[.12,1.55,'#b8b0a4'],pas:3},CR='#efdcb0',VR='#3a2620';
+// ferestre în arc turtit, cu obloane, pentru vila crem
+const arcf=(u,w,y0,y1)=>({g:gol2(u-w,u+w,y0,y1,VR),c:[[u,y1+.1,.05,w+.16,.14,.05,'ten','#f6ecd2'],[u,y1+.26,.05,w*.6,.06,.05,'ten','#f6ecd2'],[u,y0-.08,.07,w+.2,.06,.08,'ten','#f6ecd2']]});
+const est8={id:'bulevard_est8',o:O,az:132,peDale:1,faraFise:1,inloc:[9567,9568,9569,9570,9571,9553,9554,9555,9556,9626,9628,9629,9630,9631,9632],faraFirme:[],
+  goleste:[dr(657,735,-18,7.3),dr(625,735,20.8,46)],
+  sol:[{m:'beton',h:.14,p:dr(657,735,-.7,1.8),c:'#a9a498'},...[[667.4,673],[690.4,695.8],[702.6,707.4],[713.4,717.4],[721.4,725.8]].map(([a,b])=>({m:'beton',h:.137,p:dr(a,b,1.8,9.2),c:'#a19b90'})),...[[657,667.4],[673,690.4],[695.8,702.6],[707.4,713.4],[717.4,721.4]].map(([a,b])=>({m:'pamant',h:.13,p:dr(a,b,1.8,7),c:'#6e6353'})),{m:'iarba',h:.13,p:dr(725.8,735,1.8,7),c:'#77734a'},
+    {m:'beton',h:.14,p:dr(625,735,22.8,25.3),c:'#aaa598'},...[[643,647.6],[673,678.6],[689.6,694],[702.6,706.4],[713,717.4],[721.6,726.6]].map(([a,b])=>({m:'beton',h:.137,p:dr(a,b,18.7,22.8),c:'#a19b90'})),{m:'pamant',h:.13,p:dr(647.6,673,20.9,22.8),c:'#6d604e'},{m:'pamant',h:.13,p:dr(678.6,689.6,20.9,22.8),c:'#665b4a'},{m:'pamant',h:.13,p:dr(694,702.6,20.9,22.8),c:'#7b705d'},{m:'pamant',h:.13,p:dr(706.4,713,20.9,22.8),c:'#61574a'},{m:'iarba',h:.13,p:dr(627,643,20.9,22.8),c:'#84803f'}],linii:[],ziduri:[[634.4,666.9,25.3,25.6]],
+  garduri:[lf(657,667.2,'#7a3a2c',1.45,{...SB,soclu:[.25,'#a39c90']}),lf(667.4,669,'#7a3a30',1.6),lf(669.1,672.9,'#7d3c30',1.6,SB),lf(673.1,677.2,'#8a5038',1.5,SB),lf(677.3,682.8,'#4a2a24',1.45,{...SB,soclu:[.25,'#8f877c']}),
+    lf(689.8,693.8,'#2f7f80',1.45,{soclu:[.45,'#a8a294'],stalpi:[.12,1.7,'#a8a294'],pas:4}),lf(693.9,695.1,'#2f8a88',1.6),lf(695.2,696.4,'#2c8482',1.6),
+    lf(702.7,704.2,'#4a342a',1.45,{stalpi:[.17,1.55,'#7d756a'],pas:1.5}),lf(704.3,706,'#3f2e26',1.4),lf(706,707.3,'#4a342a',1.4,{stalpi:[.17,1.55,'#7d756a'],pas:1.3}),lf(713.5,717.3,'#3f8a68',1.45),lf(717.4,721.3,'#4a2f2a',1.5,{soclu:[.4,'#5a3a34']}),lf(721.4,725.9,'#5f342e',1.6),
+    {p:[[625.3,25.6],[634.3,25.6]],h:1.95,panou:'fier',arg:{sulite:1,volute:1,c:'#15161a',pas:.12},pas:2.95,soclu:[.75,'#e0d9ca'],stalpi:[.24,2.15,'#d9d0bf']},{p:[[625.3,25.6],[625.3,45]],h:1.95,panou:'fier',arg:{sulite:1,volute:1,c:'#15161a',pas:.12},pas:2.95,soclu:[.75,'#e0d9ca'],stalpi:[.24,2.15,'#d9d0bf']},
+    rg(672.8,674.4,'#2f7a48',1.75),rg(674.5,677,'#2c7443',1.75),rg(677.1,678.8,'#2f7a48',1.7),rg(689.2,690.6,'#6f3428',1.75),rg(690.7,694.4,'#8a4434',1.75,{stalpi:[.12,1.8,'#d5cdbd'],pas:3.8}),rg(702.5,706.3,'#5f5a54',1.75),{p:[[711.9,25.4],[719.6,25.4]],h:1.7,t:'scanduri',c:'#d0ccc2',soclu:[.7,'#b5b0a4'],stalpi:[.08,1.75,'#8f8b82'],pas:2.6}],
+  pomi:[[2,659,3.4,0],[7,664.6,-7,84],[4,670.6,-8,86],[4,674.6,-11,74],[12,680.4,3.6,96],[0,683.4,3.8,92],[5,687,3.6,86],[0,699,3.6,84],[0,692.2,-9,96],[5,697.6,3.9,60],[7,700.4,3.8,70],[9,706.8,3.4,60],[9,714.4,3.4,60],[4,719.6,3.4,56],[0,724.2,3.4,88],[4,708,-14,96],[1,733.4,-6,76],
+    [5,656,21.6,92],[1,645,21.8,0],[5,657.4,21.8,96],[5,664.6,21.6,92],[5,670.8,21.7,84],[5,681.4,21.7,66],[5,686.8,21.6,88],[5,698.6,21.7,98],[4,695,34,70],[5,708.4,21.7,78],[8,712.4,21.8,74],[12,714.8,22,96],[5,727.4,21.4,70],[4,683,32,84],[4,718,32,40]].filter(q=>q[3]),
+  obiecte:[...tufe(657.6,667,6,1.2,.62,81),...tufe(673.6,679.6,5.6,1.1,.55,82),['tufis',731.6,2.6,20,1.5,.12],['banca',665.4,2.4,0,1,.14],['banca',718.8,.2,0,1,.14],['break_',681.6,9,90,1,.1,'#8d9096'],['break_',723.6,3.8,70,1,.13,'#17181b'],['suv',689.6,8.8,90,1,.1,'#a9acb0'],['logan',703.6,20.2,90,1,.1,'#e6e7e8']],firme:[],
+  cladiri:[
+    // stânga
+    cz('mA',[658.4,665.4,-18,-5.6],3.2,'#b08a5c',{mat:'tig',c:'#7a4a3a',h:1.6,ov:.5},{1:{goluri:[gol2(.9,2,1,2.3,MR),[3.6,4.5,.2,2.4,USA('#5a2a28',1,.2),'u'],gol2(5.3,6.3,1,2.3,MR)],cutii:[[4.05,2.7,.6,1,.05,.6,'tab','#7f98a0'],[3.15,1.35,1.1,.05,1.35,.05,'vop','#5a4a40'],[4.95,1.35,1.1,.05,1.35,.05,'vop','#5a4a40']]}}),
+    cz('mB',[676.6,682.8,-20,-2.6],3.3,'#b98f5e',{mat:'tig',c:'#a87458',h:2,ov:.55,cosuri:[[678.6,-16,1.6,.3,'#7a4a3a']]},{1:{goluri:[gol2(1,2.3,1,2.4,'#5f7a86'),gol2(3.8,5.1,1,2.4,'#5f7a86')]},0:{goluri:[gol2(3,4.2,1,2.4),gol2(8,9.2,1,2.4)]}}),
+    cz('mC',[683.2,689.7,-20,-.9],3.3,'#5a4034',{c:'#9a9c9f',h:1.6,ov:.4,pazie:'#cfc9bc'},{1:{goluri:[gol2(2.2,4,1.05,2.5,'#cfc6b2')],cutii:[[3.1,2.62,.05,1.15,.09,.06,'ten','#d9cfb8'],[3.1,.94,.06,1.15,.07,.07,'ten','#d9cfb8'],[2.1,1.78,.04,.1,.8,.05,'ten','#d9cfb8'],[4.1,1.78,.04,.1,.8,.05,'ten','#d9cfb8'],[3.25,.35,.02,3.25,.35,.03,'ten','#5a2620'],[5.4,1.5,.14,.25,.3,.12,'vop','#b9bbb8']]},2:{goluri:[gol2(4,5.2,1,2.4)]}},{soclu:[.7,'#5a2620']}),
+    cz('mD',[696.5,702.5,-19,-.9],3.2,'#d0a050',{c:'#8d8a86',h:1.5,pazie:'#6a5038'},{1:{goluri:[gol2(1.1,2.3,1,2.35,MR),gol2(3.7,4.9,1,2.35,MR)],cutii:[[1.7,2.45,.05,.8,.08,.05,'ten','#e0b868'],[4.3,2.45,.05,.8,.08,.05,'ten','#e0b868'],[3,.3,.03,3,.3,.04,'ten','#8a7450']]},2:{goluri:[usa2(3,4,MR),gol2(6,7.2,1,2.3,MR)]}}),
+    // casa turcoaz cu fereastră cu vergele și soclu maro
+    cz('mE',[707.5,713.3,-14,-.9],3,'#86c9bd',{c:'#b9aaa2',h:1.3,ov:.45,pazie:'#5a4a40'},{1:{goluri:[gol2(1.75,3.45,.95,2.45,'#4f5d5c',3)],cutii:[[2.6,2.62,.05,1.2,.13,.06,'ten','#e6dcc0'],[2.6,.82,.08,1.3,.1,.1,'ten','#e6dcc0'],[1.6,1.7,.05,.14,.95,.06,'ten','#e6dcc0'],[3.6,1.7,.05,.14,.95,.06,'ten','#e6dcc0'],...sir(8,k=>[1.85+k*.215,1.7,.05,.012,.74,.012,'vop','#23282a']),[2.6,1.45,.05,.85,.015,.012,'vop','#23282a']]},2:{goluri:[usa2(5,6,'#d8e4dc'),gol2(2,3.2,1,2.3,'#e4e4dc')]}},{soclu:[.5,'#8a5f50']}),
+    cz('mE2',[713.3,715.6,-14,-9],2.8,'#a5d8cc',{c:'#8f6a5a',h:.9,ov:.35},{1:{goluri:[[.5,1.8,.2,2.4,USA('#dfe8e0',1,.3),'u']]}}),
+    cz('mF',[716.6,723.4,-24,-5],3.4,'#b4a486',{mat:'tig',c:'#9a5a42',h:1.8},{1:{cutii:[[3.4,2,.03,3.4,1.2,.03,'ten','#8a2a22']],goluri:[gol2(1.2,2.6,1.1,2.4,VR),gol2(4.2,5.6,1.1,2.4,VR)]},2:{goluri:[usa2(3,4,MR)]}}),
+    cz('mG',[726.2,732.4,-19,-.9],3.35,'#9a9080',{mat:'tab',c:'#b57f6a',h:1.6,ov:.35,pazie:'#8a5a4a',cosuri:[[726.9,-6,1.4,.22,'#6a5a50']]},{1:{},0:{goluri:[gol2(5,6.3,1,2.4,'#7a3a34')]}},{soclu:[.35,'#857c6e']}),
+    // dreapta: clădirea albă lungă din colț, cu acoperiș într-o apă
+    {id:'mH',R:[627,641.2,27.6,40],H:4.5,per:['ten','#e9ebec'],soclu:[.3,'#cfcac0'],acop:[{t:'sopron',jos:3,h:.6,ov:.4,mat:'tig',c:'#a08058',pazie:'#8a7050'}],lat:{3:{goluri:[gol2(5.4,6.1,2.1,3.1,'#4a3a34',1)],cutii:[[7.6,3.3,.18,.42,.3,.16,'vop','#e4e4e0'],[7.6,3.3,.35,.2,.2,.01,'vop','#6a6c6e'],[8.6,3.25,.06,.12,.1,.05,'vop','#c9cbcb']]},0:{goluri:[gol2(3,4.4,1,2.5,'#f0f0ec'),usa2(7,8.2,'#4a342a')]}}},
+    // vila crem cu etaj: portic cu coloane, frontoane, ferestre în arc cu obloane
+    (()=>{const w=[1.6,4.4,7.2,10].flatMap(u=>[arcf(u,.62,1,2.35),arcf(u,.62,4.4,5.75)]);return{id:'mI',R:[645.2,659.6,29,41],H:6.6,per:['ten',CR],soclu:[.5,'#cfc0a0'],acop:[{t:'4',mat:'tab',c:'#5a5d62',h:2.2,ov:.6,pazie:'#f2e8d0',sub:'#e8dcc0'}],lat:{3:{goluri:[...w.map(q=>q.g),[12.4,13.6,.2,2.4,USA(VR,1,.2),'u'],[12.4,13.6,3.6,5.8,USA(VR,1,.2),'u']],cutii:[...w.flatMap(q=>q.c),[7.2,3.35,.05,7.2,.12,.08,'ten','#f6ecd2']]},0:{goluri:[gol2(3,4.3,4.4,5.8,VR),gol2(7,8.3,4.4,5.8,VR),gol2(3,4.3,1,2.4,VR)]}}}})(),
+    {id:'mI2',R:[644.4,648.2,26.6,29.2],H:.35,per:['ten','#d9ccae'],soclu:[.1,'#cfc0a0'],acop:[{t:'terasa',atic:.01}],lat:{0:{},1:{},2:{},3:{}}},
+    cz('mJ',[667.2,672.7,25.4,50],3.1,'#d8c79c',{mat:'tig',c:'#7a3c40',h:1.8,ov:.5,pazie:'#a03a44'},{3:{},2:{goluri:[gol2(3,4.2,1,2.4,'#e6e2d6'),usa2(6,7,'#e6e2d6'),gol2(9,10.2,1,2.4,'#e6e2d6')]}},{soclu:[.15,'#b9a884']}),
+    cz('mK',[678.9,684.6,25.4,48],3.4,'#cf9a80',{mat:'tig',c:'#7a4a40',h:1.8},{3:{},0:{goluri:[gol2(4,5.2,1,2.4),gol2(9,10.2,1,2.4)]}},{soclu:[.75,'#6a2a2c']}),
+    cz('mL',[695.6,702.4,25.4,50],3,'#d3a593',{mat:'tab',c:'#a87a68',h:1.6,pazie:'#d8cfc4'},{3:{cutii:[[3,1.95,.05,2.3,.55,.05,'vop','#6d3f34'],[3,1.95,.11,.02,.55,.02,'vop','#5a322a'],[3,2.62,.4,2.7,.04,.42,'tab','#c9beb4'],[1.2,.62,.04,.95,.42,.03,'ten','#c89684'],[3.4,.62,.04,.95,.42,.03,'ten','#c89684'],[5.5,.62,.04,.95,.42,.03,'ten','#c89684'],[6.3,1.5,.12,.2,.26,.1,'vop','#d8d6cc']]}}),
+    cz('mM',[706.5,711.8,25.4,50],3.2,'#dc9a3e',{c:'#9a9690',h:1.6},{3:{goluri:[gol2(.8,2,1.15,2.4,MR),gol2(3.3,4.5,1.15,2.4,MR)],cutii:[[2.65,.45,.05,2.65,.45,.05,'piatra','#7a5c40']]}}),
+    // vila albă nouă, cu fronton pe coloane și colțuri bosate
+    {id:'mN',R:[719.4,726.2,35.4,54],H:6.4,per:['ten','#eeeeec'],soclu:[.4,'#cfccc4'],acop:[{t:'4',mat:'tab',c:'#2c2e33',h:2,ov:.55,pazie:'#23252a',sub:'#dcdcd8'}],lat:{3:{goluri:[gol2(.55,1.65,3.9,5.5,GN),gol2(5.1,6.3,3.9,5.5,GN),gol2(5,6.3,.9,2.5,GN),gol2(.55,1.65,.9,2.5,GN),[2.7,4.1,3.4,5.6,USA(GN,2,.6),'u'],[2.7,4.1,.3,2.5,USA(GN,2,.4),'u']],cutii:[[3.4,3.1,.03,3.4,.08,.05,'ten','#fafaf8'],...[.2,6.6].flatMap(u=>sir(11,k=>[u,.8+k*.52,.03,.22,.2,.03,'ten','#fafaf8']))]},0:{goluri:[gol2(4,5,3.9,5.5,GN),gol2(9,10,3.9,5.5,GN)]},2:{}}},
+    cz('mO',[727.6,733.2,25.8,49.5],3.2,'#a59b8c',{mat:'tig',c:'#a8583c',h:2.1,ov:.45,cosuri:[[729,45,1.6,.3,'#c9c4ba']]},{3:{goluri:[gol2(1.8,3.2,1,2.4)]}})],
+  anume({z,K,hex}){const c=cutie(z,K,hex);
+    // fronton de portic: două pante de învelitoare cu jgheab, văzute de sus și de dedesubt
+    const fronton=(s,w,d0,d1,y,hh,M,k)=>{const P=(a,b,e)=>{const q=K.la(a,b);return new THREE.Vector3(q[0],e,q[1])};for(const e of[-1,1]){const A=P(s+e*w,d0,y),B=P(s+e*w,d1,y),C=P(s,d1,y+hh),D=P(s,d0,y+hh);z.quad(A,B,C,D,M,hex(k));z.quad(D,C,B,A,M,hex(k));const A2=P(s+e*w,d0,y-.14),D2=P(s,d0,y+hh-.14);z.quad(A,D,D2,A2,V,hex(k));z.quad(A2,D2,D,A,V,hex(k))}};
+    const cos=(s,d,k,cap)=>{c(s,.55,d,.28,.48,.3,V,k);c(s,1.06,d,.3,.05,.34,V,cap||k);c(s,.12,d-.28,.26,.1,.05,V,'#1b1c1e')};
+    cos(673.6,6.6,'#2a2c2e','#2f5aa0');cos(689.6,3.2,'#d9b21f');cos(691,3,'#6a3a28','#2f4aa0');cos(692,3,'#6a3a28','#2f4aa0');cos(677.6,21.4,'#8fa3b5','#3a62b0');cos(688,21.2,'#2f3236');cos(690,21.2,'#4a5058');cos(691,21.2,'#4a5058');
+    // plăci de beton cu model de cărămidă și coama vălurită, între vilă și casa bej
+    for(let i=0,s=634.5;s<666.8;s+=2.02,i++){const k=['#b5ab99','#aea595','#bcb2a0'][i%3],b=Math.min(2,666.9-s);c(s,.98,25.5,.08,.98,.09,T,'#a69c8a');for(let j=0;j<4;j++)c(s+b/2,.24+j*.4,25.5,b/2-.06,.19,.04,T,j%2?k:'#aaa08e');for(let e=0;e<5;e++)c(s+b*(e+.5)/5,1.68+(e%4?.06:0)+(e===2?.04:0),25.5,b/10,.13,.04,T,k)}
+    // stâlpii gardului din colț, cu bile albe
+    for(let s=625.4;s<634.6;s+=2.95){const e=K.la(s,25.6);z.strung(e[0],e[1],[[0,2.2],[.1,2.24],[.16,2.36],[.16,2.46],[.1,2.58],[0,2.62]],10,T,hex('#f0efea'))}
+    // porticul vilei crem: coloane pe două niveluri, balcon de fier, fronton
+    for(const s of[644.6,648]){for(const d of[26.9]){const e=K.la(s,d);z.strung(e[0],e[1],[[.3,.35],[.3,.6],[.19,.68],[.17,3],[.28,3.12],[.28,3.3]],14,T,hex('#f6efdc'));z.strung(e[0],e[1],[[.27,3.6],[.27,3.8],[.17,3.88],[.15,5.95],[.26,6.05],[.26,6.25]],14,T,hex('#f6efdc'))}}
+    c(646.3,3.45,28,2.1,.15,1.35,T,'#f2e6c6');c(646.3,6.42,28,2.1,.18,1.35,T,'#f2e6c6');for(let i=0;i<9;i++){const w=2.1*(1-(i+.5)/9);c(646.3,6.66+i*.17,28,w,.09,1.3,T,CR)}
+    fronton(646.3,2.25,26.5,29.4,6.6,1.7,S.TABLA,'#3f4248');
+    for(let u=0;u<30;u++)c(644.4+u*.131,4.05,26.75,.012,.45,.012,V,'#17181b');c(646.3,4.5,26.75,1.95,.025,.03,V,'#17181b');c(646.3,3.66,26.75,1.95,.02,.025,V,'#17181b');for(const s of[644.4,648.2])for(let u=0;u<16;u++)c(s,4.05,26.8+u*.14,.012,.45,.012,V,'#17181b');for(const s of[644.4,648.2])c(s,4.5,27.9,.03,.025,1.1,V,'#17181b');
+    // gardul crem cu model ajurat
+    for(const [a,b] of[[684.7,687],[687,689.1],[694.5,695.6]]){c((a+b)/2,.5,25.4,(b-a)/2-.06,.45,.05,T,'#d9cfb4');for(const s of[a,b])c(s,.95,25.4,.1,.95,.1,T,'#e0d7be');c((a+b)/2,1.72,25.4,(b-a)/2,.07,.06,T,'#e0d7be');for(let s=a+.2;s<b-.1;s+=.22){c(s,1.3,25.4,.035,.36,.04,T,'#e0d7be');c(s+.11,1.32,25.4,.04,.05,.04,T,'#e0d7be')}}
+    // gardul negru cu șipci late al vilei albe
+    for(const [a,b,j] of[[720,722.6,1],[722.9,727.2,0]])for(let y=j?.85:.22;y<1.9;y+=.15)c((a+b)/2,y,25.4,(b-a)/2,.058,.03,V,'#1d1e21');for(const s of[722.75,719.9,727.3,725.05])s===725.05?c(s,1,25.4,.06,.95,.05,V,'#17181b'):(c(s,1.05,25.4,.17,1.05,.17,T,'#e9e7e1'),c(s,2.12,25.4,.21,.04,.21,T,'#cfccc4'));c(721.3,.4,25.4,1.3,.4,.12,T,'#dedbd3');
+    // porticul vilei albe
+    for(const s of[721.4,724.2])for(const [a,b] of[[.3,3],[3.3,6.2]]){const e=K.la(s,33.9);z.strung(e[0],e[1],[[.24,a],[.24,a+.2],[.15,a+.26],[.14,b-.25],[.23,b-.15],[.23,b]],14,T,hex('#fafaf8'))}
+    c(722.8,.15,34.6,1.8,.15,1.1,T,'#d5d2ca');c(722.8,3.14,34.6,1.75,.14,1.05,T,'#f2f2f0');c(722.8,6.3,34.6,1.85,.14,1.1,T,'#f2f2f0');for(let i=0;i<10;i++){const w=1.8*(1-(i+.5)/10);c(722.8,6.52+i*.17,34.6,w,.09,1,T,'#eeeeec')}fronton(722.8,2,33.4,36,6.45,1.95,S.TABLA,'#2b2d32');
+    for(let u=0;u<20;u++)c(721.5+u*.137,3.72,33.75,.012,.42,.012,V,'#17181b');c(722.8,4.14,33.75,1.35,.02,.025,V,'#17181b');
+    // semnul scrijelit și petele de pe zidul netencuit, porți de fier forjat la casa roz, cutii de contor
+    for(let i=0;i<9;i++)c(727.4+h(i,5)*4.4,.7+h(i,6)*1.9,-.885,.25+h(i,7)*.4,.12+h(i,8)*.25,.005,T,i%2?'#8d8374':'#a69c8c');for(const [s,d] of[[668.6,-.6],[699.4,-.7],[684.9,25.2],[633,25.3]])c(s,1.25,d,.24,.3,.11,V,'#c5c7c6');
+    for(const a of[632.8])c(a,.5,25.42,.35,.2,.05,V,'#1a1a1c');
+    // stâlpii înveliți în iederă și anvelopa
+    {const e=K.la(657.4,21.8);for(let i=0;i<44;i++){const y=.3+i*.075,r=.24+h(i,9)*.1,a=i*2.4;z.cutie(e[0]+Math.cos(a)*r*.7,y,e[1]+Math.sin(a)*r*.7,a,.14,.1,.1,V,hex(['#2f4a24','#3a5a2c','#28401f'][i%3]))}}
+    {const e=K.la(720.8,24);z.strung(e[0],e[1],[[.2,.14],[.2,.3],[.36,.33],[.38,.24],[.36,.14]],16,V,hex('#1b1b1c'))}}};
+export const bulevard_est=muta(44,est1),bulevard_est2=muta(141,est2),bulevard_est3=muta(230,est3),bulevard_est4=muta(318,est4),bulevard_est5=muta(380,est5),bulevard_est6=muta(468,est6),bulevard_est7=muta(566,est7),bulevard_est8=muta(680,est8);
