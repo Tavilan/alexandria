@@ -15,6 +15,8 @@ export const SPECII={
   tei2:{tx:'tei',H:10.2,R:4.1,jos:2.7,n:4200,m:0.92,bul:30,tr:.25,f:t=>Math.pow(Math.sin(Math.PI*Math.pow(t*.94+.05,.72)),.58)},
   salcie:{tx:'salcie',H:9.4,R:4.3,jos:2.6,n:2300,m:0.94,bul:20,tr:.27,plang:1,f:t=>Math.pow(Math.sin(Math.PI*Math.pow(t*.92+.07,.72)),.5)},
   plop:{tx:'plop',H:16,R:3.6,jos:4.4,n:4350,m:0.98,bul:34,tr:.30,f:t=>Math.pow(Math.sin(Math.PI*Math.pow(t*.95+.04,.85)),.75)},
+  // plopul piramidal: coloană înaltă și îngustă, cu frunze aproape de la pământ
+  plopc:{tx:'plop',H:22,R:2.3,jos:1.7,n:4700,m:.80,bul:105,tr:.30,f:t=>1.12*Math.pow(t+.03,.28)*Math.pow(1-t,.52)},
   pom:{tx:'prun',H:5,R:2.0,jos:1.75,n:850,m:.86,bul:13,tr:.10,f:t=>Math.pow(Math.sin(Math.PI*Math.pow(t*.93+.05,.85)),.6)},
   prun:{tx:'prunr',H:4.9,R:1.95,jos:1.75,n:900,m:.86,bul:13,tr:.10,f:t=>Math.pow(Math.sin(Math.PI*Math.pow(t*.93+.05,.85)),.6)},
   nuc:{tx:'nuc',H:12.2,R:5.7,jos:3.8,n:3100,m:1.25,bul:34,tr:.33,f:t=>Math.pow(Math.sin(Math.PI*Math.pow(t*.93+.05,.72)),.55)},
