@@ -183,3 +183,4 @@ const parcare={id:'dc_parcare',o:[-416,-451],az:AZ,goleste:[dr(4.4,14,-9,32),dr(
     const a=[11.6,18.6,3.2,7.4],L=lat(X,a);for(const k of L)k.cut(z,k.w/2,1.35,0,k.w/2,1.35,.1,T,[.62,.54,.42]);tabla(z,X,a,2.7,1.2,[.50,.31,.23]);cos(z,X,13,6.6,4.4);const b=[9.6,14.6,19.4,29],M_=casa(z,det,X,b,2.8,[.44,.30,.22],[[],[[1,2.4,.2,2.2,LE],[3.4,5,.8,2.2,LE],[6,7.4,.8,2.2,LE]],[],[]],{soclu:null,corn:null});tabla(z,X,b,2.8,.8,[.45,.33,.27],.5);M_[1].pan(z,.3,M_[1].w-.3,1.4,2.3,2.7,S.TABLA,[.76,.68,.48],[.76,.68,.48]);
     for(let v=-8;v<32;v+=3.1){cut3(z,X,-4.8,v,.145,2.3,.004,.06,V,[.9,.9,.88]);cut3(z,X,6.9,v+.1,.145,2.3,.004,.06,V,[.9,.9,.88])}kerb(z,X,-7.4,[[-10,34]],PI)}};
 export const decembrie=[gri,dud,vita,colt,mini,freon,castan,beton,romburi,garaj,bronz,lam,insula,rame,parcare];
+export {zo,kerb,cutie,sorti,lamele,VI,MA,CR,PI};

@@ -24,6 +24,7 @@ import {filipescu} from './scene/filipescu.js';SCENE.push(...filipescu);
 import {balcescu} from './scene/balcescu.js';SCENE.push(...balcescu);
 import {antonescu} from './scene/antonescu.js';SCENE.push(...antonescu);
 import {decembrie} from './scene/decembrie.js';SCENE.push(...decembrie);
+import {decembrie2} from './scene/decembrie2.js';SCENE.push(...decembrie2);
 import {peco} from './scene/peco.js';SCENE.push(peco);
 import {catedralaParc} from './scene/catedrala.js';import {capela} from './scene/capela.js';SCENE.push(catedralaParc,capela);
 import {civic} from './scene/civic.js';SCENE.push(civic);

@@ -231,6 +231,10 @@ Tabla din `src/materiale.js` e mată: culorile de acoperiș din fișe se văd ac
 - `benzi` din `balcescu.js` stă acum cu 1–2 cm peste trotuarul din hartă, altfel iarba rămânea ascunsă sub pavele.
 
 ## Strada 1 Decembrie, jumătatea de la câmp până la blocuri (ramura `orasul-dupa-poze`)
-- `src/scene/decembrie.js`: 15 scene `dc_*`, de la x 179 z -1116 la x -416 z -451; datele se schimbă cu `tools/29_decembrie.py`. A doua jumătate (`Strada 1 Decembrie 1918`, x -455..-856) urmează.
+- `src/scene/decembrie.js`: 15 scene `dc_*`, de la x 179 z -1116 la x -416 z -451; datele se schimbă cu `tools/29_decembrie.py`.
 - Bordura scenei stă la 3,4 m de axul străzii din hartă; mai departe rămâne o dungă de iarbă între ea și asfalt.
 - În parcări, solul de scenă trebuie să fie la 0,14, altfel iarba din hartă iese prin el.
+
+## Strada 1 Decembrie 1918, de la blocuri până la Mircea cel Bătrân (ramura `orasul-dupa-poze`)
+- `src/scene/decembrie2.js`: 11 scene `dd_*`, de la x -455 z -404 la x -856 z 48; datele se schimbă cu `tools/30_decembrie2.py`, inclusiv culorile blocurilor 6521, 6378, 6493, 6489, 6487 și 6425.
+- Biserica albă (6938) e desenată în scena `dd_biserica`, cu clădirea din hartă scoasă prin `inloc`, fiindcă în poze stă cu circa 7 m mai aproape de stradă. Casele 2468, 2486, 6952, 2452 lipsesc din poze și nu se mai desenează.
