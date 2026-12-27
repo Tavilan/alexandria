@@ -118,4 +118,4 @@ const colt={id:'bulevard_colt_rosu',o:[1326.3,1088.7],az:132,peDale:1,faraFise:1
   goleste:[],sol:[],linii:[],ziduri:[],garduri:[],pomi:[],obiecte:[],cladiri:[
     {id:'cr',R:[-9.4,-2.4,19,42],H:3.3,per:['ten','#a8a499'],soclu:[.45,'#8a857a'],acop:[{t:'4',mat:'tab',c:'#b08a70',h:1.8,ov:.8,pazie:'#5a2226',sub:'#6a2a2c',cosuri:[]}],lat:{3:{cutii:[[3.5,3.05,.06,3.5,.12,.06,'ten','#bab5a8'],[3.5,1.8,.01,3,1,.01,'ten','#b0aca0']]},2:{goluri:[g2(3,4.3,1,2.5,MR),us(7,7.9,MR),g2(10,11.3,1,2.5,MR),g2(15,16.3,1,2.5,MR)]},0:{}}}],
   anume(){}};
-export {capat as bulevard_capat,colt as bulevard_colt,cz,g2,us,fi,fr,cut,pe,GR};
+export {capat as bulevard_capat,colt as bulevard_colt,cz,g2,us,fi,sc,fr,cut,pe,GR};
