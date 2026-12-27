@@ -80,7 +80,7 @@ const lucarne={id:'ms_lucarne',o:[1388.2,987.5],az:AZ,faraFise:1,inloc:[9780,977
     const W=vest(Q3,-12.1,-10,-1.65);zid(z,W,2.35,al,[.42,.07,.06]);W.cut(z,W.w/2,.25,.02,W.w/2,.25,.13,T,gr);for(const u of[.2,4.2,W.w-.15])W.cut(z,u,1.18,.03,.28,1.18,.12,T,gr);cut3(z,Q3,-11.75,-6.4,.5,.2,.04,1.5,V,[.5,.5,.48]);zid(z,vest(Q3,-12.1,-22,-10.2),1.9,[.70,.58,.46]);zid(z,vest(Q3,-12.1,12.2,22),2.2,al);
     grila(det,Q3,-5.4,-4.5,-14,-2.3,r);bordura(z,Q3,6.35,[[-15,22]]);bordura(z,Q3,-4.4,[[-22,22]]);bordura(z,Q3,-5.4,[[-22,-2.2]],[1.1,1.09,1.05]);for(let u=-9.4;u<-5.5;u+=.8)cut3(z,Q3,u+.4,-2.2,.1,.39,.09,.07,B,[1.1,1.09,1.05])}};
 // ================================================ colțul cu Libertății: zidul alb cu globuri și troița de lemn; peste drum, gardul maro de tablă
-const Q4=lo(1324.1,1056.9,AZ),d1=[16.5,31,-5,10],d2=[-28,-15.5,-17,-5.6];
+const Q4=lo(1324.1,1056.9,AZ),d1=[16.5,28.5,-5,3],d2=[-28,-15.5,-17,-5.6];
 casuta(9754,Q4,d1,4.1,[.72,.55,.47],[],2.6,[.74,.75,.76],'tabla',(z,det)=>{cut3(z,Q4,21,2.6,6.6,.3,1.1,.3,B,[.42,.42,.43]);z.strung(...Q4(21,2.6),[[.42,7.7],[0,8.7]],4,V,[.5,.5,.5],{fatetat:1})});
 corp[9755]=(z,det)=>{const w=[.50,.49,.46],L=casa(z,det,Q4,d2,9.4,w,[[],[],[],[]],{corn:null}),K=L[3];
   for(const [x,R,y0,y1] of[[4.4,2.6,0,9.6]]){const p=K.p(x,-.7);z.strung(...p,[[R,y0],[R,y1]],24,T,w);for(let i=-3;i<4;i++){const a=K.ang,q=i*.36,ux=Math.sin(q),un=Math.cos(q),c=K.p(x+ux*(R+.01),-.7+un*(R+.01));for(const [ya,yb] of[[5.4,8.2],[1.4,3.6]]){z.cutie(c[0],(ya+yb)/2,c[1],a+q,.36,(yb-ya)/2,.03,V,[.07,.08,.09]);for(const s of[-.38,.38]){const e=K.p(x+Math.sin(q)*(R+.02)+Math.cos(q)*s,-.7+Math.cos(q)*(R+.02)-Math.sin(q)*s);z.cutie(e[0],(ya+yb)/2,e[1],a+q,.04,(yb-ya)/2+.05,.05,V,[.62,.64,.62])}}}}
