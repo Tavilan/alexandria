@@ -252,3 +252,9 @@ Tabla din `src/materiale.js` e mată: culorile de acoperiș din fișe se văd ac
 - În `src/scene/civic.js` au plecat cei trei plopi care ar fi crescut prin șantier, iar fâșia de iarbă de lângă Prefectură e mai îngustă, fiindcă intra pe stradă.
 - Șantierul e din poza din aprilie 2024; nu există o poză mai nouă a locului.
 - Consolele văzute de jos au nevoie de `{jos:1}` la `cut`, altfel se vede cerul prin ele.
+
+## Strada Vedea (ramura `orasul-dupa-poze`)
+- `src/scene/vedea.js`: 10 scene `vd_*`, de la atelierul de mobilă de pe Alexandru Ghica (x 357 z -695) la hala cu tablă albă (x 925 z -778); datele se schimbă cu `tools/35_vedea.py`. Partea de sud de la stadion rămâne a scenei stadionului.
+- Pentru străzi cu altă direcție, `lo(x,z,az)` din `vedea.js` face un cadru cu azimut propriu; `cut3`, `ape` și `tabla` citesc unghiul lui din `Q.ang`.
+- `faraFise:1` scoate gardurile din fișe din zona scenei. Clădirile din hartă care se suprapun cu casele mutate se scot prin `inloc`, altfel acoperă casa desenată.
+- `vedea16` a plecat din `src/repere.js`: același loc e acum în `vd_zid` și `vd_beton`, după poze.

@@ -10,7 +10,7 @@ const plin=(z,K,H,c,{so=.3,cs=[.5,.47,.42],st:p=2.4,pas=.17,l=.075,cst=cs,sh=H+.
 const zid=(z,K,H,c,cap,g=.12)=>{K.cut(z,K.w/2,H/2,0,K.w/2,H/2,g,T,c);if(cap){for(let u=.09,i=0;u<K.w;u+=.18,i++)K.cut(z,u,H+.05,0,.082,.05,g+.1,TG,m(cap,.85+(i*29%7)*.05))}};
 const bordura=(z,Q,u,...L)=>{for(const [a,b] of L)cut3(z,Q,u,(a+b)/2,.1,.1,.1,(b-a)/2,B,[1.08,1.07,1.03])};
 // acoperiș în patru ape din tablă, cu falțuri
-const tabla=(z,Q,[a,b,c,d],H,h,k,o=.5)=>{const p=Q((a+b)/2,(c+d)/2),l=d-c>b-a;patruApe(z,l?{cx:p[0],cz:p[1],hx:(d-c)/2,hz:(b-a)/2,ang:ANG+Math.PI/2}:{cx:p[0],cz:p[1],hx:(b-a)/2,hz:(d-c)/2,ang:ANG},H,h,S.TABLA,k,o)};
+const tabla=(z,Q,[a,b,c,d],H,h,k,o=.5)=>{const p=Q((a+b)/2,(c+d)/2),l=d-c>b-a;patruApe(z,l?{cx:p[0],cz:p[1],hx:(d-c)/2,hz:(b-a)/2,ang:(Q.ang??ANG)+Math.PI/2}:{cx:p[0],cz:p[1],hx:(b-a)/2,hz:(d-c)/2,ang:(Q.ang??ANG)},H,h,S.TABLA,k,o)};
 const casuta=(id,Q,R,H,c,G,h,k,t='ape',x,o={})=>{corp[id]=(z,det)=>{const L=casa(z,det,Q,R,H,c,G,{soclu:[.45,m(c,.7)],corn:null,...o});t==='tabla'?tabla(z,Q,R,H,h,k):t==='ape'?ape(z,Q,R,H,h,k,.5,R[3]-R[2]>R[1]-R[0]):coama(z,Q,R,H,h,t,k,c,.45);x?.(z,det,L)}};
 // trotuarul lipit de gard, fâșia de lângă bordură și intrările la porți: U = gardul, K = bordura
 const TR='#98928a',benzi=(U,K,a,b,P=[],mat='pamant',c='#85796a')=>{const s=Math.sign(U-K),w=U-s*2.2,d=(p,q,e,f)=>dr(Math.min(p,q),Math.max(p,q),e,f),R=[{m:'asfalt_vechi',h:.14,c:TR,p:d(w,U,a,b)}];let v=a;for(const [e,f] of[...P,[b,b]]){if(e-v>.3)R.push({m:mat,h:.137,...(mat==='iarba'?{}:{c}),p:d(K,w,v,e)});if(f>e)R.push({m:'asfalt_vechi',h:.139,c:TR,p:d(K,w,e,f)});v=f}return R};
