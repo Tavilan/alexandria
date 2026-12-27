@@ -4,16 +4,16 @@ import {S} from '../materiale.js';
 import {h,dr,sir} from './curte.js';import {cul} from './colt_br.js';import {buc,USA} from './careu.js';
 const V=S.VOPSEA,AL='#e4e6e6',O=[211.4,-239.7],Y=k=>1.5+k*2.7,TI=k=>Y(k)-1.02;
 // golurile unui bloc de tipul acesta: treapta de 21,5 m are două logii lipite, dormitoarele, băile și casa scării; c = mijlocul logiilor; in: fața cu intrări
-function goluri(a,b,C,in_,sd){const u=[],aer=[],pl=[];for(const [i,c] of C.entries())for(let k=0;k<5;k++){const r=j=>h(i*9+k*4+sd,j),ok=(p,q)=>c+p>=a+.1&&c+q<=b-.1,pune=(p,q,y0,y1,o)=>ok(p,q)&&u.push([c+p,c+q,y0,y1,o]);
+export function goluri(a,b,C,in_,sd){const u=[],aer=[],pl=[];for(const [i,c] of C.entries())for(let k=0;k<5;k++){const r=j=>h(i*9+k*4+sd,j),ok=(p,q)=>c+p>=a+.1&&c+q<=b-.1,pune=(p,q,y0,y1,o)=>ok(p,q)&&u.push([c+p,c+q,y0,y1,o]);
     for(const [j,p,q] of[[0,-2.65,-.15],[1,.15,2.65]]){if(!ok(p,q))continue;k&&r(j+30)<.06?u.push([c+p,c+q,Y(k)-.1,Y(k)+1.55,{ad:1},'gol']):pune(p,q,Y(k)-(r(j)<.4?.25:0),Y(k)+1.5,{c:r(j+3)<.14?'#7a4030':AL,canat:r(j+5)<.5?3:4,sus:r(j+6)<.75?.42:0,ad:.05})}
     pune(3.6,5.85,Y(k),Y(k)+1.35,{c:cul(i+sd,k),canat:3});pune(15.6,17.85,Y(k),Y(k)+1.35,{c:cul(i+sd+3,k),canat:3});if(ok(3.6,7)&&r(11)<.45)aer.push([c+(r(12)<.5?3.7:5.6),k]);if(ok(14,17)&&r(13)<.4)aer.push([c+15.9,k]);
     for(const p of[7,13.5])pune(p,p+.45,Y(k)+.7,Y(k)+1.2,{c:AL,canat:1});pune(8.2,9.2,Y(k),Y(k)+1.35,{c:cul(i+sd,k+5),canat:r(20)<.5?1:2});pune(12,13,Y(k),Y(k)+1.35,{c:cul(i+sd,k+7),canat:r(21)<.5?1:2});
     if(in_){if(k)pune(10.1,11.1,Y(k),Y(k)+1.35,{c:cul(i+sd,k+2),canat:2});else pune(9.9,11.4,.12,2.35,{c:['#5a2a24','#dfe1e0','#e2ddd0'][(i+sd)%3],canat:2,geam:.4},'u')}else if(k<4)pune(10,11.2,Y(k)+1.75,Y(k)+2.25,{c:'#8a8d8c',canat:2})}
   return{u,aer}}
-const P=(a,b,k0,k1,c,m='ten')=>[a,b,k0?TI(k0):0,k1>4?15.2:TI(k1+1),m,c]; // petic pe etajele k0..k1
+export const P=(a,b,k0,k1,c,m='ten')=>[a,b,k0?TI(k0):0,k1>4?15.2:TI(k1+1),m,c]; // petic pe etajele k0..k1
 const C1=[1.7,23.4,45.3,66.9,88.2,109.8],C2=[-19.6,1.95,23.5],C3=[-55.5,-34.05,-12.5];
 const F1=goluri(1.3,110.1,C1,1,0),R1=goluri(1.3,110.1,C1,0,40),F2=goluri(-17.5,25.6,C2,1,80),R2=goluri(-17.5,25.6,C2,0,120),F3=goluri(-56.8,-10,C3,1,160),R3=goluri(-56.8,-14,C3,0,200);
-const gri='#aeaca8',capat=(L,o={})=>({per:['ten',L[0]],cutii:L.slice(1).map(([u,y,hu,hy,c])=>[u,y,.012,hu,hy,.014,'ten',c]),...o});
+const gri='#aeaca8';export const capat=(L,o={})=>({per:['ten',L[0]],cutii:L.slice(1).map(([u,y,hu,hy,c])=>[u,y,.012,hu,hy,.014,'ten',c]),...o});
 const lung=buc('pa',1.3,110.1,-9.9,0,15.3,'#b7b4ae',{
   1:{...F1,p:[P(1.3,13,0,4,'#b9b9b8'),P(13,23,0,0,'#c49f74'),P(13,23,1,4,'#b8b5ae'),P(23,32.8,0,1,'#c8b896'),P(23,32.8,2,4,'#b4b3b0'),P(32.8,42.6,0,0,'#bd9a84'),P(32.8,42.6,1,1,'#b27f7a'),P(32.8,42.6,2,4,'#a9a6a1'),P(42.6,45.3,0,0,'#c7bb94'),P(42.6,45.3,1,1,'#b98587'),P(42.6,45.3,2,4,'#a2a6ac'),
     P(45.3,53.2,0,0,'#cbbf97'),P(45.3,53.2,1,1,'#86a87a'),P(45.3,53.2,2,2,'#7ea594'),P(45.3,53.2,3,4,'#8ab4b2'),P(53.2,64.1,0,0,'#cbb883'),P(53.2,64.1,1,1,'#b0a08c'),P(53.2,64.1,2,2,'#98ab80'),P(53.2,64.1,3,3,'#78a08e'),P(53.2,64.1,4,4,'#a6a9a4'),P(64.1,66.9,0,1,'#a2979a'),P(64.1,66.9,2,2,'#88a47c'),P(64.1,66.9,3,3,'#76a391'),P(64.1,66.9,4,4,'#a5aaae'),
