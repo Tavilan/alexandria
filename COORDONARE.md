@@ -274,4 +274,9 @@ Tabla din `src/materiale.js` e mată: culorile de acoperiș din fișe se văd ac
 - `src/scene/mestesugari.js`: 11 scene `ms_*`, de la gardul turcoaz de lângă Abatorului (x 1515 z 851) până la casele în construcție (x 888 z 1558); datele se schimbă cu `tools/38_mestesugari.py`.
 - Casele din hartă care ieșeau peste trotuar (9224–9226, 9259, 9271, 9441, 9442) sunt trase înapoi, în spatele gardurilor, prin `harta`.
 - Salcia obișnuită ascunde tot ce e sub ea; în `ms_caruta` crengile lăsate sunt desenate separat, rare, ca să se vadă căruța.
-- Colțul cu Abatorului (x 1582 z 790) e măsurat în poze, dar nu e construit.
+- Colțul cu Abatorului (x 1582 z 790) e în `abatorului.js`.
+
+## Strada Abatorului (ramura `orasul-dupa-poze`)
+- `src/scene/abatorului.js`: 6 scene `ab_*`, de la colțul cu Meșteșugarilor (x 1582 z 790) până la gardul negru de scânduri (x 1471 z 1070); datele se schimbă cu `tools/39_abatorului.py`.
+- Capătul străzii, la intersecția cu Libertății și Prelungirea (x 1422 z 1125), nu e construit aici, fiindcă ține de bulevard.
+- În `lat`, fațada spre stradă e fața 1 pentru casele cu u pozitiv și fața 3 pentru cele cu u negativ; pusă pe cealaltă, casa apare fără ferestre, fără altă eroare.
