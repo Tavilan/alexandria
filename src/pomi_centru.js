@@ -1,6 +1,6 @@
 // Pomii pietonalei vechi, fiecare la locul lui, după fotografiile din 2012: [s, felul, mărimea în sutimi din pomul întreg, abaterea de la mijlocul rondoului].
 // Cheia e începutul rondoului din RONDOURI, urmat de d (spre Dunării) sau b (spre blocuri). Un rond care lipsește de aici nu are pomi.
-export const TIP_POM={tei:0,salcie:1,brad:2,plop:3,pom:4,nuc:5,prun:6,castan:7,artar:12,mesteacan:14,tuia:15,tuiac:16,pin:17};
+export const TIP_POM={tei:0,salcie:1,brad:2,plop:3,pom:4,nuc:5,prun:6,castan:7,artar:12,mesteacan:14,tuia:15,tuiac:16,pin:17,plopc:18};
 export const POMI={
   '83.5d':[[87,'tei',70]],'95.5d':[[97,'prun',135],[101.5,'tei',88],[107,'artar',62],[113,'prun',125]],'119d':[[122,'pin',42]],
   '142.6d':[[143.8,'tuia',78],[147.5,'castan',84],[153,'castan',88],[160,'tuia',92],[166,'castan',82]],'179.2d':[[189.5,'pom',150],[193.6,'pom',138],[206,'pin',62],[211,'pin',74]],
