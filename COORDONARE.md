@@ -288,3 +288,7 @@ Tabla din `src/materiale.js` e mată: culorile de acoperiș din fișe se văd ac
 ## Strada 1 Mai, de la Cuza Vodă spre vest (ramura `orasul-dupa-poze`)
 - `src/scene/mai_vest.js`: 9 scene `mv_*`, de la colțul cu Cuza Vodă (x 832 z 274) până la grămada de nisip (x 239 z 933); datele se schimbă cu `tools/41_mai_vest.py`.
 - Dunării cu 1 Mai rămâne în `unu_mai.js`, iar colțul cu Libertății (DNK, firma OK) în `bulevard_est.js`. În poza 7110 (x 634.5 z 487.9), peretele DNK dinspre 1 Mai e la 15–19 m nord-vest de axul străzii 1 Mai, iar în joc e la circa 5 m.
+
+## Strada Doctor Stâncă (ramura `orasul-dupa-poze`)
+- `src/scene/stanca.js`: 12 scene `st_*`, de la colțul cu Alexandru Ghica (x -492 z -1464) până la blocul reabilitat P+4 (x -960 z -931, clădirea 3319); datele se schimbă cu `tools/42_stanca.py`.
+- Firmele din listă „Elisa Beauty House”, „Medisama” și „Laborator Vopseluri Auto La” sunt ascunse prin `faraFirme`: prima și ultima cădeau pe locuri fără firmă în poze, iar „Medisama” are firma ei desenată pe clinică, la x -911 z -981.
