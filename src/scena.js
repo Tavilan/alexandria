@@ -46,7 +46,7 @@ import {carpati_bloc} from './scene/carpati_bloc.js';SCENE.push(carpati_bloc);
 import {burnas} from './scene/burnas.js';SCENE.push(burnas);
 import {venus_fata} from './scene/venus_fata.js';SCENE.push(venus_fata);
 import {platani,platani2,gradinita} from './scene/platani.js';import {colt_carpati} from './scene/colt_carpati.js';SCENE.push(platani,platani2,gradinita,colt_carpati);
-import {colfescu} from './scene/colfescu.js';SCENE.push(colfescu);
+import {colfescu} from './scene/colfescu.js';SCENE.push(colfescu);import {colfescu_nord} from './scene/colfescu_nord.js';SCENE.push(colfescu_nord);
 import {careu_est} from './scene/careu_est.js';SCENE.push(careu_est);
 import {careu_sud} from './scene/careu_sud.js';SCENE.push(careu_sud);
 import {careu} from './scene/careu.js';SCENE.push(careu);
