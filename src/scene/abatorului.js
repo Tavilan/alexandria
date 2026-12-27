@@ -122,3 +122,4 @@ const scanduri={id:'ab_scanduri',o:[1470.7,1069.8],az:131.1,faraFise:1,inloc:[10
     const F=(a,b)=>vest(Q6,-18.4,a,b);placi(z,F(5.7,7.6),2.85,r,{L:2.2,n:5});placi(z,F(9,20),2.85,r,{L:2.2,n:5});placi(z,F(7.6,9),2.85,r,{L:2.2,n:5});placi(z,F(3.2,5.6),1.3,r,{L:2.4,n:2,c:[.6,.52,.42]});placi(z,F(-26,1.6),2.85,r,{L:2.2,n:5});verde(z,Q6,r,-18.1,-20,3,.2,3.6,900,[.13,.20,.06]);verde(z,Q6,r,-17.9,2,5.4,.2,1.8,240,[.40,.22,.08]);
     uscat(z,Q6,r,-17.8,-4.8,-22,18,1500,.26);for(let i=0;i<620;i++){const L=.1+r()*.25,o=i%2;cut3(z,Q6,-17+r()*12,-18+r()*34,.145+r()*.02,o?L:.01,.006,o?.01:L,V,m([.60,.50,.29],.7+r()*.6))}for(let i=0;i<14;i++)cut3(z,Q6,-15+r()*9,-12+r()*24,.17,.08+r()*.1,.03,.06+r()*.09,V,[.78,.78,.76]);bordura(z,Q6,4.8,[[-26,20]],[.42,.43,.40]);bordura(z,Q6,-4.6,[[-26,20]]);cazute(det,Q6,r,5,7,-10,10,120,[.30,.24,.12])}};
 export const abatorului=[colt,parcare,dud,loggie,salcii,scanduri];
+export {asf,bet,pam,pav,ia,bordura,cazute,uscat,verde,placi};

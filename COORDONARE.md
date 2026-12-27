@@ -280,3 +280,8 @@ Tabla din `src/materiale.js` e mată: culorile de acoperiș din fișe se văd ac
 - `src/scene/abatorului.js`: 6 scene `ab_*`, de la colțul cu Meșteșugarilor (x 1582 z 790) până la gardul negru de scânduri (x 1471 z 1070); datele se schimbă cu `tools/39_abatorului.py`.
 - Capătul străzii, la intersecția cu Libertății și Prelungirea (x 1422 z 1125), nu e construit aici, fiindcă ține de bulevard.
 - În `lat`, fațada spre stradă e fața 1 pentru casele cu u pozitiv și fața 3 pentru cele cu u negativ; pusă pe cealaltă, casa apare fără ferestre, fără altă eroare.
+
+## Strada 1 Mai, partea de est (ramura `orasul-dupa-poze`)
+- `src/scene/mai_est.js`: 9 scene `me_*`, de la posturile electrice din spatele halelor (x 1334 z -261) până la casa crem cu pilaștri de lângă Cuza Vodă (x 880 z 213); datele se schimbă cu `tools/40_mai_est.py`.
+- Iarba uscată e din triunghiuri aplecate (`fir`), cam de zece ori mai ușoare decât firele din cutii; dacă un câmp merge greu, se scade numărul din apelul `camp(...)`.
+- Intersecția cu Cuza Vodă (832,274) și restul străzii spre vest nu sunt încă în scene; Dunării cu 1 Mai rămâne în `unu_mai.js`.

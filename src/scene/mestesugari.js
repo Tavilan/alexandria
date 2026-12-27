@@ -204,3 +204,4 @@ const santier={id:'ms_santier',o:[888.2,1558.4],az:AZ,faraFise:1,inloc:[8408,840
     z.strung(...Qb(-10,-9.6),[[2.6,.13],[1.9,.4],[.9,.75],[0,.85]],14,S.TENCUIALA,[.78,.77,.74]);z.strung(...Qb(-16,-3.4),[[1.9,0],[1.3,.5],[.5,.95],[0,1]],11,S.CURTE,[1,1.02,1.06]);for(let i=0;i<70;i++)cut3(z,Qb,-17.6+r()*3.4,-5+r()*3.6,.2+r()*.7,.05+r()*.13,.04+r()*.05,.05+r()*.12,i%3?S.CARAMIDA:B,i%3?[1.4,.75,.52]:[.7,.68,.64]);for(let i=0;i<34;i++)sc(-15.6+r()*3,-10+r()*4,.18+r()*.4,.04+r()*1,.02,.05+r()*.3,.9);
     for(let i=0;i<260;i++){const L=.12+r()*.4,o=i%2;cut3(z,Qb,-7.6+r()*2.4,.4+r()*3.4,.15+r()*r()*.6,o?L:.012,.011,o?.012:L,V,m([.34,.24,.17],.6+r()*.7))};uscat(z,Qb,r,-9.2,-5.3,2.2,14,340);uscat(z,Qb,r,-9.2,-5.3,-9.6,-1.6,90);bordura(z,Qb,5.1,[[-22,-4.4],[2.6,7]]);bordura(z,Qb,-5,[[-20,-1.4],[2,20]])}};
 export const mestesugari=[turcoaz,palmieri,lucarne,troita,salcii,dungi,caruta,vile,antracit,turn,santier];
+export {vila,boltit,fierv,frunze};
