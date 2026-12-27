@@ -291,4 +291,4 @@ Tabla din `src/materiale.js` e mată: culorile de acoperiș din fișe se văd ac
 
 ## Strada Doctor Stâncă (ramura `orasul-dupa-poze`)
 - `src/scene/stanca.js`: 12 scene `st_*`, de la colțul cu Alexandru Ghica (x -492 z -1464) până la blocul reabilitat P+4 (x -960 z -931, clădirea 3319); datele se schimbă cu `tools/42_stanca.py`.
-- Firmele din listă „Elisa Beauty House” și „Medisama” sunt ascunse prin `faraFirme`: prima cădea pe o casă fără firmă în poză, iar a doua are firma ei desenată pe clinică, la x -911 z -981.
+- Firmele din listă „Elisa Beauty House”, „Medisama” și „Laborator Vopseluri Auto La” sunt ascunse prin `faraFirme`: prima și ultima cădeau pe locuri fără firmă în poze, iar „Medisama” are firma ei desenată pe clinică, la x -911 z -981.
