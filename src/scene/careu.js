@@ -7,7 +7,8 @@ const BEJ='#c9b891',TEN='#b5a180',CREM='#dccb9c',ROZ='#d3a8a4',GRI='#c0c3c4',GRI
 const ac={t:'sopron',jos:1,h:.55,ov:.45,mat:'tab',c:'#4a3e38',pazie:'#3a302a'};
 // aceeași scenă, cu originea mutată la s0 metri de-a lungul străzii: firmele și treptele țin de dala originii
 export const muta=(s0,q)=>{const A=q.az*Math.PI/180,m=p=>[p[0]-s0,...p.slice(1)],m1=([t,s,...r])=>[t,s-s0,...r],L=v=>v.map(m1);return{...q,o:[q.o[0]+s0*Math.sin(A),q.o[1]-s0*Math.cos(A)],goleste:q.goleste.map(P=>P.map(m)),sol:q.sol.map(g=>({...g,p:g.p.map(m)})),garduri:q.garduri.map(g=>({...g,p:g.p.map(m)})),pomi:L(q.pomi),obiecte:L(q.obiecte),
-  cladiri:q.cladiri.map(c=>c.R?{...c,R:[c.R[0]-s0,c.R[1]-s0,c.R[2],c.R[3]]}:{...c,P:c.P.map(m)}),firme:q.firme.map(f=>f.pct?{...f,pct:f.pct.map(m)}:f),anume:q.anume&&(x=>q.anume({...x,K:{la:(s,d)=>x.K.la(s-s0,d),ang:u=>x.K.ang(u)}}))}};
+  ...(q.ziduri?.length?{ziduri:q.ziduri.map(([a,b,...r])=>[a-s0,b-s0,...r])}:{}),
+  cladiri:q.cladiri.map(c=>c.acop?.some(a=>a.R||a.cosuri)?{...c,acop:c.acop.map(a=>({...a,...(a.R&&{R:[a.R[0]-s0,a.R[1]-s0,a.R[2],a.R[3]]}),...(a.cosuri&&{cosuri:a.cosuri.map(m)})}))}:c).map(c=>c.R?{...c,R:[c.R[0]-s0,c.R[1]-s0,c.R[2],c.R[3]]}:{...c,P:c.P.map(m)}),firme:q.firme.map(f=>f.pct?{...f,pct:f.pct.map(m)}:f),anume:q.anume&&(x=>q.anume({...x,K:{la:(s,d)=>x.K.la(s-s0,d),ang:u=>x.K.ang(u)}}))}};
 // dreptunghi vopsit pe fațadă, tăiat în jurul golurilor; g = goluri în aceleași coordonate
 const petic=(a,b,y0,y1,g,put)=>{const N=g.filter(q=>q[0]<b&&q[1]>a&&q[3]>y0&&q[2]<y1),L=[...new Set([y0,y1,...N.flatMap(q=>[q[2],q[3]]).filter(y=>y>y0&&y<y1)])].sort((p,q)=>p-q);for(let i=0;i+1<L.length;i++){const m=(L[i]+L[i+1])/2;let x=a;for(const q of N.filter(q=>q[2]<m&&q[3]>m).sort((p,q)=>p[0]-q[0])){if(q[0]>x)put(x,q[0],L[i],L[i+1]);x=Math.max(x,q[1])}if(x<b)put(x,b,L[i],L[i+1])}};
 // o bucată de bloc cu două fețe: 1 spre pietonală, 3 spre Carpați; w ferestre [s,s,etaj,etaj], u goluri proprii, p petice [s,s,y,y,mat,culoare]
