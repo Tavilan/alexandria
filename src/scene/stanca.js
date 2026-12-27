@@ -186,3 +186,4 @@ const blocul={id:'st_bloc',o:[-960.1,-931.4],az:AZ,faraFirme:['Laborator Vopselu
     // gardul scund de plasă din fața blocului și buruienile
     {const K=F(Q12,-3.9,-19,17);for(let u=0;u<K.w;u+=2.4)K.cut(z,u,.6,0,.03,.6,.03,V,[.62,.64,.62]);for(const y of[.25,.62,1.1])K.cut(z,K.w/2,y,0,K.w/2,.018,.012,V,[.62,.64,.62]);for(let u=.2;u<K.w;u+=.3)K.cut(z,u,.68,0,.012,.44,.01,V,[.62,.64,.62])}iarbaV(z,Q12,r,-4.6,-3.5,-20,17,700,.62,[.40,.50,.20]);uscat(z,Q12,r,6.2,11.4,-20,17,620,.2);cazute(z,Q12,r,6.2,11.4,-12,14,260,[.5,.38,.2]);z.strung(...Q12(-2.6,.4),[[.32,.134],[.32,.14]],14,V,[.20,.20,.20])}};
 export const stanca=[ghicaColt,arari,rotund,dudul,statie,caramida,mansarda,irisii,piatra,arcada,clinica,blocul];
+export {iarbaV,contor,F,viu,sipci,lamele,stalpi,placiArc,romb};
