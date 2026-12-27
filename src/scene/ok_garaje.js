@@ -3,17 +3,17 @@
 import {S} from '../materiale.js';import {dr,sir,h} from './curte.js';import {cul} from './colt_br.js';import {balc,USA} from './careu.js';
 const O=[587.4,398.7],T=S.TENCUIALA,V=S.VOPSEA,TB=S.TABLA,Y=k=>2.6+k*2.72,Z=k=>1.75+k*2.72,HD=16.1,HS=14.6,AL='#e4e6e6',MR='#5a3a28',RS='#a8403a';
 const f=(P,Q,y,w,hh,bg,L,D=[])=>({pct:[P,Q],y,w,h:hh,d:'firma',arg:{bg,L,P:D}});
-const cutie=(z,K,hex)=>(s,y,d,hs,hy,hd,M,k,r=0)=>{const e=K.la(s,d);z.cutie(e[0],y,e[1],K.ang(r),hs,hy,hd,M,hex(k))};
+export const cutie=(z,K,hex)=>(s,y,d,hs,hy,hd,M,k,r=0)=>{const e=K.la(s,d);z.cutie(e[0],y,e[1],K.ang(r),hs,hy,hd,M,hex(k))};
 const st=(id,l,a,b,d,e,k0,k1,cp,y=Y)=>balc(id,l,a,b,d,e,k0,k1,j=>typeof cp==='function'?cp(j+k0):cp,{Y:y});
 // ferestre pe etajele k0..4, iar petice de zugrăveală peste perete: [a,b,y0,y1,culoare]
-const et=(L,y=Y,k0=1)=>sir(5-k0,j=>L.map(([a,b,n=2,hh=1.3])=>[a,b,y(j+k0)+(hh<1?.4:0),y(j+k0)+(hh<1?1.05:hh),{c:cul(a*3|0,j+k0),canat:n}])).flat();
-const pt=L=>L.map(P=>({petic:P}));
+export const et=(L,y=Y,k0=1)=>sir(5-k0,j=>L.map(([a,b,n=2,hh=1.3])=>[a,b,y(j+k0)+(hh<1?.4:0),y(j+k0)+(hh<1?1.05:hh),{c:cul(a*3|0,j+k0),canat:n}])).flat();
+export const pt=L=>L.map(P=>({petic:P}));
 // peticele de zugrăveală ocolesc ferestrele și ușile fațadei: fiecare se taie în dreptunghiuri în jurul golurilor
 const taie=(P,G)=>{let L=[P];for(const [a,b,y0,y1] of G)L=L.flatMap(q=>{const [c,d,e,g,k]=q;if(b<=c||a>=d||y1<=e||y0>=g)return[q];const A=Math.max(a,c),B=Math.min(b,d),o=[];if(A>c)o.push([c,A,e,g,k]);if(B<d)o.push([B,d,e,g,k]);if(y0>e)o.push([A,B,e,y0,k]);if(y1<g)o.push([A,B,y1,g,k]);return o});return L};
-const petice=C=>{for(const c of C)for(const l of Object.values(c.lat||{}))if(l.cutii)l.cutii=l.cutii.flatMap((q,i)=>q.petic?taie(q.petic,l.goluri||[]).map(([a,b,y0,y1,k])=>[(a+b)/2,(y0+y1)/2,.008+i*.001,(b-a)/2,(y1-y0)/2,.01,'ten',k]):[q]);return C};
-const rost=(w,H,y=Y,c='#8f8779')=>sir(4,k=>[w/2,y(k+1)-.95,.02,w/2,.02,.012,'ten',c]);
-const ac=c=>({t:'terasa',atic:.12,am:'tab',ac:c||'#4a3a32'});
-const G='#8f9a94',tufe=(a,b,d,pas,k,sem,ax=0)=>sir(Math.floor((b-a)/pas)+1,i=>['tufis',...(ax?[d+(h(i,sem)-.5)*.4,a+i*pas]:[a+i*pas,d+(h(i,sem)-.5)*.4]),i*57,k*1.5+(h(i,sem+1)-.5)*.2,.12]);
+export const petice=C=>{for(const c of C)for(const l of Object.values(c.lat||{}))if(l.cutii)l.cutii=l.cutii.flatMap((q,i)=>q.petic?taie(q.petic,l.goluri||[]).map(([a,b,y0,y1,k])=>[(a+b)/2,(y0+y1)/2,.008+i*.001,(b-a)/2,(y1-y0)/2,.01,'ten',k]):[q]);return C};
+export const rost=(w,H,y=Y,c='#8f8779')=>sir(4,k=>[w/2,y(k+1)-.95,.02,w/2,.02,.012,'ten',c]);
+export const ac=c=>({t:'terasa',atic:.12,am:'tab',ac:c||'#4a3a32'});
+export const G='#8f9a94',tufe=(a,b,d,pas,k,sem,ax=0)=>sir(Math.floor((b-a)/pas)+1,i=>['tufis',...(ax?[d+(h(i,sem)-.5)*.4,a+i*pas]:[a+i*pas,d+(h(i,sem)-.5)*.4]),i*57,k*1.5+(h(i,sem+1)-.5)*.2,.12]);
 const garaj=(id,R)=>({id,R,H:2.28,per:['tab','#9a3a34'],soclu:[.05,'#6a5a50'],acop:[{t:'sopron',jos:0,h:.12,ov:.25,mat:'tab',c:'#a39c90',pazie:'#5a4a42'}],lat:{0:{},1:{},2:{},3:{}}});
 const E=34.4,W=66.2,B=77.6;
 export const ok_garaje={id:'ok_garaje',o:O,az:132,peDale:1,faraFise:1,inloc:[1315,1317,1312,1293,1313,1314,1295],faraFirme:[],
@@ -54,12 +54,13 @@ export const ok_garaje={id:'ok_garaje',o:O,az:132,peDale:1,faraFise:1,inloc:[131
           ...sir(9,i=>[9.75+i*.19,2.05,.09,.012,.78,.012,'vop','#3a3a38'])],aer:[[8.5,3.7],[8.4,9.2],[11.9,6.2]]}}},
     // ---- blocul mare din capăt, în L, cu turnul de balcoane roșii
     {id:'okL',P:[[106.9,B],[107.2,119.3],[118.2,129.6],[119.9,129.6],[119.9,B]],H:HS+.7,per:['ten','#d9cdc6'],soclu:[.5,'#8a7466'],acop:[ac()],lat:{
-      0:{goluri:[...et([[4.6,5.8,1],[12,13.6],[16.4,17.4,1],[25,26.6],[28.4,29.4,1],[37,38.6]],Z,0),[9.2,10.6,.3,2.4,USA('#4a2e26',2,.4),'u'],[22,23.4,.3,2.4,USA('#4a2e26',2,.4),'u']],cutii:[...pt([[3,41.6,.3,3.3,'#dfd6c6'],[14.6,24,3.3,8.8,'#cdb9ae'],[24,41.6,8.8,HS+.6,'#d0c4b2']]),...rost(41.6,0,Z)],aer:[[6.6,6.1],[14.4,9],[30.2,5.8]]},
-      1:{goluri:et([[3,4.6],[8.6,10.2]],Z,0)},2:{fara:1},
+      0:{goluri:[...et([[6.8,7.7,1],[8.9,10.3],[12.3,14.2],[16,17.8],[25.4,27],[34.9,36.2]]),[6.8,7.7,1.5,2.5,{c:MR,canat:1}],[8.9,10.3,1.5,2.5,{c:MR,canat:2}],[16,17.8,1.1,2.3,{c:AL,canat:2}],[25.4,27,1.1,2.3,{c:AL,canat:2}],[12,14.3,.3,2.5,USA(AL,2,.6),'u'],[34.8,36.2,.25,2.4,USA('#5a2c26',2,.12),'u']],
+        cutii:[...pt([[0,10.9,.5,3.3,'#e6e0c4'],[0,10.9,3.3,6,'#cbb6b8'],[0,10.9,6,HS+.6,'#d2cfcc'],[10.9,14.6,.5,HS+.6,'#d8d6d0'],[14.6,27.4,.5,8.8,'#d3bfbb'],[14.6,27.4,8.8,HS+.6,'#cfc4c0'],[27.4,33.4,.5,HS+.6,'#dfdccb'],[33.4,41.6,.5,HS+.6,'#dcdedd']]),...rost(33.4,0,Z),[13.1,2.7,.4,1.4,.05,.4,'ten','#b5ada4'],[10.9,8,.02,.03,7.4,.02,'ten','#8a7a70']],aer:[[27.7,6.4],[37.4,2.35],[38.5,2.3],[39.6,2.3],[38.5,3.5],[39.4,6.2],[40.4,8.9]]},
+      1:{goluri:et([[2,3.8],[12,13.4]],Z),cutii:pt([[0,15,.5,HS+.6,'#dfe0de']]),aer:[[4.3,6.6],[1.2,9.4]]},2:{fara:1},
       3:{goluri:[...et([[13,14.5],[17.4,19],[24.6,26.2],[29,30.6],[34.6,36],[36.9,38.4,3],[38,39.8].map((v,i)=>i?41.9:40.2),[43.4,45],[46.8,48.2]],Z).filter(q=>q[1]<51),[34.6,36,1.2,2.2,{c:MR,canat:2}],[43.4,45,1.1,2.3,{c:AL,canat:2}],[47,48.4,1.1,2.3,{c:AL,canat:2}],[37.6,39.7,.25,2.3,USA('#8a4a3a',2,.2),'u'],[41.4,43,1.2,2.2,{c:'#4a3a32',canat:2}]],
         cutii:[...pt([[33.6,43.4,.4,HS+.6,'#e6d8b6'],[24,33.6,3.3,8.8,'#c9ccca'],[24,33.6,8.8,HS+.6,'#dfd0a8'],[10,24,3.3,HS+.6,'#d9c9a2'],[43.4,52,.3,HS+.6,'#e9e2d2'],[40.9,43.2,.3,2.8,'#c08a4c']]),...rost(52,0,Z),[38.6,2.6,.3,1.4,.05,.35,'tab','#7a6a5a']],aer:[[40.6,3.3],[31.6,6.2],[21,8.8]]},
       4:{goluri:[[9.95,11.4,1.05,3.05,USA('#4a2a24',2,.75),'u'],[7.35,7.75,2.05,2.6,{c:'#5a5048',canat:2}],...et([[7.3,7.8,1,.6]],Z,1)],cutii:[...pt([[0,13,.5,3.5,'#e2ddd2'],[0,7.9,3.5,HS+.6,'#cbb89c'],[7.9,9.3,3.5,HS+.6,'#e0d8d2'],[9.3,13,3.5,HS+.6,'#b04a44']]),[6.5,3.55,.03,6.5,.025,.02,'vop','#4a4540'],[10.67,3.16,.05,.9,.09,.04,'ten','#a8322e'],[9.86,2,.05,.08,1.15,.04,'ten','#a8322e'],[11.5,2,.05,.08,1.15,.04,'ten','#a8322e']],aer:[[6.5,2.3]]}}},
-    st('okl1',0,106.9,81,B-.6,1.15,1,4,k=>k===4?'#d9c8a8':'#b04440',Z),...[[86,89.6],[97.4,101],[109.6,113.2]].map(([a,b],i)=>st('okl'+(i+2),0,107,b,a,.9,1,4,k=>k%2?['#b8453c','#c8643a','#b9b2a6'][i]:'#dcd6cc',Z)),
+    st('okl1',0,106.9,81,B-.6,1.15,1,4,k=>k===4?'#d9c8a8':'#b04440',Z),...[[96.4,99.8],[105.2,108.8]].map(([a,b],i)=>st('okl'+(i+2),0,107,b,a,.9,1,4,k=>i?(k===2?'#6f7470':'#e4e2da'):k%2?'#c8643a':'#dcd6cc',Z)),
     ...[[96.6,100],[108.8,112]].map(([a,b],i)=>st('okl'+(i+6),2,119.9,b,a,.9,1,4,k=>k%2?'#c86a3a':'#dcd2ba',Z)),
     {id:'okL2',P:[[119.9,117.4],[119.9,129.6],[169.8,129.6],[169.8,111.4],[157.5,111.4],[157.5,117.4]],H:HS+.7,per:['ten','#d6cba9'],soclu:[.5,'#8f8676'],acop:[ac()],lat:{0:{fara:1},
       1:{goluri:et(sir(11,i=>[2+i*4.4,3.5+i*4.4]),Z,0),cutii:rost(49.9,0,Z)},2:{goluri:et([[3,4.4],[8,9.4],[13,14.4]],Z,0)},3:{goluri:et([[3,4.4],[8,9.4]],Z,0)},4:{},
