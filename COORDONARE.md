@@ -263,3 +263,9 @@ Tabla din `src/materiale.js` e mată: culorile de acoperiș din fișe se văd ac
 - `src/scene/unirii.js`: 12 scene `un_*`, de la cotul dinspre Alexandru Ghica (x -451 z -1509) până aproape de 1 Decembrie (x 119 z -1102); datele se schimbă cu `tools/36_unirii.py`.
 - Un obiect cu nume necunoscut în `obiecte`, de pildă `bicicleta`, oprește toate cadrele din apropiere, iar imaginile lipsesc fără alt semn. Numele bune sunt cheile lui `J.str.inst`.
 - Culorile lui `S.TABLA` ies foarte deschise când soarele bate din față; la fel `S.TENCUIALA` și `S.BETON` pe suprafețe orizontale. Pentru grămezi de pământ merge `S.CURTE`. Acoperișul magaziei roz (4800) iese tot prea deschis, oricare ar fi materialul.
+
+## Strada Aviator Colfescu (ramura `orasul-dupa-poze`)
+- `src/scene/aviator.js`: 9 scene `cf_*`, de la Raiffeisen, colț cu Independenței (x 11 z 163), până la barul Ursus, colț cu Mircea cel Bătrân (x -304 z 514); datele se schimbă cu `tools/37_aviator.py`.
+- Raiffeisen (7621) nu mai folosește `banca_colt` din `src/special.js`; clădirea cu arcade de peste drum e 7660.
+- Barul Ursus (7337) e acum în `aviator.js`, la locul din poză; locomotiva pictată, mesele și ghivecele au rămas în `src/scene/gara.js`, pe aceeași fațadă.
+- Copacii și gardurile din hartă pleacă numai dacă mijlocul lor cade în `goleste`; cele de lângă bordură cer ca zona să înceapă chiar de la marginea drumului.

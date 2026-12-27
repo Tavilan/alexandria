@@ -1,11 +1,10 @@
 // Gara, după fotografii: piața asfaltată cu mașini trase la fațadă, colțul cu terasă, pavilionul negru de pe Mircea cel Bătrân,
 // castelul de apă și drumul de peste linii, cu maidane, mașini și poarta roșie.
-import * as THREE from 'three';import {S} from '../materiale.js';import {corp,latura} from '../fatade.js';import {patruApe,dreptunghi} from '../oras.js';import {DESENE,txt} from '../desene.js';
+import * as THREE from 'three';import {S} from '../materiale.js';import {corp,latura} from '../fatade.js';import {DESENE,txt} from '../desene.js';
 const V=S.VOPSEA,O=[-330,560],M=(x,z)=>[O[1]-z,x-O[0]],C=Math.cos(-.7208),s=Math.sin(-.7208);
 // a = de-a lungul gării spre sud-est, b = spre linii (minus: spre oraș); t = de-a lungul drumului de peste linii, d = spre hale
 const G=(a,b)=>[-332+a*C+b*s,543.6-a*s+b*C],T=(a,b)=>M(...G(a,b)),A1=[-574,409],A2=[-346,609],A3=[-152,777],l1=Math.hypot(228,200),l2=Math.hypot(194,168);
 const D=(t,d)=>{const [P,u,k]=t<l1?[A1,[228/l1,200/l1],t]:[A2,[194/l2,168/l2],t-l1];return[P[0]+u[0]*k-u[1]*d,P[1]+u[1]*k+u[0]*d]},R=(t,d)=>M(...D(t,d));
-const contur=b=>{const P=[];let x=0,y=0;for(let k=0;k<b[5].length;k+=2){x+=b[5][k];y+=b[5][k+1];P.push([x/10,-y/10])}return P};
 const COLT=[-253.1,589],CD=[.776,.631],pv=(u,n)=>[COLT[0]+CD[0]*u-CD[1]*n,COLT[1]+CD[1]*u+CD[0]*n],PV=[pv(0,0),pv(29,0),pv(29,13.8),pv(0,13.8)];
 const alea=n=>{let a=(n*2654435761)>>>0;return()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
 Object.assign(DESENE,{
@@ -14,7 +13,6 @@ Object.assign(DESENE,{
   locomotiva(x,w,h){x.fillStyle='#cfc7b4';x.fillRect(0,0,w,h);
     x.strokeStyle='#2c2823';for(let i=0;i<9;i++){const f=i/8,y=h*(.66+f*f*.34),l=w*(.14+f*f*.42);x.lineWidth=h*(.008+f*.03);x.beginPath();x.moveTo(w/2-l,y);x.lineTo(w/2+l,y);x.stroke()}x.lineWidth=w*.022;for(const e of[-1,1]){x.beginPath();x.moveTo(w*(.5+e*.08),h*.64);x.lineTo(w*(.5+e*.42),h);x.stroke()}
     x.fillStyle='#1b1a18';x.fillRect(w*.3,h*.42,w*.4,h*.2);x.beginPath();x.arc(w/2,h*.34,w*.19,0,7);x.fill();x.fillRect(w*.455,h*.05,w*.09,h*.14);x.fillStyle='#38342e';x.beginPath();x.arc(w/2,h*.34,w*.13,0,7);x.fill();x.fillStyle='#e8dfc4';for(const [a,b] of[[.5,.22],[.34,.5],[.66,.5]]){x.beginPath();x.arc(w*a,h*b,w*.035,0,7);x.fill()}},
-  ursus(x,w,h){x.fillStyle='#ded5b8';x.fillRect(0,0,w,h);txt(x,'URSUS',w/2,h*.4,h*.52,'#8b8467',{lat:w*.6});txt(x,'REGELE BERII ÎN ROMÂNIA',w/2,h*.82,h*.17,'#8b8467',{lat:w*.8})},
   la_vali(x,w,h){x.fillStyle='#4a2a1a';x.fillRect(0,0,w,h);txt(x,'La Vali',w/2,h*.4,h*.5,'#f0e2b8',{it:1,lat:w*.8});txt(x,'RESTAURANT',w/2,h*.8,h*.2,'#f0e2b8',{lat:w*.7})}
 });
 // pavilionul negru din panouri de tablă, cu acoperiș într-o apă care coboară spre linii
@@ -32,11 +30,8 @@ function castel(z,det){const X=-397.3,Z=465.1,r=3.95,CA=[1.25,.78,.58],P=i=>[X+r
       for(const e of[-1,1])for(let k=0;k<6;k++){const f=(k+.5)/6,hh=g*(1-Math.sqrt(1-f*f));K.cut(z,w/2+e*g*f,yv-hh/2,-.25,g/12+.005,hh/2+.01,.27,S.CARAMIDA,CA)}}
     K.cut(z,w/2,6.75,-.15,w/2+.12,.18,.36,S.CARAMIDA,[.95,.6,.45]);K.cut(z,w/2,12.35,-.15,w/2+.12,.2,.36,S.CARAMIDA,[.95,.6,.45]);if(i%2)K.cut(z,w/2,2.4,-.5,g,2.4,.05,S.CARAMIDA,[.7,.45,.35])}
   z.strung(X,Z,[[r-.5,6.55],[r-.5,6.8],[0,6.8]],8,S.BETON,[.5,.47,.43]);z.strung(X,Z,[[r+.1,12.5],[r+.1,12.7],[0,12.75]],8,S.BETON,[.55,.5,.45])}
-// colțul cu terasă: casa crem cu pilaștri, locomotiva pictată și copertina berăriei
-corp[7337]=(z,det,b)=>{const P=contur(b),H=4.4,c=[.88,.80,.58],al=[.98,.93,.76],n=P.length;P.forEach((p,i)=>{const K=latura(p,P[(i+1)%n]),{w}=K;K.pan(z,0,w,0,0,H,S.TENCUIALA,c,c);K.cut(z,w/2,.5,.03,w/2+.02,.5,.05,S.TENCUIALA,[.80,.72,.52]);K.cut(z,w/2,1.08,.06,w/2+.03,.07,.09,S.TENCUIALA,al);K.cut(z,w/2,H-.12,.1,w/2+.1,.14,.16,S.TENCUIALA,al);
-    if(w>6){const k=Math.max(2,Math.round(w/3.4)),l=w/k;for(let j=0;j<=k;j++)for(const e of[-.16,0,.16])K.cut(det,Math.max(.25,Math.min(w-.25,j*l))+e,2.65,.05,.055,1.45,.05,S.TENCUIALA,al);for(let j=0;j<k;j++){const u=(j+.5)*l;K.cut(z,u,2.35,.02,.95,1.0,.03,V,[.10,.10,.10]);K.cut(det,u,2.35,.05,.03,1,.03,V,[.25,.13,.07]);for(const e of[-1,1]){K.cut(det,u+e*.98,2.35,.05,.05,1.05,.04,V,[.25,.13,.07]);K.cut(det,u,2.35+e*1.02,.05,1,.05,.04,V,[.25,.13,.07])}}}});
-  patruApe(z,dreptunghi(P),H,2.2,S.TIGLA2,[.75,.4,.3],.5)};
-const L37=latura([-294,515],[-302,523]),OBX=latura([-302,523],[-292,532]);const pe=(K,u0,u1,n=.1)=>[M(...K.p(u0,n)),M(...K.p(u1,n))];
+// colțul cu terasă: casa 7337 și firma Ursus sunt în aviator.js; aici rămân locomotiva pictată, mesele și ghivecele
+const L37=latura([-292.25,516.38],[-298.44,523.33]),OBX=latura([-298.44,523.33],[-290.78,530.22]);const pe=(K,u0,u1,n=.1)=>[M(...K.p(u0,n)),M(...K.p(u1,n))];
 const CUL=['#e9e9e6','#9a9da0','#17181b','#1f3f7a','#e4e3de','#7a1a17','#5d6266'];const MASINI=[['break_',-21,-13,95],['logan',-15.5,-12.6,100],['sedan',-1.5,-12.4,92],['suv',4.5,-13.2,8],['logan',11.5,-12.6,96],['hatch',18.5,-13.5,12],['suv',-9,-13.6,8],['logan',25,-13,95]];
 const DR=[];{const r=alea(41),F=['break_','logan','furgon','suv','sedan','hatch','duba','logan','clio','break_'];let k=0;for(const [a,b] of[[96,216],[262,300],[352,420]])for(let t=a;t<b;t+=5.6+r()*2.6){if(r()<.2)continue;const m=F[k++%F.length],p=r()<.55;DR.push([m,...R(t,7.6+r()*1.2),p?-41.2:48+r()*8,1,.03,CUL[r()*7|0]])}}
 const fasie=(a,b,c,d)=>{const L=[];for(let t=a;t<b;t+=24)L.push([t,c,d]);const U=[...new Set([...L.map(q=>q[0]),...(a<l1&&b>l1?[l1]:[]),b])].sort((p,q)=>p-q);return[...U.map(t=>R(t,c)),...U.reverse().map(t=>R(t,d))]};
@@ -52,7 +47,7 @@ export const garaZona={id:'gara',o:O,az:0,faraFirme:['La Vali Restaurant'],
   pomi:[[5,...M(...pv(-3.2,3.4)),112],[5,...M(...pv(-14,2.6)),108],[5,...M(...pv(-15.4,4)),100],[4,...M(...pv(-18,8)),90],[5,...M(...pv(8,17.5)),120],[5,...M(...pv(18,17.5)),124],[5,...M(...pv(27,17)),116],[4,...M(...pv(-9,19)),86],[5,...M(...pv(-4,19.5)),96],
     ...[[-24,-6],[-27,-1],[-31,-7],[-33,2],[-38,-4],[-23,4],[-42,3],[24,-6],[27,0],[31,-6],[35,1],[39,-5],[24,5],[45,0]].map(([a,b],i)=>[[0,12,5][i%3],...T(a,b),100+(i*37)%30,0]),
     [12,...M(-300.8,517.8),104],[0,...M(-311,509),104],[0,...M(-318,504),98],[5,...R(PORTI+9,14),112],[4,...R(238,9.5),82],[5,...R(100,-13),70],[4,...R(130,-12),52],[4,...R(178,-14),60],[4,...R(218,-11),64],[5,...R(330,-13),66],[3,...R(l1+130,8),110],[3,...R(l1+137,9),118],[5,...R(l1+146,8),100]],
-  firme:[{pct:[T(2.2,-7.32),T(-1.6,-7.32)],w:3.8,h:.85,y:4.15,d:'cfr_alexandria'},{pct:[pv(18.4,-.34),pv(10.6,-.34)].map(p=>M(...p)),w:7.8,h:1.1,y:4.2,d:'casa_funerara'},{pct:pe(L37,6.2,8.2),w:2,h:2,y:1.35,d:'locomotiva'},{pct:pe(L37,1.2,9.4,.5),w:8.2,h:.95,y:3.45,d:'ursus'},{pct:pe(OBX,.8,2.8),w:2,h:.9,y:3.2,d:'la_vali'}],
+  firme:[{pct:[T(2.2,-7.32),T(-1.6,-7.32)],w:3.8,h:.85,y:4.15,d:'cfr_alexandria'},{pct:[pv(18.4,-.34),pv(10.6,-.34)].map(p=>M(...p)),w:7.8,h:1.1,y:4.2,d:'casa_funerara'},{pct:pe(L37,6.2,8.5,.03),w:2.3,h:2.2,y:1.68,d:'locomotiva'},{pct:pe(OBX,.8,2.8),w:2,h:.9,y:3.2,d:'la_vali'}],
   anume({z,det}){castel(z,det);pavilion(z,det);
     const fir=(p,h,l,a,v,y=.12)=>{const x=p[0],q=p[1],c=Math.cos(a),e=Math.sin(a),A=new THREE.Vector3(x-c*l,y,q-e*l),B=new THREE.Vector3(x+c*l,y,q+e*l),T=new THREE.Vector3(x+e*h*.35,y+h,q-c*h*.35);det.tri(A,B,T,V,v,[0,0],[0,0],[0,0]);det.tri(B,A,T,V,v,[0,0],[0,0],[0,0])};
     // coș verde, terasa cu mese și ghivecele de pe trotuar
