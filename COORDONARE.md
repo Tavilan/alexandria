@@ -238,3 +238,10 @@ Tabla din `src/materiale.js` e mată: culorile de acoperiș din fișe se văd ac
 ## Strada 1 Decembrie 1918, de la blocuri până la Mircea cel Bătrân (ramura `orasul-dupa-poze`)
 - `src/scene/decembrie2.js`: 11 scene `dd_*`, de la x -455 z -404 la x -856 z 48; datele se schimbă cu `tools/30_decembrie2.py`, inclusiv culorile blocurilor 6521, 6378, 6493, 6489, 6487 și 6425.
 - Biserica albă (6938) e desenată în scena `dd_biserica`, cu clădirea din hartă scoasă prin `inloc`, fiindcă în poze stă cu circa 7 m mai aproape de stradă. Casele 2468, 2486, 6952, 2452 lipsesc din poze și nu se mai desenează.
+
+## Strada Constantin Brâncoveanu, în afara centrului (ramura `orasul-dupa-poze`)
+- `src/scene/brancoveanu_est.js`: 12 scene `be_*`, de la Ciocan (x 988 z -474) la Cuza Vodă (x 547 z 29); datele se schimbă cu `tools/31_brancoveanu_est.py`.
+- `src/scene/brancoveanu_vest.js`: 6 scene `bv_*`, de la Negru Vodă (x 126 z 501) la calea ferată (x -112 z 771), inclusiv vulcanizarea 8301 și hala 8292; datele se schimbă cu `tools/32_brancoveanu_vest.py`.
+- Cabina de la bariera din capătul străzii stă acum în `bv_bariera`, unde e în poze; `bariere` din `src/repere.js` n-o mai desenează.
+- `z.plan` primește o listă de contururi: `z.plan([[p1,p2,p3]],y,…)`. Cu un singur rând de paranteze ies valori NaN, iar suprafața lipsește fără eroare vizibilă în joc.
+- Silozurile care se văd în depărtare de la barieră nu sunt făcute.
