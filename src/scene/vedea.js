@@ -4,14 +4,14 @@ import {S} from '../materiale.js';import {corp,latura} from '../fatade.js';impor
 import {alea,dr} from './ghica.js';import {V,T,m,lat,casa,coama,ape} from './negru_voda.js';import {cutat} from './mircea.js';import {bare} from './horea.js';import {cut3,cos,pete,stratTufe} from './filipescu.js';
 import {est,vest,plin,zid,tabla,casuta,gv,AL,LE,NE,B,TR} from './balcescu.js';import {inele,poarta,ALB} from './antonescu.js';import {kerb,cutie,lamele,PI} from './decembrie.js';
 // cadru rotit: u spre azimutul az, v spre az+90
-const lo=(x,z,az)=>{const a=az*Math.PI/180,s=Math.sin(a),c=Math.cos(a),f=(u,v)=>[x+u*s+v*c,z-u*c+v*s];f.ang=Math.PI/2-a;return f};
+export const lo=(x,z,az)=>{const a=az*Math.PI/180,s=Math.sin(a),c=Math.cos(a),f=(u,v)=>[x+u*s+v*c,z-u*c+v*s];f.ang=Math.PI/2-a;return f};
 const V3K=THREE.Vector3,q3=(Q,u,v,y)=>{const p=Q(u,v);return new V3K(p[0],y,p[1])},CS=S.CARAMIDA,fata2=(z,P,L,c)=>{z.quad(...P,L,c);z.quad(...P.slice().reverse(),L,c)};
-const bord=(z,Q,u,L)=>{for(const [a,b] of L)for(let v=a,i=0;v<b-.3;v+=1.2,i++)cut3(z,Q,u,(v+Math.min(b,v+1.2))/2,.09,.1,.09,(Math.min(b,v+1.2)-v)/2,B,i%2?[.80,.24,.2]:[1.3,1.28,1.2])};
+export const bord=(z,Q,u,L)=>{for(const [a,b] of L)for(let v=a,i=0;v<b-.3;v+=1.2,i++)cut3(z,Q,u,(v+Math.min(b,v+1.2))/2,.09,.1,.09,(Math.min(b,v+1.2)-v)/2,B,i%2?[.80,.24,.2]:[1.3,1.28,1.2])};
 // gard din dale orizontale de beton între stâlpi
-const dale=(z,det,K,H,c,r,{pas=2.6,rd=4,mucegai}={})=>{const n=Math.max(1,Math.round(K.w/pas)),l=K.w/n,h=H/rd;for(let i=0;i<n;i++)for(let j=0;j<rd;j++){const k=.84+r()*.28;K.cut(z,(i+.5)*l,(j+.5)*h,-.02,l/2-.05,h/2-.02,.05,B,m(c,k));K.cut(z,(i+.5)*l,(j+1)*h-.02,-.03,l/2-.05,.025,.035,B,m(c,.5));if(mucegai&&j>=rd-2)for(let q=0;q<34;q++)K.cut(det,(i+.05+r()*.9)*l,(j+.1+Math.sqrt(r())*.82)*h,.031,.03+r()*.22,.008+r()*.02,.003,T,[0,1,2].map(e=>c[e]*k+(mucegai[e]-c[e]*k)*(.1+r()*.45)))}for(let i=0;i<=n;i++)K.cut(z,Math.min(K.w-.1,Math.max(.1,i*l)),H/2+.04,.03,.1,H/2+.04,.1,B,m(c,1.02))};
+export const dale=(z,det,K,H,c,r,{pas=2.6,rd=4,mucegai}={})=>{const n=Math.max(1,Math.round(K.w/pas)),l=K.w/n,h=H/rd;for(let i=0;i<n;i++)for(let j=0;j<rd;j++){const k=.84+r()*.28;K.cut(z,(i+.5)*l,(j+.5)*h,-.02,l/2-.05,h/2-.02,.05,B,m(c,k));K.cut(z,(i+.5)*l,(j+1)*h-.02,-.03,l/2-.05,.025,.035,B,m(c,.5));if(mucegai&&j>=rd-2)for(let q=0;q<34;q++)K.cut(det,(i+.05+r()*.9)*l,(j+.1+Math.sqrt(r())*.82)*h,.031,.03+r()*.22,.008+r()*.02,.003,T,[0,1,2].map(e=>c[e]*k+(mucegai[e]-c[e]*k)*(.1+r()*.45)))}for(let i=0;i<=n;i++)K.cut(z,Math.min(K.w-.1,Math.max(.1,i*l)),H/2+.04,.03,.1,H/2+.04,.1,B,m(c,1.02))};
 // plasă metalică prinsă pe stâlpi, cu bare rare
-const sita=(z,K,H,c,y0=0,pas=.2)=>{for(let u=pas/2;u<K.w;u+=pas)K.cut(z,u,(y0+H)/2,0,.007,(H-y0)/2,.007,V,c);for(let y=y0+.1;y<=H;y+=.42)K.cut(z,K.w/2,y,0,K.w/2,.008,.01,V,c);for(let u=0;u<=K.w+.1;u+=2.9)K.cut(z,Math.min(K.w,u),(H+.1)/2,0,.035,(H+.1)/2,.035,V,c)};
-const prelata=(z,K,H,c,r,y0=.12)=>{for(let u=0;u<K.w;u+=1){const l=Math.min(.5,(K.w-u)/2);K.cut(z,u+l,(H+y0)/2,-.03+(r()-.5)*.03,l+.01,(H-y0)/2,.008,V,m(c,.8+r()*.4))}};
+export const sita=(z,K,H,c,y0=0,pas=.2)=>{for(let u=pas/2;u<K.w;u+=pas)K.cut(z,u,(y0+H)/2,0,.007,(H-y0)/2,.007,V,c);for(let y=y0+.1;y<=H;y+=.42)K.cut(z,K.w/2,y,0,K.w/2,.008,.01,V,c);for(let u=0;u<=K.w+.1;u+=2.9)K.cut(z,Math.min(K.w,u),(H+.1)/2,0,.035,(H+.1)/2,.035,V,c)};
+export const prelata=(z,K,H,c,r,y0=.12)=>{for(let u=0;u<K.w;u+=1){const l=Math.min(.5,(K.w-u)/2);K.cut(z,u+l,(H+y0)/2,-.03+(r()-.5)*.03,l+.01,(H-y0)/2,.008,V,m(c,.8+r()*.4))}};
 Object.assign(DESENE,{
   vd_mobila(x,w,h){x.fillStyle='#e4e6ea';x.fillRect(0,0,w,h);txt(x,'MOBILĂ',w*.27,h*.36,h*.5,'#b3262c',{lat:w*.46});txt(x,'la comandă',w*.72,h*.32,h*.36,'#b3262c',{lat:w*.36});txt(x,'Vino acum, o facem oricum!',w*.5,h*.78,h*.32,'#a3242a',{lat:w*.92})},
   vd_vert(x,w,h){x.fillStyle='#dfe296';x.fillRect(0,0,w,h);[...'MOBILA'].forEach((c,i)=>txt(x,c,w/2,h*(.1+i*.16),h*.15,'#b3202a',{lat:w*.8}))},

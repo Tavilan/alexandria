@@ -281,7 +281,7 @@ const est5={id:'bulevard_est5',o:O,az:132,peDale:1,faraFise:1,inloc:[1182,1183,1
     c(345,1.05,22.7,.02,1.05,.1,T,'#8a8478')}};
 // ---------- taraba cu portocale, taraba cu legume, casa din colț cu chenar portocaliu și, după strada laterală, casele vechi
 const zidP=(a,b)=>sir(Math.round((b-a)/2.35),i=>[a+(i+.5)*(b-a)/Math.round((b-a)/2.35),(b-a)/Math.round((b-a)/2.35)/2-.14]);
-const est6={id:'bulevard_est6',o:O,az:132,peDale:1,faraFise:1,inloc:[8952,8953,8955,8956,8957,8949,8951,8946,8947,8958,8963,8962,8970,8960,8961],faraFirme:[],
+const est6={id:'bulevard_est6',o:O,az:132,peDale:1,faraFise:1,inloc:[8952,8953,8955,8956,8957,8949,8951,8946,8947,8958,8963,8962,8970,8960,8961,8964,8965],faraFirme:[],
   goleste:[dr(415.8,474.5,-1,7.6),dr(414,474,10.4,24),dr(486,523,-1,7.6),dr(487,523,10.4,24),dr(419.4,424,-14,1),dr(440,446,22,52)],
   sol:[{m:'beton',h:.14,p:dr(415.8,476,.4,2.7),c:'#a29d93'},{m:'pavele',h:.142,p:dr(419.4,423.8,-9,2),c:'#a5604a'},{m:'beton',h:.137,p:dr(418.6,424.6,2.7,7.4),c:'#99948b'},{m:'pamant',h:.13,p:dr(425,438.8,2.7,6.2),c:'#7a6a50'},{m:'beton',h:.137,p:dr(439.2,445.2,2.7,7.4),c:'#a8a399'},{m:'pamant',h:.13,p:dr(445.4,451.6,2.7,6.2),c:'#6d624f'},{m:'beton',h:.137,p:dr(451.8,455,2.7,7.4),c:'#99948b'},{m:'pamant',h:.13,p:dr(455,460.6,2.7,6.2),c:'#645a4a'},{m:'beton',h:.137,p:dr(460.6,476,2.7,6.6),c:'#aaa59a'},
     {m:'beton',h:.14,p:dr(414,474,19,22.3),c:'#a8a399'},{m:'beton',h:.137,p:dr(420,425,11.4,19),c:'#a09b90'},{m:'asfalt_vechi',h:.137,p:dr(439,458,10.8,19),c:'#a19c93'},{m:'beton',h:.14,p:dr(486.5,523,.6,2.7),c:'#a29d93'},{m:'beton',h:.137,p:dr(505,509,2.7,7),c:'#a29d93'},{m:'beton',h:.14,p:dr(487,523,18.6,20.9),c:'#a8a399'},{m:'beton',h:.137,p:dr(503,509,11.4,18.6),c:'#a29d93'}],linii:[],

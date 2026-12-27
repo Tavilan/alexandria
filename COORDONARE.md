@@ -258,3 +258,8 @@ Tabla din `src/materiale.js` e mată: culorile de acoperiș din fișe se văd ac
 - Pentru străzi cu altă direcție, `lo(x,z,az)` din `vedea.js` face un cadru cu azimut propriu; `cut3`, `ape` și `tabla` citesc unghiul lui din `Q.ang`.
 - `faraFise:1` scoate gardurile din fișe din zona scenei. Clădirile din hartă care se suprapun cu casele mutate se scot prin `inloc`, altfel acoperă casa desenată.
 - `vedea16` a plecat din `src/repere.js`: același loc e acum în `vd_zid` și `vd_beton`, după poze.
+
+## Strada Unirii (ramura `orasul-dupa-poze`)
+- `src/scene/unirii.js`: 12 scene `un_*`, de la cotul dinspre Alexandru Ghica (x -451 z -1509) până aproape de 1 Decembrie (x 119 z -1102); datele se schimbă cu `tools/36_unirii.py`.
+- Un obiect cu nume necunoscut în `obiecte`, de pildă `bicicleta`, oprește toate cadrele din apropiere, iar imaginile lipsesc fără alt semn. Numele bune sunt cheile lui `J.str.inst`.
+- Culorile lui `S.TABLA` ies foarte deschise când soarele bate din față; la fel `S.TENCUIALA` și `S.BETON` pe suprafețe orizontale. Pentru grămezi de pământ merge `S.CURTE`. Acoperișul magaziei roz (4800) iese tot prea deschis, oricare ar fi materialul.
