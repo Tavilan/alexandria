@@ -284,4 +284,7 @@ Tabla din `src/materiale.js` e mată: culorile de acoperiș din fișe se văd ac
 ## Strada 1 Mai, partea de est (ramura `orasul-dupa-poze`)
 - `src/scene/mai_est.js`: 9 scene `me_*`, de la posturile electrice din spatele halelor (x 1334 z -261) până la casa crem cu pilaștri de lângă Cuza Vodă (x 880 z 213); datele se schimbă cu `tools/40_mai_est.py`.
 - Iarba uscată e din triunghiuri aplecate (`fir`), cam de zece ori mai ușoare decât firele din cutii; dacă un câmp merge greu, se scade numărul din apelul `camp(...)`.
-- Intersecția cu Cuza Vodă (832,274) și restul străzii spre vest nu sunt încă în scene; Dunării cu 1 Mai rămâne în `unu_mai.js`.
+
+## Strada 1 Mai, de la Cuza Vodă spre vest (ramura `orasul-dupa-poze`)
+- `src/scene/mai_vest.js`: 9 scene `mv_*`, de la colțul cu Cuza Vodă (x 832 z 274) până la grămada de nisip (x 239 z 933); datele se schimbă cu `tools/41_mai_vest.py`.
+- Dunării cu 1 Mai rămâne în `unu_mai.js`, iar colțul cu Libertății (DNK, firma OK) în `bulevard_est.js`. În poza 7110 (x 634.5 z 487.9), peretele DNK dinspre 1 Mai e la 15–19 m nord-vest de axul străzii 1 Mai, iar în joc e la circa 5 m.

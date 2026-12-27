@@ -35,6 +35,7 @@ import {aviator} from './scene/aviator.js';SCENE.push(...aviator);
 import {mestesugari} from './scene/mestesugari.js';SCENE.push(...mestesugari);
 import {abatorului} from './scene/abatorului.js';SCENE.push(...abatorului);
 import {mai_est} from './scene/mai_est.js';SCENE.push(...mai_est);
+import {mai_vest} from './scene/mai_vest.js';SCENE.push(...mai_vest);
 import {peco} from './scene/peco.js';SCENE.push(peco);
 import {catedralaParc} from './scene/catedrala.js';import {capela} from './scene/capela.js';SCENE.push(catedralaParc,capela);
 import {civic} from './scene/civic.js';SCENE.push(civic);

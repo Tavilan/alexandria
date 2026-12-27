@@ -184,4 +184,5 @@ const strat={id:'me_strat',o:[880,213.2],az:AZ,faraFise:1,inloc:[975,979,984,986
     for(let i=0;i<2600;i++){const u=-10.6+r()*4.6,v=-1.4+r()*9.6,h=.2+r()*.42;for(let q=0;q<4;q++)fir(z,Q9,r,u+(r()-.5)*.2,v+(r()-.5)*.2,h*(.6+r()*.5),.035,m([.22,.33,.10],.6+r()*.9));if(i%6===0)cut3(z,Q9,u,v,.14+h,.035,.016,.035,V,[[.62,.09,.20],[.70,.22,.36],[.66,.07,.07],[.72,.34,.06]][(i/6|0)%4])}frunze(z,Q9,r,-7.2,-2.2,34,.95,[.30,.42,.11]);cut3(z,Q9,-6.4,-1.8,.45,.05,.35,.05,V,[.78,.70,.45]);
     for(let i=0;i<1100;i++){const u=4.5+r()*4,v=-19+r()*22;for(let q=0;q<5;q++)fir(z,Q9,r,u+(r()-.5)*.2,v+(r()-.5)*.2,.08+r()*.24,.01,m(r()<.6?[.80,.76,.64]:[.42,.44,.22],.75+r()*.5))}for(const [u,v] of[[7.8,-4.6],[6.4,-5.6]])cut3(z,Q9,u,v,.4,.035,.3,.035,V,[.74,.70,.56]);
     for(let v=-20;v<3.3;v+=1)cut3(z,Q9,4.2,v+.5,.11,.1,.11,.485,B,[1,.99,.96]);bordura(z,Q9,-5.75,[[-1.6,8.4]]);cazute(z,Q9,r,-12,-6,-18,-7.6,120)}};
+export {fir,uscat,camp,pam,plasa,lamp,pagoda};
 export const mai_est=[post,spalatorie,containere,cabina,zinc,trandafiri,turnulete,fronton,strat];
