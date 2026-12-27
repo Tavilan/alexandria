@@ -8,11 +8,11 @@ const r=n=>{const q=Math.sin(n*127.1)*43758.5;return q-Math.floor(q)};
 // totemurile au desen pe ambele fețe, citibil din amândouă
 export const fete=L=>L.flatMap(e=>{if(!e.dublu)return[e];const iese=([a,b])=>{const s=b[0]-a[0],d=b[1]-a[1],l=Math.hypot(s,d)/.04;return[a,b].map(p=>[p[0]-d/l,p[1]+s/l])};return[{...e,dublu:0,pct:iese(e.pct)},{...e,dublu:0,pct:iese([e.pct[1],e.pct[0]])}]});
 export const iesire={id:'iesire',o:O,az:0,faraFirme:['JYSK@1150','ALTEX@1150','PENNY@1150','LIDL@1150','JYSK@1151','ALTEX@1151','PENNY@1151','LIDL@1151'],
-  goleste:[banda(28,206,7,112),banda(28,206,-34,-7),banda(306,402,7,46),banda(306,402,-46,-7)],
-  sol:[{m:'pamant',h:.05,c:'#b9a37c',p:banda(66,186,24,52)}],
+  goleste:[banda(76,206,7,112),banda(28,206,-34,-7),banda(306,402,7,46),banda(306,402,-46,-7)],
+  sol:[{m:'pamant',h:.05,c:'#b9a37c',p:banda(76,186,24,52)}],
   garduri:[...GL.flatMap(([a,b])=>[1,-1].map(s=>({t:'nimic',p:[T(a,7*s),T(b,7*s)]}))),{t:'nimic',p:[M(1170,-445),M(1186,-479),M(1211,-500),M(1220,-508),M(1233,-541)]}],
   pomi:[[12,128,12.5,82],[4,96,11,74],[4,150,14,60],[0,372,12,118],[12,356,13,96],[4,330,15,70],[0,366,-12.5,132],[4,340,-14,66],[4,150,-13,78],[4,86,-12,82],[12,112,-13,60],[4,318,-16,60]].map(([k,t,o,m])=>[k,...T(t,o),m]),
-  obiecte:Array.from({length:46},(_,i)=>{const s=i%3?1:-1,t=i%5===4?312+r(i)*78:52+r(i)*140;return['tufis',...T(t,s*(9.5+r(i+50)*11)),r(i+9)*360,.6+r(i+70)*.8]}),
+  obiecte:Array.from({length:46},(_,i)=>{const s=i%3?1:-1,t=i%5===4?312+r(i)*78:s===1?Math.max(78,52+r(i)*140):52+r(i)*140;return['tufis',...T(t,s*(9.5+r(i+50)*11)),r(i+9)*360,.6+r(i+70)*.8]}),
   firme:fete([...[['lidl',5.6,13.35],['penny_t',5.4,7.8],['altex_t',2.75,4.9],['jysk_t',2.7,2.05]].map(([d,h,y])=>({pct:pan(LID,4.9),w:4.9,h,y,d,dublu:1})),{pct:pan(KAU,4.1),w:4.1,h:4.5,y:6.1,d:'kaufland_t',dublu:1},{pct:pan(KAU,3.7),w:3.7,h:3.6,y:2.3,d:'kaufland_p',dublu:1},
     ...[[[-2.3,2.3],[2.3,2.3]],[[2.3,2.3],[2.3,-2.3]],[[2.3,-2.3],[-2.3,-2.3]],[[-2.3,-2.3],[-2.3,2.3]]].map(P=>({pct:P.map(([a,b])=>M(1257.6+E[0]*a-E[1]*b,-430.6+E[1]*a+E[0]*b)),w:4.6,h:3.9,y:8.9,d:'cub_magazine'})),
     {pct:[M(1098.97,-294.58),M(1097.55,-293.1)],w:2.05,h:1.0,y:3.62,d:'hei'},

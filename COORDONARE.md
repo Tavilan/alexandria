@@ -304,3 +304,9 @@ Tabla din `src/materiale.js` e mată: culorile de acoperiș din fișe se văd ac
 - `src/scene/bucuresti.js`: podul cu trei arce (`bu_pod`), podul vechi de fier (`bu_fier`, se trece pe jos sau cu mopedul), tufele, sălciile și stâlpii de pe maluri (`bu_mal`).
 - Materialul apei din `main.js` e mai închis și mai albastru; se vede și la lacul de la Pădure.
 - În robot apare un punct nou la (1085,-862): acolo drumul se termină în podul de fier, lat de 3,3 m, deci e îngust și în realitate.
+
+## Strada București, în afara centrului (Iterația 1)
+- `tools/45_bucuresti.py` (o dată, după `44_raul.py`; cheia `bucuresti_afara`): ridică `1261` și `1257` la P+7 și `1407` la P+4, corectează culorile blocurilor `1808` (piersică/teracotă cald) și `888` (bej-crem), schimbă 201 pomi mari/întunecați din fața blocurilor cu specii luminoase de talie potrivită (378 redimensionați, 27 răriți) și trece ~85% din gardurile vii la plasă joasă (`plasuta`: 370; plafonul din `src/strada.js` urcat la 650).
+- `src/scene/bucuresti.js`: adăugate `bu_dacia` (showroom Dacia Eurocar pe `198` cu perete cortină de sticlă, montanți aluminiu, acoperiș curbat metalic, aripa `CENTRU DE DAUNE`, hala service, totem `DC`, 3 catarge, tuia, mașini de expoziție), `bu_parcare` (parcarea plină de peste drum de Kaufland, pista de biciclete, două panouri publicitare și arcada de la intrarea în Retail Park peste `e[306]`/`e[302]`), și `bu_panouri` (panourile de lângă `(990, -209)`).
+- `src/desene_iesire.js`: firmele noi `dacia_firma`, `dacia_eurocar`, `dacia_daune`, `dacia_totem`, `arc_kauf_in`, `arc_kauf_out`, `panou_digi`, `panou_summer`.
+- `src/scene/iesire.js`: `goleste`, `sol` (pământ) și tufele de pe partea NV scurtate să înceapă la `t >= 76..78`, după parcarea `bu_parcare`.
