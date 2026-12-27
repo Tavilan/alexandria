@@ -297,3 +297,10 @@ Tabla din `src/materiale.js` e mată: culorile de acoperiș din fișe se văd ac
 - `src/scene/fabricii.js`: 13 scene `fa_*`, de la vila cu mozaic (x 1281 z 1292) până la vila cu două turnuri (x 956 z 1668); datele se schimbă cu `tools/43_fabricii.py`. Intersecția cu Libertății (poza 0133, x 1302 z 1249) nu e construită aici.
 - Vilele se compun cu `fata(z,Q)`: coloane, arce, parapete cu baluștri sau din fier, frontoane, toate date direct în u, v, y. Porțile cu fier și medalioane sunt în `poarta(...)`.
 - `Self Wash La Cezar Barosanu` e ascunsă prin `faraFirme`, fiindcă firma cădea pe vila albă de peste drum; spălătoria e construită la locul ei, x 1254 z 1324.
+
+## Râul Vedea și podurile (ramura `orasul-dupa-poze`)
+- Albia vine din `tools/44_raul.py` (se rulează după `43_fabricii.py`, cere shapely): straturile `t[dală].mal` (bucăți cu înălțimi) și `t[dală].jos` (oglinda apei la -8,8 m), plus `malz` (marginea apei, pe unde nu se trece). `water` și `nisip` rămân doar pentru lacuri și bălți.
+- `src/oras.js`: `malul` desenează malurile, `pantaMal` dă înălțimea lor; `J.sol` din `main.js` o folosește, deci pe mal se poate coborî până la apă. Cine umblă prin `t[dală]` trebuie să sară peste `mal` și `jos`.
+- `src/scene/bucuresti.js`: podul cu trei arce (`bu_pod`), podul vechi de fier (`bu_fier`, se trece pe jos sau cu mopedul), tufele, sălciile și stâlpii de pe maluri (`bu_mal`).
+- Materialul apei din `main.js` e mai închis și mai albastru; se vede și la lacul de la Pădure.
+- În robot apare un punct nou la (1085,-862): acolo drumul se termină în podul de fier, lat de 3,3 m, deci e îngust și în realitate.
