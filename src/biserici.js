@@ -8,7 +8,6 @@ const B=[
   {n:'santier',c:[-1150.8,-1028.5]},
   {n:'libertatii',c:[616,375.7],h:6.8,zid:ALB,br:ALB,ac:GRI,ri:4.2,turle:[[-11.6,0,1.35,9.5,'mic']]},
   {n:'harul',c:[474.3,-329.4]},
-  {n:'adormirea',c:[1078.4,813.8],h:6.6,zid:[.94,.93,.90],br:[.78,.77,.74],ac:ARG,ri:2.7,turle:[[1,0,2.9,4.8,'arg'],[-8.2,-3.6,.95,2.8,'arg'],[-8.2,3.6,.95,2.8,'arg']],pridvor:1},
   {n:'alta',c:[-1263.7,-1166.4],h:5,zid:ALB,br:[.80,.74,.58],ac:[.75,.42,.32],ri:2.2,turle:[[0,0,1.2,3.2,'arg']]}];
 export function biserica(z,det,P,ed,R,seed){
   const o=B.find(q=>Math.hypot(q.c[0]-R.cx,q.c[1]-R.cz)<12)||{...B[6],turle:[[R.hx*.1,0,1.7,4.2,'arg']]};
@@ -61,5 +60,4 @@ export function clopotnite(z,d,oras){
     const q=[[-w,w],[w,w],[w,-w],[-w,-w]].map(([a,b])=>{const p=k.P(a,0,b);return[p.x,p.z]});for(let i=0;i<4;i++)oras.mu(q[i],q[(i+1)%4])};
   una(-631.4,-187.5,.187,{w:1.6,h:3.9,H:6.9,jos:1,placa:1,br:ALB,ac:'ape',c:GRI});
   una(-521.1,-603.3,.426,{w:1.55,h:3.7,H:7,jos:1,dungi:1,br:ROSU,ac:'clopot',c:[.46,.27,.17]});
-  una(1058.5,806.5,.255,{w:1.7,h:3.6,H:4.9,br:[.78,.77,.74],ac:'rotund',c:ARG});
 }
