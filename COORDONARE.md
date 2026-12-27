@@ -245,3 +245,10 @@ Tabla din `src/materiale.js` e mată: culorile de acoperiș din fișe se văd ac
 - Cabina de la bariera din capătul străzii stă acum în `bv_bariera`, unde e în poze; `bariere` din `src/repere.js` n-o mai desenează.
 - `z.plan` primește o listă de contururi: `z.plan([[p1,p2,p3]],y,…)`. Cu un singur rând de paranteze ies valori NaN, iar suprafața lipsește fără eroare vizibilă în joc.
 - Silozurile care se văd în depărtare de la barieră nu sunt făcute.
+
+## Strada Mihail Kogălniceanu (ramura `orasul-dupa-poze`)
+- `src/scene/kogalniceanu.js`: 8 scene `mk_*`, de la Alexandru Ghica (x 463 z -599) la blocuri (x 166 z -257); datele se schimbă cu `tools/33_kogalniceanu.py`.
+- `src/scene/kogalniceanu_sud.js`: 8 scene `ks_*`, de la șantierul din spatele Prefecturii (x -108 z 73) până la capăt (x -408 z 392); datele se schimbă cu `tools/34_kogalniceanu_sud.py`.
+- În `src/scene/civic.js` au plecat cei trei plopi care ar fi crescut prin șantier, iar fâșia de iarbă de lângă Prefectură e mai îngustă, fiindcă intra pe stradă.
+- Șantierul e din poza din aprilie 2024; nu există o poză mai nouă a locului.
+- Consolele văzute de jos au nevoie de `{jos:1}` la `cut`, altfel se vede cerul prin ele.
