@@ -39,6 +39,8 @@ import {mai_vest} from './scene/mai_vest.js';SCENE.push(...mai_vest);
 import {stanca} from './scene/stanca.js';SCENE.push(...stanca);
 import {fabricii} from './scene/fabricii.js';SCENE.push(...fabricii);
 import {bucuresti} from './scene/bucuresti.js';SCENE.push(...bucuresti);
+import {maiBlocuri} from './scene/mai_blocuri.js';SCENE.push(...maiBlocuri);
+import {dunariiVest} from './scene/dunarii_vest.js';SCENE.push(...dunariiVest);
 import {peco} from './scene/peco.js';SCENE.push(peco);
 import {catedralaParc} from './scene/catedrala.js';import {capela} from './scene/capela.js';SCENE.push(catedralaParc,capela);
 import {civic} from './scene/civic.js';SCENE.push(civic);

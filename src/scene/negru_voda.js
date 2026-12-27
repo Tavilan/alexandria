@@ -153,4 +153,51 @@ const vilaC={id:'nv_vila',o:[604.8,976.2],az:AZ,goleste:[dr(-6,11.4,2.6,10.2)],h
     // arcele de piatră cu grilaj rotund, apoi porțile negre
     for(const [a,b] of[[3.6,6.9],[6.9,10.2]]){const um=(a+b)/2,r=1.35,yc=.75;F.cut(z,um,.36,0,(b-a)/2,.36,.13,S.PIATRA,PI);for(let i=0;i<16;i++){const x=-r+(i+.5)*r/8,y=yc+Math.sqrt(r*r-x*x)*.82;F.cut(z,um+x,(y+1.98)/2,0,r/16+.01,Math.max(.02,(1.98-y)/2),.12,T,PI)}for(const s of[-1,1])F.cut(z,um+s*1.5,1.35,0,.16,.63,.12,T,PI);for(let x=-r+.1;x<r;x+=.15){const y=yc+Math.sqrt(r*r-x*x)*.8;F.cut(det,um+x,(yc+y)/2,0,.011,(y-yc)/2,.011,V,NG)}for(const q of[.35,.7]){for(let k=0;k<9;k++){const t=(k+.5)/9*Math.PI;F.cut(det,um+Math.cos(t)*r*q,yc+Math.sin(t)*r*q*.8,0,.1*q+.03,.018,.015,V,NG)}}F.cut(z,um,2.05,0,(b-a)/2,.05,.2,S.TIGLA2,[.6,.42,.34])}
     for(const [a,b] of[[.2,1.7],[2.1,3.4],[11.1,14.2],[14.6,16.4]]){const l=b-a;for(let u=a+.06;u<b;u+=.13)F.cut(det,u,1.0,0,.011,.85+.25*Math.sin((u-a)/l*Math.PI),.011,V,NG);for(const y of[.2,1.1,1.8])F.cut(z,(a+b)/2,y,0,l/2,.022,.018,V,NG);F.cut(z,(a+b)/2,.45,-.01,l/2,.28,.008,V,NG)}}};
-export const negruVoda=[crang,santier,curte,colt,zidS,alba,kober,agro,muncitori,vilaC];
+// ================================================ blocul reabilitat alb cu roșu de pe Negru Vodă și garajul ruginit din curte (poza_8855)
+const NR=loc(231.7,590.5),NP=[[205.9,576.4],[212.7,568.5],[203.9,560.9],[189.3,577.8],[208.0,593.9],[205.5,596.8],[229.5,617.4],[230.9,615.8],[236.5,620.6],[251.1,603.8],[253.4,605.8],[275.8,579.9],[258.9,565.4],[251.3,574.3],[259.6,581.4],[248.0,594.7],[245.1,592.2],[233.7,605.4],[216.5,590.7],[219.0,587.8]];
+corp[7870]=(z,det)=>{const H=15.2,ALB=hex('#eceae4'),PL=hex('#4a4d50'),RO=hex('#a82824'),GR=hex('#3a3e42'),AC=hex('#3d4044'),WM={c:'#f4f3ef',canat:2},WM3={c:'#f4f3ef',canat:3};
+  const Y=[2.7,5.8,8.9,12.0].map(y=>[y,y+1.65]),YB=[[0.65,1.35]],L=NP.map((p,i)=>latura(p,NP[(i+1)%NP.length]));
+  const balc=(K,u,bw)=>{const ad=.95,h=2.55;for(let e=0;e<4;e++){const y0=2.55+e*3.1;K.cut(z,u,y0+.52,ad/2,bw/2,.52,ad/2,T,RO);K.cut(z,u,y0+1.06,ad+.02,bw/2+.05,.05,.06,T,m(ALB,.96));K.pan(z,u-bw/2,u+bw/2,ad+.015,y0+1.12,y0+h-.1,V,[1,1,1],[1,1,1],[6,3,0,.72]);K.cut(z,u,y0+h-.05,ad/2,bw/2+.03,.08,ad/2+.03,T,m(ALB,.94))}for(const s of[-1,1])K.cut(z,u+s*(bw/2+.16),(2.55+H)/2,ad/2+.02,.18,(H-2.55)/2,ad/2+.02,T,RO);K.cut(z,u,H+.06,ad/2,bw/2+.36,.1,ad/2+.12,V,AC,{jos:1})};
+  const band=(K,u,lw,c)=>K.cut(z,u,(2.25+H)/2,.06,lw/2,(H-2.25)/2,.07,T,c);
+  // 20 laturi ale blocului în formă de U (sens orar → normalele ies spre exterior)
+  const BMAP={0:[5.2],1:[3.2],2:[7.2,15.5],3:[8.5,17.2],5:[8.2,16.4,24.2],8:[7.4,15.2],10:[9.0,18.2,26.8],11:[6.6,15.2],12:[5.8],13:[5.5],14:[8.8],16:[8.4],17:[6.8,15.8],19:[8.6]};
+  L.forEach((K,i)=>{const {w}=K,bs=(BMAP[i]||[]).filter(u=>u>2.1&&u<w-2.1),pas=w>12?3.3:3.5;
+    let G=w>4.2?sir(w,pas,1.55,Y,w>10?WM3:WM,1.25):[];
+    G=G.filter(g=>!bs.some(u=>g[1]>u-2.0&&g[0]<u+2.0));
+    const GB=w>6?sir(w,5.0,1.0,YB,{c:'#d8dad8',canat:1},1.6):[];
+    zidGol(z,K,2.2,H,T,ALB,G);zidGol(z,K,0,2.2,T,PL,GB);
+    for(const g of G)geam(z,det,K,g,ALB);for(const g of GB)geam(z,det,K,g,PL);
+    K.cut(z,w/2,2.24,.04,w/2+.03,.05,.05,T,m(ALB,.92));
+    K.cut(z,w/2,H-.05,.18,w/2+.2,.15,.22,V,AC,{jos:1});
+    K.cut(z,w/2,H-.28,.08,w/2+.1,.08,.12,T,m(ALB,.96));
+    for(const u of bs)balc(K,u,w>12?3.4:2.9);
+    // accente verticale gri-închis și roșii la colțurile curții
+    if(i===12||i===13||i===1||i===11)band(K,Math.min(w-1.2,2.1),1.8,GR);
+    if(i===0||i===14||i===16||i===17||i===19){band(K,.9,1.1,RO);if(w>9)aer(z,det,K,w-2.2,7.1,.02,alea(7870+i))}});
+  // acoperiș în patru ape gri-închis (#3d4044) peste toate cele 4 aripi ale U-ului
+  const RK=[.22,.24,.28];z.plan([NP],H-.1,V,AC);
+  ape(z,NR,[-40.3,-28.6,-3.7,18.5],H,2.3,RK,.55,1);
+  ape(z,NR,[-29.0,16.2,9.9,22.0],H,2.3,RK,.55,0);
+  ape(z,NR,[11.2,26.2,-25.3,19.3],H,2.4,RK,.55,1);
+  ape(z,NR,[3.7,26.1,-37.1,-25.1],H,2.2,RK,.55,0)};
+// curtea din poza_8855: garajul metalic ruginit pe partea stângă și copacii din curte (departe de aleea e[937])
+const nvRosu={id:'nv_rosu',o:[231.7,590.5],az:AZ,goleste:[dr(-38.5,-15.5,-29.5,-8.5)],garduri:[],
+  sol:[{m:'asfalt_vechi',h:.12,c:'#a39c92',p:dr(-38,-15.5,-26,-8.5)}],
+  pomi:[[5,-28.0,-10.2,82],[12,-22.5,-10.4,74],[5,-34.5,-10.0,78],[12,-18.8,-20.5,80],[5,-18.0,-28.5,84],[5,2.5,-22.5,88],[12,7.2,-16.5,92],[5,8.2,-6.8,86],[12,1.5,-1.5,76]],
+  obiecte:[['suv',-23.5,-8.2,130,1,.02,'#3a3f45'],['sedan',-31.8,-12.6,0,1,.02,'#e8e8e6'],['sedan',5.0,-8.5,90,1,.02,'#1f2226'],['hatch',7.5,2.5,0,1,.02,'#dcdfe2'],['tufis',-20.5,-9.8,35,.9,.02],['tufis',6.4,-11.5,110,.85,.02],['tufis',8.8,-4.2,60,.8,.02]],
+  anume({z,det}){const r=alea(8855),RU=[.44,.22,.13],RK=[.24,.14,.10];
+    // garajul principal din tablă cutată ruginită (pe amprenta b[7827], >10m vest de aleea e[937])
+    const tabla=(K,H,u0=0,u1=K.w)=>{const n=Math.max(1,Math.round((u1-u0)/.34));for(let i=0;i<n;i++){const u=u0+(i+.5)*(u1-u0)/n;K.cut(z,u,H/2+.02,i%2?.025:0,(u1-u0)/n/2,H/2+.02+(r()-.5)*.03,.015,S.TABLA,m(RU,.75+r()*.5))}};
+    const G=[-37.0,-21.4,-17.2,-11.7],[F,S1,B,S2]=lat(NR,G);
+    // peretele din față (+v) cu o boxă deschisă pentru mașina albă și uși duble ruginite
+    tabla(B,2.35,0,3.2);tabla(B,2.35,7.4,B.w);B.cut(z,5.3,2.22,.02,2.1,.14,.06,S.TABLA,RK);
+    B.pan(z,3.2,7.4,-4.9,0,2.25,V,[.06,.05,.05],[.08,.07,.06]);B.cut(z,3.2,1.15,-2.45,.06,1.15,2.45,V,RK);B.cut(z,7.4,1.15,-2.45,.06,1.15,2.45,V,RK);
+    // uși ruginite închise și canat deschis spre exterior
+    for(const u of[9.6,12.6]){B.cut(det,u,1.12,.04,1.3,1.08,.025,S.TABLA,m(RU,.82+r()*.28));B.cut(det,u,1.12,.055,.025,1.08,.02,V,RK);for(const y of[.4,1.85])B.cut(det,u,y,.055,1.3,.025,.02,V,RK)}
+    for(const K of[F,S1,S2])tabla(K,2.35);
+    const q=(u,v,y)=>V3(NR(u,v),y),o=.32;
+    doua(z,q(G[0]-o,G[2]-o,2.62),q(G[1]+o,G[2]-o,2.62),q(G[1]+o,G[3]+o,2.32),q(G[0]-o,G[3]+o,2.32),S.TABLA,m(RU,.82),RK);
+    // șopronul mic ruginit din spate (amprenta b[7825], >11m vest de e[937])
+    const G2=[-24.2,-19.6,-25.0,-22.0];for(const K of lat(NR,G2))tabla(K,2.4);
+    doua(z,q(G2[0]-.25,G2[2]-.25,2.65),q(G2[1]+.25,G2[2]-.25,2.65),q(G2[1]+.25,G2[3]+.25,2.38),q(G2[0]-.25,G2[3]+.25,2.38),S.TABLA,m(RU,.76),RK)}};
+export const negruVoda=[crang,santier,curte,colt,zidS,alba,kober,agro,muncitori,vilaC,nvRosu];

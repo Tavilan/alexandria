@@ -310,3 +310,12 @@ Tabla din `src/materiale.js` e mată: culorile de acoperiș din fișe se văd ac
 - `src/scene/bucuresti.js`: adăugate `bu_dacia` (showroom Dacia Eurocar pe `198` cu perete cortină de sticlă, montanți aluminiu, acoperiș curbat metalic, aripa `CENTRU DE DAUNE`, hala service, totem `DC`, 3 catarge, tuia, mașini de expoziție), `bu_parcare` (parcarea plină de peste drum de Kaufland, pista de biciclete, două panouri publicitare și arcada de la intrarea în Retail Park peste `e[306]`/`e[302]`), și `bu_panouri` (panourile de lângă `(990, -209)`).
 - `src/desene_iesire.js`: firmele noi `dacia_firma`, `dacia_eurocar`, `dacia_daune`, `dacia_totem`, `arc_kauf_in`, `arc_kauf_out`, `panou_digi`, `panou_summer`.
 - `src/scene/iesire.js`: `goleste`, `sol` (pământ) și tufele de pe partea NV scurtate să înceapă la `t >= 76..78`, după parcarea `bu_parcare`.
+
+## Iterația 2: 1 Mai dincolo de Dunării, malurile Vedei, Cuza Vodă, Negru Vodă, Dunării NV și Viitorului
+- `tools/46_iter2.py` (o dată, după `45_bucuresti.py`; cheia `iter2_multi`): `1326` urcat de la P+3 la P+4 (15,2 m), `1327` coborât de la P+1 la punct termic parter (3,5 m), actualizate culorile/peticele blocurilor `1324` și `1325`, `3159` (Dunării NV) coborât de la P+8 la P+3/4 niveluri (15,2 m).
+- `src/scene/mai_blocuri.js` + `src/desene_mai.js`: punctul termic `1327` (`inloc`), anexa gri-albastră de la `1326`, parterul de cărămidă cu uși/gratii și firma albastră de la `1324`, garduri joase `plasuta`, tufe, mașini parcate și stâlpi (fără a suprascrie laturile 0, 8, 9 ale lui `1326` din `blocuri.js`).
+- `src/scene/bucuresti.js` (`bu_mal`): 445 tufe ripariene mai dese cu nuanțe mai închise, sălcii dominante pe creastă (`salcie` 65%, `plop` 20%, `pom` 15%), salcia mare de la `pod_fier` și 6 sălcii pe malul opus.
+- `src/scene/cuza.js`: `corp[1412]` (P+8 crem cu pilaștri și cornișă în trepte) și `cuza_turn` (copertină carport + salcie + mașini).
+- `src/scene/negru_voda.js`: `corp[7870]` (bloc P+4 alb/roșu/gri închis cu acoperiș înclinat) și `nv_rosu` (garaje de tablă ruginită + copaci + mașini).
+- `src/scene/dunarii_vest.js`: `dn_bistro` (`b[6710]`), `dn_garaje` (`3155`/`3160`), `dn_rosiori` (`3747`/`3726`).
+- `src/scene/mircea.js`: `vi_curba` (`3043`/`3042`) și `vi_galbena` (`5850`).

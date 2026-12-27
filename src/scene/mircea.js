@@ -108,4 +108,102 @@ const romburi={id:'vi_romburi',o:[10,-1228],az:AZ,goleste:[dr(-10.6,-2.4,-11,12.
   anume({z,det}){const F=latura(W(-6.65,12),W(-6.65,-6.6)),w=F.w,AL=[.70,.68,.63];F.cut(z,w/2,.95,0,w/2,.95,.12,T,AL);F.cut(z,w/2,1.98,0,w/2+.05,.07,.24,S.TIGLA2,[1.1,.30,.24]);for(let u=.6,k=0;u<w-1.2;u+=1.3,k++){const a=k%2?.75:1.55,b=k%2?1.55:.75,p=(q,y)=>V3(F.p(q,.135),y);z.quad(p(u,a-.05),p(u+1.3,b-.05),p(u+1.3,b+.05),p(u,a+.05),T,m(AL,.72))}cutat(z,latura(W(-6.65,-6.6),W(-6.65,-9.6)),2.1,[.52,.55,.58],[],.25);
     // gardul cu romburi maro și coronament festonat
     const G=latura(W(5.85,-4.6),W(5.85,12)),l=G.w,c=[.74,.50,.26],MR=[.22,.10,.06],n=5,b=l/n;G.cut(z,l/2,.95,0,l/2,.95,.12,T,c);for(let i=0;i<=n;i++)G.cut(z,Math.min(l-.2,Math.max(.2,i*b)),.98,0,.2,.98,.16,T,MR);G.cut(z,l/2,2.0,0,l/2+.05,.07,.26,S.TIGLA2,[.40,.20,.16]);for(let i=0;i<n;i++){const u=(i+.5)*b,p=(a,y)=>V3(G.p(u+a,.135),y);z.quad(p(-1.0,.92),p(0,.5),p(1.0,.92),p(0,1.34),T,MR);for(let k=0;k<12;k++){const x=-b/2+.2+(k+.5)*(b-.4)/12,h=.07+.12*(1-Math.abs(Math.sin((x+b/2-.2)/(b-.4)*Math.PI*3)));G.cut(z,u+x,1.92-h/2,.125,(b-.4)/24,h/2,.012,T,MR)}}}};
-export const mircea=[magazie,...camp,depozit,legume,marmura,hale,centrala,turn,romburi];
+// cadru local rotit (fără import circular din vedea.js)
+const lo2=(x,z,az)=>{const a=az*Math.PI/180,s=Math.sin(a),c=Math.cos(a),f=(u,v)=>[x+u*s+v*c,z-u*c+v*s];f.ang=Math.PI/2-a;return f};
+// ================================================ Viitorului, curba cu magazii maro și parcare diagonală (poza_5469.jpg)
+// b[3044]: u=[-5.8,5.8], v=[-17.6,17.7] | b[3043]: u=[-32.1,-25.8], v=[-12.6,21.9] | b[3042]: u=[-26.9,-19.8], v=[-55.7,23.4]
+// e[1269] w=4 la u≈-14.0 (bordura vest u=-16.0, est u=-12.0) | e[1263] w=8 la v≈-24.6 (bordura nord v=-20.6)
+const CB=lo2(-739.1,-424.8,41.68);
+const C43=[-32.0,-25.8,-12.4,21.8],C42=[-26.8,-19.8,-19.8,23.2];
+const shed=(z,det,X,colRoof,colWall)=>{const H=3.3,L=lat(CB,X);for(const K of L)cutat(z,K,H,colWall,[],.38);coama(z,CB,X,H,1.45,'v',colRoof,colWall,.35,S.TABLA)};
+corp[3043]=(z,det)=>shed(z,det,C43,[.48,.12,.10],[.24,.10,.06]);
+corp[3042]=(z,det)=>shed(z,det,C42,[.30,.15,.09],[.22,.10,.06]);
+const curba={id:'vi_curba',o:[-739.1,-424.8],az:41.68,
+  goleste:[dr(-19.6,-16.2,-19.5,28.0),dr(-11.4,-6.2,-19.5,18.5)],
+  garduri:[],
+  harta(D){D.b[3043][5]=cont(CB,C43);D.b[3043][2]=1;D.b[3042][5]=cont(CB,C42);D.b[3042][2]=1},
+  sol:[
+    {m:'asfalt_vechi',h:.12,c:'#9e9990',p:dr(-19.6,-16.1,-19.5,28.0)},
+    {m:'iarba',h:.12,p:dr(-11.2,-6.0,-19.0,18.2)}
+  ],
+  pomi:[[4,-10.2,12.0,68],[5,-9.8,-10.5,84],[4,-24.0,26.0,72]],
+  obiecte:[
+    ['logan',-17.8,14.5,112,1,.02,'#dfe1e2'],
+    ['sedan',-17.8,9.0,112,1,.02,'#191c22'],
+    ['hatch',-17.8,3.5,112,1,.02,'#8d9096'],
+    ['logan',-10.2,2.0,90,1,.02,'#ecebe6'],
+    ['tufis',-9.6,-16.5,30,.55,.02]
+  ],
+  anume({z,det}){
+    // gard din tablă cutată maro-închis în fața magaziilor, strict vest de bordura u=-16.0 (la u=-19.2)
+    const G=latura(CB(-19.2,-19.6),CB(-19.2,23.2));
+    cutat(z,G,2.25,[.21,.095,.058],[],.32);
+    G.cut(z,G.w/2,2.28,.04,G.w/2+.05,.04,.06,V,[.14,.06,.04]);
+    // marcaje albe diagonale pentru locurile de parcare de lângă gard (u ∈ [-19.1, -16.2])
+    for(let v=-16;v<=22;v+=3.6){
+      const L=latura(CB(-19.0,v),CB(-16.2,v+1.8));
+      L.cut(z,L.w/2,.128,0,L.w/2,.006,.05,V,[.86,.86,.83]);
+    }
+    // gard ușor din plasă / sârmă în jurul curții blocului b[3044] (strict u>=-8.8, v>=-19.8)
+    const segs=[[CB(-8.8,-19.6),CB(-8.8,18.2)],[CB(-8.8,-19.6),CB(5.8,-19.6)]];
+    for(const [a,b] of segs){
+      const F=latura(a,b);
+      for(let u=.0;u<=F.w+.05;u+=2.6)F.cut(det,Math.min(F.w,u),.72,0,.028,.72,.028,V,[.55,.56,.54]);
+      for(const y of[.28,.72,1.18,1.42])F.cut(det,F.w/2,y,0,F.w/2,.008,.010,V,[.62,.63,.60]);
+    }
+  }};
+// ================================================ Viitorului, casa galbenă cu timpan crem și gard teracotă (poza_1196.jpg)
+// b[5850]: u=[-3.0,3.0], v=[-13.9,13.9] | e[1393] w=4 la v≈-25 (mult spre nord)
+const GL=lo2(-153.7,-998.8,41.68),HG=[-3.0,3.0,-13.9,13.9];
+corp[5850]=(z,det)=>{
+  const H=3.15,GA=[.82,.64,.30],CR=[.88,.85,.76],BR=[.28,.14,.09];
+  const L=casa(z,det,GL,HG,H,GA,[[],[],[],[]],{soclu:[.42,[.44,.38,.30]],corn:BR});
+  // acoperiș în două ape cu timpan crem orientat spre stradă (v axis)
+  coama(z,GL,HG,H,2.35,'v',[.34,.18,.12],CR,.45,S.TIGLA2,[.26,.14,.09],BR);
+  // nișe oarbe arcuite cu chenar maro pe fațada principală (L[0], v=-13.9 și L[1], u=3.0)
+  for(const K of[L[0],L[1]]){
+    const nn=Math.max(2,Math.floor(K.w/2.6)),step=K.w/nn;
+    K.cut(z,K.w/2,H-.16,.14,K.w/2+.16,.07,.22,S.TIGLA2,[.40,.18,.12]);
+    for(let i=0;i<nn;i++){
+      const u=(i+.5)*step;
+      K.cut(z,u,1.62,.02,step*.33,.82,.025,T,CR);
+      K.cut(det,u,2.44,.035,step*.36,.09,.035,T,BR);
+      for(const dx of[-step*.34,step*.34])K.cut(det,u+dx,1.62,.035,.06,.82,.035,T,BR);
+    }
+  }
+};
+const galbena={id:'vi_galbena',o:[-153.7,-998.8],az:41.68,
+  goleste:[dr(-6.5,5.5,-18.5,-14.0),dr(3.2,8.5,-14.0,12.0)],
+  garduri:[],
+  harta(D){D.b[5850][5]=cont(GL,HG);D.b[5850][2]=1},
+  sol:[
+    {m:'iarba',h:.12,p:dr(-6.2,5.0,-18.0,-14.0)},
+    {m:'asfalt_vechi',h:.12,c:'#aba69d',p:dr(3.2,7.5,-14.0,-6.0)}
+  ],
+  pomi:[[4,-5.6,-15.8,74],[5,5.8,4.0,88]],
+  obiecte:[
+    ['sedan',-2.0,-17.2,88,1,.02,'#16191f'],
+    ['hatch',4.8,-17.0,92,1,.02,'#7c8288'],
+    ['tufis',-4.8,-15.2,20,.55,.02]
+  ],
+  anume({z,det}){
+    // poartă culisantă gri plină lângă casă (u=3.0..8.2, v=-13.9)
+    const P=latura(GL(3.0,-13.9),GL(8.2,-13.9));
+    P.cut(z,P.w/2,1.05,0,P.w/2,1.05,.04,V,[.62,.62,.60]);
+    P.cut(det,P.w/2,2.10,.02,P.w/2,.04,.05,V,[.42,.42,.40]);
+    for(let u=.8;u<P.w;u+=1.3)P.cut(det,u,1.05,.045,.02,1.02,.012,V,[.42,.42,.40]);
+    // gard cu șipci de teracotă și stâlpi cărămizii pe colțul dinspre stradă
+    const TE=[.62,.26,.18],CR=[.76,.68,.58];
+    const F=latura(GL(8.2,-13.9),GL(8.2,13.5));
+    const n=Math.max(2,Math.round(F.w/3.0)),l=F.w/n;
+    F.cut(z,F.w/2,.32,0,F.w/2,.32,.11,T,CR);
+    for(let i=0;i<=n;i++){
+      const u=i*l;
+      F.cut(z,u,.98,0,.18,.98,.18,S.CARAMIDA,TE);
+      F.cut(det,u,1.98,0,.22,.05,.22,T,CR);
+    }
+    for(let u=.24;u<F.w-.2;u+=.16){
+      F.cut(det,u,1.22,0,.045,.58,.018,V,m(TE,.92));
+    }
+  }};
+export const mircea=[magazie,...camp,depozit,legume,marmura,hale,centrala,turn,romburi,curba,galbena];

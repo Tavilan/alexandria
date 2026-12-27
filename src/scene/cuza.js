@@ -88,4 +88,93 @@ const colt={id:'cuza_1dec',o:[-220,-671],az:AZ,goleste:[dr(4.6,28,1.4,11.2),dr(4
   sol:[{m:'asfalt_vechi',h:.13,c:'#c9c2b4',p:dr(11,27.5,4.4,11.3)},{m:'asfalt_vechi',h:.13,c:'#bdb5a6',p:dr(17,23,1.2,4.4)},{m:'iarba',h:.12,p:dr(5,10.4,8,25)}],
   garduri:[{t:'nimic',p:[[8.8,10],[8.8,24.4]]}],pomi:[[5,25.6,2.6,74],[4,6.6,21,66]],obiecte:[['duba',23.4,8.2,6,1,.02,'#1d2126']],
   anume({z}){const AL=[.86,.86,.84],F=latura(D2(27.8,7.6),D2(13.4,7.6)),{w}=F;F.cut(z,2.2,.95,0,2.2,.95,.1,T,AL);const L=latura(D2(27.8,10),D2(27.8,7.6));L.cut(z,1.2,.95,-.1,1.2,.95,.1,T,AL);for(let u=4.6;u<w-1;u+=2.08){F.cut(z,u,1.05,0,.2,1.05,.2,T,AL);F.cut(z,u+1.04,.35,0,1.04,.35,.1,T,AL);for(let y=.85;y<1.8;y+=.19)F.cut(z,u+1.04,y,0,.86,.07,.015,V,[.04,.042,.05])}}};
-export const cuza=[terasa,brancoveanu,golesti,vila,colt];
+// ------------------------------------------------ blocul cu calcan bej de 8 etaje (poza_7183) și parcarea acoperită
+const F1=loc(709,189);
+corp[1412]=(z,det)=>{const [a,b,c,d]=[-13.9,13.95,-5.9,5.95],H=26.6,CR=[.84,.80,.70],SO=[.74,.70,.60],BR=[.78,.74,.64],UM=[.66,.62,.52],Ls=lat(F1,a,b,c,d);
+  const fY=[3.55,6.45,9.35,12.25,15.15,18.05,20.95,23.6];
+  // calcanele (Ls[3] spre alee / poza_7183, Ls[1] spre vest): tencuială bej cu panou central retras, brâie și cornișă în trepte
+  for(const K of[Ls[3],Ls[1]]){const w=K.w;
+    K.pan(z,0,w,0,0,H,T,m(CR,.92),CR);
+    // soclul și brâul de la parter
+    K.pan(z,0,w,.04,0,3.55,T,m(SO,.94),SO);
+    K.cut(z,w/2,3.56,.08,w/2+.08,.10,.10,T,m(CR,1.04),{jos:1});
+    // panoul central retras și pilaștrii groși de pe margini (fără să iasă pe drum)
+    K.cut(z,.72,13.2,.09,.72,9.6,.10,T,BR);
+    K.cut(z,w-1.25,13.2,.09,1.25,9.6,.10,T,BR);
+    K.pan(z,1.44,w-2.5,.02,3.7,22.8,T,m(CR,.93),m(CR,.98));
+    // brâie orizontale subțiri pe fiecare nivel
+    for(const y of fY)K.cut(det,w/2,y,.055,w/2+.03,.06,.05,T,m(CR,1.04));
+    // mici pete/dâre de murdărie și goluri tehnice pe pilastrul drept (după poza_7183)
+    K.pan(det,2.1,w-3.2,.03,10.2,13.4,T,m(UM,.95),m(CR,.96));
+    for(const [u,y,hu] of[[w-1.45,15.6,.12],[w-1.65,19.2,.18],[w-1.55,21.0,.14]])K.cut(det,u,y,.195,hu,.07,.015,V,[.18,.15,.12]);
+    // cabluri subțiri orizontale pe fața calcanului
+    for(const y of[3.85,14.2,14.55])K.cut(det,w/2,y,.19,w/2,.015,.012,V,[.18,.18,.19]);
+    // cornișa în trepte din partea superioară (23.6m .. 26.6m)
+    K.cut(z,w/2,23.95,.14,w/2+.10,.45,.15,T,m(CR,1.02),{jos:1});
+    K.cut(z,w/2,25.25,.20,w/2+.14,.75,.21,T,m(CR,1.04),{jos:1});
+    K.cut(z,w/2,26.38,.26,w/2+.18,.26,.27,T,m(CR,1.06),{jos:1});
+    // mică fantă/fereastră sub cornișă pe colțul stâng
+    K.cut(det,1.1,25.55,.41,.65,.18,.02,V,[.18,.17,.16]);
+    // plăcuță albă la colțul din stânga sus al parterului (vizibilă în poza_7183)
+    if(K===Ls[3])K.cut(det,.85,3.15,.09,.48,.18,.012,V,[.88,.88,.86]);
+  }
+  // fațadele lungi cu ferestre (Ls[0] spre Cuza Vodă, Ls[2] spre curte/nord)
+  for(const K of[Ls[0],Ls[2]]){const w=K.w,n=8,bw=w/n,G=[];
+    for(let j=0;j<n;j++){const um=(j+.5)*bw;
+      // parter: ferestre mici sau uși de scară pe spate
+      if(K===Ls[2]&&(j===2||j===5))G.push([um-.65,um+.65,.05,2.45,{c:'#4a4339',canat:2}]);
+      else G.push([um-.72,um+.72,1.1,2.6,{c:'#e8e6e0',canat:2}]);
+      // 7 etaje superioare (8 niveluri total)
+      for(let e=0;e<7;e++){const y0=4.25+e*2.82;G.push([um-.75,um+.75,y0,y0+1.55,{c:e%3===1?'#dfd9cc':'#eceae4',canat:2}])}}
+    zidGol(z,K,0,H,T,CR,G);for(const g of G)geam(z,det,K,g,CR);
+    // soclu, brâie orizontale, pilaștri și cornișă în trepte
+    K.pan(z,0,w,.03,0,3.55,T,m(SO,.92),SO);
+    for(const y of fY)K.cut(det,w/2,y,.05,w/2+.04,.06,.05,T,m(CR,1.03));
+    for(let j=0;j<=n;j+=2){const u=Math.min(w-.22,Math.max(.22,j*bw));K.cut(z,u,13.6,.04,.18,9.9,.05,T,BR)}
+    K.cut(z,w/2,23.95,.14,w/2+.10,.45,.15,T,m(CR,1.02),{jos:1});
+    K.cut(z,w/2,25.25,.20,w/2+.14,.75,.21,T,m(CR,1.04),{jos:1});
+    K.cut(z,w/2,26.38,.26,w/2+.18,.26,.27,T,m(CR,1.06),{jos:1});
+  }
+  // placa acoperișului
+  z.plan([[F1(a,c),F1(a,d),F1(b,d),F1(b,c)]],H,S.ASFALT,[.28,.28,.27])};
+const cuzaTurn={id:'cuza_turn',o:[709,189],az:AZ,
+  goleste:[dr(19.2,24.8,-7.0,6.6),dr(11.5,14.5,-10.5,-6.2)],
+  sol:[{m:'asfalt_vechi',h:.12,c:'#a49c8e',p:dr(19.4,24.6,-6.9,6.5)}],
+  garduri:[],
+  // salcia plângătoare ([1]) în spatele colțului blocului b[1412], strict în afara carosabilului
+  pomi:[[1,12.8,-8.5,92]],
+  // mașini parcate sub copertină (strict la u=21.9, departe de axul e[612] de la u≈16.3) și lângă colțul blocului
+  obiecte:[
+    ['sedan',21.9,-5.2,90,.96,.02,'#2a3338'],
+    ['coupe',21.9,-1.8,90,.95,.02,'#23262b'],
+    ['sedan',21.9,1.6,90,.96,.02,'#1e2329'],
+    ['suvm',21.9,4.9,90,.95,.02,'#dcdad3'],
+    ['suvm',10.6,-8.0,0,.95,.02,'#9ea3a8']
+  ],
+  anume({z,det}){
+    // copertina joasă din tablă ondulată pe stâlpi subțiri de oțel, peste drum de calcanul blocului b[1412]
+    // strict la u=19.6..24.4, v=-6.8..6.2 (>=3.15m distanță față de axul e[612])
+    const u0=19.6,u1=24.4,v0=-6.8,v1=6.2,yF=2.25,yB=2.65,OT=[.48,.49,.50],TB=[.76,.77,.76],q=(u,v,y)=>V3(F1(u,v),y);
+    doua(z,q(u0,v0,yF),q(u0,v1,yF),q(u1,v1,yB),q(u1,v0,yB),S.TABLA,TB,[.36,.36,.35]);
+    // bordura de tablă și grinzile perimetrale
+    const F=latura(F1(u0,v1),F1(u0,v0)),B2=latura(F1(u1,v0),F1(u1,v1));
+    F.cut(z,F.w/2,yF-.04,0,F.w/2+.08,.06,.04,V,OT);
+    B2.cut(z,B2.w/2,yB-.04,0,B2.w/2+.08,.06,.04,V,OT);
+    for(const u of[u0+.1,u1-.1])for(const v of[-6.6,-3.3,0,3.3,6.0]){
+      const y=u<21?yF:yB;z.strung(...F1(u,v),[[.042,.1],[.042,y-.03]],6,V,OT);
+      if(u<21)det.cutie(F1(u,v)[0],.14,F1(u,v)[1],ANG,.075,.06,.075,S.BETON,[.56,.54,.50]);
+    }
+    // traverse între stâlpii față și spate + contravântuiri la capete
+    for(const v of[-6.6,-3.3,0,3.3,6.0]){
+      const T2=latura(F1(u0+.1,v),F1(u1-.1,v));
+      T2.cut(det,T2.w/2,(yF+yB)/2-.06,0,T2.w/2,.035,.035,V,OT);
+    }
+    // peretele de tablă ondulată din spatele parcării (curtea casei b[959])
+    B2.pan(z,0,B2.w,-.05,.12,2.15,S.TABLA,[.62,.64,.65],[.58,.60,.62]);
+    // contravântuiri ușoare pe primul și ultimul câmp al fațadei
+    for(const [va,vb] of[[-6.6,-3.3],[3.3,6.0]]){
+      const S2=latura(F1(u0+.1,va),F1(u0+.1,vb));
+      for(const s of[-1,1])S2.cut(det,S2.w/2,yF-.45,0,.02,.48,.02,V,OT);
+    }
+  }};
+export const cuza=[terasa,brancoveanu,golesti,vila,colt,cuzaTurn];
