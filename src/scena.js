@@ -31,6 +31,7 @@ import {kogalniceanu} from './scene/kogalniceanu.js';SCENE.push(...kogalniceanu)
 import {kogalniceanuSud} from './scene/kogalniceanu_sud.js';SCENE.push(...kogalniceanuSud);
 import {vedea} from './scene/vedea.js';SCENE.push(...vedea);
 import {unirii} from './scene/unirii.js';SCENE.push(...unirii);
+import {aviator} from './scene/aviator.js';SCENE.push(...aviator);
 import {peco} from './scene/peco.js';SCENE.push(peco);
 import {catedralaParc} from './scene/catedrala.js';import {capela} from './scene/capela.js';SCENE.push(catedralaParc,capela);
 import {civic} from './scene/civic.js';SCENE.push(civic);
