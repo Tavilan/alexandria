@@ -1,5 +1,5 @@
 // Strada Colfescu, de la magazinul roșu până la intersecție: blocul în L (7731) cu balcoane cu ornamente de cărămidă, corpul lui de colț cu fața piersică,
-// casa cu etaj și magazin de la colț (5215), casele albe din curți și garajele din spatele blocului. Rama e cea din platani.js.
+// casa cu etaj și magazin de la colț (5215), casele albe din curți. Rama e cea din platani.js.
 import {S} from '../materiale.js';
 import {h,dr,sir} from './curte.js';import {cul} from './colt_br.js';import {buc,balc,USA} from './careu.js';
 const V=S.VOPSEA,T=S.TENCUIALA,AL='#e2e5e5',O=[211.4,-239.7],Y=k=>2.45+k*2.72,TK=k=>k?Y(k)-1.05:0,HB=16;
@@ -45,9 +45,7 @@ const case_=[
   // clădirea albă din spate, cu perete aproape orb; casele albe din curți
   {id:'nh',R:[-14.4,-9.6,-97,-84],H:5.4,per:['ten','#dcdbd6'],soclu:[.4,'#a7a49c'],acop:[{t:'2',ax:'d',mat:'tab',c:'#a9adaf',h:1.1,ov:.35,timpan:'#d8d7d2',pazie:'#7a7a78'}],lat:{0:{},1:{},2:{goluri:[[7,7.8,1.5,2.3,{c:AL,canat:1}],[10,10.8,3.9,4.9,{c:'#5a3a2c',canat:1}]]},3:{goluri:[[1.2,2,1.5,2.4,{c:AL,canat:1}],[3,4,1.4,2.7,{c:'#5a3a2c',canat:2}]]}}},
   {id:'ni',R:[-3.6,7.2,-98.6,-89.4],H:3.3,per:['ten','#d9d3c6'],soclu:[.5,'#8f8a80'],acop:[{t:'4',mat:'tig',c:'#9a6a50',h:2,ov:.5,pazie:'#7a4a3a',sub:'#cfcabf'}],lat:{0:{},1:{},2:{goluri:[[2,3.4,1.2,2.5,{c:AL,canat:2}]]},3:{goluri:[[1.2,2.8,1.2,2.5,{c:AL,canat:2}],[4.4,5.4,.4,2.5,USA('#6a4030',1,.4),'u'],[7.4,9,1.2,2.5,{c:AL,canat:2}]],aer:[[3.6,2.3]]}}},
-  {id:'nj',R:[9,20,-98.4,-91],H:5.6,per:['ten','#dddcd6'],soclu:[.5,'#8f8a80'],acop:[{t:'4',mat:'tab',c:'#9da1a2',h:1.5,ov:.5,pazie:'#7a7a78',sub:'#cfcabf'}],lat:{0:{goluri:[[2,3.4,1.2,2.6,{c:AL,canat:2}]]},1:{},2:{},3:{goluri:[[1.2,2.9,1.2,2.6,{c:AL,canat:2}],[5,6,.4,2.6,USA('#5a3a2c',1,.4),'u'],[8,9.7,1.2,2.6,{c:AL,canat:2}],[1.2,2.9,3.9,5.2,{c:AL,canat:2}],[4.6,6.4,3.9,5.2,{c:AL,canat:3}],[8,9.7,3.9,5.2,{c:AL,canat:2}]]}}},
-  // garajele cu azbociment din spatele blocului
-  {id:'nk',R:[33,35.2,-161,-146],H:2.3,per:['ten','#8f8a80'],acop:[{t:'sopron',jos:0,h:.35,ov:.25,mat:'tab',c:'#8d8a82',pazie:'#6a655c'}],lat:{0:{goluri:[[.4,2.8,.05,2,USA('#b0603c',2,.02),'u'],[3.2,5.6,.05,2,USA('#6a3a30',2,.02),'u'],[9.6,12,.05,2,USA('#8a2f2c',2,.02),'u'],[12.4,14.6,.05,2,USA('#7a8084',2,.02),'u']]},1:{},2:{},3:{}}}];
+  {id:'nj',R:[9,20,-98.4,-91],H:5.6,per:['ten','#dddcd6'],soclu:[.5,'#8f8a80'],acop:[{t:'4',mat:'tab',c:'#9da1a2',h:1.5,ov:.5,pazie:'#7a7a78',sub:'#cfcabf'}],lat:{0:{goluri:[[2,3.4,1.2,2.6,{c:AL,canat:2}]]},1:{},2:{},3:{goluri:[[1.2,2.9,1.2,2.6,{c:AL,canat:2}],[5,6,.4,2.6,USA('#5a3a2c',1,.4),'u'],[8,9.7,1.2,2.6,{c:AL,canat:2}],[1.2,2.9,3.9,5.2,{c:AL,canat:2}],[4.6,6.4,3.9,5.2,{c:AL,canat:3}],[8,9.7,3.9,5.2,{c:AL,canat:2}]]}}}];
 const gd=(s,n,a,b)=>s.filter(t=>!(t[1]>a&&t[1]<b));
 export const colfescu_nord={id:'colfescu_nord',o:O,az:222,peDale:1,faraFise:1,inloc:[7731,5215,7701,7696],faraFirme:['Salon de infrumusetare'],goleste:[dr(-24.5,33.6,-149.5,-120.6),dr(-24.5,-8,-161,-142),dr(-27,20.8,-106,-88)],
   sol:[{m:'pamant',h:.13,p:dr(-23,32.6,-124.3,-120.9),c:'#7c725f'},{m:'beton',h:.15,p:dr(1,7.2,-124.4,-119.6)},{m:'beton',h:.15,p:dr(18.8,22.2,-124.4,-119.6)},{m:'pamant',h:.13,p:dr(-8,32.8,-148.6,-143),c:'#6f7355'},{m:'beton',h:.15,p:dr(18.4,20.8,-149,-143)},{m:'beton',h:.15,p:dr(-26,-16,-105,-102.8)}],linii:[],ziduri:[],
