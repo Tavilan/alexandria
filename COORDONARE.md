@@ -292,3 +292,8 @@ Tabla din `src/materiale.js` e mată: culorile de acoperiș din fișe se văd ac
 ## Strada Doctor Stâncă (ramura `orasul-dupa-poze`)
 - `src/scene/stanca.js`: 12 scene `st_*`, de la colțul cu Alexandru Ghica (x -492 z -1464) până la blocul reabilitat P+4 (x -960 z -931, clădirea 3319); datele se schimbă cu `tools/42_stanca.py`.
 - Firmele din listă „Elisa Beauty House”, „Medisama” și „Laborator Vopseluri Auto La” sunt ascunse prin `faraFirme`: prima și ultima cădeau pe locuri fără firmă în poze, iar „Medisama” are firma ei desenată pe clinică, la x -911 z -981.
+
+## Strada Fabricii (ramura `orasul-dupa-poze`)
+- `src/scene/fabricii.js`: 13 scene `fa_*`, de la vila cu mozaic (x 1281 z 1292) până la vila cu două turnuri (x 956 z 1668); datele se schimbă cu `tools/43_fabricii.py`. Intersecția cu Libertății (poza 0133, x 1302 z 1249) nu e construită aici.
+- Vilele se compun cu `fata(z,Q)`: coloane, arce, parapete cu baluștri sau din fier, frontoane, toate date direct în u, v, y. Porțile cu fier și medalioane sunt în `poarta(...)`.
+- `Self Wash La Cezar Barosanu` e ascunsă prin `faraFirme`, fiindcă firma cădea pe vila albă de peste drum; spălătoria e construită la locul ei, x 1254 z 1324.
