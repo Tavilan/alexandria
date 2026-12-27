@@ -269,3 +269,9 @@ Tabla din `src/materiale.js` e mată: culorile de acoperiș din fișe se văd ac
 - Raiffeisen (7621) nu mai folosește `banca_colt` din `src/special.js`; clădirea cu arcade de peste drum e 7660.
 - Barul Ursus (7337) e acum în `aviator.js`, la locul din poză; locomotiva pictată, mesele și ghivecele au rămas în `src/scene/gara.js`, pe aceeași fațadă.
 - Copacii și gardurile din hartă pleacă numai dacă mijlocul lor cade în `goleste`; cele de lângă bordură cer ca zona să înceapă chiar de la marginea drumului.
+
+## Strada Meșteșugarilor (ramura `orasul-dupa-poze`)
+- `src/scene/mestesugari.js`: 11 scene `ms_*`, de la gardul turcoaz de lângă Abatorului (x 1515 z 851) până la casele în construcție (x 888 z 1558); datele se schimbă cu `tools/38_mestesugari.py`.
+- Casele din hartă care ieșeau peste trotuar (9224–9226, 9259, 9271, 9441, 9442) sunt trase înapoi, în spatele gardurilor, prin `harta`.
+- Salcia obișnuită ascunde tot ce e sub ea; în `ms_caruta` crengile lăsate sunt desenate separat, rare, ca să se vadă căruța.
+- Colțul cu Abatorului (x 1582 z 790) e măsurat în poze, dar nu e construit.
