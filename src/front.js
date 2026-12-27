@@ -79,7 +79,7 @@ corp[1358]=(z,det)=>{meniu(z,det);jos(z,det,740,748,-15.8,14,5,{c:hex('#d9d2c2')
       if(u1>u0){geam(z,det,K,u0,u1,.02,.3,8.5,1.28,MN,[.07,.22,.46],[2.9,4.75,6.6]);K.pan(z,u0,u1,.05,8.5,9.6,S.VOPSEA,m(BJ,.94),BJ);geam(z,det,K,u0,u1,.02,9.6,12.4,1.28,MN,[.22,.38,.55]);K.pan(z,u0,u1,.05,12.4,H,S.VOPSEA,m(BJ,.94),BJ);for(let u=u0;u<=u1;u+=1.9)K.cut(det,u,(12.4+H)/2,.055,.012,(H-12.4)/2,.004,S.VOPSEA,m(BJ,.5))}
       const [a,b]=i===3?[0,w-5]:[u1,w];if(b-a>.5){K.pan(z,a,b,0,0,H-.4,S.TENCUIALA,m(BJ,.62),m(BJ,.74));for(let y=5.6;y<12;y+=3)for(let u=a+1.2;u<b-1.6;u+=3.2)geam(z,det,K,u,u+1.5,.03,y,y+1.35,.75,[.55,.55,.53],[.05,.07,.08])}
       K.cut(z,w/2,H+.05,.02,w/2+.06,.07,.14,S.VOPSEA,[.30,.31,.32],{jos:1})});z.plan([P.map(p=>loc(...p)).reverse()],H,S.BITUM,[1.2,1.2,1.2])}
-  bloc(z,det,797,815,-13.8,26,27,8,'BWrWB',{c:hex('#dedbd2'),par:[.78,.76,.70],parter:1,brau:[.55,.60,.58]})};
+  /* turnul din capăt e în scene/colt_doipasi.js */};
 // clădirea de birouri P+3 de peste drum, cum era în centrul vechi: beton cenușiu, ferestre în câmpuri adâncite, atic alb ieșit, corp mai jos cu afișe
 corp[7643]=(z,det)=>{const q=13.6,K=lat(233.4,203,q),r=alea(7643),c=hex('#bdb29d'),L=19.6,n=6,U0=3.1,bw=(L-U0-.15)/n,H=14.8,A=[.70,.70,.68],G=[.06,.09,.105];
   K.pan(z,0,L,0,0,1.1,S.BETON,m(c,.55),m(c,.7));
