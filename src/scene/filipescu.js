@@ -4,7 +4,7 @@
 import {S} from '../materiale.js';import {corp,latura,aer} from '../fatade.js';import {geam} from '../scena.js';import {DESENE,txt} from '../desene.js';
 import {loc,alea,dr,doua,timpan,V3,ANG,AZ} from './ghica.js';import {V,T,m,lat,ape,coama,casa} from './negru_voda.js';import {cont,cutat} from './mircea.js';import {taieSol} from '../taie_sol.js';import {sipci,bare,lamele,st} from './horea.js';
 const AL={c:'#ecebe6',canat:2},LE={c:'#4a2c1e',canat:2},NE=[.045,.045,.05],TG=S.TIGLA2,P3=(Q,u,v,y)=>{const p=Q(u,v);return[p[0],y,p[1]]},r_=(x,a,b,w,h,c)=>{x.fillStyle=c;x.fillRect(a,b,w,h)};
-const cut3=(z,Q,u,v,y,hu,hy,hv,L,c,o)=>z.cutie(...P3(Q,u,v,y),ANG,hu,hy,hv,L,c,o),cos=(z,Q,u,v,y,c=[1,.75,.62])=>{cut3(z,Q,u,v,y,.3,.7,.3,S.CARAMIDA,c);cut3(z,Q,u,v,y+.72,.37,.06,.37,S.BETON,[.7,.68,.64])};
+const cut3=(z,Q,u,v,y,hu,hy,hv,L,c,o)=>z.cutie(...P3(Q,u,v,y),Q.ang??ANG,hu,hy,hv,L,c,o),cos=(z,Q,u,v,y,c=[1,.75,.62])=>{cut3(z,Q,u,v,y,.3,.7,.3,S.CARAMIDA,c);cut3(z,Q,u,v,y+.72,.37,.06,.37,S.BETON,[.7,.68,.64])};
 // zidul din plăci: panouri cu rost și stâlpi, la înălțimea h; placi = zidul din BCA cu rosturi vizibile
 const panouri=(z,K,h,l,c,r,cs=m(c,.8))=>{const n=Math.max(1,Math.round(K.w/l)),b=K.w/n;for(let i=0;i<n;i++)K.cut(z,(i+.5)*b,h/2,0,b/2-.03,h/2,.07,T,m(c,.9+r()*.2));for(let i=0;i<=n;i++)K.cut(z,Math.min(K.w-.08,Math.max(.08,i*b)),h/2+.03,.02,.08,h/2+.03,.1,T,cs)};
 const pete=(det,K,h,c,r,n)=>{for(let i=0;i<n;i++)K.cut(det,.2+r()*(K.w-.4),.1+Math.pow(r(),1.6)*(h-.2),.075,.05+r()*.25,.02+r()*.1,.004,T,m(c,.8+r()*.35))};

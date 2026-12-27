@@ -29,6 +29,7 @@ import {brancoveanuEst} from './scene/brancoveanu_est.js';SCENE.push(...brancove
 import {brancoveanuVest} from './scene/brancoveanu_vest.js';SCENE.push(...brancoveanuVest);
 import {kogalniceanu} from './scene/kogalniceanu.js';SCENE.push(...kogalniceanu);
 import {kogalniceanuSud} from './scene/kogalniceanu_sud.js';SCENE.push(...kogalniceanuSud);
+import {vedea} from './scene/vedea.js';SCENE.push(...vedea);
 import {peco} from './scene/peco.js';SCENE.push(peco);
 import {catedralaParc} from './scene/catedrala.js';import {capela} from './scene/capela.js';SCENE.push(catedralaParc,capela);
 import {civic} from './scene/civic.js';SCENE.push(civic);
