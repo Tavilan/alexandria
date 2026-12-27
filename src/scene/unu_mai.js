@@ -24,7 +24,6 @@ const CL=[[573.6,568.9],[585.5,579.7],[590,576],[588.6,561],[584.6,557.5]],F1=la
 const MA=latura([650,635],[660,645]),FF=latura([637,623],[649,634.6]);
 // fațada lungă a blocului 8750, de la capătul dinspre centru
 const NS=latura([673,702],[635,669]),NW=NS.w,CA=[[626,662],[618.6,655.3],[610.5,664.2],[618,671]],CF=latura(CA[0],CA[1]),CS=latura(CA[3],CA[0]);
-const DN=latura([632,486],[630,469]);
 const pct=(K,a,b,n)=>[M(...K.p(a,n)),M(...K.p(b,n))];
 const E=[-.741,-.672],N=[.672,-.741],W=(t,d)=>[658+E[0]*t+N[0]*d,663+E[1]*t+N[1]*d],T=(t,d)=>M(...W(t,d));
 corp[1306]=(z,det,b)=>{const P=contur(b),c=[.60,.52,.30],r=alea(6);P.forEach((p,i)=>{const K=latura(p,P[(i+1)%P.length]);K.pan(z,0,K.w,0,0,3.6,S.TENCUIALA,c,c)});z.plan([[...P].reverse()],3.65,S.BITUM,[1,1,1]);const K=MA,{w}=K;K.pan(z,.2,w-.2,.05,.25,2.75,V,[1,1,1],[1,1,1],[3,1,0,.6],.28);for(let u=.2;u<w;u+=1.5)K.cut(det,u,1.5,.08,.04,1.25,.03,V,[.10,.10,.11]);K.cut(z,w/2,3.3,.35,w/2+.2,.48,.4,V,hex('#c9a925'),{jos:1});for(let u=1;u<w;u+=2.6)K.cut(det,u,.5,.6,.5,.5,.35,V,[[.55,.05,.05],[.1,.2,.5],[.6,.6,.58]][r()*3|0])};
@@ -32,16 +31,16 @@ corp[1311]=(z,det,b)=>{const P=contur(b),c=[.52,.47,.38];P.forEach((p,i)=>{const
 corp[8709]=(z,det,b)=>{const P=contur(b),c=[.33,.32,.30],r=alea(9);P.forEach((p,i)=>{const K=latura(p,P[(i+1)%P.length]),{w}=K;K.pan(z,0,w,0,0,3.6,S.BETON,c,c.map(v=>v*1.12));for(let u=1.6;u<w-1;u+=2.9)for(let k=0;k<6;k++)K.cut(det,u,.55+k*.24,.03,.09,.06,.04,S.CARAMIDA,[.7,.5,.42]);if(w>6)for(const u of[w-1.4]){K.cut(z,u,2.9,.02,.8,.6,.03,V,[.07,.05,.045]);for(let k=0;k<10;k++)K.cut(det,u-.7+r()*1.4,2.45+r()*.9,.06,.07,.05,.01,V,[.30,.28,.25])}K.cut(z,w/2,3.68,.25,w/2+.35,.05,.45,S.TABLA,[.32,.33,.35],{jos:1})});z.plan([[...P].reverse()],3.75,S.TABLA,[.42,.43,.45])};
 const zona=(t,d)=>{const x=t[0]/10,z=-t[1]/10,a=x-658,b=z-663,u=a*E[0]+b*E[1],n=a*N[0]+b*N[1];return u>-6&&u<34&&n>7&&n<17||u>-22&&u<22&&n<-7&&n>-24||x>570&&x<592&&z>555&&z<583||Math.hypot(x-635,z-478)<9||u>28&&u<50&&n<-7&&n>-26};
 export const unuMai={id:'unu_mai',o:O,az:0,faraFirme:['Smart Medical Central','Super Market Papy','Market 1 MAI'],
-  goleste:[CL.map(p=>M(...p)),CA.map(p=>M(...p)),[T(-6,10.9),T(28,10.9),T(28,14.6),T(-6,14.6)],[M(631,472),M(637,472),M(637,483),M(632,483)]],
+  goleste:[CL.map(p=>M(...p)),CA.map(p=>M(...p)),[T(-6,10.9),T(28,10.9),T(28,14.6),T(-6,14.6)]],
   harta(D){for(const k of['tr','gv'])D[k]=D[k].filter(t=>!zona(t));const b=D.b[8712];b[0]=1;b[1]=152;b[2]=4;b[3]=0;b[6]=0;b[7]='#d6cfb0';b[8]=undefined;D.b[1312][7]='#f2f1ec'},
-  sol:[{m:'pavele',h:.14,p:[T(-6,10.6),T(28,10.6),T(28,14.6),T(-6,14.6)]},{m:'pavele',h:.14,p:[M(631,471.5),M(638,471.5),M(638,484),M(632,484)]}],
-  garduri:[...[CL,CA].map(P=>({t:'nimic',p:[...P,P[0]].map(p=>M(...p))})),{t:'nimic',p:[...pct(NS,NW-17,NW-.2,0),...pct(NS,NW-.2,NW-17,2.4),M(...NS.p(NW-17,0))]},{t:'nimic',p:[...pct(DN,6.3,11.7,0),...pct(DN,11.7,6.3,2),M(...DN.p(6.3,0))]}],
+  sol:[{m:'pavele',h:.14,p:[T(-6,10.6),T(28,10.6),T(28,14.6),T(-6,14.6)]}],
+  garduri:[...[CL,CA].map(P=>({t:'nimic',p:[...P,P[0]].map(p=>M(...p))})),{t:'nimic',p:[...pct(NS,NW-17,NW-.2,0),...pct(NS,NW-.2,NW-17,2.4),M(...NS.p(NW-17,0))]}],
   obiecte:[['sedan',2,'#a9adb0'],['clio',7.4,'#b3161a'],['hatch',18.5,'#e9e9e6'],['break_',24,'#3f5166']].map(([t,u,c])=>[t,...T(u,12.75),137.8,1,.02,c]),
-  pomi:[[7,...T(-3.5,13.6),104],[7,...T(-16,-13),112],[0,...M(593.5,553),92],[12,...DN_(15),88]],
+  pomi:[[7,...T(-3.5,13.6),104],[7,...T(-16,-13),112],[0,...M(593.5,553),92]],
   firme:[{pct:pct(F1,2,15.4,.09),w:13.4,h:.8,y:3.42,d:'smart'},{pct:pct(F2,.4,13.6,.09),w:13.2,h:.8,y:3.42,d:'smart'},{pct:pct(F1,F1.w-2.3,F1.w-.3,.09),w:2,h:2,y:1.2,d:'smart_i'},{pct:pct(F2,.3,2.3,.09),w:2,h:2,y:1.2,d:'smart_i'},
     {pct:pct(MA,.1,MA.w-.1,.78),w:MA.w-.2,h:.9,y:2.85,d:'market_mai'},{pct:pct(FF,.4,FF.w-.4,.47),w:FF.w-.8,h:.75,y:2.8,d:'fast_mai'},
     {pct:pct(NS,NW-8.7,NW-.3,2.75),w:8.4,h:1.0,y:2.85,d:'nonstop'},{pct:pct(NS,NW-16.8,NW-9.1,2.46),w:7.7,h:2.9,y:.3,d:'pariuri_mai'},{pct:pct(NS,NW-5.8,NW-3.2,.6),w:2.6,h:1.1,y:4.1,d:'best'},
-    {pct:pct(CF,.3,CF.w-.3,.12),w:CF.w-.6,h:1.7,y:5.1,d:'care'},{pct:pct(CF,.3,CF.w-.3,.12),w:CF.w-.6,h:1.6,y:14.0,d:'birouri'},{pct:pct(CS,.3,5.6,.12),w:5.3,h:1.7,y:5.1,d:'care'},{pct:pct(CF,3,7,1.35),w:4,h:.6,y:3.6,d:'papy'},{pct:pct(DN,6.4,11.6,2.06),w:5.2,h:3.7,y:.3,d:'dnk'}],
+    {pct:pct(CF,.3,CF.w-.3,.12),w:CF.w-.6,h:1.7,y:5.1,d:'care'},{pct:pct(CF,.3,CF.w-.3,.12),w:CF.w-.6,h:1.6,y:14.0,d:'birouri'},{pct:pct(CS,.3,5.6,.12),w:5.3,h:1.7,y:5.1,d:'care'},{pct:pct(CF,3,7,1.35),w:4,h:.6,y:3.6,d:'papy'}],
   anume({z,det}){const AL=[.90,.91,.92],NE=[.045,.05,.055],r=alea(31);
     // clinica
     CL.forEach((p,i)=>{const K=latura(p,CL[(i+1)%5]);K.pan(z,0,K.w,0,0,4.4,V,AL,AL);K.cut(z,K.w/2,.12,.03,K.w/2,.12,.04,V,[.05,.05,.06])});z.plan([[...CL].reverse()],4.35,S.BITUM,[1,1,1]);
@@ -53,9 +52,5 @@ export const unuMai={id:'unu_mai',o:O,az:0,faraFirme:['Smart Medical Central','S
     CA.forEach((p,i)=>{const K=latura(p,CA[(i+1)%4]),{w}=K;K.pan(z,0,w,0,0,16.4,S.TENCUIALA,[.88,.89,.90],[.88,.89,.90])});z.plan([[...CA].reverse()],16.2,S.BITUM,[1,1,1]);
     {const K=CF,{w}=K;K.pan(z,.2,w-.2,.05,.6,3.4,V,[1,1,1],[1,1,1],[3,1,0,.4],.28);for(const [a,b] of[[6.9,13.9]])K.cut(z,w/2,(a+b)/2,.03,w/2-.15,(b-a)/2,.04,V,[.26,.33,.36]);for(let i=0;i<=8;i++)K.cut(det,.2+i*(w-.4)/8,10.4,.09,.035,3.5,.03,V,[.72,.75,.76]);for(let y=6.9;y<14;y+=1.17)K.cut(det,w/2,y,.09,w/2-.15,.03,.03,V,[.72,.75,.76]);for(let i=0;i<14;i++)K.cut(z,.35+i*(w-.7)/13,4.2,.7,.22,.45,.7,V,i%2?[.04,.04,.045]:[.75,.75,.74],{jos:1});for(let u=.3;u<w;u+=.2)if(u<3||u>7)K.cut(det,u,.6,1.8,.02,.55,.02,V,[.5,.5,.5])}
     {const K=CS,{w}=K;for(let e=0;e<4;e++)for(let j=0;j<6;j++){const u=1.1+j*(w-1.6)/5.4+(e%2)*.35,h=1.05;if(u>w-.5)continue;if(e===0&&u<6)continue;K.cut(z,u,5.4+e*3+.6,.02,.32,h,.03,V,[.13,.17,.20]);K.cut(det,u,5.4+e*3+.6,.06,.02,h,.02,V,[.7,.7,.7])}K.cut(z,2.6,1.9,.02,2.3,1.4,.03,V,[.16,.02,.035])}
-    // DNK Market și umbrela berii
-    DN.cut(z,9.0,2.05,1,2.7,2.05,1,V,[.80,.78,.74]);DN.cut(z,9.0,4.2,1.1,2.85,.08,1.25,V,[.06,.06,.065],{jos:1});DN.cut(z,8.9,1.3,2.09,.95,1.15,.02,V,[.05,.05,.055]);DN.cut(det,9.3,1.4,2.12,.4,.85,.01,V,[.30,.33,.34]);DN.cut(z,8.9,.14,2.4,1.3,.14,.45,S.BETON,[.7,.68,.65]);
-    const umb=(x,q,c1,c2,R)=>{z.strung(x,q,[[.04,0],[.04,2.9]],6,V,[.85,.85,.84]);z.strung(x,q,[[.35,.1],[.3,.22],[0,.22]],10,S.BETON,[.4,.4,.4]);for(let i=0;i<8;i++){const a=i/8*6.283,b=(i+1)/8*6.283,c=i%4===1?c2:c1,A1=new THREE.Vector3(x+Math.cos(a)*R,2.35,q+Math.sin(a)*R),B1=new THREE.Vector3(x+Math.cos(b)*R,2.35,q+Math.sin(b)*R),Tt=new THREE.Vector3(x,3.05,q);z.tri(B1,A1,Tt,V,c,[0,0],[0,0],[0,0]);z.tri(A1,B1,Tt,V,c.map(v=>v*.55),[0,0],[0,0],[0,0])}};umb(634.6,473.4,[.86,.85,.82],[.62,.06,.04],1.9);
     for(const t of[4.6,14.6]){const [x,q]=W(t,13.2);z.strung(x,q,[[.04,0],[.04,1.1],[.16,1.15],[.2,1.9],[.05,3.2]],8,V,[.82,.82,.80])}
     {const [x,q]=W(-4.5,14.2);for(const a of[-1.4,1.4])for(const b of[-1.4,1.4])z.cutie(x+a,1.15,q+b,0,.03,1.15,.03,V,[.85,.85,.85]);for(let i=0;i<4;i++){const c=[[-1.6,-1.6],[1.6,-1.6],[1.6,1.6],[-1.6,1.6]],A1=c[i],B1=c[(i+1)%4],v=(p,y)=>new THREE.Vector3(x+p[0],y,q+p[1]);z.tri(v(B1,2.3),v(A1,2.3),v([0,0],3.1),V,[.92,.92,.92],[0,0],[0,0],[0,0]);z.tri(v(A1,2.3),v(B1,2.3),v([0,0],3.1),V,[.5,.5,.5],[0,0],[0,0],[0,0])}for(let i=0;i<26;i++)det.strung(x-1.2+r()*2.4,q+.6+r()*.6,[[0,.75],[.13,.85],[.13,.95],[0,1.03]],6,V,[.62,.28,.02]);z.cutie(x,.36,q+.9,0,1.3,.36,.4,V,[.4,.28,.17])}}};
-function DN_(u){return M(...DN.p(u,3.4))}
