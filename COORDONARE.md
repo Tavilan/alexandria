@@ -339,3 +339,19 @@ Tabla din `src/materiale.js` e mată: culorile de acoperiș din fișe se văd ac
 - `src/scene/carpati_vest.js`: `cv_salon` (`6415`/`6408`), `cv_curte` (`6414`/`3046`), `cv_turn` (`6413`), `cv_case_garaje` (`2561`/`2557`/`2556`/`2558`/`2562`/`2553`).
 - `src/scene/lalelelor.js`: `ll_colt67` (`4388`/`4829`/`4383`), `ll_lalele_nord` (`4406`/`4403`/`4418`/`4404`), `ll_viit_2852` (`3984`/`3983`/`3980`/`3981`/`3917`), `ll_viit_5347` (`3919`/`3920`/`3932`).
 - Verificare doar mapă (`robot.mjs`, fără `joaca2.mjs`): **0 erori JS**, `drum_blocat 94` (mai bun decât 95), `copac_in_drum 10`, `constructie_peste_drum 2`, `firma_peste_acoperis 0`, `firme_suprapuse 0`, `repere 0`.
+
+## Iterația 5: 12 zone noi în paralel (60 scene, acoperire in-bounds 65,6% → 81,0%)
+- `src/scene/centru_nord_est.js`: 5 scene (`cne_pietonal`, `cne_ortodoxia`, `cne_hotel`, `cne_casa_alba`, `cne_paza`).
+- `src/scene/centru_est_nord.js`: 5 scene (`cen_colt_rosu`, `cen_intersectie_zebre`, `cen_parcare_p`, `cen_salcie`, `cen_colt_terasa`).
+- `src/scene/centru_sud_vest.js`: 5 scene (`csv_doja_colt`, `csv_brancov_inst`, `csv_buc_indep`, `csv_curte_sud`, `csv_copertina`).
+- `src/scene/dunarii_retail_ext.js`: 5 scene (`dr_service`, `dr_totem`, `dr_arch`, `dr_garaj_rosu`, `dr_statie_bus`).
+- `src/scene/carpati_nord_vest.js`: 5 scene (`cnv_curte_garaje`, `cnv_colt_5017`, `cnv_vila_5000`, `cnv_colt_5490`, `cnv_vila_5505`).
+- `src/scene/rosiori_nord.js`: 5 scene (`s1_trandafirilor_vest`, `s2_serelor_vest`, `s3_trandafirilor_centru`, `s4_crizantemelor`, `s5_lalelelor_sud`).
+- `src/scene/rosiori_mijloc.js`: 5 scene (`rosiori_mijloc_statii`, `rosiori_mijloc_institutie`, `rosiori_mijloc_blocuri`, `rosiori_mijloc_vile_est`, `rosiori_mijloc_vile_vest`).
+- `src/scene/turnu_vest_ext.js`: 5 scene (`tve_curba`, `tve_camion`, `tve_camp`, `tve_porti`, `tve_nord`).
+- `src/scene/turnu_nord_ext.js`: 5 scene (`tn_rosu`, `tn_vile_arc`, `tn_vile_noi`, `tn_case_nord`, `tn_intersectie`).
+- `src/scene/sud_vest_gara.js`: 5 scene (`svg_casa_gara`, `svg_balinex`, `svg_depozit_nord`, `svg_atelier_sud`, `svg_drum_vest`).
+- `src/scene/centura_est.js`: 5 scene (`centura_est_utilaje`, `centura_est_restaurant`, `centura_est_silozuri`, `centura_est_case`, `centura_est_craitelor`).
+- `src/scene/nord_interior.js`: 5 scene (`nord_int_intersectie`, `nord_int_pista`, `nord_int_parcare`, `nord_int_vest_colt`, `nord_int_vest_intersectie`).
+- Verificare doar mapă (`robot.mjs`, fără `joaca2.mjs`): **0 erori JS**, `drum_blocat 95`, `copac_in_drum 10`, `constructie_peste_drum 2`, `firma_peste_acoperis 0`, `firme_suprapuse 0`, `repere 0`.
+- Acoperire poze in-bounds (`x ∈ [-2380,2380], z ∈ [-1790,2380]`, `<85m` de o origine de scenă): **6.667 / 8.231 (81,0%)**.
