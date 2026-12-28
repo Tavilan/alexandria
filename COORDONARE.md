@@ -319,3 +319,10 @@ Tabla din `src/materiale.js` e mată: culorile de acoperiș din fișe se văd ac
 - `src/scene/negru_voda.js`: `corp[7870]` (bloc P+4 alb/roșu/gri închis cu acoperiș înclinat) și `nv_rosu` (garaje de tablă ruginită + copaci + mașini).
 - `src/scene/dunarii_vest.js`: `dn_bistro` (`b[6710]`), `dn_garaje` (`3155`/`3160`), `dn_rosiori` (`3747`/`3726`).
 - `src/scene/mircea.js`: `vi_curba` (`3043`/`3042`) și `vi_galbena` (`5850`).
+
+## Iterația 3: Dunării NV (curți & garaje), Turnu Măgurele, Libertății NV, Doctor Stâncă Sud și Mihai Viteazul
+- `src/scene/dunarii_garaje.js`: `dg_curte` (`b[6521]`/`6522`, garaje albastru-gri & cărămizii, punct transformare), `dg_peco_garaje` (`3347`/`3348`/`3403`), `dg_banci`, `dg_pavilion` (`3489`).
+- `src/scene/turnu_magurele.js`: `tm_depozit` (`3650`/`3651`), `tm_service` (`3533`/`3540`/`3542` alb-lime), `tm_trattoria` (`3481`/`3482` + turn telecom), `tm_omv` (`3492`).
+- `src/scene/libertatii_vest.js`: `lv2` (`3329`/`3332`/`3886`/`3887`/`3889`/`3890`), `lv3` (`3229`/`3233` ș.a.), `lv4` (`6393`/`6389` și gardul lung gri-măsliniu). `lv1` e omis ca să nu acopere `spital.js`.
+- `src/scene/stanca_sud.js`: `st_galbena`, `st_corai`, `st_arc_sud`, `st_alb_sud` (continuarea spre sud-vest a `stanca.js`, cu pista de biciclete).
+- `src/scene/mihai_viteazul.js`: `mvPoarta` (`3664`/`3659`/`3658`), `mvColtAlex` (`3661`/`3660`/`3635`), `mvVileVest` (`3623`/`3632`/`3627`/`3631`), `mvVileEst` (`3611`/`3614`/`3615`).
