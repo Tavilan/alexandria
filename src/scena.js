@@ -46,6 +46,16 @@ import {turnuMagurele} from './scene/turnu_magurele.js';SCENE.push(...turnuMagur
 import {stancaSud} from './scene/stanca_sud.js';SCENE.push(...stancaSud);
 import {mihaiViteazul} from './scene/mihai_viteazul.js';SCENE.push(...mihaiViteazul);
 import {libertatiiVest} from './scene/libertatii_vest.js';SCENE.push(...libertatiiVest);
+import {pitestiCasa} from './scene/pitesti_casa.js';SCENE.push(...pitestiCasa);
+import {pitestiRar} from './scene/pitesti_rar.js';SCENE.push(...pitestiRar);
+import {pitestiMijloc} from './scene/pitesti_mijloc.js';SCENE.push(...pitestiMijloc);
+import {pitestiGiratoriu} from './scene/pitesti_giratoriu.js';SCENE.push(...pitestiGiratoriu);
+import {dunariiEst2} from './scene/dunarii_est2.js';SCENE.push(...dunariiEst2);
+import {sudEst} from './scene/sud_est.js';SCENE.push(...sudEst);
+import {bucurestiSud} from './scene/bucuresti_sud.js';SCENE.push(...bucurestiSud);
+import {ghicaExt} from './scene/ghica_ext.js';SCENE.push(...ghicaExt);
+import {carpatiVest} from './scene/carpati_vest.js';SCENE.push(...carpatiVest);
+import {lalelelor} from './scene/lalelelor.js';SCENE.push(...lalelelor);
 import {peco} from './scene/peco.js';SCENE.push(peco);
 import {catedralaParc} from './scene/catedrala.js';import {capela} from './scene/capela.js';SCENE.push(catedralaParc,capela);
 import {civic} from './scene/civic.js';SCENE.push(civic);
