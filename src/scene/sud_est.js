@@ -107,184 +107,17 @@ function usaGaraj(z, det, L, u0, u1, H, col, cRug, cInchis) {
 }
 
 // ================================================ 1. se_libertatii_bloc (poza_1656.jpg, poza_7050.jpg)
-// b[1323] centrat la (555.9, 518.2), H=15.2m — bloc L galben-ocru cu parcare interioară și cabinet medical
-const P_1323 = [
-  [10.9, -12.2], [21.0, -23.8], [8.7, -34.5], [5.7, -34.3], [-27.1, 3.7],
-  [-26.2, 20.2], [4.7, 47.5], [12.4, 37.4], [-16.8, 11.2], [6.4, -15.4],
-];
-
-const seLibertatiiBloc = {
-  id: 'se_libertatii_bloc',
-  o: [555.9, 518.2],
-  az: 0,
-  inloc: [1323],
-  goleste: [
-    // Curtea interioară de parcare a blocului L (vizibilă în poza_7050.jpg), strict la nord de strada de la sud
-    [[10.0, -10.0], [22.0, -18.0], [34.0, 4.0], [18.0, 28.0], [-4.0, 12.0]],
-  ],
-  cladiri: [{
-    id: 'se_b1323',
-    P: P_1323,
-    H: 15.2,
-    per: [T, '#d6c68f'],
-    soclu: [0.65, '#8c8672'],
-    acop: [{t: 'terasa', mat: TB, c: '#4c4943', h: 0.4, ov: 0.25}],
-    lat: {0: {fara: 1}, 1: {fara: 1}, 2: {fara: 1}, 3: {fara: 1}},
-  }],
-  sol: [
-    // Parcarea interioară cu asfalt vechi (poza_7050.jpg)
-    {m: 'asfalt_vechi', h: 0.08, c: '#a4a29b', p: [[7.5, -10.0], [21.5, -15.0], [30.5, 5.0], [16.5, 25.0], [-5.5, 11.0]]},
-  ],
-  // Marcaje albe simple pentru locurile de parcare din curte (poza_7050.jpg)
-  linii: [
-    [2.0, -2.0, 6.2, -5.8, 0.10, '#e6e5de', 0.092],
-    [4.0, 0.6, 8.2, -3.2, 0.10, '#e6e5de', 0.092],
-    [6.0, 3.2, 10.2, -0.6, 0.10, '#e6e5de', 0.092],
-    [8.0, 5.8, 12.2, 2.0, 0.10, '#e6e5de', 0.092],
-    [10.0, 8.4, 14.2, 4.6, 0.10, '#e6e5de', 0.092],
-    [12.0, 11.0, 16.2, 7.2, 0.10, '#e6e5de', 0.092],
-    [18.5, 15.0, 22.8, 11.2, 0.10, '#e6e5de', 0.092],
-    [20.5, 17.6, 24.8, 13.8, 0.10, '#e6e5de', 0.092],
-  ],
-  // Copaci verzi de jur împrejurul parcării și la capetele blocului (poza_7050.jpg)
-  pomi: [
-    [4, 24.0, -4.0, 102],
-    [4, 14.0, 26.0, 108],
-    [4, -22.0, -14.0, 96],
-    [4, -30.0, 20.0, 104],
-  ],
-  obiecte: [
-    // Gard viu de-a lungul fațadei interioare a blocului L (poza_7050.jpg)
-    ['gardviu', 2.0, -8.5, 48, 1.0, 0.08],
-    ['gardviu', 0.0, -5.8, 48, 1.0, 0.08],
-    ['gardviu', -2.0, -3.1, 48, 1.0, 0.08],
-    ['gardviu', -4.0, -0.4, 48, 1.0, 0.08],
-    ['gardviu', -6.0, 2.3, 48, 1.0, 0.08],
-    ['gardviu', -8.0, 5.0, 48, 1.0, 0.08],
-    ['gardviu', -10.0, 7.7, 48, 1.0, 0.08],
-    // Mașini parcate în curtea blocului L (fidel poza_7050.jpg: Logan, MCV, break albastru, SUV închis, sedan roșu, pickup argintiu)
-    ['break_', 7.2, -1.5, -42, 1, 0.08, '#b9bcc0'],
-    ['logan', 9.2, 1.1, -42, 1, 0.08, '#8a9188'],
-    ['logan', 11.2, 3.7, -42, 1, 0.08, '#1e2c44'],
-    ['hatch', 13.2, 6.3, -42, 1, 0.08, '#5c1f24'],
-    ['break_', 15.2, 8.9, -42, 1, 0.08, '#1f4ea6'],
-    ['suv', 20.2, 13.4, 138, 1, 0.08, '#232629'],
-    ['sedan', 22.4, 16.0, 138, 1, 0.08, '#b52828'],
-    ['suv', 3.6, -4.5, -42, 1, 0.08, '#cfd2d6'],
-    // Stâlpișori / coș / tufe decorative
-    ['tufis', -1.0, -10.0, 0, 0.72, 0.08],
-    ['tufis', 14.0, 24.0, 25, 0.76, 0.08],
-    ['cos', 15.0, 2.0, 0, 1, 0.08],
-  ],
-  anume({z, det, K, hex}) {
-    const W = P_1323.map(p => K.la(p[0], p[1]));
-    for (let i = 0; i < W.length; i++) {
-      const L = latLume(W[i], W[(i + 1) % W.length]);
-      fatadaBloc(z, det, L, hex, 15.2, {
-        etaje: 4,
-        balcoane: L.w > 18,
-        offsetB: i % 2,
-        ac: true,
-        intrari: L.w > 24,
-        cBalcon: '#b8b19c',
-        cBalconPan: '#d7d3c4',
-        cCorn: '#6c6654',
-      });
-    }
-    // Semn albastru vertical de clinică pe colțul de vest (poza_1656.jpg)
-    const pSemn = K.la(-24.0, 2.5);
-    z.cutie(pSemn[0], 3.2, pSemn[1], 0.7, 0.14, 3.2, 0.36, V, hex('#1658b5'));
-    // Copertina albă/albastră Smart Medical Clinic la baza colțului sudic
-    const pCl = K.la(-26.8, 11.5);
-    const angCl = 0.72;
-    z.cutie(pCl[0], 2.1, pCl[1], angCl, 5.2, 2.1, 2.2, T, hex('#eceff2'));
-    det.cutie(pCl[0], 3.65, pCl[1], angCl, 5.35, 0.48, 2.32, V, hex('#174d9c'));
-    det.cutie(pCl[0], 1.55, pCl[1] + 2.22, angCl, 4.4, 1.15, 0.04, V, hex('#233240'));
-  },
-};
-
-// ================================================ 2. se_libertatii_sud (poza_1656.jpg, poza_5837.jpg)
-// b[1326] centrat la (507.2, 576.6), H=15.2m — bloc L P+4 gri-bej pe latura de vest a intersecției Libertății Sud
-const P_1326 = [
-  [44.0, -17.4], [25.1, -33.3], [17.8, -25.0], [27.0, -17.0], [-4.7, 19.5],
-  [-36.5, -6.3], [-43.4, 2.1], [-20.4, 20.6], [-12.2, 28.6], [2.8, 28.1],
-];
-
-const seLibertatiiSud = {
-  id: 'se_libertatii_sud',
-  o: [507.2, 576.6],
-  az: 0,
-  inloc: [1326],
-  goleste: [
-    // Curtea / trotuarul interior al blocului b[1326], strict la vest de carosabil
-    [[24.0, -16.0], [42.0, -15.0], [4.0, 26.0], [-14.0, 26.0], [-3.0, 14.0]],
-  ],
-  cladiri: [{
-    id: 'se_b1326',
-    P: P_1326,
-    H: 15.2,
-    per: [T, '#b8b2a4'],
-    soclu: [0.7, '#757168'],
-    acop: [{t: 'terasa', mat: TB, c: '#484540', h: 0.4, ov: 0.25}],
-    lat: {0: {fara: 1}, 1: {fara: 1}, 2: {fara: 1}, 3: {fara: 1}},
-  }],
-  sol: [
-    {m: 'pavele', h: 0.11, c: '#aba79e', p: [[2.5, 29.0], [-11.5, 29.5], [-19.5, 21.5], [14.0, -15.0], [27.0, -15.0]]},
-  ],
-  pomi: [
-    [4, 18.0, 16.0, 114],
-    [4, 8.0, 32.0, 108],
-    [4, -8.0, 34.0, 112],
-    [4, -18.0, 22.0, 100],
-    [4, 34.0, -10.0, 106],
-    [4, -30.0, -14.0, 102],
-  ],
-  obiecte: [
-    ['plasuta', 16.0, 12.0, -48, 1.0, 0.11],
-    ['plasuta', 14.0, 14.2, -48, 1.0, 0.11],
-    ['plasuta', 12.0, 16.4, -48, 1.0, 0.11],
-    ['tufis', 18.0, 14.0, 0, 0.85, 0.11],
-    ['tufis', -6.0, 31.0, 40, 0.8, 0.11],
-    ['banca', 1.5, 30.2, -48, 1.0, 0.11],
-    ['cos', 3.2, 30.5, 0, 1.0, 0.11],
-  ],
-  anume({z, det, K, hex}) {
-    const W = P_1326.map(p => K.la(p[0], p[1]));
-    for (let i = 0; i < W.length; i++) {
-      const L = latLume(W[i], W[(i + 1) % W.length]);
-      fatadaBloc(z, det, L, hex, 15.2, {
-        etaje: 4,
-        balcoane: L.w > 18,
-        offsetB: (i + 1) % 3,
-        ac: true,
-        intrari: L.w > 22,
-        cBalcon: '#9e998e',
-        cBalconPan: '#cfcbc0',
-        cCorn: '#5b5850',
-      });
-      // Copertină de magazin la parter pe fațada lungă dinspre intersecție (poza_1656.jpg)
-      if (L.w > 30 && i === 9) {
-        L.cut(det, L.w * 0.42, 3.05, 0.9, 5.4, 0.12, 0.95, TB, hex('#6c2d25'), {jos: 1});
-        L.cut(det, L.w * 0.42, 1.55, 0.12, 4.8, 1.25, 0.04, V, hex('#232c33'));
-      }
-    }
-  },
-};
-
-// ================================================ 3. se_garaje_curte (poza_7150.jpg, poza_2827.jpg)
-// b[1307] bloc P+4 crem-gri, b[1306] anexa cu bandă de ferestre, b[1304] & b[1311] garaje de tablă
+// b[1307] bloc P+4 crem-gri și b[1304] garaje de tablă (b[1306]/b[1311] aparțin de src/scene/unu_mai.js!)
 const P_1307 = [[1.1, 11.6], [27.4, -17.2], [17.0, -26.8], [-9.3, 2.0]];
-const P_1306 = [[-11.6, -27.7], [-21.9, -16.9], [-16.8, -12.0], [-6.5, -22.7]];
 const P_1304 = [[13.0, 46.5], [10.0, 43.6], [12.4, 41.0], [-2.5, 26.6], [-7.8, 32.1], [10.2, 49.5]];
-const P_1311 = [[-11.7, -28.2], [-6.9, -23.8], [4.5, -36.3], [-0.3, -40.6]];
 
 const seGarajeCurte = {
   id: 'se_garaje_curte',
   o: [677.4, 623.1],
   az: 0,
-  inloc: [1307, 1306, 1304, 1311],
+  inloc: [1307, 1304],
   goleste: [
-    // Platformele de curte din dreptul garajelor b[1304] și b[1311]
+    // Platforma de curte din dreptul garajelor b[1304]
     [[-8.0, 22.0], [16.0, 42.0], [10.0, 51.0], [-14.0, 31.0]],
   ],
   cladiri: [
@@ -298,28 +131,11 @@ const seGarajeCurte = {
       lat: {0: {fara: 1}, 1: {fara: 1}, 2: {fara: 1}, 3: {fara: 1}},
     },
     {
-      id: 'se_b1306',
-      P: P_1306,
-      H: 3.4,
-      per: [T, '#b5ada0'],
-      soclu: [0.45, '#7c7870'],
-      acop: [{t: 'terasa', mat: B, c: '#6e6a62', h: 0.25, ov: 0.14}],
-      lat: {0: {fara: 1}, 1: {fara: 1}, 2: {fara: 1}, 3: {fara: 1}},
-    },
-    {
       id: 'se_b1304',
       P: P_1304,
       H: 2.4,
       per: [TB, '#8f3a2a'],
       acop: [{t: 'terasa', mat: TB, c: '#54352c', h: 0.12, ov: 0.14}],
-      lat: {0: {fara: 1}, 1: {fara: 1}, 2: {fara: 1}, 3: {fara: 1}},
-    },
-    {
-      id: 'se_b1311',
-      P: P_1311,
-      H: 2.4,
-      per: [TB, '#7b3528'],
-      acop: [{t: 'terasa', mat: TB, c: '#4f332c', h: 0.12, ov: 0.14}],
       lat: {0: {fara: 1}, 1: {fara: 1}, 2: {fara: 1}, 3: {fara: 1}},
     },
   ],
@@ -370,23 +186,10 @@ const seGarajeCurte = {
       }
     }
 
-    // Anexa b[1306] din poza_7150.jpg: bandă continuă de geamuri cu rame albe pe fațada lungă
-    const W1306 = P_1306.map(p => K.la(p[0], p[1]));
-    for (let i = 0; i < W1306.length; i++) {
-      const L = latLume(W1306[i], W1306[(i + 1) % W1306.length]);
-      if (L.w > 10) {
-        L.cut(det, L.w / 2, 2.15, 0.04, L.w * 0.44, 0.68, 0.035, V, hex('#efefe9'));
-        L.cut(det, L.w / 2, 2.15, 0.08, L.w * 0.42, 0.58, 0.015, V, hex('#3d4c55'));
-        for (let k = -2; k <= 2; k++) {
-          L.cut(det, L.w / 2 + k * (L.w * 0.16), 2.15, 0.095, 0.035, 0.60, 0.02, V, hex('#efefe9'));
-        }
-      }
-    }
-
-    // Garajele de tablă b[1304] și b[1311]: uși duble roșu-ruginiu, maro și alb (poza_7150.jpg / poza_2827.jpg)
+    // Garajele de tablă b[1304]: uși duble roșu-ruginiu, maro și alb (poza_7150.jpg / poza_2827.jpg)
     const culoriG = [hex('#8f3425'), hex('#763928'), hex('#d9d6cf'), hex('#6b2a20')];
     const cRug = hex('#4a1f16'), cInc = hex('#241815');
-    for (const P of [P_1304, P_1311]) {
+    for (const P of [P_1304]) {
       const W = P.map(p => K.la(p[0], p[1]));
       for (let i = 0; i < W.length; i++) {
         const L = latLume(W[i], W[(i + 1) % W.length]);

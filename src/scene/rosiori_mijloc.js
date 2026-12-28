@@ -260,19 +260,12 @@ const institutie = {
   id: 'rosiori_mijloc_institutie',
   o: O2,
   az: 0,
-  inloc: [3859, 3718, 3719],
+  inloc: [3718, 3719],
   goleste: [
-    // Clădirea de birouri b[3859] și curtea estică
-    [[-1321, -1151], [-1299, -1144], [-1268, -1198], [-1284, -1219]].map(p => M2(...p)),
-    // Latura vestică: b[3718] + b[3719] + ghereta de pază
+    // Latura vestică: b[3718] + b[3719] + ghereta de pază (b[3859] aparține de src/spital.js!)
     [[-1362, -1172], [-1330, -1175], [-1297, -1218], [-1325, -1238], [-1362, -1202]].map(p => M2(...p))
   ],
   sol: [
-    // Trotuar cărămiziu roșcat în fața instituției (poza_7363 & poza_7454)
-    {
-      m: 'pavele', h: 0.12, c: '#b88c7e', bord: '#9b968e',
-      p: [[-1322, -1156], [-1315, -1152], [-1282, -1212], [-1290, -1216]].map(p => M2(...p))
-    },
     // Curtea / trotuar beton vest (lângă gardul cu iederă)
     {
       m: 'beton', h: 0.08, c: '#bab6ac',
@@ -280,51 +273,6 @@ const institutie = {
     }
   ],
   cladiri: [
-    // b[3859]: Clădire instituție crem-bej + piersică, pereți cortină sticlă albastră (poza_7363, poza_7454)
-    {
-      id: 'rm_inst_main',
-      cadru: [...M2(-1293.2, -1180.7), -149.6],
-      R: [-31.0, 31.0, -7.8, 7.8],
-      H: 13.8,
-      per: ['ten', '#e6dcc8'],
-      soclu: [1.15, '#c7b8a3', 'bet'],
-      acop: [{t: 'terasa', atic: 0.55, ac: '#dfd2bc'}],
-      lat: {
-        // Fațada de vest (spre Aleea Lalelelor): geamuri albăstrii orizontale + panouri curtain wall
-        1: {
-          goluri: [
-            ...ribbonRow(15.6, 2, 1.8, 3.6, {c: '#4c7091', canat: 3}, 1.0, 0.8),
-            ...ribbonRow(15.6, 2, 5.2, 7.0, {c: '#4c7091', canat: 3}, 1.0, 0.8),
-            ...ribbonRow(15.6, 2, 8.6, 10.4, {c: '#4c7091', canat: 3}, 1.0, 0.8),
-            ...winRow(15.6, 4, 11.4, 12.6, {c: '#f0efe9', canat: 2}, 1.4, 1.4)
-          ]
-        },
-        0: {
-          goluri: [
-            ...winRow(62.0, 10, 1.8, 3.6, {c: '#ecebe4', canat: 3}, 2.4, 2.8),
-            ...winRow(62.0, 10, 5.2, 7.0, {c: '#ecebe4', canat: 3}, 2.4, 2.8),
-            ...winRow(62.0, 10, 8.6, 10.4, {c: '#e2cba9', canat: 2}, 2.4, 2.2),
-            ...winRow(62.0, 12, 11.3, 12.5, {c: '#ecebe4', canat: 2}, 2.2, 1.8)
-          ],
-          cutii: [
-            // Copertină intrare principală crem + bandă piersică etaj 3
-            [24.0, 4.1, 1.15, 3.2, 0.22, 1.15, 'ten', '#d9bf9b'],
-            [31.0, 10.8, 0.14, 30.8, 0.32, 0.14, 'ten', '#dfb991'],
-            // Perete cortină vertical albastru sticlă (zona central-nord)
-            [18.0, 7.0, 0.18, 3.2, 6.2, 0.18, 'vop', '#3b648a'],
-            // Perete cortină vertical albastru sticlă (zona sud)
-            [44.0, 7.0, 0.18, 2.8, 6.2, 0.18, 'vop', '#3b648a']
-          ]
-        },
-        2: {
-          goluri: [
-            ...winRow(62.0, 10, 1.8, 3.6, {c: '#ecebe4', canat: 3}, 2.4, 2.6),
-            ...winRow(62.0, 10, 5.2, 7.0, {c: '#ecebe4', canat: 3}, 2.4, 2.6),
-            ...winRow(62.0, 10, 8.6, 10.4, {c: '#ecebe4', canat: 2}, 2.4, 2.2)
-          ]
-        }
-      }
-    },
     // b[3718]: Clădire crem 2 etaje (pe colțul vestic, cu rotonda de sticlă roșie/albastră adăugată în anume)
     {
       id: 'rm_rotonda_corp',
@@ -401,11 +349,6 @@ const institutie = {
   anume({z, det, S, hex}) {
     // Rotonda emblematică de sticlă cu rame roșii-teracotă (poza_7454 centru-stânga)
     drawCylinder(z, det, S, hex, -1336.2, -1184.0, 4.3, 0.0, 9.2, 12, -1.8, 1.8, '#e8e0cc', '#466a87', '#b55246');
-    // Scările albastre de la intrarea principală b[3859] (poza_7363)
-    const blue = hex('#345e8a');
-    for (let i = 0; i < 4; i++) {
-      det.cutie(-1301.2 + i * 0.25, 0.15 + i * 0.22, -1184.0, 2.61, 1.8, 0.11, 0.48 - i * 0.05, S.VOPSEA, blue);
-    }
     // Parapetul metalic galben-negru de-a lungul trotuarului vestic (poza_7363 & poza_7454)
     const pts = [[-1333, -1170], [-1322, -1186], [-1311, -1203], [-1300, -1220]];
     for (let i = 0; i < pts.length - 1; i++) {

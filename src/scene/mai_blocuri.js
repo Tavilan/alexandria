@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 import {S} from '../materiale.js';
 import {latura} from '../fatade.js';
-import {zidGol, geam, hex} from '../scena.js';
+import {zidGol, geam} from '../scena.js';
 import {alea, dr} from './ghica.js';
 import {lo} from './vedea.js';
 import {V, T, m, lat} from './negru_voda.js';

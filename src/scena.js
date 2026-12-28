@@ -56,7 +56,6 @@ import {bucurestiSud} from './scene/bucuresti_sud.js';SCENE.push(...bucurestiSud
 import {ghicaExt} from './scene/ghica_ext.js';SCENE.push(...ghicaExt);
 import {carpatiVest} from './scene/carpati_vest.js';SCENE.push(...carpatiVest);
 import {lalelelor} from './scene/lalelelor.js';SCENE.push(...lalelelor);
-import {centruNordEst} from './scene/centru_nord_est.js';SCENE.push(...centruNordEst);
 import {centruEstNord} from './scene/centru_est_nord.js';SCENE.push(...centruEstNord);
 import {centruSudVest} from './scene/centru_sud_vest.js';SCENE.push(...centruSudVest);
 import {dunariiRetailExt} from './scene/dunarii_retail_ext.js';SCENE.push(...dunariiRetailExt);

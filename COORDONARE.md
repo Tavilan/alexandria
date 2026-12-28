@@ -355,3 +355,33 @@ Tabla din `src/materiale.js` e mată: culorile de acoperiș din fișe se văd ac
 - `src/scene/nord_interior.js`: 5 scene (`nord_int_intersectie`, `nord_int_pista`, `nord_int_parcare`, `nord_int_vest_colt`, `nord_int_vest_intersectie`).
 - Verificare doar mapă (`robot.mjs`, fără `joaca2.mjs`): **0 erori JS**, `drum_blocat 95`, `copac_in_drum 10`, `constructie_peste_drum 2`, `firma_peste_acoperis 0`, `firme_suprapuse 0`, `repere 0`.
 - Acoperire poze in-bounds (`x ∈ [-2380,2380], z ∈ [-1790,2380]`, `<85m` de o origine de scenă): **6.667 / 8.231 (81,0%)**.
+
+## Audit & Curățare Conflicte (`v5.1-audit-curatare`)
+- **Conflicte găsite față de originalul lăsat de Claude (`v0-claude-original` = `19e648e`) și remediate:**
+  - `src/scene/centru_nord_est.js`: **eliminat complet** (călcase Pietonala Veche / `pavaj.js` exact la `PP-DD`/Flanco cu o placă generică de pavele `56×60 m`, suprascrisese `7643`/`7645`/`7653` din `src/front.js` și `src/dunarii.js`, și intrase la 16 m de `bloc_lung.js`).
+  - `src/scene/rosiori_mijloc.js`: scos `b[3859]` (aparține de `src/spital.js`) și `rm_inst_main` / trotuarul / scările aferente.
+  - `src/scene/sud_est.js`: scoase `b[1306]`/`b[1311]` (aparțin de `src/scene/unu_mai.js`) și blocurile ne-exportate `1323`/`1326`.
+  - `src/scene/libertatii_vest.js`: șters codul mort `lv1` (`3862`/`3863`/`3865` din `src/spital.js`).
+  - `src/scene/dunarii_retail_ext.js`: scoase `dr_totem` și `dr_arch` (dublau totemurile și arcada Retail Park din `iesire.js`, `kaufland.js`, `bucuresti.js:bu_parcare`).
+  - `src/scene/mai_blocuri.js`: eliminat importul nefolosit `hex` din `../scena.js`.
+- **Script permanent de pază:** `tools/verifica_conflicte.py` (verifică toate ID-urile `inloc`/`corp` față de `19e648e`, protecția coridorului Pietonalei Vechi `s ∈ [-20,850], |q| <= 55`, duplicate între fișiere noi și erori de schemă). Rezultat: **0 erori**.
+- **Verificare finală după curățare (`robot.mjs`):** **0 erori JS**, `drum_blocat 94` (mai bun decât 95), `copac_in_drum 10`, `constructie_peste_drum 2`, `firma_peste_acoperis 0`, `firme_suprapuse 0`, `repere 0`.
+- **Verificare vizuală (12 zone):** Pietonala Veche la `PP-DD`/Flanco (`pavaj.js` marmură spartă & granit), Spitalul, 1 Mai, Retail Park, Dacia Eurocar, Casa VIP `43.982310, 25.348675`, Poarta Roșie Pitești, `centru_est_nord`, `centru_sud_vest`, `bucuresti_sud`, `carpati_nord_vest`, `nord_interior` — toate verificate.
+
+## Rollback & Etichete Git
+Toate versiunile anterioare sunt salvate ca tag-uri Git adnotate pe `origin`:
+- `v0-claude-original` (`19e648e`) — varianta originală lăsată de Claude
+- `v1-iter1-bucuresti` (`9771bdd`) — Iterația 1 (Strada București / Dacia Eurocar)
+- `v2-iter2-mai-vedea` (`ab579bb`) — Iterația 2 (1 Mai, maluri Vedea, Cuza, Negru Vodă, Dunării NV, Viitorului)
+- `v3-iter3-vest-sud` (`05b36d8`) — Iterația 3 (Dunării NV garaje, Turnu Măgurele, Libertății NV, Stâncă Sud, Mihai Viteazul)
+- `v4-iter4-pitesti-vip` (`66feccc`) — Iterația 4 (Șoseaua Alexandria-Pitești, casa VIP `43.982310, 25.348675`, RAR, silozuri, giratoriu)
+- `v5-iter5-12zone` (`4763897`) — Iterația 5 (înainte de curățarea conflictelor)
+- `v5.1-audit-curatare` — varianta curentă curățată și auditată
+
+Pentru revenire sigură la orice tag (fără a pierde istoricul):
+`git revert --no-commit <tag>..HEAD && git commit -m "Rollback la <tag>"` (sau `git checkout <tag>` doar pentru inspectare).
+
+## Reguli noi de lucru (obligatorii)
+1. **Rulare obligatorie `python3 tools/verifica_conflicte.py`** înainte de orice commit/push.
+2. **Protecție pe zonele lucrate manual** (Pietonala Veche, `src/spital.js`, `src/front.js`, `src/dunarii.js`, `src/crinuri.js`, `src/scene/unu_mai.js` ș.a.): se pot îmbunătăți doar cu **motiv întemeiat** și **tag de rollback creat înainte**.
+3. **Fără loturi uriașe neverificate vizual:** puține scene odată, comparate direct cu poza reală (același punct și unghi) înainte de commit & push.
